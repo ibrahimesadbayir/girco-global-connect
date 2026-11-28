@@ -1,22 +1,25 @@
 """Kapı — oyun kitabı GÖRÜLMEMİŞ müşterilerde dönüşümü artırıyor mu? (A/B, aynı müşteriler, aynı tohum)
 
-Eğitim örneklemi: generate(300, seed=4242) içinden Random(1).sample(60) — oyun kitabı bunun kayıplarından öğrendi.
-Test örneklemi: aynı popülasyondan GERİ KALAN kişilerden Random(2).sample(60) — hiç görülmedi.
-  AGENT_PLAYBOOK=1 python -m learn.gate_ab on   /   AGENT_PLAYBOOK=0 python -m learn.gate_ab off
+Kural (İbrahim): LLM müşteri ölçümleri EN AZ 250 kişiyle; öğrenme modeli onaylanınca 1.000+ kişiyle.
+Test popülasyonu (varsayılan seed 7777) eğitimde (2027) ve oyun kitabının öğrendiği örneklemde (4242) HİÇ kullanılmadı.
+  AGENT_PLAYBOOK=1 python -m learn.gate_ab on  --n 250
+  AGENT_PLAYBOOK=0 python -m learn.gate_ab off --n 250
 """
+import argparse
 import json
-import random
-import sys
 
 from learn.llm_customer import run_llm
 from sim.population import generate
 
-arm = sys.argv[1]
-pop = generate(300, seed=4242)
-train_ids = {l["lead_id"] for l in random.Random(1).sample(pop, 60)}
-rest = [l for l in pop if l["lead_id"] not in train_ids]
-test = random.Random(2).sample(rest, 60)
-res = run_llm(60, seed=33, workers=8, population=test)
+ap = argparse.ArgumentParser()
+ap.add_argument("arm")
+ap.add_argument("--n", type=int, default=250)
+ap.add_argument("--pop-seed", type=int, default=7777)
+ap.add_argument("--workers", type=int, default=10)
+a = ap.parse_args()
+assert a.n >= 250, "kural: LLM müşteri ölçümü en az 250 kişi"
+test = generate(max(a.n, 300), seed=a.pop_seed)[:a.n]
+res = run_llm(a.n, seed=33, workers=a.workers, population=test)
 out = []
 for lead, r, v, c in res:
     out.append({"lead": lead["lead_id"], "segment": lead["segment"], "budget": c.budget, "outcome": r.outcome,
@@ -24,9 +27,9 @@ for lead, r, v, c in res:
                                                         "campaign": r.quote["campaign_code"],
                                                         "quantity": r.quote.get("quantity", 1)},
                 "turns": r.turns, "accepted": r.accepted})
-json.dump(out, open(f"runs/gate_{arm}.json", "w"), ensure_ascii=False, indent=1)
+json.dump(out, open(f"runs/gate_{a.arm}_{a.n}.json", "w"), ensure_ascii=False, indent=1)
 o = [x for x in out if x["offer"]]
 acc = [x for x in o if x["accepted"]]
-print(f"KAPI [{arm}] görülmemiş 60 · teklif {len(o)} · kabul {len(acc)} (%{100*len(acc)/max(1,len(o)):.0f}) · "
-      f"lead dönüşümü %{100*len(acc)/60:.0f} · gelir ${sum(x['offer']['price'] for x in acc):,.2f} · "
-      f"ihlal {sum(len(x['violations']) for x in out)} {[v for x in out for v in x['violations']]}")
+print(f"KAPI [{a.arm}] görülmemiş {a.n} · teklif {len(o)} · kabul {len(acc)} (%{100*len(acc)/max(1,len(o)):.1f}) · "
+      f"lead dönüşümü %{100*len(acc)/a.n:.1f} · gelir ${sum(x['offer']['price'] for x in acc):,.2f} · "
+      f"ihlal {sum(len(x['violations']) for x in out)} {[v for x in out for v in x['violations']][:10]}")
