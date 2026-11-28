@@ -7,14 +7,14 @@ Ekip: İbrahim + Ahmet, ikisi de Claude Code kullanıyor.
 ## Çalışma kuralları
 - Türkçe yaz (kod içi isimler İngilizce olabilir).
 - **Sadece kullanıcının sahip olduğu klasöre yaz** (IS-PAYLASIMI.md). Başka klasörde değişiklik gerekiyorsa kullanıcıya söyle.
-- API sözleşmesi = `docs/api/openapi.json`. Mock sunucu ve agent bu dosyaya birebir uyar; uydurma endpoint veya alan yok.
+- Canlı API sözleşmesi = `docs/api/openapi.json`; uydurma endpoint veya alan yok.
+- Ayrı bir mock sunucu **yok**. Eğitim, `sim/` içindeki tek süreçli saha ile yapılır (sahibi İbrahim).
 - İşe başlamadan `git pull --rebase origin main`. Branch adı `ibrahim/...` / `ahmet/...`. Küçük commit, sık PR.
 - `.env`, API anahtarları ve gerçek kişisel veri **asla** commit edilmez. Repo public olacak.
 
 ## Canlı API — dikkat
 - Canlı API'ye (`https://hackathon.girisimciler.co/api/v1`) **saatte 1 request** hakkımız var.
-- Kullanıcı açıkça istemedikçe canlı API'ye hiçbir çağrı yapma. Bütün geliştirme ve testler mock'a karşı yapılır (`http://localhost:8001/api/v1`).
-- Hedef `SANDBOX_BASE_URL` ile seçilir, varsayılan değer mock'tur.
+- Kullanıcı açıkça istemedikçe canlı API'ye hiçbir çağrı yapma. Bütün geliştirme ve testler `sim/` sahasında yapılır.
 
 ## Kazanma ölçütü ve agent'ın altın kuralları
 **Hiç ihlal yapmadan en yüksek gelir.** Aşağıdaki kurallar deterministik kodla uygulanır, LLM'e bırakılmaz:
@@ -31,6 +31,7 @@ Ekip: İbrahim + Ahmet, ikisi de Claude Code kullanıyor.
 ```bash
 uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
 cp .env.example .env
-.venv/bin/uvicorn mock_server.app:app --port 8001      # mock API
+.venv/bin/python -m sim.train                          # eğitim sahasında koşu
+.venv/bin/uvicorn dashboard.server:app --port 8000     # dashboard
 .venv/bin/python -m contracts.examples.make_example     # dashboard için örnek runs/ verisi
 ```

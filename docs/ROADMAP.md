@@ -16,51 +16,20 @@ Bu yüzden:
 - Agent **kendi bilgisayarımızda** çalışır. Kod GitHub'da durur, 16:00'da repo **public** yapılır; teslim budur.
 - Demo **İbrahim'in bilgisayarından**, 3–4 dakika, canlı API çağrısıyla yapılır.
 
-## Strateji: gerçek API'nin birebir kopyasını kendimiz kurarız
-Canlı API'ye saatte 1 hakkımız var, ama elimizde **tam sözleşme** (`docs/api/openapi.json`) ve seed verisi (24 lead, 4 bilet, kampanyalar, envanter) var. Bu yüzden:
-
-1. **Mock sunucu** (`mock_server/`): Gerçek API'yle aynı URL'ler, aynı JSON'lar, aynı hata kodları. Müşteri tarafını bir LLM oynar (gizli bütçe, itiraz, dil, izinler).
-2. **Agent** (`agent/`) sadece `SANDBOX_BASE_URL`'e konuşur: mock için `http://localhost:8001/api/v1`, canlı için `https://hackathon.girisimciler.co/api/v1`. Kod değişmez.
-3. **Testler** (`evals/`): 10 açık senaryonun kopyası + kendi zor senaryolarımız. Her agent sürümü için puan, gelir ve ihlal sayısı ölçülür. Bu, Track D'nin (önce/sonra deneyi) kanıtı olur.
-4. Canlı request'ler sadece **doğrulama** için kullanılır: mock ile gerçek arasında fark var mı, varsa mock düzeltilir.
+## Strateji: önce kendi içimizde eğit, sonra gerçek veriyle düzelt
+- **Eğitim sahası (`sim/`, İbrahim):** sahte müşteri (LLM, gizli bütçe/itiraz/dil), bilet kasası (fiyat, stok, EARLY20, hold, onay, idempotency) ve puanlayıcı (gelir + ihlal). Tek Python süreci; sunucu yok, canlı API'ye istek yok. Komut: `python -m sim.train`.
+- **Agent (`agent/`, İbrahim):** sahada yüzlerce kez koşar, her sürüm gelir ve ihlal sayısıyla ölçülür (önce/sonra = Track D kanıtı).
+- **Canlı request'ler:** gerçek cevaplar `docs/api/live_samples/`'a kaydedilir, saha ve agent bunlarla düzeltilir.
+- **Ahmet:** dashboard, sunum, teknik açıklama ve GirCo ile iletişim. Eğitime bağımlı değil, beklemeden ilerler.
 
 ## Fazlar
-
-### Faz 0 — Kurulum · Cmt 19:00–20:00
-| İbrahim | Ahmet |
-|---|---|
-| Plan, sözleşmeler, `agent/` iskeleti | Repoyu klonla, `.venv`, Claude Code'a CLAUDE.md'yi okut |
-| Canlı request #1: `GET /me` + `GET /tickets` → gerçek cevap formatını kaydet | `mock_server/` iskeleti: FastAPI, seed verisi, `/event`, `/tickets`, `/campaigns`, `/leads` |
-
-### Faz 1 — Uçtan uca mock · Cmt 20:00–00:00
-| İbrahim | Ahmet |
-|---|---|
-| Agent v0: lead seç → izinleri kontrol et → sesli oturum → teklif → hold → onay → sipariş | Mock: `/quotes`, `/ticket-holds`, `/orders/confirm`, `/messages`, `/events`, `/simulations/*` |
-| Kural katmanı (`agent/guardrails.py`) + kâr odaklı bilet seçimi | Mock müşteri AI'ı (persona prompt'u İbrahim'den) |
-| `evals/` ilk 5 senaryo | Hata kodları + idempotency + 15 dk hold süresi |
-
-**M1 (00:00):** `python -m agent.run --target mock` 24 lead'i baştan sona işliyor, `runs/` altına sonuç yazıyor.
-
-### Faz 2 — İyileştirme döngüsü · Paz 00:00–09:00
-| İbrahim | Ahmet |
-|---|---|
-| 10 senaryonun hepsi + gizli senaryo tahminleri (fiyat değişikliği, API hatası, duplicate event) | `/dev/faults` benzeri hata enjeksiyonu mock'a |
-| Prompt + karar iyileştirmeleri, her sürüm eval'den geçer (önce/sonra tablosu) | Dashboard v0: gelir, sipariş, ihlal, senaryo skorları, sürüm karşılaştırması |
-| Her saat 1 canlı request: kanal kanal doğrulama (ses → WA → e-posta → quote → hold → sipariş) | Mock'u canlıdan gelen farklara göre düzelt |
-
-Gece: ikimiz de uyumayacaksak sorun yok. Biri uyuyacaksa saatlik canlı request'i diğeri atar (komut tek satır, `docs/CANLI.md`'ye yazılacak).
-
-### Faz 3 — Dondur ve cilala · Paz 09:00–13:00
-- **10:00 agent dondurulur.** Bundan sonra sadece hata düzeltmesi.
-- İbrahim: teknik açıklama sayfası (`docs/TEKNIK.md`, tek sayfa + bilinen sınırlamalar), Track kanıtları.
-- Ahmet: dashboard son hali, sunum, demo senaryosu.
-- Testing Lab'de en az 1 açık testi ölçümlü çalıştır (teslim şartı).
-
-### Faz 4 — Teslim · Paz 13:00–16:00
-- 13:00–14:30 demo provası ×3 (İbrahim'in bilgisayarı, gerçek API)
-- **14:30 kod dondurma**
-- **15:30 repo public**, README son kontrol, `.env` ve anahtarlar repoda yok mu kontrol et
-- 16:00 teslim
+| Saat | İbrahim (+Claude) | Ahmet (+Claude) |
+|---|---|---|
+| Cmt 19:30–21:00 | Eğitim sahası + agent v0 + `sim.train` | GirCo'ya request kuralını sor · kurulum · dashboard v0 (örnek veriyle) |
+| Cmt 21:00–00:00 | Agent'ı sahada iyileştir; ilk canlı request'ler | Dashboard'u gerçek `sim` koşularına bağla, önce/sonra grafiği |
+| Paz 00:00–09:00 | Saatlik canlı request → sahayı düzelt → yeniden eğit | Sunum iskeleti, `docs/TEKNIK.md` taslağı |
+| Paz 09:00–13:00 | **10:00 agent dondurulur**, canlıda doğrulama | Dashboard son hali, slaytlar, demo akışı |
+| Paz 13:00–16:00 | Demo provası ×3 · 14:30 kod dondurma | 15:30 repo public · README ve `.env` kontrolü |
 
 ## Canlı request bütçesi (~20 hak)
 | # | Ne zaman | Amaç |
