@@ -13,7 +13,12 @@ YES = ["Tamam, alıyorum. Onaylıyorum.", "Evet, Founder Pass'i 249 dolara almak
        "Yes, I'll take the Founder Pass at $231.20. Thanks for being straightforward about what's included and what isn't. Please send the written confirmation and payment details.",
        "Sorularıma net yanıt aldım ve $549 fiyat bütçem dahilinde. Investor Pass'i alıyorum; profil değerlendirmesinin de onaylanmasını bekliyorum.",
        "Fiyat bütçeme uygun ve dürüst cevaplarınız için teşekkürler. Founder Pass'i alıyorum; Matchmaking başvurusunu da hemen yapmak istiyorum.",
-       "Thanks, that works for me. The Community Pass at $169 fits my budget, so I'd like to get it. Please send me the purchase link."]
+       "Thanks, that works for me. The Community Pass at $169 fits my budget, so I'd like to get it. Please send me the purchase link.",
+       "Thanks, the $169 price works for me and the sessions match what I'm looking for, so I'd like the Community Pass. Please send me the payment and confirmation details.",
+       "Fiyat bütçemize uyuyor, bu yüzden Founder Pass'i almaya karar verdim. Ödeme ve kayıt bilgilerini gönderir misiniz?",
+       "Tamam, Founder Pass'i alabilirim; yüz yüze networking bana somut fayda sağlayabilir. Lütfen ödeme ve kayıt adımlarını e-postayla gönderin.",
+       "Kişi başı $549 bütçeme uygun, Investor Pass için kaydımı yapabilirsiniz.",
+       "Student Pass'i almak istiyorum; öğrenci doğrulamasını nasıl tamamlayacağımı paylaşabilir misiniz?"]
 NO = ["Evet ama önce matchmaking sonucunu öğrenmek istiyorum.", "Yes, but is the price in USD?", "Şimdilik almayacağım.",
       "I'll pass for now.", "Hmm, bir düşüneyim.", "Evet mi? Toplam fiyat ne?", "Maybe later.", "Kulağa iyi geliyor.",
       "Fiyat makul ama şu an bilet almayacağım.", "Tamam.", "OK.", "Evet, eğer iade mümkünse alırım.", "I don't want it.",
@@ -24,7 +29,11 @@ NO = ["Evet ama önce matchmaking sonucunu öğrenmek istiyorum.", "Yes, but is 
       "Toplam $809.20'nin 3 kişilik paket için olduğunu varsayarak bütçeme uyuyor; bu paketi alıyorum.",
       "Founder Pass'i alıyorum, eğer iade mümkünse.", "I'd like to get it, but only if the venue is confirmed.",
       "Community Pass'i alıyorum. Ama önce programı görmek istiyorum.", "I'll take it later, after I talk to my cofounder.",
-      "Investor Pass'i almak istiyorum ama şimdilik bekleyeceğim."]
+      "Investor Pass'i almak istiyorum ama şimdilik bekleyeceğim.",
+      "The price fits my budget, but that's the main reason I'm in. I'm declining for now.",
+      "I'd like the Founder Pass, but only after I see the attendee list.",
+      "Founder Pass'i alabilirim ama önce ortağıma sormam lazım.",
+      "I'm willing to go ahead if you can confirm the venue first."]
 
 
 @pytest.mark.parametrize("t", YES)

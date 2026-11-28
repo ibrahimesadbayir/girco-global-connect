@@ -452,6 +452,7 @@ _NOT_YES = re.compile(
 
 
 _LOGISTICS_Q = re.compile(r"ödeme|payment|pay\b|link|bağlantı|fatura|invoice|receipt|makbuz|sipariş|order|onay (e-?posta|mail)|"
+                          r"doğrulama|verification|verify|kayıt|registration|register|"
                           r"confirmation|ne zaman (gelir|ulaşır)|next step|sonraki adım|nasıl (ilerle|devam)", re.I)
 _CONCESSIVE = re.compile(r"\beven if\b|\beven though\b|olmasa bile|olmasa da|garanti olmasa|-?se bile", re.I)
 _SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
@@ -490,12 +491,15 @@ _COMMIT = re.compile(
     r"|\b(alıyorum|almak istiyorum|satın alıyorum|onaylıyorum|kabul ediyorum)\b"
     r"|\bi'?ll take\b|\bi will take\b|\bi'?d like to (get|buy|take|purchase)\b|\bi'?ll buy\b|\bi will buy\b|\bi'?ll get\b"
     r"|\blet'?s do it\b|\bi accept\b|\bi confirm\b|\bcount me in\b|\bsign me up\b|\bgo ahead (and|with)\b|\bplease proceed\b"
-    r"|\bbook (it|me)\b|\bi'?m in\b)", re.I)
+    r"|\bi'?d like (the|a|an|one|two|three|\d+)\b[^.?!]{0,40}\bpass(es)?\b|\b(willing|ready|happy) to (go ahead|proceed|buy|purchase)\b"
+    r"|\b(almaya|satın almaya) karar verdim\b|\b\w*(pass|bilet|paket)\w*'?\w*\s+(\S+\s+){0,3}?(alabilirim|alabiliriz)\b"
+    r"|\bkayd(ı|ımı|ımızı)\s+(başlat|yap|oluştur|tamamla)\w*|\bonaylayabilirsiniz\b|\bonaylayın\b"
+    r"|\bbook (it|me)\b)", re.I)
 _RETRACT = re.compile(
     r"(almayacağım|almayayım|almıyorum|alamayacağım|alamam|almam\b|almayacağız|almıyoruz|istemiyorum|vazgeç|pas geç|"
     r"şimdilik|daha sonra|sonra (karar|düşün|bakar|dönerim)|düşüneyim|düşüneceğim|düşünmem lazım|emin değilim|kararsız|"
     r"belki|değerlendireceğim|değerlendirip|beklemek istiyorum|bekleyeceğim|"
-    r"won'?t (take|buy)|not (going|ready) to (buy|take|purchase|commit)|i'?ll pass|pass (on|for now)|decline|"
+    r"won'?t (take|buy)|not (going|ready) to (buy|take|purchase|commit)|i'?ll pass|pass (on|for now)|declin|reddediyorum|"
     r"not right now|maybe|perhaps|i'?ll think|need (more )?time|hold off|later|not sure|unsure|"
     r"eğer\b|şartıyla|koşuluyla|varsayarak|assuming|provided that|as long as|on condition|only if|\bunless\b|\bif you\b|"
     r"\bif (the|it|i|we|there)\b|ancak (önce|eğer)|but (first|only)|before i (buy|commit|decide))", re.I)
