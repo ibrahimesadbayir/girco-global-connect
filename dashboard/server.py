@@ -73,6 +73,11 @@ def outcome_counts(run: RunResult) -> dict[str, int]:
     return dict(out)
 
 
+def is_example(run: RunResult) -> bool:
+    """contracts.examples.make_example çıktısı: mock_ önekli ve sürümsüz. Gerçek koşulara karışmasın."""
+    return run.run_id.startswith("mock_") and not run.agent_version
+
+
 def summary(run: RunResult) -> dict:
     sc = run.scenario_scores
     return {
@@ -87,6 +92,7 @@ def summary(run: RunResult) -> dict:
         "scenarios_total": len(sc),
         "notes": run.notes,
         "mtime": _MTIME.get(run.run_id, 0),
+        "is_example": is_example(run),
     }
 
 
@@ -116,9 +122,11 @@ def get_run(run_id: str):
 
 
 @app.get("/api/compare")
-def compare():
-    """agent_version'a göre önce/sonra: her sürümün ortalaması."""
+def compare(examples: bool = True):
+    """agent_version'a göre önce/sonra: her sürümün ortalaması. examples=false örnek veriyi dışarıda bırakır."""
     runs, _ = load_runs()
+    if not examples:
+        runs = [r for r in runs if not is_example(r)]
     groups: dict[str, list[RunResult]] = defaultdict(list)
     first_seen: dict[str, object] = {}
     for r in runs:
