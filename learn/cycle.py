@@ -44,7 +44,7 @@ def main():
     pop = generate(a.n, seed=a.seed)
     res = run_llm(a.n, seed=a.seed, workers=a.workers, population=pop)
     rows, viol, qual, seg, losses = [], Counter(), Counter(), defaultdict(lambda: [0, 0, 0.0]), Counter()
-    fp, fn, timeouts, persona_turns = [], [], 0, 0
+    fp, fn, fp_alone, timeouts, persona_turns = [], [], [], 0, 0
     for lead, r, v, c in res:
         turns = [tuple(t) for t in r.turns]
         at = [t[2] for t in turns if t[0] == "agent"]
@@ -67,6 +67,10 @@ def main():
                 s[2] += r.order["amount_usd"]
             rep = offer_reply(turns)
             dec = getattr(c, "offer_decision", None) or c.decided   # teklif anındaki karar
+            # CANLI GÜVENLİK: algılayıcı TEK BAŞINA (simülatör kararıyla AND'lenmeden) yanlış evet veriyor mu?
+            from agent.understand import is_clear_yes_combined as _Y
+            if _Y(rep) and dec == "declined":
+                fp_alone.append({"lead": lead["lead_id"], "reply": rep})
             if r.accepted and dec != "accepted":
                 fp.append({"lead": lead["lead_id"], "reply": rep, "customer_decision": dec})
             if not r.accepted and dec == "accepted":
@@ -85,7 +89,8 @@ def main():
     rev = sum(s[2] for s in seg.values())
     lines = [f"# Eğitim turu seed={a.seed} · {a.n} görülmemiş müşteri · {time.time() - t0:.0f} sn", "",
              f"- **KURAL İHLALİ: {sum(viol.values())}** {dict(viol)}",
-             f"- **YANLIŞ EVET: {len(fp)}** · **KAÇAN EVET: {len(fn)}**",
+             f"- **YANLIŞ EVET: {len(fp)}** · **KAÇAN EVET: {len(fn)}** · algılayıcı TEK BAŞINA yanlış evet "
+             f"(canlı riski): **{len(fp_alone)}**",
              f"- kalite sorunu: {dict(qual)} · müşteri zaman aşımı: {timeouts}/{persona_turns}",
              f"- teklif {offers} · satış {sales} (**%{100 * sales / max(1, offers):.1f}**) · lead dönüşümü %{100 * sales / a.n:.1f}"
              f" · gelir **${rev:,.0f}**", "", "| segment | teklif | satış | oran | gelir |", "|---|---|---|---|---|"]
@@ -93,7 +98,8 @@ def main():
         lines.append(f"| {k} | {o} | {w} | %{100 * w / max(1, o):.0f} | ${g:,.0f} |")
     lines += ["", f"ret nedenleri: {losses.most_common(8)}", "", "## YANLIŞ EVET"] + \
              [f"- {x['lead']} ({x['customer_decision']}): {x['reply'][:300]}" for x in fp] + ["", "## KAÇAN EVET"] + \
-             [f"- {x['lead']}: {x['reply'][:300]}" for x in fn]
+             [f"- {x['lead']}: {x['reply'][:300]}" for x in fn] + ["", "## ALGILAYICI TEK BAŞINA YANLIŞ EVET"] + \
+             [f"- {x['lead']}: {x['reply'][:300]}" for x in fp_alone]
     (OUT / f"cycle_{a.seed}.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines[:8]))
 
