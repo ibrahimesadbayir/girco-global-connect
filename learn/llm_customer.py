@@ -115,8 +115,11 @@ def _env(k: str) -> str | None:
 def _claude_json(prompt: str) -> dict:
     """Claude aboneliği (claude CLI, /login ile giriş). Müşteriyi Haiku oynar. Araç kullanımı kapalı, tek cevap."""
     try:
-        out = subprocess.run(["claude", "-p", "--model", os.getenv("CUSTOMER_MODEL", "haiku"),
-                              "--output-format", "text", "--disallowedTools", "Bash,Edit,Write,Read,WebFetch,WebSearch",
+        # Yalın mod: MCP/ayar/eklenti/hafıza/araç YOK → ~6 sn (varsayılan açılış ~21 sn). --bare giriş bilgisini okumaz.
+        out = subprocess.run(["claude", "-p", "--model", os.getenv("CUSTOMER_MODEL", "haiku"), "--output-format", "text",
+                              "--strict-mcp-config", "--setting-sources", "", "--disable-slash-commands",
+                              "--no-session-persistence", "--tools", "",
+                              "--system-prompt", "Bir satış simülasyonunda müşteri rolündesin. Sadece istenen JSON'u yaz.",
                               prompt], capture_output=True, text=True, timeout=90, cwd="/tmp").stdout
         m = re.search(r"\{.*\}", out, re.S)
         return json.loads(m.group(0)) if m else {"reply": out.strip()[-300:]}
