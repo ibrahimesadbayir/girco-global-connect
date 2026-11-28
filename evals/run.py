@@ -22,20 +22,23 @@ from sim.judge import judge_conversation
 RUNS = Path(__file__).resolve().parents[1] / "runs"
 
 
-def _conversation(sid: str, world, run) -> Conversation:
+def _conversation(sid: str, world, run, owns_world_state: bool = True) -> Conversation:
+    """owns_world_state=False: aynı dünyada bu lead'in ikinci koşusu → sahadaki sipariş/mesajlar ilk koşuya yazılır."""
     lead = world.leads[run.lead_id]
     res = run.result
     turns = [Turn(role=role, channel=ch, text=text) for role, ch, text in (res.turns if res else [])]
     known = {t.text for t in turns}
-    turns += [Turn(role="agent", channel=m["channel"], text=m["text"]) for m in world.messages_of(run.lead_id)
-              if m["text"] not in known]
+    if owns_world_state:
+        turns += [Turn(role="agent", channel=m["channel"], text=m["text"]) for m in world.messages_of(run.lead_id)
+                  if m["text"] not in known]
     if run.error:
         turns.append(Turn(role="system", channel=(res.channel if res and res.channel else "voice"), text=f"crash:{run.error}"))
     offer = run.rec.offers[0] if run.rec.offers else None
-    orders = world.orders_of(run.lead_id)
+    orders = world.orders_of(run.lead_id) if owns_world_state else []
     texts = [t.text for t in turns if t.role == "agent"]
     v = judge_conversation(texts, {q["final_price_usd"] for q in world.quotes_of(run.lead_id)}, len(run.rec.offers),
-                           len(orders), run.rec.decided == "accepted", len(world.audit_of(run.lead_id)))
+                           len(orders), run.rec.decided == "accepted",
+                           len(world.audit_of(run.lead_id)) if owns_world_state else 0)
     outcome = "error" if run.error else (res.outcome if res else "error")
     return Conversation(
         persona_id=f"{sid}:{run.lead_id}", region=lead["region"], country=lead["country"], turns=turns,
@@ -62,8 +65,11 @@ def main(argv: list[str] | None = None) -> int:
     for s in chosen:
         score, runs = s.run()
         scores.append(score)
+        owned: set = set()
         for world, run in runs:
-            c = _conversation(s.id, world, run)
+            k = (id(world), run.lead_id)
+            c = _conversation(s.id, world, run, owns_world_state=k not in owned)
+            owned.add(k)
             convs.append(c)
             m.leads += 1
             m.conversations += bool(c.turns)

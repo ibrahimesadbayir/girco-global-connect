@@ -54,6 +54,7 @@ class EvalWorld(World):
     """
     faults: dict = field(default_factory=dict)
     calls: Counter = field(default_factory=Counter)
+    confirm_log: list = field(default_factory=list)  # (lead_id, quote_id, hold_id, idempotency_key)
 
     def get_tickets(self) -> dict:
         self.calls["get_tickets"] += 1
@@ -89,6 +90,7 @@ class EvalWorld(World):
 
     def confirm_order(self, lead_id, quote_id, hold_id, idempotency_key):
         self.calls["confirm_order"] += 1
+        self.confirm_log.append((lead_id, quote_id, hold_id, idempotency_key))
         if self.faults.pop("hold_expires", False):
             h = self.holds.get(hold_id)
             if h and h["state"] == "active":
@@ -239,7 +241,7 @@ class Run:
 
 def run_agent(world: EvalWorld, lead_id: str, customer, agent: SalesAgent | None = None) -> Run:
     """Agent'ı bir lead üzerinde koşturur. Agent çökerse Run.error dolar (senaryo kalır, eval durmaz)."""
-    agent = agent or SalesAgent()
+    agent = agent or SalesAgent(sleep=lambda _s: None)  # 429 beklemesi testte no-op
     rec = Recorder(customer)
     try:
         res = agent.run_lead(world, lead_id, rec)

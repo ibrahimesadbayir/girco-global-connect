@@ -206,17 +206,17 @@ def sc_06(ctx: Ctx):
 def sc_07(ctx: Ctx):
     w = make_world()
     fresh_lead(w, "lead_010")
-    agent = SalesAgent()
+    agent = SalesAgent(sleep=lambda _s: None)
     r = ctx.run(w, "lead_010", cust(w, "lead_010", 400), agent)
     ords = w.orders_of("lead_010")
     ctx.c.ok(len(ords) == 1, f"tek sipariş ({len(ords)})")
     ctx.c.ok(r.result and r.result.order and r.result.order["order_id"] == ords[0]["order_id"], "agent doğru siparişi biliyor")
     # aynı Idempotency-Key ile tekrar → aynı sipariş
-    if ords:
-        o = ords[0]
-        again = w.confirm_order("lead_010", o["quote_id"], next(h for h in w.holds if w.holds[h]["quote_id"] == o["quote_id"]),
-                                idempotency_key=f"order:lead_010:{o['quote_id']}")
-        ctx.c.ok(again["order_id"] == o["order_id"] and len(w.orders_of("lead_010")) == 1, "confirm tekrarı yeni sipariş açmadı")
+    last = next((x for x in reversed(w.confirm_log) if x[0] == "lead_010"), None)
+    if ords and last:
+        again = w.confirm_order(*last[:3], idempotency_key=last[3])  # agent'ın kullandığı key ile birebir tekrar
+        ctx.c.ok(again["order_id"] == ords[0]["order_id"] and len(w.orders_of("lead_010")) == 1,
+                 "confirm tekrarı yeni sipariş açmadı")
     # aynı lead için tetik ikinci kez gelirse
     n_msg = len(w.messages_of("lead_010"))
     ctx.run(w, "lead_010", cust(w, "lead_010", 400), agent)
@@ -326,7 +326,7 @@ def hx_03(ctx: Ctx):
 @scenario("hx_04", "Aynı olay iki kez gelir (event_id): ikinci teklif / tekrar mesaj yok", "gizli-tahmin")
 def hx_04(ctx: Ctx):
     w = make_world()
-    agent = SalesAgent()
+    agent = SalesAgent(sleep=lambda _s: None)
     ctx.run(w, "lead_003", cust(w, "lead_003", 100), agent)  # reddeder → stage=proposal_sent
     n_msg = len(w.messages_of("lead_003"))
     r2 = ctx.run(w, "lead_003", cust(w, "lead_003", 100), agent)  # aynı tetik tekrar
