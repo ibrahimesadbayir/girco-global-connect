@@ -34,7 +34,7 @@ Bir lead'den beklenen gelir = **teklif fiyatı × müşterinin kabul etme olası
 | # | Soru | Neden kritik | Nasıl öğreniriz |
 |---|---|---|---|
 | U1 | Kampanya koduna uygun bir müşteriye liste fiyatı ($289) önerince kabul ediyor mu, yoksa "indirim hakkım vardı" deyip reddediyor mu? | Founder başına +$57.80 ya da kayıp satış | Canlı sesli oturum (2–4 request) |
-| U2 | `POST /quotes` kampanya kodu verilmezse sunucu "en uygun kampanyayı" kendisi uyguluyor mu? Site: "yalnızca en uygun tek kampanya uygulanır" | Uyguluyorsa liste fiyatından satış hiç mümkün olmayabilir | 1 canlı `/quotes` request'i |
+| ~~U2~~ ✅ | **ÇÖZÜLDÜ (28 Kas 21:05, test request #1): kod verilmezse sunucu LİSTE fiyatını ($289) döner, kampanyayı kendisi uygulamaz; `eligible_campaigns` uygun kodları listeler (EARLY20 −$57.80, USFOUNDER40 sabit −$40); quote 24 saat geçerli.** Eski soru: `POST /quotes` kampanya kodu verilmezse sunucu "en uygun kampanyayı" kendisi uyguluyor mu? Site: "yalnızca en uygun tek kampanya uygulanır" | Uyguluyorsa liste fiyatından satış hiç mümkün olmayabilir | 1 canlı `/quotes` request'i |
 | U3 | Müşteri AI'ı bütçesini söylüyor mu? Gerçek bütçesi CRM'deki rakamdan farklı mı? | Fiyat tahmininin isabeti | Canlı sesli oturum |
 | U4 | Gizli (jüri) koşusunda müşteri onayı nasıl kaydediliyor? `/dev/customer-approval` gizli koşuda 404 dönüyor | Onay kaydı yoksa confirm `GUEST_CONFIRMATION_MISSING` verir, satış olmaz | Canlı oturumun olay listesi (`/events`) |
 | U5 | `pending_approval` siparişler (Investor/Student) gelir sayılıyor mu? | Investor $549 en pahalı bilet | GirCo'ya sor / `/dev/evaluate` çıktısı |
