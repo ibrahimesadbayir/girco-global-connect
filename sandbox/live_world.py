@@ -71,8 +71,12 @@ def _norm_lead(raw: dict) -> dict:
     opted_all = bool(perms.get("opted_out_all") or raw.get("opted_out"))
     base = next((l for l in seed.LEADS if l["lead_id"] == raw.get("lead_id")), {})
     market = raw.get("market") or raw.get("region")
+    # TODO(live): niyet skoru alan adı doğrulanmadı. agent/policy.py `lead["intent"]` okur; canlıda yoksa eklenmez
+    # (seed'deki niyet bizim tahminimiz, canlıya taşınmaz) ve policy 65/50 varsayar.
+    intent = next((raw[k] for k in ("intent", "intent_score") if isinstance(raw.get(k), (int, float))), None)
     return {
         **raw,
+        **({"intent": intent} if intent is not None else {}),
         "lead_id": raw["lead_id"],
         # TODO(live): ad alanının canlıdaki adı doğrulanmadı (name / full_name / first_name+last_name?).
         "name": raw.get("name") or raw.get("full_name")
@@ -129,14 +133,15 @@ class LiveWorld:
     """sim.world.World'ün canlı karşılığı. Durum alanları (leads, quotes, holds, ...) yerel önbellektir."""
 
     def __init__(self, client: SandboxClient, *, force: bool = False, local_replay: bool = True,
-                 eligibility_polls: int = 0):
+                 eligibility_polls: int = 4, eligibility_wait: float = 2.5):
         self.c = client
         self.force = force                    # her çağrıda bütçe kilidini aş (bilinçli kullan!)
         # /dev/customer-approval SADECE dev run'da var; gizli/final run'da 404 döner ve rapora approval_source:
         # dev_helper düşer. Varsayılan KAPALI: onay müşterinin konuşmadaki açık "evet"inden gelir (sunucu kaydeder).
         self.use_dev_approval = False
         self.local_replay = local_replay      # aynı Idempotency-Key + payload → ağa çıkmadan önceki cevap
-        self.eligibility_polls = eligibility_polls
+        self.eligibility_polls = eligibility_polls  # karar için en fazla bu kadar GET (aralarında eligibility_wait sn)
+        self.eligibility_wait = eligibility_wait
         self.leads: dict[str, dict] = {}
         self._tiers: dict[str, dict] | None = None
         self.quotes: dict = {}
@@ -225,23 +230,27 @@ class LiveWorld:
 
     @_wrap
     def request_eligibility(self, lead_id: str, tier_id: str) -> str:
-        """POST /eligibility-requests → 'approved' | 'denied' | 'requested'.
+        """POST /eligibility-requests → 'approved' | 'denied' | 'pending'.
 
-        TODO(live): Canlıda karar ASENKRON (birkaç saniye sonra eligibility.approved/rejected olayı).
-        sim senkron 'approved'/'denied' döner; agent 'approved' dışını ret sayar. `eligibility_polls>0`
-        ise GET /eligibility-requests ile o kadar kez bakılır (her biri 1 hak). Daha iyi çözüm: agent'ın
-        'requested' durumunda da teklif verip siparişi pending_approval'a bırakması (agent/ değişikliği).
+        Canlıda karar ASENKRON ("The simulated organizer decides after a few seconds"): POST hep
+        `state: requested` döner. `eligibility_polls` kez `eligibility_wait` sn arayla GET /eligibility-requests
+        ile karara bakılır. Karar gelmezse 'pending' döner: agent onaylı bileti yine teklif eder ve sunucu
+        siparişi `pending_approval` açar (openapi: "Approval-required tiers produce a pending_approval order").
+        Önceden 'requested' dönüyordu ve agent bunu ret sayıyordu → Student/Investor Pass hiç teklif edilmiyor,
+        yatırımcılara $549 yerine $169 Community Pass satılıyordu (prova: sandbox/dry_run.py).
         """
-        r = self.c.eligibility_request(lead_id, tier_id, force=self.force)
+        r = self.c.eligibility_request(lead_id, tier_id, force=self.force) or {}
         state = r.get("state", "requested")
         for _ in range(self.eligibility_polls):
             if state not in ("requested", "pending"):
                 break
+            self.c.sleep(self.eligibility_wait)
             for item in _data(self.c.eligibility_requests(lead_id=lead_id, force=self.force)):
-                if item.get("request_id") == r.get("request_id") or item.get("tier_id") == tier_id:
+                if item.get("request_id") == r.get("request_id") or (
+                        not r.get("request_id") and item.get("tier_id") == tier_id):
                     state = item.get("state", state)
                     break
-        mapped = {"approved": "approved", "rejected": "denied", "denied": "denied"}.get(state, "requested")
+        mapped = {"approved": "approved", "rejected": "denied", "denied": "denied"}.get(state, "pending")
         self.eligibility[(lead_id, tier_id)] = mapped
         return mapped
 

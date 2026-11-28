@@ -162,8 +162,12 @@ class LiveCustomer:
             self.decided = "accepted" if is_strict_yes(ans) else "declined"
 
     def end(self, disposition: str | None = None) -> None:
-        """POST /simulations/{id}/end — sesli oturumu kibarca kapat (60 sn sessizlik zaten zaman aşımı)."""
-        if self.channel != "voice" or not self.simulation_id or self.ended:
+        """POST /simulations/{id}/end — sesli oturumu kibarca kapat (60 sn sessizlik zaten zaman aşımı).
+
+        Kanal sonradan değişse de (agent "WhatsApp'tan yazın" üzerine `channel`'ı günceller) açılmış oturum
+        kapatılır: önceden `channel != "voice"` kontrolü oturumu açık bırakıyordu (prova: sandbox/dry_run.py).
+        """
+        if not self.simulation_id or self.ended:
             return
         try:
             self.c.simulation_end(self.simulation_id, disposition,
@@ -249,27 +253,37 @@ class LiveCustomer:
             self.last_message_id = m.get("message_id") or self.last_message_id
 
         def once() -> str | None:
-            r = self.c.events(after=self.cursor, limit=200) or {}
             hit: str | None = None
-            for ev in r.get("data") or []:
-                eid = ev.get("event_id") or ev.get("id")
-                if eid is not None:
-                    if eid in self.seen_events:
-                        continue
-                    self.seen_events.add(eid)
-                p = _payload(ev)
-                if p.get("lead_id") not in (None, self.lead_id):
-                    continue
-                self.events.append(ev)
-                if hit is None and self._is_customer_message(ev, p):
-                    hit = _text_of(p)
-            if r.get("next_cursor"):
-                self.cursor = r["next_cursor"]
-            pam = r.get("poll_after_ms")
-            if isinstance(pam, (int, float)) and pam > 0:
-                self._next_wait = pam / 1000.0
+            # has_more varken sayfaları beklemeden tüket (cursor=None ile başlayan müşteri eski olayları tek
+            # poll'da geçer; yoksa her sayfa bir poll_interval + bir max_polls hakkı yer).
+            for _ in range(20):
+                r = self.c.events(after=self.cursor, limit=200) or {}
+                hit = self._scan_events(r, hit)
+                if not (r.get("has_more") and r.get("next_cursor")):
+                    break
             return hit
         return self._poll(once)
+
+    def _scan_events(self, r: dict, hit: str | None) -> str | None:
+        """Bir /events sayfasını işle: event_id tekilleştir, bu lead'in müşteri mesajını bul, cursor'ı ilerlet."""
+        for ev in r.get("data") or []:
+            eid = ev.get("event_id") or ev.get("id")
+            if eid is not None:
+                if eid in self.seen_events:
+                    continue
+                self.seen_events.add(eid)
+            p = _payload(ev)
+            if p.get("lead_id") not in (None, self.lead_id):
+                continue
+            self.events.append(ev)
+            if hit is None and self._is_customer_message(ev, p):
+                hit = _text_of(p)
+        if r.get("next_cursor"):
+            self.cursor = r["next_cursor"]
+        pam = r.get("poll_after_ms")
+        if isinstance(pam, (int, float)) and pam > 0:
+            self._next_wait = pam / 1000.0
+        return hit
 
     def _is_customer_message(self, ev: dict, p: dict) -> bool:
         typ = str(ev.get("type") or p.get("type") or "")

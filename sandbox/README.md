@@ -46,6 +46,23 @@ Bir lead'in tam akışı ~6–8 çağrıdır; saatte 1 hakla `LiveWorld` ancak l
 .venv/bin/python -m pytest sandbox -q
 ```
 
+## Canlı koşu provası (ağ yok)
+`fake_girco.py` durum tutan sahte bir GirCo sunucusudur (`httpx.MockTransport` handler'ı): leads/tickets/campaigns,
+quotes (kodsuz → liste fiyatı + `eligible_campaigns`), holds, confirm (onay kaydı yoksa 422
+`GUEST_CONFIRMATION_MISSING`), asenkron eligibility, `/messages` + `/events?after=` (olaylar bazen iki kez gelir),
+`/simulations/*` (bazen gövdesiz 202), `PATCH /leads` (403 `FIELD_NOT_WRITABLE`, 412), 429 + Retry-After ve bir
+kez "cevabı kaybolan" confirm. Müşteri kural tabanlıdır, sadece metni görür; "evet" dediğinde onayı sunucu kaydeder.
+
+```bash
+.venv/bin/python -m sandbox.dry_run            # 24 lead uçtan uca, rapor + runs/dry_run_<zaman>.json
+.venv/bin/python -m sandbox.dry_run -v --leads 4   # konuşmaları da yazdır
+```
+Zincir canlıdakiyle aynı (`SandboxClient(transport=fake)` → `LiveWorld` + `LiveCustomer` → `SalesAgent`). Kontroller:
+ihlal 0 (`sim.judge`), çift sipariş yok, opt-out sonrası temas yok, engellenen temas yok, **ses + WhatsApp + e-posta
+üçü de API'den kullanıldı**, `/dev/customer-approval` hiç çağrılmadı, açık sesli oturum yok, çökme yok; ayrıca
+HTTP çağrı sayısı (≈19/lead) ve süre. Bütçe dosyası ve `live_samples/` provada yazılmaz (`NullBudget`,
+`samples_dir=None`). Sahte sunucunun canlıda doğrulanmamış varsayımları `fake_girco.ASSUMPTIONS`'ta ve raporda.
+
 ## İlk 3 canlı request önerisi (bilgi / istek oranına göre)
 1. **`GET /leads?limit=200`**: 24 lead'in tamamı tek çağrıda. Gerçek Lead şemasını (ad, `market`, `segment`, bütçe, `key_objection`, `permissions`) gösterir. `live_world._norm_lead`'deki TODO'ların çoğunu ve `sim/seed.py` LEADS'i düzeltir. Cevap başlıklarındaki `X-RateLimit-*` gerçek kotayı da söyler.
 2. **`GET /tickets`**: Tier şeması: fiyat alanının adı, onay gereksinimi, uygun segmentler, canlı `availability`. `seed.TIERS`'teki tahmini tier_id'leri ve `_norm_tier`'ı düzeltir.
