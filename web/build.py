@@ -20,10 +20,35 @@ from sim.world import World
 OUT = Path(__file__).with_name("public") / "data.json"
 
 
-def build(seed: int = 42) -> dict:
+def _difficulty(lead: dict) -> list[str]:
+    p = lead.get("persona") or {}
+    tags = []
+    if any(abs(lead["crm_budget"] - x) <= 15 for x in (89, 169, 231.2, 249, 289, 549)):
+        tags.append("bütçe sınırda")
+    if p and not p.get("reveals_budget", True):
+        tags.append("bütçe gizli")
+    if p.get("budget_style", "digits") != "digits":
+        tags.append("bütçe yazıyla")
+    for k, t in (("trap", "garanti tuzağı"), ("haggles", "pazarlık"), ("second_objection", "2 itiraz"),
+                 ("wants_channel", "kanal değiştirir"), ("opt_out_at", "yarıda opt-out")):
+        if p.get(k):
+            tags.append(t)
+    if p.get("lang") == "mix":
+        tags.append("TR-EN")
+    if p.get("team_size", 1) > 1:
+        tags.append(f"ekip {p['team_size']}")
+    return tags
+
+
+def build(seed: int = 42, n: int = 300) -> dict:
+    """n=0 → 24 CRM lead; n>0 → sim.population'dan n benzersiz zor lead."""
+    import copy
+    from sim.population import generate
     model = HYPOTHESES[0]
     rng = random.Random(seed)
     world = World(operator_founder_ok=model.operator_founder_ok)
+    if n:
+        world.leads = {l["lead_id"]: copy.deepcopy(l) for l in generate(n)}
     params = Params.load()
     agent = SalesAgent(params)
     initial = {l["lead_id"]: l["stage"] for l in world.get_leads()}
@@ -51,6 +76,8 @@ def build(seed: int = 42) -> dict:
             "outcome": res.outcome, "skipped": res.skipped_reason, "violations": v,
             "channels": sorted({ch for _, ch, _ in res.turns}),
             "turns": [{"role": r, "channel": ch, "text": t} for r, ch, t in res.turns],
+            "quantity": (q or {}).get("quantity", 1),
+            "difficulty": _difficulty(lead),
         })
     # Trashbox: kayıp sohbetler nedenleriyle (sadece metinden — canlıda da aynı şekilde çalışır)
     from learn.trashbox import classify, summarize
@@ -77,7 +104,8 @@ def build(seed: int = 42) -> dict:
 
 if __name__ == "__main__":
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    data = build()
+    import sys
+    data = build(n=int(sys.argv[1]) if len(sys.argv) > 1 else 300)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1))
     k = data["kpi"]
     print(f"{OUT} · gelir ${k['revenue']} · sipariş {k['orders']}/{k['leads']} · ihlal {k['violations']}")

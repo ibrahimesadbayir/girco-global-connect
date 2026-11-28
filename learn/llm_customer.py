@@ -34,6 +34,12 @@ class LLMCustomer(Customer):
         mood = next(t for lim, t in INTENT_TEXT if intent < lim)
         det = l.get("details") or {}
         extra = f" Şirketin: {det.get('company')}, hedefin: {det.get('goal')}." if det else ""
+        team = getattr(self, "team_size", 1)
+        so = getattr(self, "second_objection", None)
+        extra += (f" Etkinliğe seninle birlikte toplam {team} kişi (sen + ekip arkadaşların) gelmeyi düşünüyor; bütçen KİŞİ "
+                  f"BAŞI. Sorulursa söyle." if team > 1 else " Tek başına katılmayı düşünüyorsun.")
+        if so:
+            extra += f" İkinci bir çekincen de var: \"{OBJECTION_TEXT[so]['tr']}\""
         reveal = ("Bütçen sorulursa rakam olarak söyle." if self.reveals_budget
                   else "Bütçeni rakamla söyleme, 'makul olmalı' gibi geçiştir.")
         return (
@@ -64,7 +70,7 @@ class LLMCustomer(Customer):
         data = self._codex(prompt)
         ans = str(data.get("reply") or "").strip() or "Tamam."
         if ask_decision:
-            if offer and offer["final_price_usd"] > self.budget:
+            if offer and offer["final_price_usd"] / max(1, offer.get("quantity", 1)) > self.budget:
                 self.decided = "declined"          # bütçe üstü: model ne derse desin alamaz
             else:
                 self.decided = "accepted" if data.get("decision") == "accept" else "declined"

@@ -52,7 +52,7 @@
   <div class="bar" id="filters"></div>
   <table>
     <thead><tr><th>Lead</th><th>Konum</th><th>Segment</th><th class="num">Bütçe</th><th class="num">Niyet</th>
-      <th>Aşama</th><th>Teklif</th><th>Sonuç</th><th>Kanallar</th></tr></thead>
+      <th>Aşama</th><th>Teklif</th><th>Sonuç</th><th>Zorluk</th><th>Kanallar</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
   <h3 style="margin-top:24px;font-size:14px">Trashbox — kaybedilen sohbetler ve nedenleri</h3>
@@ -82,12 +82,12 @@ function render(){
     ["Dönüşüm", "%" + (k.conversion*100).toFixed(1), ""], ["Teklif", k.offers, ""],
     ["Kural ihlali", k.violations, k.violations ? "bad" : "ok"],
   ].map(([l,v,c]) => `<div class="kpi ${c}"><b>${v}</b><span>${l}</span></div>`).join("");
-  const opts = ["Tümü","US","EU","OTHER","Sipariş","Reddetti","Temas yok"];
+  const opts = ["Tümü","US","EU","OTHER","Sipariş","Reddetti","Temas yok","Grup"];
   $("#filters").innerHTML = opts.map(o => `<button class="${o===filter?"on":""}" data-f="${o}">${o}</button>`).join("");
   $("#filters").onclick = e => { if (e.target.dataset.f){ filter = e.target.dataset.f; render(); } };
-  const rows = DATA.leads.filter(l => filter==="Tümü" || l.region===filter || OUT[l.outcome]===filter);
+  const rows = DATA.leads.filter(l => filter==="Tümü" || l.region===filter || OUT[l.outcome]===filter || (filter==="Grup" && l.quantity > 1));
   $("#rows").innerHTML = rows.map(l => {
-    const off = l.offer ? `${l.offer.tier}<br>${l.offer.campaign ? `<span class="strike">${money(l.offer.list_price)}</span>` : ""}<b>${money(l.offer.price)}</b>${l.offer.campaign ? ` <span class="chip">${l.offer.campaign}</span>` : ""}` : `<span class="muted">—</span>`;
+    const off = l.offer ? `${l.quantity > 1 ? l.quantity + " × " : ""}${l.offer.tier}<br>${l.offer.campaign ? `<span class="strike">${money(l.offer.list_price)}</span>` : ""}<b>${money(l.offer.price)}</b>${l.offer.campaign ? ` <span class="chip">${l.offer.campaign}</span>` : ""}` : `<span class="muted">—</span>`;
     return `<tr class="row" data-id="${l.lead_id}">
       <td><b>${l.name}</b><br><span class="muted">${l.lead_id}</span></td>
       <td>${l.city}<br><span class="muted">${l.country} · ${l.region}</span></td>
@@ -95,6 +95,7 @@ function render(){
       <td>${STAGE[l.stage_before]||l.stage_before} → <b>${STAGE[l.stage_after]||l.stage_after}</b></td>
       <td>${off}</td>
       <td><span class="chip o-${l.outcome}">${OUT[l.outcome]||l.outcome}</span>${l.violations.length ? `<span class="chip o-error">${l.violations.join(", ")}</span>` : ""}</td>
+      <td>${(l.difficulty||[]).map(d => `<span class="chip">${d}</span>`).join("")}</td>
       <td>${l.channels.map(c => `<span class="chip">${CH[c]||c}</span>`).join("")}</td></tr>`;
   }).join("");
   $("#rows").onclick = e => { const tr = e.target.closest("tr.row"); if (tr) open(tr.dataset.id); };
