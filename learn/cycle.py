@@ -100,6 +100,8 @@ def main():
              [f"- {x['lead']} ({x['customer_decision']}): {x['reply'][:300]}" for x in fp] + ["", "## KAÇAN EVET"] + \
              [f"- {x['lead']}: {x['reply'][:300]}" for x in fn] + ["", "## ALGILAYICI TEK BAŞINA YANLIŞ EVET"] + \
              [f"- {x['lead']}: {x['reply'][:300]}" for x in fp_alone]
+    from learn.loss_report import report as _loss
+    lines += ["", _loss([str(OUT / f"cycle_{a.seed}.json")])]
     (OUT / f"cycle_{a.seed}.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines[:8]))
 
