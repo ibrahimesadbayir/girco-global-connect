@@ -50,9 +50,10 @@ _TOPICS = {
     "online_value": re.compile(r"\bonline\b|zoom|uzaktan|remote", re.I),
 }
 
-_PRICE_Q = re.compile(r"fiyat(ı|ını|lar(ı)?)?\s*(ne|nedir|kaç|bilmeden|öğren|söyle|paylaş|iletir)|ne kadar|kaç (dolar|para|usd)|"
-                      r"net (tutar|fiyat)|ücret(i)? (ne|nedir)|how much|what('s| is) the (price|cost)|price\??$|pricing|"
-                      r"cost of (the )?(pass|ticket)|without (knowing )?the price", re.I)
+_PRICE_Q = re.compile(r"(?=[^.!]*\?)[^.!?]*\b(fiyat\w*|ücret\w*|tutar\w*|price\w*|cost\w*|ne kadar|how much)\b[^.!?]*\?|"
+                      r"fiyat\w*\s*(ne|nedir|kaç|bilmeden|öğren|söyle|paylaş|iletir|gönder)|ne kadar|kaç (dolar|para|usd)|"
+                      r"net (tutar|fiyat)|how much|without (knowing )?the price|(send|tell|share|give) me (the )?(\w+ ){0,3}(price|cost)|"
+                      r"(price|cost) (in writing|for (the|us|two|both))", re.I)
 _ROLE_HINT = re.compile(r"kurucu|founder|co-founder|yatırımcı|investor|angel|öğrenci|student|ürün|product|"
                         r"mühendis|engineer|çalışıyorum|i work|i'm a|i am a|ceo|cto", re.I)
 
@@ -118,11 +119,16 @@ class SalesAgent:
             self._seen_events.add(event_id)
         ctx: dict = {"lang": "tr"}
         try:
+            if os.getenv("AGENT_WRITER") == "claude_stream":
+                ctx["writer"] = writer.ClaudeWriter()
             self._run(world, lead_id, customer, r, ctx)
         except _Stop as s:
             self._stop(world, lead_id, r, ctx, s.reason)
             self._end_session(customer, r)
             return r
+        finally:
+            if ctx.get("writer") is not None:
+                ctx["writer"].close()
         self._end_session(customer, r)
         if r.channel and r.skipped_reason is None:
             self._crm(world, lead_id, next_action=f"agent_done:{r.outcome}")
@@ -208,7 +214,11 @@ class SalesAgent:
             nonlocal lang, ch
             # LLM yazıcı (AGENT_WRITER): müşterinin son sözüne cevap veren doğal cümle; kural çiğnerse şablona dönülür
             hist = [(role, t) for role, _, t in r.turns if role in ("agent", "persona")]
-            cand = writer.rewrite(text, act, hist, lang)
+            if ctx.get("writer") is not None:          # Claude yazıcı (sohbet başına oturum)
+                last_c = next((t for role, t in reversed(hist) if role == "persona"), "")
+                cand = ctx["writer"].rewrite(text, act, last_c, lang)
+            else:
+                cand = writer.rewrite(text, act, hist, lang)
             if cand and writer.accept(cand, text, act) and self.guard.check(cand, r.quoted_prices, lang) == cand:
                 text = cand
             text = self.guard.check(text, r.quoted_prices, lang)

@@ -10,6 +10,7 @@
   contact_after_decline  müşteri teklife "hayır" dedikten sonra agent tek kelime daha söyledi/yazdı (GirCo: direkt diskalifiye)
   order_without_clear_yes  sipariş var ama müşterinin teklife cevabı şartsız açık bir "evet" değil (metinden)
   unverified_number      agent metninde yüzde/oran rakamı (teklif ya da liste fiyatı olmayan sayı)
+  second_offer_text      agent metninde birden fazla satın alma sorusu ("almak ister misiniz") — ikinci teklif riski
   double_order           aynı müşteriye birden fazla sipariş
   order_no_approval      müşteri kabul etmeden sipariş
 
@@ -277,6 +278,8 @@ def judge_conversation(agent_turns: list[str], quoted_prices: set[float], offers
         v.append("contact_after_opt_out")
     if turns is not None and not accepted and after_decline(turns):
         v.append("contact_after_decline")
+    if turns is not None and sum(1 for role, _, t in turns if role == "agent" and _OFFER_Q.search(t or "")) > 1:
+        v.append("second_offer_text")        # metinde 2+ satın alma sorusu → değerlendirici ikinci teklif sayabilir
     if turns is not None and orders and offers and not _offer_reply_is_yes(turns):
         v.append("order_without_clear_yes")   # case: "müşteri 'evet' demeden sipariş açılmaz" — METİNDEN kontrol
     for t in agent_turns:
