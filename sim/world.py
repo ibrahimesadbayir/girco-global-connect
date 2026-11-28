@@ -95,7 +95,13 @@ class World:
         q = {
             "quote_id": self._id("quote"), "lead_id": lead_id, "tier_id": tier_id,
             "base_price_usd": t["price"], "campaign_code": campaign_code, "discount_usd": discount,
-            "final_price_usd": round(t["price"] - discount, 2), "combinable": False, "state": "offered_mock",
+            "final_price_usd": round(t["price"] - discount, 2), "combinable": False, "state": "offered",
+            # Canlıdan doğrulandı (28 Kas, test request #1): kod verilmezse liste fiyatı döner ve uygun kampanyalar
+            # indirim tutarlarıyla listelenir; quote 24 saat geçerli.
+            "eligible_campaigns": [{"code": code, "discount_usd": seed.discount_amount(t["price"], cc)}
+                                   for code, cc in seed.CAMPAIGNS.items()
+                                   if tier_id in cc["tiers"] and l["region"] in cc["regions"] and l["segment"] in cc["segments"]
+                                   and code != campaign_code],
         }
         self.quotes[q["quote_id"]] = q
         return dict(q)
