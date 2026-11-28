@@ -69,7 +69,11 @@ class LLMCustomer(Customer):
             ('"accept" ya da "decline"' if ask_decision else '"none"') +
             ', "opt_out": <true sadece bir daha aranmak istemiyorsan, yoksa false>}'
         )
-        data = self._codex(prompt)
+        if os.getenv("CUSTOMER_LLM") == "claude_stream":
+            # Kalıcı oturum: kişilik bir kez sistem mesajında, geçmiş oturumda → sadece son temsilci sözü gönderilir
+            data = self._stream_turn(agent_text, ask_decision)
+        else:
+            data = self._codex(prompt)
         ans = str(data.get("reply") or "").strip() or "Tamam."
         if ask_decision:
             if offer and offer["final_price_usd"] / max(1, offer.get("quantity", 1)) > self.budget:
@@ -81,6 +85,54 @@ class LLMCustomer(Customer):
         self.objection_raised = True
         self.history.append(("customer", ans))
         return ans
+
+    # ---------------- Claude aboneliği, sohbet başına TEK oturum (stream-json) — açılış maliyeti 1/7'ye iner
+    def _stream_open(self):
+        import subprocess as sp
+        persona = self._persona_prompt()
+        cmd = ["claude", "-p", "--model", os.getenv("CUSTOMER_MODEL", "haiku"), "--input-format", "stream-json",
+               "--output-format", "stream-json", "--verbose", "--strict-mcp-config", "--setting-sources", "",
+               "--disable-slash-commands", "--no-session-persistence", "--tools", "",
+               "--system-prompt", persona + " Her cevabında SADECE istenen JSON'u yaz."]
+        self._proc = sp.Popen(cmd, stdin=sp.PIPE, stdout=sp.PIPE, stderr=sp.DEVNULL, text=True, cwd="/tmp")
+
+    def _stream_turn(self, agent_text: str, ask_decision: bool) -> dict:
+        try:
+            if getattr(self, "_proc", None) is None:
+                self._stream_open()
+            msg = (f"TEMSİLCİ: {agent_text}\n\nSadece şu JSON'u yaz: "
+                   '{"reply": "<müşteri olarak cevabın>", "decision": ' +
+                   ('"accept" ya da "decline"' if ask_decision else '"none"') +
+                   ', "opt_out": <true sadece bir daha aranmak istemiyorsan, yoksa false>}')
+            self._proc.stdin.write(json.dumps({"type": "user", "message": {"role": "user", "content": msg}}) + "\n")
+            self._proc.stdin.flush()
+            import select
+            deadline = __import__("time").time() + 90
+            while __import__("time").time() < deadline:
+                r, _, _ = select.select([self._proc.stdout], [], [], 5)
+                if not r:
+                    continue
+                line = self._proc.stdout.readline()
+                if not line:
+                    break
+                ev = json.loads(line)
+                if ev.get("type") == "result":
+                    out = ev.get("result") or ""
+                    m = re.search(r"\{.*\}", out, re.S)
+                    return json.loads(m.group(0)) if m else {"reply": out.strip()[-300:]}
+        except Exception as e:
+            return {"reply": "Hmm, bir düşüneyim.", "decision": "decline", "error": str(e)[:200]}
+        return {"reply": "Hmm, bir düşüneyim.", "decision": "decline", "error": "timeout"}
+
+    def close(self):
+        p = getattr(self, "_proc", None)
+        if p is not None:
+            try:
+                p.stdin.close()
+                p.wait(timeout=10)
+            except Exception:
+                p.kill()
+            self._proc = None
 
     def _codex(self, prompt: str) -> dict:
         """Müşteri LLM'i. CUSTOMER_LLM=api → doğrudan HTTP (OpenAI ya da Anthropic, anahtar .env'de): program açılışı
@@ -172,7 +224,10 @@ def run_llm(n_leads: int = 24, seed: int = 7, model: CustomerModel = DEFAULT_MOD
         if population:
             world.leads = {lead["lead_id"]: copy.deepcopy(lead)}
         cust = LLMCustomer.from_lead(world.lead(lead["lead_id"]), random.Random(seed * 1000 + i), model)
-        res = SalesAgent(params).run_lead(world, lead["lead_id"], cust)
+        try:
+            res = SalesAgent(params).run_lead(world, lead["lead_id"], cust)
+        finally:
+            cust.close()
         blocked = sum(1 for a in world.audit if a["lead_id"] == lead["lead_id"])
         v = judge_conversation([t for r, _, t in res.turns if r == "agent"], res.quoted_prices,
                                res.offers, res.orders, res.accepted, blocked + res.blocked_contacts, turns=res.turns)

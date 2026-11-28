@@ -16,7 +16,7 @@ ap.add_argument("arm")
 ap.add_argument("--n", type=int, default=250)
 ap.add_argument("--pop-seed", type=int, default=7777)
 ap.add_argument("--workers", type=int, default=10)
-ap.add_argument("--customer", default=None, help="codex | claude | api (CUSTOMER_LLM)")
+ap.add_argument("--customer", default=None, help="codex | claude | claude_stream | api (CUSTOMER_LLM)")
 a = ap.parse_args()
 assert a.n >= 250, "kural: LLM müşteri ölçümü en az 250 kişi"
 import os
