@@ -3,129 +3,532 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Halâskâr · Satış CRM</title>
+<meta name="color-scheme" content="light">
+<title>Halâskâr — Satış CRM</title>
+<script src="chart.umd.min.js"></script>
 <style>
-  :root{--bg:#0f1115;--panel:#171a21;--line:#262b36;--text:#e6e8ee;--muted:#8b93a7;--accent:#6ea8fe;
-        --ok:#3fb97f;--warn:#e0a64a;--bad:#e5534b;--chip:#202533}
-  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);
-    font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
-  header{padding:20px 28px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
-  h1{font-size:18px;margin:0} .sub{color:var(--muted);font-size:12px}
-  main{padding:20px 28px;max-width:1400px;margin:0 auto}
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
-  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-  .kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums} .kpi span{color:var(--muted);font-size:12px}
-  .kpi.bad b{color:var(--bad)} .kpi.ok b{color:var(--ok)}
-  .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-  .bar button{background:var(--chip);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:12px}
-  .bar button.on{border-color:var(--accent);color:var(--accent)}
-  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-  th{color:var(--muted);font-weight:500;font-size:12px;background:#141720;position:sticky;top:0}
-  tr.row{cursor:pointer} tr.row:hover td{background:#1c2029}
-  td.num{text-align:right;font-variant-numeric:tabular-nums}
-  .chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;background:var(--chip);border:1px solid var(--line);margin:1px 2px 1px 0}
-  .o-order{color:var(--ok);border-color:#2a5a43}.o-declined{color:var(--warn)}.o-opt_out,.o-error{color:var(--bad)}
-  .muted{color:var(--muted)} .strike{text-decoration:line-through;color:var(--muted);margin-right:4px}
-  .inv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0}
-  .inv div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-  .meter{height:6px;background:var(--chip);border-radius:6px;margin-top:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--accent)}
-  aside{position:fixed;top:0;right:0;height:100vh;width:min(560px,100vw);background:var(--panel);border-left:1px solid var(--line);
-        transform:translateX(100%);transition:transform .2s;overflow:auto;padding:20px 22px;z-index:5}
-  aside.open{transform:none} aside h2{margin:0 0 4px;font-size:17px}
-  .close{float:right;background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer}
-  dl{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;margin:14px 0} dt{color:var(--muted)}
-  .turn{margin:8px 0;padding:8px 10px;border-radius:8px;background:#1c2029;border:1px solid var(--line)}
-  .turn.agent{border-left:3px solid var(--accent)} .turn.persona{border-left:3px solid var(--ok)}
-  .turn.system{border-left:3px solid var(--warn);font-family:ui-monospace,Menlo,monospace;font-size:12px}
-  .turn small{color:var(--muted);display:block;margin-bottom:2px;font-size:11px}
-  footer{color:var(--muted);font-size:12px;padding:20px 28px}
+/* Ahmet'in panel tasarımı (dashboard/static/index.html) — statik CRM'e uyarlandı.
+   Fontlar ve Chart.js web/public altında; veri data.json'dan (python -m web.build). */
+/* Görsel dil: ycombinator.com'un krem zemini, mürekkep rengi, turuncusu,
+   Avenir gövde + Source Serif 4 başlık tipografisi. Logo ve isim kullanılmaz.
+   Fontlar ve Chart.js yerelde (dashboard/static) — internetsiz de çalışır. */
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/source-serif-4-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/source-serif-4-400-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/source-serif-4-400-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/source-serif-4-400-italic-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Nunito Sans";font-style:normal;font-weight:300 600;font-display:swap;src:url(fonts/nunito-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Nunito Sans";font-style:normal;font-weight:300 600;font-display:swap;src:url(fonts/nunito-sans-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --ground:#f5f5ee; --paper:#fdfdf8;
+  --ink:#16140f; --ink-2:#3d3a30; --muted:#6f6a5b; --line:#e2dfd3; --line-strong:#c9c5b5;
+  --brand:#fb651e; --brand-ink:#ba3e03; --brand-tint:#fdeee3;
+  --bad:#d0021b; --bad-tint:#fbe6e8; --good:#1f6b2a;
+  --s-lead:#c9c5b5; --s-offer:#fda942; --s-order:#fb651e;
+  --sans:Avenir,"Avenir Next","Nunito Sans",system-ui,sans-serif;
+  --serif:"Source Serif 4",Georgia,serif;
+  --r:6px; --r-lg:12px;
+}
+*{box-sizing:border-box}
+html{scrollbar-color:var(--line-strong) transparent;scroll-padding-top:72px}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;caret-color:var(--brand)}
+::selection{background:var(--brand-tint);color:var(--ink)}
+:focus-visible{outline:2px solid var(--brand-ink);outline-offset:2px;border-radius:2px}
+a{color:inherit;text-underline-offset:3px}
+em{font-style:italic}
+.num{font-variant-numeric:tabular-nums}
+
+/* Üst çubuk — YC'deki gibi ince, ortalı gezinme */
+.bar{position:sticky;top:0;z-index:5;background:var(--ground);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1200px;margin:0 auto;padding:10px 24px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px}
+.mark{font:400 1.375rem/1 var(--serif);letter-spacing:-.01em;text-decoration:none}
+.nav{display:flex;justify-content:center;gap:28px;font-size:.8125rem}
+.nav a{text-decoration:none;color:var(--ink-2)}
+.nav a:hover{color:var(--ink);text-decoration:underline}
+.tools{display:flex;align-items:center;gap:12px;font-size:.8125rem}
+select,input[type=search]{font:inherit;font-size:.875rem;color:var(--ink);background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--r);padding:6px 10px;min-width:0;max-width:100%}
+input[type=search]{min-width:200px}
+input[type=checkbox]{accent-color:var(--brand);margin:0}
+label.chk{display:inline-flex;gap:6px;align-items:center;color:var(--ink-2);cursor:pointer}
+.pill{font:italic 400 .9375rem/1 var(--serif);background:var(--ink);color:#fff;border:0;border-radius:99px;padding:9px 18px;cursor:pointer}
+.pill:hover{background:#2e2b22}
+.pill:disabled{opacity:.5;cursor:default}
+
+main{max-width:1200px;margin:0 auto;padding:0 24px 96px}
+
+/* Açılış: koşunun tek cümlelik özeti (imza hareket) */
+.lede{text-align:center;padding:72px 0 40px}
+.lede h1{font:400 clamp(2rem,4.6vw,3.5rem)/1.12 var(--serif);letter-spacing:-.015em;margin:0 auto;max-width:20ch;text-wrap:balance}
+.lede h1 em.bad{color:var(--bad)}
+.lede h1 sup{font:400 .9rem var(--sans);color:var(--muted);vertical-align:super;margin-left:2px}
+.note{font:italic 400 1rem/1.55 var(--serif);color:var(--ink-2);max-width:42ch;margin:28px auto 0;text-align:left;text-wrap:pretty}
+.note .who{display:block;text-align:right;margin-top:6px}
+
+/* Sayı satırı — kart değil, ince çizgili cetvel */
+.ledger{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);margin:0}
+.ledger div{padding:16px 20px 18px;border-left:1px solid var(--line)}
+.ledger div:first-child{border-left:0;padding-left:0}
+.ledger dt{font-size:.875rem;color:var(--muted)}
+.ledger dd{margin:2px 0 0;font-size:1.75rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.ledger dd.bad{color:var(--bad)}
+.ledger .d{display:block;font-size:.8125rem;color:var(--muted);margin-top:2px}
+.ledger .d.up{color:var(--good)} .ledger .d.down{color:var(--bad)}
+
+section.blk{margin-top:72px}
+section.blk>h2{font:400 1.5rem/1.2 var(--sans);letter-spacing:-.005em;margin:0 0 6px}
+section.blk>p.sub{color:var(--muted);margin:0 0 28px;font-size:.9375rem;max-width:70ch;text-wrap:pretty}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px}
+@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+h3{font-size:1rem;font-weight:500;margin:0 0 12px}
+.chart{position:relative;height:250px}
+.chart .nodata{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:.9375rem;border:1px dashed var(--line-strong);border-radius:var(--r-lg)}
+.fine{font-size:.8125rem;color:var(--muted);margin-top:8px}
+
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9375rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:500;font-size:.8125rem;color:var(--muted);border-bottom-color:var(--line-strong)}
+th:first-child,td:first-child{padding-left:0}
+td.r,th.r{text-align:right}
+.scroll{overflow-x:auto}
+.st{display:inline-flex;align-items:center;gap:7px}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.st.ok{color:var(--good)} .st.ok::before{background:var(--good)}
+.st.no{color:var(--bad)} .st.no::before{background:var(--bad)}
+.st.warn{color:var(--brand-ink)} .st.warn::before{background:var(--brand)}
+.empty{color:var(--muted);padding:28px 0}
+
+/* Sohbetler */
+.filters{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:20px;font-size:.875rem}
+.filters label{display:inline-flex;gap:8px;align-items:center;color:var(--ink-2)}
+.conv{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:40px;align-items:start}
+.list{max-height:620px;overflow:auto;border-top:1px solid var(--line-strong)}
+.row{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 12px;font:inherit;color:var(--ink);cursor:pointer;border-radius:0}
+.row:hover{background:var(--paper)}
+.row[aria-current=true]{background:var(--brand-tint)}
+.row .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.row .m{display:block;color:var(--muted);font-size:.8125rem;margin-top:2px}
+.row .st{font-size:.8125rem}
+.tr-head h3{font:400 1.75rem/1.2 var(--serif);margin:0}
+.tr-head p{margin:4px 0 0;color:var(--muted);font-size:.9375rem}
+.tr-head .viol{color:var(--bad);margin-top:8px}
+.turns{display:flex;flex-direction:column;gap:10px;margin-top:24px;max-height:560px;overflow:auto;padding-right:6px}
+.turn{max-width:80%;padding:11px 15px;border-radius:var(--r-lg);white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9375rem;line-height:1.55}
+.turn .h{display:block;font-size:.75rem;color:var(--muted);margin-bottom:3px}
+.turn.agent{align-self:flex-start;background:var(--brand-tint)}
+.turn.persona{align-self:flex-end;background:var(--paper);border:1px solid var(--line)}
+.turn.system{align-self:center;background:none;color:var(--muted);font-size:.8125rem}
+.turn.offer{outline:1px solid var(--brand);outline-offset:-1px}
+
+.status{color:var(--muted)} .status.err{color:var(--bad)}
+.alert{background:var(--bad-tint);color:var(--bad);border-radius:var(--r);padding:10px 14px;margin-top:24px;font-size:.9375rem}
+.alert:empty{display:none}
+
+@media (max-width:900px){
+  .bar-in{grid-template-columns:1fr auto}
+  .nav{display:none}
+  .ledger{grid-template-columns:repeat(2,1fr)}
+  .ledger div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .ledger div:nth-child(-n+2){border-top:0}
+  .conv{grid-template-columns:1fr}
+  .turn{max-width:92%}
+}
+@media (max-width:600px){
+  .bar-in,main{padding-left:16px;padding-right:16px}
+  .tools .chk{display:none}
+  .lede{padding:48px 0 28px}
+  input[type=search]{min-width:0;width:100%}
+}
+
+/* ---- CRM'e özgü ekler: aynı görsel dil ---- */
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:.8125rem;color:var(--ink-2);background:var(--paper);border:1px solid var(--line-strong);border-radius:99px;padding:5px 12px;cursor:pointer}
+.seg button:hover{color:var(--ink);border-color:var(--ink-2)}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg button .c{color:var(--muted);margin-left:4px;font-size:.75rem}
+.seg button[aria-pressed=true] .c{color:#cfcbbd}
+.tbl{max-height:720px;overflow:auto;border-top:1px solid var(--line-strong)}
+.tbl table th{position:sticky;top:0;background:var(--ground);z-index:1}
+.tbl table td{vertical-align:top}
+tr.lead{cursor:pointer}
+tr.lead:hover td{background:var(--paper)}
+tr.lead[aria-current=true] td{background:var(--brand-tint)}
+.m{display:block;color:var(--muted);font-size:.8125rem}
+.tag{display:inline-block;font-size:.75rem;line-height:1.4;color:var(--ink-2);border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin:1px 3px 2px 0;white-space:nowrap;background:var(--paper)}
+.tag.camp{color:var(--brand-ink);border-color:#f6c7a8;background:var(--brand-tint)}
+.tag.bad{color:var(--bad);border-color:#f1b9c0;background:var(--bad-tint)}
+.tag.ok{color:var(--good);border-color:#bcd8c0}
+.strike{text-decoration:line-through;color:var(--muted);margin-right:4px}
+.lost{display:flex;flex-wrap:wrap;gap:6px 28px;margin:0 0 20px;font-size:.9375rem;color:var(--ink-2)}
+.lost b{font-weight:500;color:var(--ink)}
+.ex{font:italic 400 .9375rem/1.45 var(--serif);color:var(--ink-2)}
+.inv{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line)}
+.inv>div{padding:16px 20px 18px;border-left:1px solid var(--line)}
+.inv>div:first-child{border-left:0;padding-left:0}
+.inv .n{font-size:.875rem;color:var(--muted)}
+.inv .v{font-size:1.5rem;line-height:1.2;font-variant-numeric:tabular-nums;margin-top:2px}
+.inv .v small{font-size:.875rem;color:var(--muted)}
+.meter{height:5px;background:var(--line);border-radius:5px;margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--brand)}
+/* Lead detay çekmecesi */
+.scrim{position:fixed;inset:0;background:rgba(22,20,15,.18);opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.scrim.open{opacity:1;pointer-events:auto}
+aside.drawer{position:fixed;top:0;right:0;height:100vh;width:min(620px,100vw);background:var(--ground);border-left:1px solid var(--line-strong);
+  transform:translateX(100%);transition:transform .22s ease;overflow:auto;padding:28px 32px 48px;z-index:10;box-shadow:-12px 0 32px rgba(22,20,15,.06)}
+aside.drawer.open{transform:none}
+.x{float:right;background:none;border:0;font:400 1.75rem/1 var(--serif);color:var(--muted);cursor:pointer;padding:0 4px}
+.x:hover{color:var(--ink)}
+.drawer dl{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;margin:20px 0 8px;font-size:.9375rem;border-top:1px solid var(--line);padding-top:16px}
+.drawer dt{color:var(--muted)} .drawer dd{margin:0}
+.drawer h4{font-size:1rem;font-weight:500;margin:28px 0 10px}
+.drawer .turns{max-height:none;overflow:visible;margin-top:12px}
+.chdiv{align-self:stretch;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;margin:10px 0 2px}
+.chdiv::before,.chdiv::after{content:"";flex:1;border-top:1px solid var(--line)}
+footer.foot{max-width:1200px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:.8125rem}
+@media (max-width:900px){
+  .inv{grid-template-columns:repeat(2,1fr)}
+  .inv>div{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .inv>div:nth-child(-n+2){border-top:0}
+}
+@media (max-width:600px){
+  aside.drawer{padding:20px 16px 40px}
+  .drawer dl{grid-template-columns:110px 1fr}
+  .tools .meta{display:none}
+}
 </style>
 </head>
 <body>
-<header>
-  <h1>Halâskâr · Satış CRM</h1>
-  <span class="sub" id="meta">yükleniyor…</span>
+<header class="bar">
+  <div class="bar-in">
+    <a class="mark" href="#ozet">Halâskâr</a>
+    <nav class="nav" aria-label="Bölümler">
+      <a href="#ozet">Özet</a><a href="#kirilim">Kırılımlar</a><a href="#leadler">Leadler</a><a href="#trashbox">Trashbox</a><a href="#envanter">Envanter</a>
+    </nav>
+    <div class="tools">
+      <span class="meta status" id="meta"></span>
+      <button class="pill" id="reload" type="button">Yenile</button>
+    </div>
+  </div>
 </header>
+
 <main>
-  <section class="kpis" id="kpis"></section>
-  <div class="bar" id="filters"></div>
-  <table>
-    <thead><tr><th>Lead</th><th>Konum</th><th>Segment</th><th class="num">Bütçe</th><th class="num">Niyet</th>
-      <th>Aşama</th><th>Teklif</th><th>Sonuç</th><th>Zorluk</th><th>Kanallar</th></tr></thead>
-    <tbody id="rows"></tbody>
-  </table>
-  <h3 style="margin-top:24px;font-size:14px">Trashbox — kaybedilen sohbetler ve nedenleri</h3>
-  <table><thead><tr><th>Neden</th><th class="num">Adet</th><th class="num">Kaçan gelir</th><th>Örnek müşteri cümlesi</th></tr></thead>
-  <tbody id="trash"></tbody></table>
-  <h3 style="margin-top:24px;font-size:14px">Bilet envanteri (koşu sonrası)</h3>
-  <section class="inv" id="inv"></section>
+  <div class="alert" id="err" role="status"></div>
+
+  <section id="ozet" class="lede" aria-live="polite">
+    <h1 id="headline">CRM yükleniyor…</h1>
+    <p class="note" id="footnote"></p>
+  </section>
+  <dl class="ledger" id="ledger"></dl>
+
+  <section class="blk" id="kirilim">
+    <h2>Kırılımlar</h2>
+    <p class="sub">Lead, teklif ve siparişin bölgeye ve kanala göre dağılımı; bilet tipine göre gelir ve sohbet sonuçları.</p>
+    <div class="cols">
+      <div><h3>Bölge</h3><div class="chart"><canvas id="cRegion"></canvas></div></div>
+      <div><h3>Kanal</h3><div class="chart"><canvas id="cChannel"></canvas></div><p class="fine">Bir lead birden çok kanalda konuştuysa her kanalda sayılır.</p></div>
+      <div><h3>Bilet tipine göre gelir</h3><div class="chart"><canvas id="cTicket"></canvas></div></div>
+      <div><h3>Sonuçlar</h3><div class="chart"><canvas id="cOutcome"></canvas></div></div>
+    </div>
+  </section>
+
+  <section class="blk" id="leadler">
+    <h2>Leadler</h2>
+    <p class="sub">Her lead'in aşama değişimi, teklifi, sonucu ve zorluk etiketleri. Bir satıra tıklayınca kanal kanal sohbet açılır.</p>
+    <div class="filters">
+      <div class="seg" id="fQuick" role="group" aria-label="Hızlı filtre"></div>
+    </div>
+    <div class="filters">
+      <label>Zorluk <select id="fDiff"></select></label>
+      <label>Segment <select id="fSeg"></select></label>
+      <label><input type="checkbox" id="fViol"> Sadece ihlalli</label>
+      <input type="search" id="fText" placeholder="İsim, şehir, ülke veya lead ara" aria-label="Lead ara">
+      <span id="leadNote" class="status"></span>
+    </div>
+    <div class="tbl scroll">
+      <table>
+        <thead><tr><th>Lead</th><th>Konum</th><th>Segment</th><th class="r">Bütçe</th><th class="r">Niyet</th>
+          <th>Aşama</th><th>Teklif</th><th>Sonuç</th><th>Zorluk</th><th>Kanallar</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="blk" id="trashbox">
+    <h2>Trashbox</h2>
+    <p class="sub">Kaybedilen sohbetler ve nedenleri. Neden yalnızca sohbet metninden çıkarılır; canlıda da aynı şekilde çalışır.</p>
+    <div class="lost" id="lostSum"></div>
+    <div class="scroll" id="trash"></div>
+  </section>
+
+  <section class="blk" id="envanter">
+    <h2>Bilet envanteri</h2>
+    <p class="sub">Koşu sonrası kalan koltuklar. Çubuk, satılmış kapasiteyi gösterir.</p>
+    <div class="inv" id="inv"></div>
+  </section>
+
+  <p class="fine status" id="status" style="margin-top:56px"></p>
 </main>
-<aside id="drawer"></aside>
-<footer>Sentetik veri · gerçek kişi, arama veya ödeme yok · GirCo Global Connect hackathonu</footer>
+<footer class="foot">Sentetik veri · gerçek kişi, arama veya ödeme yok · GirCo Global Connect hackathonu</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Lead detayı" aria-hidden="true"></aside>
+
 <script>
 const $ = s => document.querySelector(s);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const usd0 = n => "$" + Math.round(n ?? 0).toLocaleString("en-US");
+const usd2 = n => "$" + Number(n ?? 0).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const pct = n => n == null ? "—" : "%" + (n * 100).toFixed(1).replace(".", ",");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num = n => Number(n ?? 0).toLocaleString("tr-TR");
 const STAGE = {new:"Yeni",contacted:"İletişimde",interested:"İlgili",qualified:"Nitelikli",proposal_sent:"Teklif gönderildi",booked:"Bilet onaylı",not_interested:"İlgilenmiyor"};
 const SEG = {founder:"Kurucu",investor:"Yatırımcı",operator:"Operatör",student:"Öğrenci"};
-const OUT = {order:"Sipariş",declined:"Reddetti",opt_out:"Temas yok",no_response:"Atlandı",error:"Hata"};
-const CH = {voice:"Ses",whatsapp:"WhatsApp",email:"E-posta"};
-const money = v => "$" + Number(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-let DATA, filter = "Tümü";
+const OUTCOME = {order:"Sipariş",declined:"Reddetti",opt_out:"Temas yok",no_response:"Atlandı",error:"Hata"};
+const OUT_CLS = {order:"ok", error:"no", opt_out:"warn"};
+const REGION = {US:"ABD", EU:"Avrupa", OTHER:"Diğer"};
+const CHANNEL = {voice:"Sesli", whatsapp:"WhatsApp", email:"E-posta"};
+const ROLE = {agent:"Agent", persona:"Müşteri", system:"Sistem"};
+const OBJ = {travel:"Seyahat / konaklama", investor_match:"Yatırımcı eşleşmesi", fit:"Uygunluk", online_value:"Online yeterli"};
+const SKIP = {opted_out:"Opt-out (temas izni yok)", opted_out_mid_conversation:"Sohbet ortasında opt-out", already_booked:"Zaten bileti var"};
+const REASON = {value_unconvinced:"Değere ikna olmadı", over_budget:"Bütçe üstü", timing:"Zamanlama", opt_out_midway:"Yarıda opt-out",
+  price:"Fiyat", no_response:"Cevap yok", competitor:"Başka etkinlik", travel:"Seyahat"};
+const TIER = {pass_founder:"Founder",pass_student:"Student",pass_investor:"Investor",pass_community:"Community"};
 
-fetch("data.json").then(r => r.json()).then(d => { DATA = d; render(); });
+let DATA = null, quick = "Tümü", selected = null, charts = {};
 
-function render(){
-  const k = DATA.kpi;
-  $("#meta").textContent = `${DATA.source} · agent ${DATA.agent_version} · müşteri modeli: ${DATA.customer_model} · ${new Date(DATA.generated_at).toLocaleString("tr-TR")}`;
-  $("#kpis").innerHTML = [
-    ["Toplam gelir", money(k.revenue), "ok"], ["Sipariş", `${k.orders} / ${k.leads}`, ""],
-    ["Dönüşüm", "%" + (k.conversion*100).toFixed(1), ""], ["Teklif", k.offers, ""],
-    ["Kural ihlali", k.violations, k.violations ? "bad" : "ok"],
-  ].map(([l,v,c]) => `<div class="kpi ${c}"><b>${v}</b><span>${l}</span></div>`).join("");
-  const opts = ["Tümü","US","EU","OTHER","Sipariş","Reddetti","Temas yok","Grup"];
-  $("#filters").innerHTML = opts.map(o => `<button class="${o===filter?"on":""}" data-f="${o}">${o}</button>`).join("");
-  $("#filters").onclick = e => { if (e.target.dataset.f){ filter = e.target.dataset.f; render(); } };
-  const rows = DATA.leads.filter(l => filter==="Tümü" || l.region===filter || OUT[l.outcome]===filter || (filter==="Grup" && l.quantity > 1));
-  $("#rows").innerHTML = rows.map(l => {
-    const off = l.offer ? `${l.quantity > 1 ? l.quantity + " × " : ""}${l.offer.tier}<br>${l.offer.campaign ? `<span class="strike">${money(l.offer.list_price)}</span>` : ""}<b>${money(l.offer.price)}</b>${l.offer.campaign ? ` <span class="chip">${l.offer.campaign}</span>` : ""}` : `<span class="muted">—</span>`;
-    return `<tr class="row" data-id="${l.lead_id}">
-      <td><b>${l.name}</b><br><span class="muted">${l.lead_id}</span></td>
-      <td>${l.city}<br><span class="muted">${l.country} · ${l.region}</span></td>
-      <td>${SEG[l.segment]||l.segment}</td><td class="num">${money(l.budget_crm)}</td><td class="num">${l.intent ?? "—"}</td>
-      <td>${STAGE[l.stage_before]||l.stage_before} → <b>${STAGE[l.stage_after]||l.stage_after}</b></td>
-      <td>${off}</td>
-      <td><span class="chip o-${l.outcome}">${OUT[l.outcome]||l.outcome}</span>${l.violations.length ? `<span class="chip o-error">${l.violations.join(", ")}</span>` : ""}</td>
-      <td>${(l.difficulty||[]).map(d => `<span class="chip">${d}</span>`).join("")}</td>
-      <td>${l.channels.map(c => `<span class="chip">${CH[c]||c}</span>`).join("")}</td></tr>`;
+/* ---------- Chart.js ortak ayarları (Ahmet'in paneliyle aynı) ---------- */
+Chart.defaults.font.family = css("--sans");
+Chart.defaults.font.size = 12;
+Chart.defaults.color = css("--muted");
+Chart.defaults.borderColor = css("--line");
+Chart.defaults.plugins.legend.position = "bottom";
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.boxWidth = 7;
+Chart.defaults.plugins.legend.labels.boxHeight = 7;
+Chart.defaults.plugins.tooltip.backgroundColor = css("--ink");
+Chart.defaults.plugins.tooltip.cornerRadius = 6;
+Chart.defaults.plugins.tooltip.padding = 10;
+
+function chart(id, cfg) {
+  charts[id]?.destroy(); delete charts[id];
+  const box = document.getElementById(id).parentElement;
+  box.querySelector(".nodata")?.remove();
+  if (!cfg.data.labels.length) { box.insertAdjacentHTML("beforeend", `<div class="nodata">Veri yok.</div>`); return; }
+  cfg.options = Object.assign({responsive: true, maintainAspectRatio: false, animation: false}, cfg.options || {});
+  charts[id] = new Chart(document.getElementById(id), cfg);
+}
+const bar = (label, data, color, extra = {}) => ({label, data, backgroundColor: color, borderRadius: 3, maxBarThickness: 34, ...extra});
+const funnel = (obj, names) => {
+  const k = Object.keys(obj);
+  return {type: "bar", data: {labels: k.map(x => names[x] ?? x), datasets: [
+      bar("Lead", k.map(x => obj[x].leads), css("--s-lead")),
+      bar("Teklif", k.map(x => obj[x].offers), css("--s-offer")),
+      bar("Sipariş", k.map(x => obj[x].orders), css("--s-order"))]},
+    options: {scales: {x: {grid: {display: false}}, y: {beginAtZero: true, ticks: {precision: 0}, border: {display: false}}}}};
+};
+function status(t, bad) { const s = $("#status"); s.textContent = t; s.className = "fine status" + (bad ? " err" : ""); }
+
+/* ---------- Veri ---------- */
+async function load() {
+  $("#reload").disabled = true;
+  try {
+    const r = await fetch("data.json?t=" + Date.now(), {cache: "no-store"});
+    if (!r.ok) throw new Error("data.json → " + r.status);
+    DATA = await r.json();
+    $("#err").textContent = "";
+    render();
+    status("Veri: " + new Date(DATA.generated_at).toLocaleString("tr-TR") + " · yüklendi " + new Date().toLocaleTimeString("tr-TR"));
+  } catch (e) { $("#err").textContent = "Veri alınamadı: " + e.message; status("Veri alınamadı.", true); }
+  finally { $("#reload").disabled = false; }
+}
+
+function render() {
+  drawSummary(); drawBreakdowns(); drawFilters(); drawRows(); drawTrash(); drawInventory();
+  const id = new URLSearchParams(location.search).get("lead");
+  if (id && DATA.leads.some(l => l.lead_id === id)) openLead(id);
+}
+
+/* ---------- Özet: tek cümle + cetvel ---------- */
+function drawSummary() {
+  const k = DATA.kpi, L = DATA.leads;
+  const viol = k.violations ? `<em class="bad">${num(k.violations)} ihlal</em>` : `<em>sıfır ihlal</em>`;
+  $("#headline").innerHTML = `${num(k.leads)} lead, ${num(k.orders)} sipariş, ${usd0(k.revenue)} gelir, ${viol}.<sup>[1]</sup>`;
+  $("#footnote").innerHTML = `[1] ${esc(DATA.agent_version)} agent'ı, ${esc(DATA.source)}. Müşteri modeli: ${esc(DATA.customer_model)}. ` +
+    `Üretildi ${esc(new Date(DATA.generated_at).toLocaleString("tr-TR"))}.`;
+  $("#meta").textContent = `agent ${DATA.agent_version} · ${DATA.customer_model}`;
+  const groups = L.filter(l => (l.quantity || 1) > 1).length;
+  const optouts = L.filter(l => l.outcome === "opt_out").length;
+  const aov = k.orders ? k.revenue / k.orders : 0;
+  const cell = (dt, dd, d, cls = "") => `<div><dt>${dt}</dt><dd class="${cls}">${dd}<span class="d">${d}</span></dd></div>`;
+  $("#ledger").innerHTML =
+    cell("Gelir", usd2(k.revenue), `sipariş başı ${usd0(aov)}`) +
+    cell("Sipariş", `${num(k.orders)} <small style="font-size:1rem;color:var(--muted)">/ ${num(k.leads)}</small>`, `${groups} grup teklifi`) +
+    cell("Dönüşüm", pct(k.conversion), `${num(k.orders)} / ${num(k.leads)} lead`) +
+    cell("Teklif", num(k.offers), `chat başına en fazla 1 · ${optouts} opt-out`) +
+    cell("Kural ihlali", num(k.violations), "hedef 0", k.violations ? "bad" : "");
+}
+
+/* ---------- Kırılımlar (lead listesinden hesaplanır) ---------- */
+function drawBreakdowns() {
+  const L = DATA.leads, reg = {}, ch = {}, tick = {}, out = {};
+  const add = (o, key, l) => { const x = o[key] ??= {leads: 0, offers: 0, orders: 0};
+    x.leads++; if (l.offer) x.offers++; if (l.order) x.orders++; };
+  for (const l of L) {
+    add(reg, l.region, l);
+    for (const c of l.channels) add(ch, c, l);
+    out[l.outcome] = (out[l.outcome] || 0) + 1;
+    if (l.offer) { const t = tick[l.offer.tier] ??= {revenue: 0, orders: 0, offers: 0}; t.offers++;
+      if (l.order) { t.orders++; t.revenue += l.order.amount; } }
+  }
+  const order = (o, keys) => Object.fromEntries(keys.filter(k => o[k]).concat(Object.keys(o).filter(k => !keys.includes(k))).map(k => [k, o[k]]));
+  chart("cRegion", funnel(order(reg, ["US", "EU", "OTHER"]), REGION));
+  chart("cChannel", funnel(order(ch, ["voice", "whatsapp", "email"]), CHANNEL));
+  const k = Object.keys(tick).sort((a, b) => tick[b].revenue - tick[a].revenue);
+  chart("cTicket", {type: "bar", data: {labels: k.map(x => x.replace(" Pass", "")), datasets: [bar("Gelir", k.map(x => tick[x].revenue), css("--brand"))]},
+    options: {indexAxis: "y", plugins: {legend: {display: false}, tooltip: {callbacks: {
+        label: c => `${usd2(c.raw)} · ${tick[k[c.dataIndex]].orders} sipariş / ${tick[k[c.dataIndex]].offers} teklif`}}},
+      scales: {x: {beginAtZero: true, ticks: {callback: v => usd0(v)}, border: {display: false}}, y: {grid: {display: false}}}}});
+  const ok = Object.keys(out).sort((a, b) => out[b] - out[a]);
+  const oc = {order: css("--brand"), declined: css("--line-strong"), opt_out: css("--s-offer"), no_response: "#e6e4dc", error: css("--bad")};
+  chart("cOutcome", {type: "bar", data: {labels: ok.map(x => OUTCOME[x] ?? x), datasets: [bar("Lead", ok.map(x => out[x]), ok.map(x => oc[x] ?? css("--muted")))]},
+    options: {plugins: {legend: {display: false}}, scales: {x: {grid: {display: false}}, y: {beginAtZero: true, ticks: {precision: 0}, border: {display: false}}}}});
+}
+
+/* ---------- Lead tablosu ---------- */
+const QUICK = [["Tümü", () => true], ["US", l => l.region === "US"], ["EU", l => l.region === "EU"], ["OTHER", l => l.region === "OTHER"],
+  ["Sipariş", l => l.outcome === "order"], ["Reddetti", l => l.outcome === "declined"], ["Temas yok", l => l.outcome === "opt_out" || l.outcome === "no_response"],
+  ["Grup", l => (l.quantity || 1) > 1]];
+const QLABEL = {US: "ABD", EU: "Avrupa", OTHER: "Diğer"};
+function drawFilters() {
+  const L = DATA.leads;
+  $("#fQuick").innerHTML = QUICK.map(([n, f]) =>
+    `<button type="button" data-q="${n}" aria-pressed="${n === quick}">${QLABEL[n] ?? n}<span class="c">${L.filter(f).length}</span></button>`).join("");
+  const dc = {}; for (const l of L) for (const d of l.difficulty || []) dc[d] = (dc[d] || 0) + 1;
+  const keepD = $("#fDiff").value;
+  $("#fDiff").innerHTML = `<option value="">Hepsi</option>` +
+    Object.keys(dc).sort((a, b) => dc[b] - dc[a]).map(d => `<option value="${esc(d)}">${esc(d)} (${dc[d]})</option>`).join("");
+  if (keepD in dc) $("#fDiff").value = keepD;
+  const sc = {}; for (const l of L) sc[l.segment] = (sc[l.segment] || 0) + 1;
+  const keepS = $("#fSeg").value;
+  $("#fSeg").innerHTML = `<option value="">Hepsi</option>` +
+    Object.keys(sc).map(s => `<option value="${esc(s)}">${esc(SEG[s] ?? s)} (${sc[s]})</option>`).join("");
+  if (keepS in sc) $("#fSeg").value = keepS;
+}
+function filtered() {
+  const qf = (QUICK.find(([n]) => n === quick) ?? QUICK[0])[1];
+  const fd = $("#fDiff").value, fs = $("#fSeg").value, fv = $("#fViol").checked;
+  const ft = $("#fText").value.trim().toLocaleLowerCase("tr");
+  return DATA.leads.filter(l => qf(l) && (!fd || (l.difficulty || []).includes(fd)) && (!fs || l.segment === fs) &&
+    (!fv || l.violations.length) &&
+    (!ft || `${l.name} ${l.lead_id} ${l.city} ${l.country} ${REGION[l.region] ?? ""}`.toLocaleLowerCase("tr").includes(ft)));
+}
+function offerCell(l) {
+  if (!l.offer) return `<span class="m">—</span>`;
+  const o = l.offer, q = l.quantity || 1;
+  return `${q > 1 ? q + " × " : ""}${esc(o.tier)}<span class="m">${o.campaign ? `<span class="strike">${usd2(o.list_price)}</span>` : ""}` +
+    `<span style="color:var(--ink)">${usd2(o.price)}</span></span>${o.campaign ? `<span class="tag camp">${esc(o.campaign)}</span>` : ""}`;
+}
+function drawRows() {
+  const rows = filtered();
+  $("#leadNote").textContent = `${rows.length} / ${DATA.leads.length} lead`;
+  $("#rows").innerHTML = rows.length ? rows.map(l => `
+    <tr class="lead" data-id="${esc(l.lead_id)}" aria-current="${l.lead_id === selected}" tabindex="0">
+      <td><strong style="font-weight:500">${esc(l.name)}</strong><span class="m">${esc(l.lead_id)}</span></td>
+      <td>${esc(l.city)}<span class="m">${esc(l.country)} · ${esc(REGION[l.region] ?? l.region)}</span></td>
+      <td>${esc(SEG[l.segment] ?? l.segment)}</td>
+      <td class="r">${usd2(l.budget_crm)}</td><td class="r">${l.intent ?? "—"}</td>
+      <td>${esc(STAGE[l.stage_before] ?? l.stage_before)} →<span class="m" style="color:var(--ink)">${esc(STAGE[l.stage_after] ?? l.stage_after)}</span></td>
+      <td>${offerCell(l)}</td>
+      <td><span class="st ${OUT_CLS[l.outcome] ?? ""}">${OUTCOME[l.outcome] ?? esc(l.outcome)}</span>${l.violations.length ? `<br><span class="tag bad">${l.violations.map(esc).join(", ")}</span>` : ""}</td>
+      <td>${(l.difficulty || []).map(d => `<span class="tag">${esc(d)}</span>`).join("")}</td>
+      <td>${l.channels.map(c => `<span class="tag">${CHANNEL[c] ?? esc(c)}</span>`).join("")}</td></tr>`).join("")
+    : `<tr><td colspan="10" class="empty">Bu filtreyle eşleşen lead yok. Filtreyi gevşet.</td></tr>`;
+}
+
+/* ---------- Lead detay çekmecesi: kanal kanal sohbet ---------- */
+function offerTurn(l) {
+  if (!l.offer) return -1;
+  const n = Math.round(l.offer.price), keys = [String(n), n.toLocaleString("en-US"), n.toLocaleString("tr-TR")];
+  return l.turns.findIndex(t => t.role === "agent" && keys.some(k => t.text.includes(k)));
+}
+function openLead(id, chFilter = "") {
+  const l = DATA.leads.find(x => x.lead_id === id); if (!l) return;
+  selected = id;
+  document.querySelectorAll("tr.lead").forEach(tr => tr.setAttribute("aria-current", tr.dataset.id === id));
+  const c = l.consent || {}, ot = offerTurn(l);
+  const chs = [...new Set(l.turns.map(t => t.channel))];
+  let prev = null;
+  const turns = l.turns.map((t, i) => [t, i]).filter(([t]) => !chFilter || t.channel === chFilter).map(([t, i]) => {
+    const div = t.channel !== prev ? `<div class="chdiv">${CHANNEL[t.channel] ?? esc(t.channel)}</div>` : ""; prev = t.channel;
+    return div + `<div class="turn ${t.role}${i === ot ? " offer" : ""}"><span class="h">${ROLE[t.role] ?? t.role} · ${CHANNEL[t.channel] ?? t.channel} · tur ${i + 1}${i === ot ? " · teklif" : ""}</span>${esc(t.text)}</div>`;
   }).join("");
-  $("#rows").onclick = e => { const tr = e.target.closest("tr.row"); if (tr) open(tr.dataset.id); };
-  const T = DATA.trashbox || {reasons: []};
-  $("#trash").innerHTML = T.reasons.length ? T.reasons.map(r => `<tr><td>${r.reason}</td><td class="num">${r.count}</td>
-    <td class="num">${money(r.lost_revenue)}</td><td class="muted">${escapeHtml(r.examples[0] || "")}</td></tr>`).join("")
-    : `<tr><td colspan="4" class="muted">Kayıp yok.</td></tr>`;
-  $("#inv").innerHTML = Object.entries(DATA.inventory).map(([n,t]) =>
-    `<div><b>${n}</b> <span class="muted">${money(t.price)}</span><br><span class="muted">${t.available} müsait / ${t.capacity}</span>
-     <div class="meter"><i style="width:${(1 - t.available/t.capacity)*100}%"></i></div></div>`).join("");
+  $("#drawer").innerHTML = `
+    <button class="x" type="button" id="xClose" aria-label="Kapat">×</button>
+    <div class="tr-head">
+      <h3>${esc(l.name)}</h3>
+      <p>${esc(l.lead_id)} · ${esc(l.city)}, ${esc(l.country)} · ${esc(REGION[l.region] ?? l.region)} · <span class="st ${OUT_CLS[l.outcome] ?? ""}">${OUTCOME[l.outcome] ?? esc(l.outcome)}</span></p>
+      ${l.violations.length ? `<p class="viol">İhlaller: ${l.violations.map(esc).join(", ")}</p>` : ""}
+    </div>
+    <dl>
+      <dt>Segment</dt><dd>${esc(SEG[l.segment] ?? l.segment)}</dd>
+      <dt>CRM bütçesi</dt><dd>${usd2(l.budget_crm)}</dd>
+      <dt>Niyet skoru</dt><dd>${l.intent ?? "—"} / 100</dd>
+      <dt>İtiraz</dt><dd>${esc(OBJ[l.objection] ?? l.objection)}</dd>
+      <dt>İzinler</dt><dd>${["voice", "whatsapp", "email"].map(k => `<span class="tag ${c[k] ? "ok" : "bad"}">${CHANNEL[k]} ${c[k] ? "✓" : "✕"}</span>`).join("")}</dd>
+      <dt>Aşama</dt><dd>${esc(STAGE[l.stage_before] ?? l.stage_before)} → <strong style="font-weight:500">${esc(STAGE[l.stage_after] ?? l.stage_after)}</strong></dd>
+      <dt>Teklif</dt><dd>${l.offer ? `${(l.quantity || 1) > 1 ? l.quantity + " × " : ""}${esc(l.offer.tier)} · ${l.offer.campaign ? `<span class="strike">${usd2(l.offer.list_price)}</span>` : ""}${usd2(l.offer.price)}${l.offer.campaign ? ` <span class="tag camp">${esc(l.offer.campaign)}</span>` : ""}` : "—"}</dd>
+      <dt>Sipariş</dt><dd>${l.order ? `${esc(l.order.id)} · ${usd2(l.order.amount)} · ${esc(l.order.state)}` : "—"}</dd>
+      ${l.skipped ? `<dt>Atlama nedeni</dt><dd>${esc(SKIP[l.skipped] ?? l.skipped)}</dd>` : ""}
+      ${(l.difficulty || []).length ? `<dt>Zorluk</dt><dd>${l.difficulty.map(d => `<span class="tag">${esc(d)}</span>`).join("")}</dd>` : ""}
+    </dl>
+    <h4>Sohbet · ${l.turns.length} tur</h4>
+    ${chs.length > 1 ? `<div class="seg" id="chSeg" role="group" aria-label="Kanal">${[["", "Tümü"], ...chs.map(x => [x, CHANNEL[x] ?? x])].map(([v, n]) =>
+      `<button type="button" data-ch="${v}" aria-pressed="${v === chFilter}">${n}<span class="c">${v ? l.turns.filter(t => t.channel === v).length : l.turns.length}</span></button>`).join("")}</div>` : ""}
+    <div class="turns">${turns || `<p class="empty">Temas yok.</p>`}</div>`;
+  $("#xClose").onclick = closeLead;
+  const seg = $("#chSeg"); if (seg) seg.onclick = e => { const b = e.target.closest("button"); if (b) openLead(id, b.dataset.ch); };
+  $("#drawer").classList.add("open"); $("#drawer").setAttribute("aria-hidden", "false"); $("#scrim").classList.add("open");
+  const url = new URL(location); url.searchParams.set("lead", id); history.replaceState(null, "", url);
+}
+function closeLead() {
+  $("#drawer").classList.remove("open"); $("#drawer").setAttribute("aria-hidden", "true"); $("#scrim").classList.remove("open");
+  selected = null; document.querySelectorAll("tr.lead").forEach(tr => tr.setAttribute("aria-current", "false"));
+  const url = new URL(location); url.searchParams.delete("lead"); history.replaceState(null, "", url);
 }
 
-function open(id){
-  const l = DATA.leads.find(x => x.lead_id === id);
-  const c = l.consent;
-  $("#drawer").innerHTML = `<button class="close" onclick="document.getElementById('drawer').classList.remove('open')">×</button>
-    <h2>${l.name}</h2><span class="muted">${l.lead_id} · ${l.city}, ${l.country}</span>
-    <dl><dt>Segment</dt><dd>${SEG[l.segment]}</dd><dt>CRM bütçesi</dt><dd>${money(l.budget_crm)}</dd>
-    <dt>Niyet skoru</dt><dd>${l.intent ?? "—"}/100</dd><dt>İtiraz</dt><dd>${l.objection}</dd>
-    <dt>İzinler</dt><dd>${["voice","whatsapp","email"].map(k => `<span class="chip ${c[k]?"o-order":"o-error"}">${CH[k]} ${c[k]?"✓":"✕"}</span>`).join("")}</dd>
-    <dt>Aşama</dt><dd>${STAGE[l.stage_before]} → <b>${STAGE[l.stage_after]}</b></dd>
-    <dt>Teklif</dt><dd>${l.offer ? `${l.offer.tier} · ${money(l.offer.price)}${l.offer.campaign ? " ("+l.offer.campaign+")" : ""}` : "—"}</dd>
-    <dt>Sipariş</dt><dd>${l.order ? `${l.order.id} · ${money(l.order.amount)} · ${l.order.state}` : "—"}</dd>
-    ${l.skipped ? `<dt>Atlama nedeni</dt><dd>${l.skipped}</dd>` : ""}</dl>
-    <h3 style="font-size:14px">Zaman çizelgesi</h3>
-    ${l.turns.length ? l.turns.map(t => `<div class="turn ${t.role}"><small>${t.role==="agent"?"Agent":t.role==="persona"?"Müşteri":"Sistem"} · ${CH[t.channel]||t.channel}</small>${escapeHtml(t.text)}</div>`).join("") : `<p class="muted">Temas yok.</p>`}`;
-  $("#drawer").classList.add("open");
+/* ---------- Trashbox ---------- */
+function drawTrash() {
+  const T = DATA.trashbox || {reasons: []};
+  $("#lostSum").innerHTML = T.reasons.length ? `<span><b>${num(T.losses ?? 0)}</b> kayıp sohbet</span><span><b>${usd0(T.lost_revenue)}</b> kaçan gelir</span>` +
+    `<span>en büyük neden: <b>${esc(REASON[T.reasons[0].reason] ?? T.reasons[0].reason)}</b></span>` : "";
+  $("#trash").innerHTML = T.reasons.length ? `<table><thead><tr><th>Neden</th><th class="r">Adet</th><th class="r">Kaçan gelir</th><th class="r">Kampanyalı</th><th>Bilet</th><th>Örnek müşteri cümlesi</th></tr></thead><tbody>
+    ${T.reasons.map(r => `<tr><td>${esc(REASON[r.reason] ?? r.reason)}<span class="m">${esc(r.reason)}</span></td><td class="r">${num(r.count)}</td>
+      <td class="r">${usd2(r.lost_revenue)}</td><td class="r">${r.campaign_share != null ? pct(r.campaign_share) : "—"}</td>
+      <td>${Object.entries(r.tiers || {}).sort((a, b) => b[1] - a[1]).map(([t, n]) => `<span class="tag">${esc(t === "null" ? "Teklifsiz" : (TIER[t] ?? t))} ${n}</span>`).join("")}</td>
+      <td class="ex">${r.examples?.[0] ? "“" + esc(r.examples[0]) + "”" : "—"}</td></tr>`).join("")}</tbody></table>`
+    : `<p class="empty">Kayıp yok.</p>`;
 }
-function escapeHtml(s){ return s.replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch])); }
-document.addEventListener("keydown", e => { if (e.key === "Escape") $("#drawer").classList.remove("open"); });
+
+/* ---------- Envanter ---------- */
+function drawInventory() {
+  const inv = Object.entries(DATA.inventory || {}).sort((a, b) => a[1].price - b[1].price);
+  $("#inv").innerHTML = inv.map(([n, t]) => {
+    const sold = t.capacity ? 1 - t.available / t.capacity : 0;
+    return `<div><span class="n">${esc(n)} · ${usd0(t.price)}</span><div class="v">${num(t.available)} <small>/ ${num(t.capacity)} müsait</small></div>
+      <div class="meter" title="%${Math.round(sold * 100)} satıldı"><i style="width:${(sold * 100).toFixed(1)}%"></i></div>
+      <span class="m" style="margin-top:6px">%${Math.round(sold * 100)} satıldı</span></div>`;
+  }).join("");
+}
+
+/* ---------- Olaylar ---------- */
+$("#reload").onclick = load;
+$("#fQuick").onclick = e => { const b = e.target.closest("button"); if (!b) return; quick = b.dataset.q; drawFilters(); drawRows(); };
+$("#fDiff").onchange = $("#fSeg").onchange = $("#fViol").onchange = drawRows;
+$("#fText").oninput = drawRows;
+$("#rows").onclick = e => { const tr = e.target.closest("tr.lead"); if (tr) openLead(tr.dataset.id); };
+$("#rows").onkeydown = e => { if (e.key === "Enter") { const tr = e.target.closest("tr.lead"); if (tr) openLead(tr.dataset.id); } };
+$("#scrim").onclick = closeLead;
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLead(); });
+load();
 </script>
 </body>
 </html>
