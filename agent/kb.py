@@ -100,9 +100,9 @@ FAQ = [
      "It's in Istanbul on 15–16 May 2027; the exact venue hasn't been announced yet."),
     ("speakers", r"konuşmacı|speaker|keynote|kim(ler)? gel|who('s| is) (coming|attending|speaking)|katılımcı|attendee",
      "Konuşmacı isimleri garanti edilmiyor; programda oturum başlıkları belli. Katılımcı profili ABD, Avrupa ve diğer "
-     "bölgelerden Türk kurucu, yatırımcı ve teknoloji profesyonelleri; açılış oturumuna şu an 600'den fazla kayıt var.",
+     "bölgelerden Türk kurucu, yatırımcı ve teknoloji profesyonelleri.",
      "Speaker names aren't guaranteed; the session titles are set. Attendees are Turkish founders, investors and tech "
-     "professionals from the US, Europe and beyond; the opening session already has over 600 registrations."),
+     "professionals from the US, Europe and beyond."),
     ("total_price", r"vergi|tax|fee|ücret(ler)? dahil|toplam (fiyat|tutar)|total (price|cost)|hidden|gizli|işlem ücret",
      "Size söyleyeceğim fiyat, sunucunun hesapladığı nihai bilet fiyatı; bu ortamda gerçek ödeme alınmıyor, sipariş "
      "demo (mock) olarak oluşturuluyor. Uçak, konaklama ve vize ise ayrı ve bilete dahil değil.",
@@ -117,8 +117,8 @@ FAQ = [
     ("currency", r"\bcad\b|\beur\b|euro|\bgbp\b|sterlin|pound|aud\b|aed\b|dirhem|para birimi|currency|usd mi|in usd|dolar mı",
      "Bütün fiyatlar ABD doları (USD) cinsinden.", "All prices are in US dollars (USD)."),
     ("refund", r"iade|refund|cancel|iptal",
-     "İade kuralı: etkinliğe 30 günden fazla varsa %80 iade; 30 gün veya daha az kaldığında iade yok.",
-     "Refund rule: more than 30 days before the event, 80% refund; 30 days or less, no refund."),
+     "İade kuralı: etkinliğe 30 günden fazla süre varken kısmi iade yapılıyor; son 30 günde iade yok.",
+     "Refund rule: a partial refund applies more than 30 days before the event; no refund within the last 30 days."),
     ("language", r"ingilizce|english|türkçe|turkish|dil\b|language",
      "Program Türkçe ve İngilizce; hangi dilde rahatsanız öyle devam edebiliriz.",
      "The programme runs in Turkish and English, and we can continue in whichever you prefer."),
@@ -137,10 +137,9 @@ FAQ = [
      "The value is in person: Startup Showcase, networking areas and direct contact with the Istanbul ecosystem. "
      "I have no recorded information about streaming or recordings, so I can't promise that."),
     ("who_attends", r"kimler|profil|kaç kişi|how many|size of|ölçek",
-     "Hedef kitle: ABD (%55), Avrupa/BK (%35) ve diğer ülkelerdeki (%10) Türk girişimci, yatırımcı ve teknoloji "
-     "profesyonelleri. Toplam kapasite 1.000 bilet.",
-     "Audience: Turkish founders, investors and tech professionals in the US (55%), Europe/UK (35%) and elsewhere (10%). "
-     "Total capacity is 1,000 tickets."),
+     "Hedef kitle: ağırlıklı olarak ABD, ardından Avrupa/BK ve diğer ülkelerdeki Türk girişimci, yatırımcı ve "
+     "teknoloji profesyonelleri.",
+     "Audience: Turkish founders, investors and tech professionals, mostly in the US, then Europe/UK and elsewhere."),
 ]
 _FAQ_RX = [(k, re.compile(rx, re.I), tr, en) for k, rx, tr, en in FAQ]
 _COVER_Q = re.compile(r"dahil mi|kapsıyor mu|içeriyor mu|neler (dahil|var)|ne(ler)? içer|erişim|access|include|cover|"

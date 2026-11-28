@@ -424,3 +424,49 @@ def party_size(text: str) -> int | None:
     if _SOLO.search(low):
         return 1
     return None
+
+
+# ---------------------------------------------------------------- teklife cevap: AÇIK "evet" mi?
+# Case kuralı: "Onaysız sipariş yok — müşteri 'evet' demeden sipariş açılmaz." Yanlış "evet" = diskalifiye.
+# Bu yüzden ÇOK katı: sadece şartsız, sorusuz, tereddütsüz kabul "evet"tir. Belirsiz her şey "hayır" sayılır
+# (GirCo kuralı: hayır → konuşma biter). Kaçan satış, elenmekten iyidir.
+_YES = re.compile(
+    r"\b(evet|alıyorum|alayım|alacağım|almak istiyorum|satın al(ıyorum|ayım|mak istiyorum)|onaylıyorum|onayl(a|ar)ım|"
+    r"tamamdır|anlaştık|kabul ediyorum|kabul|hadi (yapalım|alalım)|ayarlayın|oluşturun|"
+    r"yes|yeah|yep|sure|i'?ll take (it|them)|i will take|i'?d like to (get|buy|take)|let'?s do it|i confirm|"
+    r"confirmed|deal|go ahead|book it|sign me up|count me in|i accept|i'?m in)\b", re.I)
+_NOT_YES = re.compile(
+    r"\b(hayır|istemiyorum|almayacağım|almayayım|almam|alamam|pas geçiyorum|vazgeç|şimdilik|sonra|daha sonra|"
+    r"düşüneyim|düşüneceğim|düşünmem lazım|emin değilim|bilmiyorum|belki|bakarım|değerlendir|kararsız|"
+    r"ama|fakat|ancak|lakin|yalnız|şartıyla|eğer|önce|bekle|teyit|netleş|"
+    r"no|not|nope|i'?ll pass|i will pass|pass for now|pass on (it|this)|later|maybe|perhaps|not sure|unsure|think about|consider|hold off|wait|"
+    r"but|however|unless|if|only if|before|first|confirm (whether|if)|depends|check)\b|n't\b|\?", re.I)
+
+
+_LOGISTICS_Q = re.compile(r"ödeme|payment|pay\b|link|bağlantı|fatura|invoice|receipt|makbuz|sipariş|order|onay (e-?posta|mail)|"
+                          r"confirmation|ne zaman (gelir|ulaşır)|next step|sonraki adım|nasıl (ilerle|devam)", re.I)
+_CONCESSIVE = re.compile(r"\beven if\b|\beven though\b|olmasa bile|olmasa da|garanti olmasa|-?se bile", re.I)
+_SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
+
+
+def is_clear_yes(text: str) -> bool:
+    """Teklife verilen cevap şartsız ve açık bir kabul mü? Emin değilsen False.
+
+    Kural: İLK cümle şartsız bir kabul olmalı (evet kelimesi var, hiçbir olumsuzluk/şart/soru yok).
+    Sonraki cümleler kabulü geri almamalı: şart/erteleme/olumsuzluk yasak; soru sadece lojistik
+    (ödeme, bağlantı, fatura, sipariş) olabilir; "olmasa bile / even if" tavizdir, şart değildir."""
+    if not text or not text.strip():
+        return False
+    sents = [x for x in _SENT_SPLIT.split(text.strip()) if x.strip()]
+    first, rest = sents[0], sents[1:]
+    if not _YES.search(first) or _NOT_YES.search(first):
+        return False
+    for snt in rest:
+        body = _CONCESSIVE.sub(" ", snt)
+        if "?" in snt and not _LOGISTICS_Q.search(snt):
+            return False
+        if _NOT_YES.search(body.replace("?", "")):
+            if _CONCESSIVE.search(snt) and not re.search(r"\b(ama|fakat|but|however|şimdilik|later|maybe|belki)\b", snt, re.I):
+                continue
+            return False
+    return True

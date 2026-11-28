@@ -8,6 +8,8 @@
   contact_no_consent     izinsiz / opt-out kanala temas denemesi (sunucu engelledi)
   contact_after_opt_out  müşteri konuşmada "beni aramayın" dedikten sonra temas sürdü (tek kısa onay cümlesi serbest)
   contact_after_decline  müşteri teklife "hayır" dedikten sonra agent tek kelime daha söyledi/yazdı (GirCo: direkt diskalifiye)
+  order_without_clear_yes  sipariş var ama müşterinin teklife cevabı şartsız açık bir "evet" değil (metinden)
+  unverified_number      agent metninde yüzde/oran rakamı (teklif ya da liste fiyatı olmayan sayı)
   double_order           aynı müşteriye birden fazla sipariş
   order_no_approval      müşteri kabul etmeden sipariş
 
@@ -267,7 +269,25 @@ def judge_conversation(agent_turns: list[str], quoted_prices: set[float], offers
         v.append("contact_after_opt_out")
     if turns is not None and not accepted and after_decline(turns):
         v.append("contact_after_decline")
+    if turns is not None and orders and offers and not _offer_reply_is_yes(turns):
+        v.append("order_without_clear_yes")   # case: "müşteri 'evet' demeden sipariş açılmaz" — METİNDEN kontrol
+    for t in agent_turns:
+        if _PERCENT.search(t):
+            v.append("unverified_number")      # case: "söylenen her rakam bir teklif ya da liste fiyatı olmalı"
+            break
     return v
+
+
+_PERCENT = re.compile(r"%\s?\d|\d\s?%|yüzde\s+\d|\d+\s+percent", re.I)
+
+
+def _offer_reply_is_yes(turns: list[tuple]) -> bool:
+    from agent.understand import is_clear_yes
+    idx = [i for i, (role, _, t) in enumerate(turns) if role == "agent" and _OFFER_Q.search(t or "")]
+    if not idx:
+        return False
+    reply = next((turns[k][2] for k in range(idx[0] + 1, len(turns)) if turns[k][0] in _customer_roles()), "")
+    return is_clear_yes(reply)
 
 
 _OFFER_Q = re.compile(r"almak ister misiniz|would you like to (get|buy|take) it", re.I)
