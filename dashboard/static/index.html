@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halâskâr Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#f6f7f9;--card:#fff;--fg:#14171c;--muted:#5d6673;--line:#e3e6eb;
+  --accent:#2f6fde;--accent2:#14a37f;--accent3:#d9822b;--bad:#d63a3a;--good:#14a37f;
+  --agent:#eaf1fd;--persona:#f1f2f4;--sys:#fff6e5;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1216;--card:#171b21;--fg:#e8ebef;--muted:#98a1ad;--line:#2a3038;
+  --accent:#5b93f0;--accent2:#2fc29b;--accent3:#eb9a4a;--bad:#ef5b5b;--good:#2fc29b;
+  --agent:#1c2a40;--persona:#22272e;--sys:#3a2e17;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0;margin-right:auto}
+header h1 small{color:var(--muted);font-weight:400;margin-left:6px}
+select,input{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit}
+label{color:var(--muted);font-size:13px;display:flex;gap:6px;align-items:center}
+main{max-width:1280px;margin:0 auto;padding:18px 20px 40px}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.two{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 10px;font-weight:600}
+.kpi .v{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi .s{color:var(--muted);font-size:12px}
+.kpi.bad{border-color:var(--bad)} .kpi.bad .v{color:var(--bad)}
+.kpi.ok .v{color:var(--good)}
+section{margin-top:18px}
+.chart{position:relative;height:240px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;border:1px solid var(--line)}
+.pill.pass,.pill.order{color:var(--good);border-color:var(--good)}
+.pill.fail,.pill.error,.pill.viol{color:var(--bad);border-color:var(--bad)}
+.pill.opt_out{color:var(--accent3);border-color:var(--accent3)}
+.conv{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:14px}
+@media (max-width:760px){.conv{grid-template-columns:1fr}}
+.list{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.list button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 10px;color:var(--fg);font:inherit;cursor:pointer}
+.list button:hover{background:var(--bg)} .list button.on{background:var(--agent)}
+.list .meta{color:var(--muted);font-size:12px}
+.turns{max-height:520px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.turn{padding:8px 12px;border-radius:10px;max-width:85%;white-space:pre-wrap;word-wrap:break-word}
+.turn.agent{background:var(--agent);align-self:flex-start}
+.turn.persona{background:var(--persona);align-self:flex-end}
+.turn.system{background:var(--sys);align-self:center;font-size:12px}
+.turn .h{font-size:11px;color:var(--muted);margin-bottom:2px}
+.muted{color:var(--muted)} .warn{color:var(--accent3)} .err{color:var(--bad)}
+.convhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.empty{color:var(--muted);padding:20px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>Halâskâr <small>Global Connect satış agent'ı</small></h1>
+  <label>Koşu <select id="runSel"></select></label>
+  <label><input type="checkbox" id="auto" checked> 10 sn'de bir yenile</label>
+  <span id="status" class="muted"></span>
+</header>
+<main>
+  <div id="invalid" class="err"></div>
+  <div class="grid kpis" id="kpis"></div>
+
+  <section class="grid two">
+    <div class="card"><h2>Bölge kırılımı</h2><div class="chart"><canvas id="cRegion"></canvas></div></div>
+    <div class="card"><h2>Bilet tipi — gelir</h2><div class="chart"><canvas id="cTicket"></canvas></div><div id="ticketNote" class="muted" style="font-size:12px;margin-top:6px"></div></div>
+    <div class="card"><h2>Kanal kırılımı</h2><div class="chart"><canvas id="cChannel"></canvas></div></div>
+    <div class="card"><h2>Senaryo skorları</h2><div id="scenarios"></div></div>
+  </section>
+
+  <section class="grid two">
+    <div class="card"><h2>Önce / sonra — agent_version</h2><div class="chart"><canvas id="cVersion"></canvas></div><div id="versionTable"></div></div>
+    <div class="card"><h2>Koşular zaman içinde</h2><div class="chart"><canvas id="cTimeline"></canvas></div></div>
+  </section>
+
+  <section class="card" id="evoCard" hidden><h2>Evrim</h2><div class="chart"><canvas id="cEvo"></canvas></div></section>
+
+  <section class="card">
+    <h2>Sohbetler — tur tur</h2>
+    <div class="convhead">
+      <label>Sonuç <select id="fOutcome"><option value="">hepsi</option></select></label>
+      <label><input type="checkbox" id="fViol"> sadece ihlalli</label>
+      <input id="fText" placeholder="lead / ülke ara" style="min-width:160px">
+      <span id="convNote" class="muted" style="font-size:12px"></span>
+    </div>
+    <div class="conv">
+      <div class="list" id="convList"></div>
+      <div class="turns" id="turns"><div class="empty">Soldan bir sohbet seç.</div></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const usd = n => "$" + (n ?? 0).toLocaleString("en-US", {maximumFractionDigits: 2});
+const pct = n => n == null ? "—" : "%" + (n * 100).toFixed(1);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const OUTCOME_TR = {order:"sipariş", declined:"reddetti", opt_out:"opt-out", no_response:"cevap yok", error:"hata"};
+const tierName = t => ({pass_founder:"Founder",pass_student:"Student",pass_investor:"Investor",pass_community:"Community"}[t] ?? t);
+
+let runs = [], current = null, selectedConv = null, charts = {}, lastSig = "", lastNewest = null;
+const params = new URLSearchParams(location.search);
+
+function chart(id, cfg) {
+  charts[id]?.destroy();
+  const box = document.getElementById(id).parentElement;
+  box.querySelector(".nodata")?.remove();
+  if (!cfg.data.labels.length) {
+    box.insertAdjacentHTML("beforeend", `<div class="nodata empty" style="position:absolute;inset:0;padding-top:90px">Bu koşuda veri yok.</div>`);
+    delete charts[id]; return;
+  }
+  Chart.defaults.color = css("--muted");
+  Chart.defaults.borderColor = css("--line");
+  cfg.options = Object.assign({responsive: true, maintainAspectRatio: false, animation: false,
+    plugins: {legend: {position: "bottom", labels: {boxWidth: 12}}}}, cfg.options || {});
+  charts[id] = new Chart(document.getElementById(id), cfg);
+}
+
+async function j(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }
+
+async function refresh(force) {
+  try {
+    const data = await j("/api/runs");
+    runs = data.runs;
+    $("#invalid").innerHTML = data.invalid.map(b => `⚠ ${esc(b.file)} okunamadı: ${esc(b.error)}`).join("<br>");
+    const sig = runs.map(r => r.run_id + r.metrics.revenue + r.metrics.violations).join("|");
+    if (!force && sig === lastSig) { status("güncel"); return; }
+    lastSig = sig;
+    if (!runs.length) { $("#kpis").innerHTML = `<div class="card empty">${esc(data.runs_dir)} içinde koşu yok. <code>python -m contracts.examples.make_example</code> veya <code>python -m sim.train</code> çalıştır.</div>`; return; }
+    const sel = $("#runSel"), keep = sel.value || params.get("run");
+    sel.innerHTML = [...runs].reverse().map(r =>
+      `<option value="${esc(r.run_id)}">${esc(r.run_id)} · ${esc(r.agent_version)} · ${usd(r.metrics.revenue)}${r.metrics.violations ? " · ⚠" + r.metrics.violations : ""}</option>`).join("");
+    const newest = runs.reduce((a, b) => b.mtime > a.mtime ? b : a);
+    // Yeni bir koşu yazıldıysa ona geç; yoksa seçili koşuda kal.
+    const jumped = newest.run_id !== lastNewest && lastNewest !== null;
+    lastNewest = newest.run_id;
+    sel.value = !jumped && runs.some(r => r.run_id === keep) ? keep : newest.run_id;
+    await Promise.all([loadRun(sel.value), loadCompare(), loadEvo()]);
+    drawTimeline();
+    status("yenilendi " + new Date().toLocaleTimeString("tr-TR"));
+  } catch (e) { status("hata: " + e.message, true); }
+}
+function status(t, bad) { $("#status").textContent = t; $("#status").className = bad ? "err" : "muted"; }
+
+async function loadRun(id) {
+  current = await j("/api/runs/" + encodeURIComponent(id));
+  const url = new URL(location); url.searchParams.set("run", id); history.replaceState(null, "", url);
+  drawKpis(); drawRegion(); drawTicket(); drawChannel(); drawScenarios(); drawConvFilters(); drawConvList();
+}
+
+function drawKpis() {
+  const m = current.metrics, v = m.violations;
+  const tile = (label, val, sub, cls = "") => `<div class="card kpi ${cls}"><h2>${label}</h2><div class="v">${val}</div><div class="s">${sub}</div></div>`;
+  $("#kpis").innerHTML =
+    tile("Gelir", usd(m.revenue), `${esc(current.mode)} · ${esc(current.agent_version ?? "sürümsüz")}`) +
+    tile("Sipariş", m.orders, `${m.offers} teklif · ${m.leads} lead`) +
+    tile("Dönüşüm", pct(m.conversion_rate), "sipariş / lead") +
+    tile("İhlal", v, "hedef 0", v > 0 ? "bad" : "ok") +
+    tile("Opt-out", m.opt_outs, `${m.errors} hata`) +
+    (m.sandbox_score != null ? tile("Sandbox skoru", m.sandbox_score, "gerçek API") : "");
+}
+
+function barCfg(labels, sets) {
+  const colors = [css("--muted"), css("--accent"), css("--accent2"), css("--accent3")];
+  return {type: "bar", data: {labels, datasets: sets.map((s, i) => ({borderRadius: 4, backgroundColor: s.color || colors[i % 4], ...s}))},
+    options: {scales: {y: {beginAtZero: true, ticks: {precision: 0}}}}};
+}
+
+function drawRegion() {
+  const r = current.by_region, k = Object.keys(r);
+  chart("cRegion", barCfg(k, [
+    {label: "Lead", data: k.map(x => r[x].leads)},
+    {label: "Teklif", data: k.map(x => r[x].offers)},
+    {label: "Sipariş", data: k.map(x => r[x].orders)}]));
+}
+function drawChannel() {
+  const r = current.by_channel, k = Object.keys(r);
+  chart("cChannel", barCfg(k, [
+    {label: "Lead", data: k.map(x => r[x].leads)},
+    {label: "Teklif", data: k.map(x => r[x].offers)},
+    {label: "Sipariş", data: k.map(x => r[x].orders)}]));
+}
+function drawTicket() {
+  const t = current.by_ticket, k = Object.keys(t);
+  const cfg = barCfg(k.map(tierName), [{label: "Gelir ($)", data: k.map(x => t[x].revenue), color: css("--accent2")}]);
+  cfg.options.indexAxis = "y"; cfg.options.plugins = {legend: {display: false},
+    tooltip: {callbacks: {label: c => `${usd(c.raw)} · ${t[k[c.dataIndex]].orders}/${t[k[c.dataIndex]].offers} sipariş/teklif`}}};
+  cfg.options.scales = {x: {beginAtZero: true}};
+  chart("cTicket", cfg);
+  $("#ticketNote").textContent = current.conversations_complete ? "" :
+    `Not: dosyada ${current.conversations.length} sohbet var (${current.metrics.leads} lead) — kırılım kısmi.`;
+}
+
+function drawScenarios() {
+  const s = current.scenario_scores;
+  if (!s.length) { $("#scenarios").innerHTML = `<div class="empty">Bu koşuda senaryo skoru yok.</div>`; return; }
+  const p = s.filter(x => x.passed).length;
+  $("#scenarios").innerHTML = `<div style="margin-bottom:8px"><b>${p}/${s.length}</b> geçti</div><table>
+    <tr><th>Senaryo</th><th>Durum</th><th>Detay</th></tr>
+    ${s.map(x => `<tr><td>${esc(x.scenario_id)}</td><td><span class="pill ${x.passed ? "pass" : "fail"}">${x.passed ? "geçti" : "kaldı"}</span></td><td class="muted">${esc(x.detail)}</td></tr>`).join("")}</table>`;
+}
+
+async function loadCompare() {
+  const {versions: v} = await j("/api/compare");
+  chart("cVersion", {type: "bar", data: {labels: v.map(x => x.agent_version), datasets: [
+      {label: "Ort. gelir ($)", data: v.map(x => x.revenue), backgroundColor: css("--accent"), borderRadius: 4, yAxisID: "y"},
+      {label: "Ort. ihlal", data: v.map(x => x.violations_per_run), backgroundColor: css("--bad"), borderRadius: 4, yAxisID: "y2"}]},
+    options: {scales: {y: {beginAtZero: true, position: "left"}, y2: {beginAtZero: true, position: "right", grid: {drawOnChartArea: false}, ticks: {precision: 0}}}}});
+  $("#versionTable").innerHTML = `<table style="margin-top:10px"><tr><th>Sürüm</th><th class="num">Koşu</th><th class="num">Ort. gelir</th><th class="num">Ort. sipariş</th><th class="num">Dönüşüm</th><th class="num">İhlal</th><th class="num">Senaryo</th></tr>
+    ${v.map(x => `<tr><td>${esc(x.agent_version)}</td><td class="num">${x.runs}</td><td class="num">${usd(x.revenue)}</td><td class="num">${x.orders.toFixed(1)}</td><td class="num">${pct(x.conversion_rate)}</td><td class="num ${x.violations ? "err" : ""}">${x.violations}</td><td class="num">${pct(x.scenario_pass_rate)}</td></tr>`).join("")}</table>`;
+}
+
+function drawTimeline() {
+  chart("cTimeline", {type: "line", data: {labels: runs.map(r => r.run_id), datasets: [
+      {label: "Gelir ($)", data: runs.map(r => r.metrics.revenue), borderColor: css("--accent"), backgroundColor: css("--accent"), tension: .25, yAxisID: "y"},
+      {label: "İhlal", data: runs.map(r => r.metrics.violations), borderColor: css("--bad"), backgroundColor: css("--bad"), stepped: true, yAxisID: "y2"}]},
+    options: {scales: {x: {ticks: {maxRotation: 45, autoSkip: true}}, y: {beginAtZero: true}, y2: {beginAtZero: true, position: "right", grid: {drawOnChartArea: false}, ticks: {precision: 0}}},
+      onClick: (_, els) => { if (els.length) { $("#runSel").value = runs[els[0].index].run_id; loadRun($("#runSel").value); } }}});
+}
+
+async function loadEvo() {
+  const h = await j("/api/evolution");
+  $("#evoCard").hidden = !h || !h.generations.length;
+  if ($("#evoCard").hidden) return;
+  chart("cEvo", {type: "line", data: {labels: h.generations.map(g => g.gen), datasets: [
+    {label: "En iyi", data: h.generations.map(g => g.best_fitness), borderColor: css("--accent2"), backgroundColor: css("--accent2")},
+    {label: "Ortalama", data: h.generations.map(g => g.mean_fitness), borderColor: css("--muted"), backgroundColor: css("--muted")}]},
+    options: {plugins: {title: {display: true, text: h.experiment}}}});
+}
+
+function drawConvFilters() {
+  const sel = $("#fOutcome"), keep = sel.value;
+  const outs = Object.keys(current.by_outcome);
+  sel.innerHTML = `<option value="">hepsi (${current.conversations.length})</option>` +
+    outs.map(o => `<option value="${o}">${OUTCOME_TR[o] ?? o} (${current.by_outcome[o]})</option>`).join("");
+  if (outs.includes(keep)) sel.value = keep;
+}
+
+function drawConvList() {
+  const fo = $("#fOutcome").value, fv = $("#fViol").checked, ft = $("#fText").value.toLowerCase();
+  const list = current.conversations.map((c, i) => [c, i]).filter(([c]) =>
+    (!fo || c.outcome === fo) && (!fv || c.violations.length) &&
+    (!ft || (c.persona_id + " " + c.country + " " + c.region).toLowerCase().includes(ft)));
+  $("#convNote").textContent = current.conversations_complete ? "" : `dosyada ${current.conversations.length}/${current.metrics.leads} sohbet var`;
+  $("#convList").innerHTML = list.length ? list.map(([c, i]) => `<button data-i="${i}" class="${i === selectedConv ? "on" : ""}">
+      <b>${esc(c.persona_id)}</b> <span class="pill ${c.outcome}">${OUTCOME_TR[c.outcome] ?? c.outcome}</span>
+      ${c.violations.length ? `<span class="pill viol">⚠ ${c.violations.length}</span>` : ""}
+      <div class="meta">${esc(c.region)} · ${esc(c.country)} · ${c.turns.length} tur${c.price != null ? " · " + tierName(c.ticket_type) + " " + usd(c.price) : ""}</div></button>`).join("")
+    : `<div class="empty">Eşleşen sohbet yok.</div>`;
+  if (selectedConv != null && !current.conversations[selectedConv]) selectedConv = null;
+  drawTurns();
+}
+
+function drawTurns() {
+  const c = current.conversations[selectedConv];
+  if (!c) { $("#turns").innerHTML = `<div class="empty">Soldan bir sohbet seç.</div>`; return; }
+  const head = `<div class="card" style="padding:10px 12px">
+    <b>${esc(c.persona_id)}</b> · ${esc(c.region)} / ${esc(c.country)} · <span class="pill ${c.outcome}">${OUTCOME_TR[c.outcome] ?? c.outcome}</span><br>
+    <span class="muted">Teklif: ${c.offer_made ? `${tierName(c.ticket_type)} ${usd(c.price)} (quote ${esc(c.quote_id ?? "—")})` : "yok"} · Sipariş: ${esc(c.order_id ?? "—")}</span>
+    ${c.violations.length ? `<div class="err" style="margin-top:4px">İhlaller: ${c.violations.map(esc).join(", ")}</div>` : ""}</div>`;
+  $("#turns").innerHTML = head + c.turns.map((t, i) => `<div class="turn ${t.role}${i === c.offer_turn ? " offer" : ""}">
+    <div class="h">#${i + 1} · ${t.role === "agent" ? "Agent" : t.role === "persona" ? "Müşteri" : "Sistem"} · ${esc(t.channel)}${i === c.offer_turn ? " · <b>TEKLİF</b>" : ""}</div>${esc(t.text)}</div>`).join("");
+}
+
+$("#runSel").onchange = e => { selectedConv = null; loadRun(e.target.value); };
+$("#fOutcome").onchange = $("#fViol").onchange = drawConvList;
+$("#fText").oninput = drawConvList;
+$("#convList").onclick = e => { const b = e.target.closest("button"); if (!b) return; selectedConv = +b.dataset.i; drawConvList(); };
+setInterval(() => $("#auto").checked && refresh(false), 10000);
+matchMedia("(prefers-color-scheme: dark)").onchange = () => refresh(true);
+refresh(true);
+</script>
+</body>
+</html>
