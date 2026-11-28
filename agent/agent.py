@@ -178,6 +178,19 @@ class SalesAgent:
         lang = "tr"
         mem: dict = {"budget": None, "topics": set()}  # kanallar arası ortak bağlam
 
+        def tell(text: str) -> None:
+            """Cevap beklenmeyen bilgi cümlesi (kanal değişimi onayı, sipariş onayı, tükendi). Kayda yazmak YETMEZ:
+            seste müşteriye söylenir (simülasyon turu), yazılı kanalda /messages ile gönderilir."""
+            text = self.guard.check(text, r.quoted_prices, lang)
+            try:
+                if ch == "voice":
+                    customer.reply(text, "info")
+                else:
+                    world.send_message(lead_id, ch, text)
+                r.turns.append(("agent", ch, text))
+            except ApiError:
+                r.blocked_contacts += 1
+
         def say(text: str, act: str, offer: dict | None = None) -> str:
             nonlocal lang, ch
             # LLM yazıcı (AGENT_WRITER): müşterinin son sözüne cevap veren doğal cümle; kural çiğnerse şablona dönülür
@@ -204,7 +217,7 @@ class SalesAgent:
                 mem["budget"] = b
             req = channel_request(ans)                   # "WhatsApp'tan yazın" → bağlamı koruyarak kanal değiştir
             if req and req != ch and Guardrails.can_contact(world.lead(lead_id), req) and act != "offer":
-                r.turns.append(("agent", ch, _t("switch_ack", lang, ch=_t(f"chname_{req}", lang))))
+                tell(_t("switch_ack", lang, ch=_t(f"chname_{req}", lang)))   # eski kanaldan söylenir
                 ch = req
                 if hasattr(customer, "channel"):   # canlı adaptör tek kanalla kurulur → yeni kanala geçir
                     customer.channel = req
@@ -350,15 +363,13 @@ class SalesAgent:
                     r.quote = b.quote
                     r.quoted_prices.add(b.quote["final_price_usd"])
                 msg = "pending" if b.order["state"] == "pending_approval" else "confirmed"
-                r.turns.append(("agent", ch, _t(msg, lang, ch=follow_ch or ch)))
+                tell(_t(msg, lang, ch=follow_ch or ch))
                 world.update_lead(lead_id, stage="booked")
             else:
                 # Hata sonrası "onaylandı" denmez; durum dürüstçe söylenir, fiyatlı yeni teklif yapılmaz.
                 r.outcome = "error"   # contracts.Outcome'da "sold_out" yok; neden turns'teki order_failed notunda
                 kind = "sold_out" if b.error_code == "TIER_SOLD_OUT" else "failed"
-                text = self.guard.check(status_text(kind, lang, tier=tier["name"], ch=follow_ch or ch),
-                                        r.quoted_prices, lang)
-                r.turns.append(("agent", ch, text))
+                tell(status_text(kind, lang, tier=tier["name"], ch=follow_ch or ch))
         else:
             # KURAL: teklife "hayır" (ya da net "evet" olmayan her cevap) → konuşma BURADA biter.
             # Teşekkür, indirim, ikna, takip mesajı YOK. Sonraki her temas diskalifiye riski.
