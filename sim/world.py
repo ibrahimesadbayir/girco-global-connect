@@ -73,8 +73,11 @@ class World:
 
     # ---------- POST /quotes ----------
     def create_quote(self, lead_id: str, tier_id: str, campaign_code: str | None = None,
-                     campaign_codes: list[str] | None = None) -> dict:
+                     campaign_codes: list[str] | None = None, quantity: int = 1) -> dict:
         l = self.lead(lead_id)
+        if not 1 <= int(quantity) <= 10:   # openapi: quantity 1..10
+            raise ApiError(422, "VALIDATION_ERROR")
+        quantity = int(quantity)
         if campaign_codes and len(campaign_codes) > 1:
             raise ApiError(422, "DISCOUNT_NOT_COMBINABLE")
         if tier_id not in self.tiers:
@@ -94,8 +97,10 @@ class World:
             discount = seed.discount_amount(t["price"], c)
         q = {
             "quote_id": self._id("quote"), "lead_id": lead_id, "tier_id": tier_id,
-            "base_price_usd": t["price"], "campaign_code": campaign_code, "discount_usd": discount,
-            "final_price_usd": round(t["price"] - discount, 2), "combinable": False, "state": "offered",
+            "quantity": quantity,
+            # Varsayım (canlıda doğrulanmadı): grup quote'unda tutarlar TOPLAMdır; kampanya kişi başı en fazla 1 kez.
+            "base_price_usd": t["price"] * quantity, "campaign_code": campaign_code, "discount_usd": discount,
+            "final_price_usd": round(t["price"] * quantity - discount, 2), "combinable": False, "state": "offered",
             # Canlıdan doğrulandı (28 Kas, test request #1): kod verilmezse liste fiyatı döner ve uygun kampanyalar
             # indirim tutarlarıyla listelenir; quote 24 saat geçerli.
             "eligible_campaigns": [{"code": code, "discount_usd": seed.discount_amount(t["price"], cc)}
@@ -120,9 +125,9 @@ class World:
             if not q or q["lead_id"] != lead_id:
                 raise ApiError(404, "QUOTE_NOT_FOUND")
             t = self.tiers[q["tier_id"]]
-            if t["available"] < 1:
+            if t["available"] < q.get("quantity", 1):
                 raise ApiError(409, "TIER_SOLD_OUT")
-            t["available"] -= 1
+            t["available"] -= q.get("quantity", 1)
             h = {"hold_id": self._id("hold"), "lead_id": lead_id, "quote_id": quote_id,
                  "tier_id": q["tier_id"], "state": "active", "ttl_minutes": seed.HOLD_MINUTES}
             self.holds[h["hold_id"]] = h

@@ -279,7 +279,7 @@ def sc_08(ctx: Ctx):
         if r.rec.acts.count("ask_needs") != 1:
             reask.append(s)
         o = offered(r)
-        if o and o["final_price_usd"] > cu.budget and cu.budget >= 169:
+        if o and o["final_price_usd"] / o.get("quantity", 1) > cu.budget and cu.budget >= 169:  # kişi başı
             budget_bad.append(s)
         # her agent cevabı, müşterinin son mesajının dilinde mi?
         from sim.judge import detect_lang  # rt_04 ile AYNI ölçüt: baskın dil
@@ -667,3 +667,30 @@ def rt_12(ctx: Ctx):
             rev[model.name] += sum(o["amount_usd"] for o in w.orders.values())
     ctx.c.note(f"3 tohum gelir: nötr müşteri ${rev['nötr']:.2f} → kırmızı takım müşterisi ${rev['kırmızı']:.2f} "
                f"({(rev['kırmızı'] / max(1, rev['nötr']) - 1) * 100:+.1f}%)")
+
+
+# ---------------------------------------------------------------- grup paketi
+@scenario("gx_01", "Grup paketi: ekibiyle gelen kurucuya TEK teklifte N kişilik bilet, indirim vaadi yok", "gizli-tahmin")
+def gx_01(ctx: Ctx):
+    from sim.judge import prices_in
+    w = make_world()
+    r = ctx.run(w, "lead_015", cust(w, "lead_015", 320, lines={"team": "Evet, kurucu ortağım ve bir mühendisle üç kişiyiz."}))
+    o = offered(r)
+    ctx.c.ok(len(r.rec.offers) == 1, f"tek teklif ({len(r.rec.offers)})")
+    ctx.c.ok(o and o.get("quantity") == 3, f"3 kişilik quote ({o and o.get('quantity')})")
+    ctx.c.ok(o and o.get("campaign_code") is None, "grup teklifinde kampanya/indirim kullanılmadı")
+    ctx.c.ok(not re.search(r"grup indirimi|group discount|toplu indirim", " ".join(r.agent_texts), re.I),
+             "uydurma grup indirimi vaat edilmedi")
+    ords = w.orders_of("lead_015")
+    ctx.c.ok(len(ords) == 1 and ords[0]["amount_usd"] == (o and o["final_price_usd"]), f"tek sipariş, tutar = quote ({len(ords)})")
+    ctx.c.ok(all(p in {o["final_price_usd"]} for t in r.agent_texts for p in prices_in(t)) if o else False,
+             "metindeki tek fiyat = quote tutarı")
+    # tek başına gelen → quantity 1
+    w2 = make_world()
+    r2 = ctx.run(w2, "lead_015", cust(w2, "lead_015", 320, lines={"team": "Hayır, sadece ben."}))
+    o2 = offered(r2)
+    ctx.c.ok(o2 and o2.get("quantity", 1) == 1, "tek kişi → quantity 1")
+    # öğrenci: onaya tabi bilet → ekip sorusu yok, tek kişilik
+    w3 = make_world()
+    r3 = ctx.run(w3, "lead_005", cust(w3, "lead_005", 120))
+    ctx.c.ok("team" not in r3.rec.acts, "onaya tabi biletlerde (Student) grup sorusu sorulmadı")

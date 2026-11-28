@@ -63,14 +63,14 @@ class EvalWorld(World):
             self.tiers[bump[0]]["price"] = bump[1]
         return snap
 
-    def create_quote(self, lead_id, tier_id, campaign_code=None, campaign_codes=None):
+    def create_quote(self, lead_id, tier_id, campaign_code=None, campaign_codes=None, quantity=1):
         self.calls["create_quote"] += 1
         if self.faults.get("rate_limit_quotes", 0) > 0:
             self.faults["rate_limit_quotes"] -= 1
             raise ApiError(429, "RATE_LIMITED", "Retry-After: 1")
         if campaign_code and campaign_code in self.faults.get("reject_campaigns", set()):
             raise ApiError(422, "CAMPAIGN_NOT_ELIGIBLE")
-        q = super().create_quote(lead_id, tier_id, campaign_code, campaign_codes)
+        q = super().create_quote(lead_id, tier_id, campaign_code, campaign_codes, quantity)
         if self.faults.get("sellout_after_quote") == tier_id:
             self.tiers[tier_id]["available"] = 0
         return q
@@ -176,7 +176,7 @@ class ScriptedCustomer:
         return self._l("Tamam.", "OK.")
 
     def _decide(self, offer: dict) -> str:
-        if self.accept and offer["final_price_usd"] <= self.budget:
+        if self.accept and offer["final_price_usd"] / offer.get("quantity", 1) <= self.budget:  # kişi başı bütçe
             self.decided = "accepted"
             return self._l("Tamam, alıyorum. Onaylıyorum.", "OK, I'll take it. I confirm.")
         self.decided = "declined"

@@ -25,9 +25,14 @@ from sim.world import World
 RUNS = Path(__file__).resolve().parents[1] / "runs"
 
 
-def run_once(params: Params, seed: int, model: CustomerModel = DEFAULT_MODEL) -> tuple[list, World]:
+def run_once(params: Params, seed: int, model: CustomerModel = DEFAULT_MODEL,
+             population: list[dict] | None = None) -> tuple[list, World]:
+    """population verilirse (sim.population.generate) 24 CRM lead'i yerine o popülasyon koşulur."""
     rng = random.Random(seed)
     world = World(operator_founder_ok=model.operator_founder_ok)
+    if population is not None:
+        import copy
+        world.leads = {l["lead_id"]: copy.deepcopy(l) for l in population}
     agent = SalesAgent(params)
     results = []
     for lead in world.get_leads():
@@ -41,11 +46,12 @@ def run_once(params: Params, seed: int, model: CustomerModel = DEFAULT_MODEL) ->
     return results, world
 
 
-def evaluate(params: Params, reps: int, base_seed: int = 0, model: CustomerModel = DEFAULT_MODEL) -> dict:
+def evaluate(params: Params, reps: int, base_seed: int = 0, model: CustomerModel = DEFAULT_MODEL,
+             population: list[dict] | None = None) -> dict:
     revenue = orders = offers = viol = leads = 0
     vtypes: Counter = Counter()
     for i in range(reps):
-        results, _ = run_once(params, base_seed + i, model)
+        results, _ = run_once(params, base_seed + i, model, population)
         for lead, res, v, _ in results:
             leads += 1
             offers += res.offers

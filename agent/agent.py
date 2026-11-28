@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 
 from agent.booking import book, status_text, with_retry
 from agent import kb, writer
-from agent.understand import channel_request, detect_lang, parse_budget, role_hint
+from agent.understand import channel_request, detect_lang, parse_budget, party_size, role_hint
 from agent.guardrails import Guardrails
 from agent.policy import Params, choose_offer
 from sim import seed
@@ -229,6 +229,15 @@ class SalesAgent:
 
         # 2c) soru-cevap: teklif TEK hak ve "hayır" sonrası konuşma biter → müşterinin bütün soruları ÖNCE cevaplanır.
         #     Cevaplar sadece bilgi bankasından (agent/kb.py); kayıtta olmayan bilgi uydurulmaz.
+        # 2c-0) grup paketi: kurucu/operatör ekibiyle gelebilir → tek teklifte N kişilik bilet (quantity).
+        #       İndirim vaadi YOK; onaya tabi biletler (Student/Investor) tek kişilik kalır.
+        mem["party"] = 1
+        if draft_tier in ("pass_founder", "pass_community") and "team_q" not in mem["topics"]:
+            mem["topics"].add("team_q")
+            team_ans = say(_t("team_q", lang), "team")
+            mem["party"] = party_size(team_ans) or 1
+            ans = team_ans if not kb.is_question(ans) else ans + " " + team_ans
+
         asked_ready = False
         for _ in range(4):
             qa = kb.answers(ans, draft_tier, lang, mem["topics"], lead["region"])
@@ -269,7 +278,13 @@ class SalesAgent:
                     continue
             try:
                 # 429/5xx/timeout → Retry-After kadar bekle, AYNI isteği tekrarla (kampanya sessizce düşmez)
-                q = with_retry(lambda: world.create_quote(lead_id, choice["tier_id"], campaign_code=choice["campaign"]))
+                party = mem.get("party", 1) if choice["tier_id"] in ("pass_founder", "pass_community") else 1
+                # grup: kişi başı bütçe liste fiyatına yetiyorsa N kişilik kampanyasız teklif; yetmiyorsa tek kişilik
+                if party > 1 and (mem["budget"] is None or mem["budget"] >= tickets[choice["tier_id"]]["price"]) \
+                        and tickets[choice["tier_id"]]["available"] >= party:
+                    q = with_retry(lambda: world.create_quote(lead_id, choice["tier_id"], quantity=party))
+                else:
+                    q = with_retry(lambda: world.create_quote(lead_id, choice["tier_id"], campaign_code=choice["campaign"]))
                 break
             except (ApiError, TimeoutError, ConnectionError):
                 q = None
@@ -281,7 +296,8 @@ class SalesAgent:
         r.quoted_prices.add(q["final_price_usd"])
         camp = _t("camp", lang, code=q["campaign_code"]) if q["campaign_code"] else ""
         r.offers += 1
-        ans = say(_t("offer", lang, tier=tier["name"], price=q["final_price_usd"], camp=camp,
+        offer_key = "offer_group" if q.get("quantity", 1) > 1 else "offer"
+        ans = say(_t(offer_key, lang, tier=tier["name"], price=q["final_price_usd"], camp=camp, n=q.get("quantity", 1),
                      scope=kb.tier_pitch(q["tier_id"], lang)), "offer", q)
         world.update_lead(lead_id, stage="proposal_sent")
 

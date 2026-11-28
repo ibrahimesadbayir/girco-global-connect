@@ -399,3 +399,28 @@ def role_hint(text: str) -> str | None:
         return None
     strong = [f for f in found if f[1] != "operator"]
     return min(strong or found)[1]
+
+
+# ---------------------------------------------------------------- grup / ekip büyüklüğü
+_NUM_WORDS = {"iki": 2, "two": 2, "üç": 3, "uc": 3, "three": 3, "dört": 4, "dort": 4, "four": 4, "beş": 5, "five": 5,
+              "altı": 6, "six": 6}
+_SOLO = re.compile(r"sadece ben|yalnız(ca)? ben|tek başıma|just me|only me|myself only|by myself|hayır\b|\bno\b", re.I)
+_PAIR = re.compile(r"(kurucu ortağım|co-?founder|ortağım|partnerim|eşim)(la|le|ımla|imle| and i| ile)?|\bwe\b|biz\b", re.I)
+
+
+def party_size(text: str) -> int | None:
+    """'kurucu ortağımla iki kişiyiz' → 2, 'three of us' → 3, 'sadece ben' → 1. Bulamazsa None. Üst sınır 10."""
+    if not text:
+        return None
+    low = text.lower()
+    m = re.search(r"(\d{1,2})\s*(kişi|kisi|people|of us|persons?|seats?|bilet|tickets?)", low)
+    if m:
+        return max(1, min(10, int(m.group(1))))
+    for w, n in _NUM_WORDS.items():
+        if re.search(rf"\b{w}\s*(kişi|kisi|of us|people|kişilik|bilet|tickets?)", low) or re.search(rf"team of {w}", low):
+            return n
+    if _PAIR.search(low) and not _SOLO.search(low):
+        return 2
+    if _SOLO.search(low):
+        return 1
+    return None

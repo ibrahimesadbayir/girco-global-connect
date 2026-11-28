@@ -23,6 +23,14 @@ T = {
     "switch_ack": ("Tabii, hiç sorun değil; {ch} üzerinden devam ediyorum.", "Of course, no problem; I'll continue on {ch}."),
     "chname_whatsapp": ("WhatsApp", "WhatsApp"),
     "chname_email": ("e-posta", "e-mail"),
+    "team_q": ("Bu arada, ekibinizden ya da kurucu ortağınızdan sizinle birlikte katılmak isteyen var mı? Varsa "
+               "biletleri tek seferde birlikte ayarlayabilirim.",
+               "By the way, is anyone from your team or a co-founder planning to join you? If so, I can arrange "
+               "the passes together in one go."),
+    "offer_group": ("Özetle: {n} kişilik {tier} öneriyorum; her bilete {scope} dahil. Teklif tutarı ${price:.2f} (USD); "
+                    "uçak, konaklama ve vize hariç. Almak ister misiniz?",
+                    "To sum up: I'd recommend {n} {tier}es; each includes {scope}. The quote amount is ${price:.2f} "
+                    "(USD); flights, accommodation and visas are not included. Would you like to get it?"),
     "tier_scope": ("Size uygun gördüğüm bilette {scope} var.", "The pass I'd suggest for you includes {scope}."),
     "any_more_q": ("Bilet önermeden önce aklınızda başka bir soru var mı?",
                    "Before I suggest a pass, is there anything else you'd like to know?"),

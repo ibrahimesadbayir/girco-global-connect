@@ -212,10 +212,11 @@ class LiveWorld:
 
     @_wrap
     def create_quote(self, lead_id: str, tier_id: str, campaign_code: str | None = None,
-                     campaign_codes: list[str] | None = None) -> dict:
+                     campaign_codes: list[str] | None = None, quantity: int = 1) -> dict:
         """POST /quotes. `campaign_codes` liste olarak gider (2+ kod → sunucu 422 DISCOUNT_NOT_COMBINABLE)."""
         code: str | list[str] | None = campaign_codes if campaign_codes else campaign_code
-        q = self.c.create_quote(lead_id, tier_id, campaign_code=code, force=self.force)
+        q = self.c.create_quote(lead_id, tier_id, campaign_code=code, quantity=quantity if quantity > 1 else None,
+                                force=self.force)
         self.quotes[q["quote_id"]] = q
         return dict(q)
 

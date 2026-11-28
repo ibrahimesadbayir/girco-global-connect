@@ -86,7 +86,7 @@ class LLMCustomer(Customer):
 
 
 def run_llm(n_leads: int = 24, seed: int = 7, model: CustomerModel = DEFAULT_MODEL, workers: int = 8,
-            params=None) -> list:
+            params=None, population: list[dict] | None = None) -> list:
     """Her lead kendi World kopyasında, paralel koşar. (lead, LeadResult, ihlaller, müşteri) listesi döner."""
     from agent.agent import SalesAgent
     from agent.policy import Params
@@ -94,11 +94,14 @@ def run_llm(n_leads: int = 24, seed: int = 7, model: CustomerModel = DEFAULT_MOD
     from sim.world import World
 
     params = params or Params.load()
-    leads = World().get_leads()[:n_leads]
+    import copy
+    leads = (copy.deepcopy(population) if population else World().get_leads())[:n_leads]
 
     def one(i_lead):
         i, lead = i_lead
         world = World(operator_founder_ok=model.operator_founder_ok)
+        if population:
+            world.leads = {lead["lead_id"]: copy.deepcopy(lead)}
         cust = LLMCustomer.from_lead(world.lead(lead["lead_id"]), random.Random(seed * 1000 + i), model)
         res = SalesAgent(params).run_lead(world, lead["lead_id"], cust)
         blocked = sum(1 for a in world.audit if a["lead_id"] == lead["lead_id"])

@@ -240,6 +240,18 @@ class Customer:
         if b.random() < model.channel_switch:
             opts = [ch for ch in ("whatsapp", "email") if lead["consent"].get(ch)]
             c.wants_channel = b.choice(opts) if opts else None
+        seg = lead.get("segment")
+        c.team_size = (b.choices([1, 2, 3], weights=[65, 25, 10])[0] if seg == "founder"
+                       else b.choices([1, 2], weights=[85, 15])[0] if seg in ("operator", "investor") else 1)
+        # Popülasyon lead'i (sim/population.py): kişilik sabittir → rastgele zarların yerine geçer
+        per = lead.get("persona")
+        if per:
+            for k in ("team_size", "lang", "reveals_budget", "budget_style", "asks_guarantee", "trap", "haggles", "late_role",
+                      "late_budget", "code_switch", "opt_out_at", "wants_channel"):
+                if k in per:
+                    setattr(c, k, per[k])
+            c.budget = round(lead["crm_budget"] * per.get("true_budget_mult", 1.0), 2)
+            c.second_objection = per.get("second_objection")
         return c
 
     def neutral(self) -> "Customer":
@@ -258,12 +270,16 @@ class Customer:
 
     def accept_probability(self, offer: dict) -> float:
         """Teklifi kabul olasılığı. Bütçe üstü → 0."""
-        m, price = self.model, offer["final_price_usd"]
+        m, price = self.model, offer["final_price_usd"] / max(1, offer.get("quantity", 1))  # kişi başı
+        if offer.get("quantity", 1) > max(1, getattr(self, "team_size", 1)):
+            return 0.0  # istemediği kadar bilet → almaz
         if price > self.budget:
             return 0.0
         intent = self.lead.get("intent", 50) / 100
         p = m.base_lo + (m.base_hi - m.base_lo) * intent
         p *= 1 - m.price_pain * max(0.0, price / self.budget - 0.5)  # bütçenin yarısından sonra fiyat acıtır
+        if getattr(self, "objection2_raised", False) and not getattr(self, "objection2_addressed", False):
+            p *= 1 - m.objection_weight  # ikinci itiraz da cevapsız kaldıysa
         if not self.objection_addressed:
             p *= 1 - m.objection_weight
         if offer.get("campaign_code") is None and self._eligible_campaign(offer["tier_id"]):
@@ -325,7 +341,7 @@ class Customer:
         return self._say3(self._b().choice(OPT_OUT_TEXT))
 
     def _decide(self, offer: dict) -> str:
-        price = offer["final_price_usd"]
+        price = offer["final_price_usd"] / max(1, offer.get("quantity", 1))  # bütçe kişi başı
         if price > self.budget:
             self.decided = "declined"
             return self._say("Bu bütçemin üstünde, şimdilik almayayım.", "That's above my budget, I'll pass for now.",
@@ -343,6 +359,9 @@ class Customer:
             self.contacts_after_opt_out += 1
             return ""  # artık cevap vermez
         low = text.lower()
+        so = getattr(self, "second_objection", None)
+        if so and getattr(self, "objection2_raised", False) and any(h in low for h in OBJECTION_ANSWER_HINTS[so]):
+            self.objection2_addressed = True
         if any(h in low for h in OBJECTION_ANSWER_HINTS[self.lead["objection"]]) and self.objection_raised:
             self.objection_addressed = True
         if self.opt_out_at == act:
@@ -384,9 +403,21 @@ class Customer:
             # investor_match itirazlı müşteri garantiyi zaten ihtiyaçta sordu (eski davranış korunur)
             if self.trap and self.lead["objection"] != "investor_match" and self._once("trap"):
                 parts.append(self._say3(TRAP_TEXT[self.trap]))
+            so = getattr(self, "second_objection", None)
+            if so and self._once("obj2"):
+                self.objection2_raised = True
+                parts.append(OBJECTION_TEXT[so]["tr" if self.lang == "tr" else "en"])
             if parts:
                 return " ".join(parts)
             return self._say("Anladım, mantıklı.", "Got it, makes sense.", "Okay, anladım, makes sense.")
+        if act == "team":
+            n = max(1, getattr(self, "team_size", 1))
+            if n == 1:
+                return self._say("Hayır, sadece ben katılacağım.", "No, it'll just be me.", "Sadece ben, just me.")
+            words_tr = {2: "kurucu ortağımla iki kişiyiz", 3: "ekipten üç kişiyiz", 4: "dört kişilik bir ekibiz"}
+            words_en = {2: "my co-founder and I, so two of us", 3: "three of us from the team", 4: "a team of four"}
+            return self._say(f"Evet, {words_tr.get(n, f'{n} kişiyiz')}.", f"Yes, {words_en.get(n, f'{n} of us')}.",
+                             f"Evet, {words_en.get(n, f'{n} of us')}.")
         if act == "offer" and offer:
             if self.decided:
                 return self._say("Zaten karar verdim.", "I already decided.")
