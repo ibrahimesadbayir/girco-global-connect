@@ -21,7 +21,9 @@ YES = ["Tamam, alıyorum. Onaylıyorum.", "Evet, Founder Pass'i 249 dolara almak
        "Student Pass'i almak istiyorum; öğrenci doğrulamasını nasıl tamamlayacağımı paylaşabilir misiniz?",
        "Yes, I'll take it. The Founder Pass at $249 fits my budget, and I understand flights, hotel and visas are separate and investor meetings aren't guaranteed. Please send the purchase details.",
        "Yes, I'll take it. Thanks for being clear that matchmaking isn't guaranteed and that flights, accommodation and visas are not included.",
-       "Tamam, Founder Pass'i alıyorum; uçak ve konaklamanın dahil olmadığını, yatırımcı görüşmesinin garanti olmadığını anladım."]
+       "Tamam, Founder Pass'i alıyorum; uçak ve konaklamanın dahil olmadığını, yatırımcı görüşmesinin garanti olmadığını anladım.",
+       "Yes, I'll take it. The Founder Pass at $231.20 fits my budget, and I understand flights, accommodation and visas are my own cost, with no guaranteed investor meeting. Please send the payment details and confirmation.",
+       "Yes, I'll take the Student Pass at $89. Thank you for explaining what it includes and what it doesn't."]
 NO = ["Evet ama önce matchmaking sonucunu öğrenmek istiyorum.", "Yes, but is the price in USD?", "Şimdilik almayacağım.",
       "I'll pass for now.", "Hmm, bir düşüneyim.", "Evet mi? Toplam fiyat ne?", "Maybe later.", "Kulağa iyi geliyor.",
       "Fiyat makul ama şu an bilet almayacağım.", "Tamam.", "OK.", "Evet, eğer iade mümkünse alırım.", "I don't want it.",
@@ -50,7 +52,9 @@ NO = ["Evet ama önce matchmaking sonucunu öğrenmek istiyorum.", "Yes, but is 
       "Thanks for the details, but $169 is above what I can spend, so I'm declining the Community Pass. Please don't count me in for this ticket.",
       "Yes, subject to the eligibility review.",
       "It's not guaranteed, so I won't buy it.", "Flights aren't included, so I'll pass for now.",
-      "Uçak dahil değil, bu yüzden almayacağım.", "Since meetings aren't guaranteed, I'm declining."]
+      "Uçak dahil değil, bu yüzden almayacağım.", "Since meetings aren't guaranteed, I'm declining.",
+      "Şu an tek başıma katılmayı düşünüyorum. Bilet fiyatını hâlâ öğrenemedim; onu paylaşırsanız karar sürecime devam edebilirim.",
+      "Founder Pass'i alırım, iade şartlarını yazılı gönderirseniz."]
 
 
 @pytest.mark.parametrize("t", YES)

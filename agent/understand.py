@@ -454,6 +454,7 @@ _NOT_YES = re.compile(
 _LOGISTICS_Q = re.compile(r"ödeme|payment|pay\b|link|bağlantı|fatura|invoice|receipt|makbuz|sipariş|order|onay (e-?posta|mail)|"
                           r"doğrulama|verification|verify|kayıt|kayd|registration|register|adım|steps?\b|detay|details|"
                           r"tamamla|complete|onay(ı|ını|ın)?\b|confirm(ation)?\b|nasıl (öde|tamamla|ilerle)|how (do|can) i (pay|complete)|"
+                          r"teyit edebilir misiniz|emin olur musunuz|kampanya kodu|campaign code|"
                           r"bilgi|information|e-?posta(yla| ile)|by e-?mail|gönder|send|paylaş|share|"
                           r"confirmation|ne zaman (gelir|ulaşır)|next step|sonraki adım|nasıl (ilerle|devam)", re.I)
 _CONCESSIVE = re.compile(r"\beven if\b|\beven though\b|olmasa bile|olmasa da|garanti olmasa|-?se bile", re.I)
@@ -497,7 +498,7 @@ _COMMIT = re.compile(
     r"|\b(almaya|satın almaya) karar verdim\b|\b\w*(pass|bilet|paket)\w*'?\w*\s+(\S+\s+){0,3}?(alabilirim|alabiliriz)\b"
     r"|\bkayd(ı|ımı|ımızı)\s+(başlat|yap|oluştur|tamamla|al)\w*|\bonaylayabilirsiniz\b|\bonaylayın\b"
     r"|\b(almaya|satın almaya) hazırım\b|\b(alıyoruz|alalım|alacağız)\b|\bilerle(yelim|yorum|yeceğim)\b"
-    r"|\bdevam (edebilirim|ediyorum|edelim)\b|\bonay verebilirsiniz\b|\bsipariş\w*\s+(başlat|oluştur)\w*"
+    r"|\bdevam ediyorum\b|\bonay verebilirsiniz\b|\bsipariş\w*\s+(başlat|oluştur)\w*"
     r"|\bi'?ll go with\b|\bwe'?ll take\b|\bwe will take\b|\bi'?m going ahead\b|\bgoing ahead with\b"
     r"|\bi'?ll complete (the )?(purchase|order)\b|^\s*yes\b[^.?!]{0,90}\b(works|fits) for me\b"
     r"|\bevet diyorum\b|\banlaşıyorum\b|\bkararım(ızı)? verd(im|ik)\b|\bi'?d like to go ahead\b|\bilerleyebilirim\b"
@@ -511,7 +512,10 @@ _RETRACT = re.compile(
     r"won'?t (take|buy)|not (going|ready) to (buy|take|purchase|commit)|i'?ll pass|pass (on|for now)|declin|reddediyorum|"
     r"not right now|maybe|perhaps|i'?ll think|need (more )?time|hold off|later|not sure|unsure|"
     r"(?<![a-zçğıöşü])eğer\b|şartıyla|koşuluyla|varsayarak|assuming|provided that|as long as|on condition|only if|\bunless\b|\bif you\b|"
-    r"\bif (the|it|i|we|there)\b|ancak (önce|eğer)|but (first|only)|before i (buy|commit|decide))", re.I)
+    r"\bif (the|it|i|we|there)\b|ancak (önce|eğer)|but (first|only)|before i (buy|commit|decide)|"
+    r"\w+(ırsanız|irseniz|ursanız|ürseniz|arsanız|erseniz|ırsan|irsen|ursan|ürsen|arsan|ersen|madıkça|medikçe)\b|"
+    r"\w+(sa|se)(m|k|nız|niz)?\b(?= (karar|alırım|alacağım|devam|değerlendir|düşün|bak))|"
+    r"karar sürecime|karar vermeden önce)", re.I)
 _CLAUSE = re.compile(r"[;:]|(?<=[.!?])\s+|,\s+(?:ama|fakat|ancak|but|however)\s+", re.I)
 
 
@@ -566,7 +570,9 @@ _ACK_NEG = re.compile(
     r"[^.;!?]{0,60}?\b(are not|aren'?t|is not|isn'?t|not)\s+(included|guaranteed|covered|part of|confirmed)\b|"
     r"\b(not|n't)\s+(included|guaranteed|covered)\b|"
     r"\b(dahil|garanti|kapsam\w*)\s+(değil\w*|olmadığını|olmaması\w*|olmasa\w*|edilmediğini|edilmiyor\w*)\b|"
-    r"\bgaranti (vermediğinizi|edilmediğini|olmadığını)\b", re.I)
+    r"\bgaranti (vermediğinizi|edilmediğini|olmadığını)\b|"
+    r"\bwith no guaranteed\b[^.;!?]{0,40}|\bwhat('?s| is) not included\b|\bwhat it (includes and what it )?does(n'?t| not)( include)?\b|"
+    r"\bdid(n'?t| not) (promise|guarantee)\b[^.;!?]{0,40}|\b(are|is) (my|our) own (cost|expense)s?\b", re.I)
 
 
 def is_clear_yes_v3(text: str) -> bool:

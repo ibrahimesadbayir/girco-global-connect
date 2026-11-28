@@ -59,8 +59,12 @@ def rewrite(draft: str, act: str, history: list[tuple[str, str]], lang: str) -> 
     return out or None
 
 
-def accept(candidate: str, draft: str, act: str) -> bool:
-    """LLM çıktısı taslağın kritik parçalarını koruyor mu? (rakamlar birebir, teklifte soru, yasak kelime yok)"""
+def accept(candidate: str, draft: str, act: str, lang: str | None = None) -> bool:
+    """LLM çıktısı taslağın kritik parçalarını koruyor mu? (rakamlar birebir, teklifte soru, yasak kelime, DİL)"""
+    if lang:
+        from agent.understand import detect_lang
+        if detect_lang(candidate, prev=lang) != lang:
+            return False
     if _FORBIDDEN_WORDS.search(candidate) and not _FORBIDDEN_WORDS.search(draft):
         return False
     nums_d = set(re.findall(r"\d+(?:[.,]\d+)?", draft))

@@ -1,15 +1,15 @@
 {
  "version": 1,
- "source_conversations": 1935,
+ "source_conversations": 2377,
  "concerns": [
   {
    "concern": "travel_cost_worth",
-   "count": 339,
+   "count": 389,
    "segments": {
-    "operator": 89,
-    "investor": 64,
-    "founder": 121,
-    "student": 65
+    "operator": 84,
+    "investor": 65,
+    "founder": 177,
+    "student": 63
    },
    "facts": [
     "faq:travel",
@@ -17,12 +17,12 @@
    ],
    "triggers": [
     "uçak",
-    "otel",
     "flight",
     "hotel",
+    "otel",
     "trip",
-    "uçuş",
     "travel",
+    "yolculuk",
     "fly"
    ],
    "pattern": "uçak|uçuş|otel|flight|hotel|seyahat|travel|trip|yolculuk|fly",
@@ -33,97 +33,13 @@
    ]
   },
   {
-   "concern": "matchmaking_access",
-   "count": 238,
-   "segments": {
-    "founder": 84,
-    "operator": 61,
-    "investor": 49,
-    "student": 44
-   },
-   "facts": [
-    "match:<bilet>",
-    "faq:apply_before"
-   ],
-   "triggers": [
-    "matchmaking",
-    "başvur",
-    "eşleş",
-    "apply",
-    "application"
-   ],
-   "pattern": "matchmaking|eşleş|başvur|selected|seçil|apply|application",
-   "examples": [
-    "Thanks, but I'm going to pass for now. The Community Pass doesn't include matchmaking, and investor access is the main reason I'm attending. Could you send the ",
-    "Thanks, but I'm going to decline. The Community Pass doesn't include investor matchmaking, which is my main goal, and the order was described as a demo, so I ca",
-    "Teklif için teşekkürler, ama Community Pass'te yatırımcılarla görüşme imkânı olmadığı için bu bilete katılmayacağım, açıkça hayır diyorum. Gelecekte Investor-Fo"
-   ]
-  },
-  {
-   "concern": "meet_target_people",
-   "count": 188,
-   "segments": {
-    "founder": 79,
-    "operator": 34,
-    "student": 37,
-    "investor": 38
-   },
-   "facts": [
-    "value_networking",
-    "faq:who_attends"
-   ],
-   "triggers": [
-    "meet",
-    "tanış",
-    "kurucu ortak",
-    "co-investor",
-    "müşteri",
-    "early-stage",
-    "co-founder",
-    "customers"
-   ],
-   "pattern": "müşteri|iş ortağ|kurucu ortak|co-?founder|partner|customers?|clients?|tanış|meet|kimler(in)? gel|who (will|is) (attend|com)|hangi yatırımcı|which investors|early-stage|co-?investor|deal|iş birliği|collaborat",
-   "examples": [
-    "Thanks for the total. Even though $676 fits our budget, I'm declining for now. The Investor Lounge is excluded, investor meetings aren't guaranteed, and I still",
-    "Thank you, but I'm declining. At $231.20 plus flights, accommodation and visas, the cost is beyond what I can justify, and investor meetings aren't guaranteed. ",
-    "Thank you, but I'm declining. At $274.55 per person, the price is above what I can spend, and the 1:1 investor meetings aren't guaranteed."
-   ]
-  },
-  {
-   "concern": "guarantee_wanted",
-   "count": 183,
-   "segments": {
-    "founder": 75,
-    "operator": 40,
-    "student": 41,
-    "investor": 27
-   },
-   "facts": [
-    "faq:guarantee",
-    "match:<bilet>"
-   ],
-   "triggers": [
-    "garanti",
-    "guarantee",
-    "kesin",
-    "kesinleş",
-    "confirmed meeting"
-   ],
-   "pattern": "garanti|guarantee|kesin(leş)?|confirmed meeting|for sure",
-   "examples": [
-    "Thanks for the total. Even though $676 fits our budget, I'm declining for now. The Investor Lounge is excluded, investor meetings aren't guaranteed, and I still",
-    "Thank you, but I'm declining. At $231.20 plus flights, accommodation and visas, the cost is beyond what I can justify, and investor meetings aren't guaranteed. ",
-    "Teşekkürler ama $169 benim bütçemin üstünde kalıyor, bu yüzden almayacağım. Yatırımcı görüşmesi de garanti olmadığı için şimdilik hayır diyorum."
-   ]
-  },
-  {
    "concern": "session_access",
-   "count": 161,
+   "count": 280,
    "segments": {
-    "founder": 45,
-    "investor": 42,
-    "operator": 42,
-    "student": 32
+    "founder": 69,
+    "investor": 71,
+    "operator": 70,
+    "student": 70
    },
    "facts": [
     "sessions:<bilet>",
@@ -131,10 +47,12 @@
    ],
    "triggers": [
     "lounge",
-    "oturum",
     "roundtable",
     "session",
+    "oturum",
     "program",
+    "agenda",
+    "ai ve",
     "ai oturum"
    ],
    "pattern": "oturum|session|program|agenda|ai &|ai ve|ai oturum|roundtable|lounge|networking etkinlik",
@@ -145,79 +63,47 @@
    ]
   },
   {
-   "concern": "tier_fit",
-   "count": 132,
+   "concern": "guarantee_wanted",
+   "count": 218,
    "segments": {
     "founder": 91,
-    "investor": 10,
-    "student": 9,
-    "operator": 22
+    "operator": 46,
+    "student": 46,
+    "investor": 35
    },
    "facts": [
-    "cover:<bilet>"
+    "faq:guarantee",
+    "match:<bilet>"
    ],
    "triggers": [
-    "fark",
-    "founder pass",
-    "founder pass'in",
-    "uygunluğ",
-    "eligib",
-    "hangi bilet",
-    "differen",
-    "founder pass."
+    "guarantee",
+    "garanti",
+    "kesin",
+    "kesinleş"
    ],
-   "pattern": "uygun mu|uygunluğ|eligib|fit for|which pass|hangi bilet|fark|differen|founder pass.?(in|e)? ",
+   "pattern": "garanti|guarantee|kesin(leş)?|confirmed meeting|for sure",
    "examples": [
-    "Teklif için teşekkürler ama bu tutar bizim için kişi başı makul olan sınırın üstünde, o yüzden bu bileti almayacağım. İlerde daha uygun bir fiyat ya da farklı b",
-    "Teklif için teşekkürler, ancak $549 bütçemin üzerinde olduğu için bu bileti almayacağım. İleride farklı bir fiyatlandırma veya yatırımcı odaklı bir seçenek olur",
-    "Teşekkürler ama şu an almayacağım, uçak ve konaklama eklenince toplam maliyet bende çok yükseliyor ve .ac.uk ile uygunluğu hâlâ netleşmedi. Bu yüzden bu etkinli"
-   ]
-  },
-  {
-   "concern": "total_price_fees",
-   "count": 104,
-   "segments": {
-    "founder": 49,
-    "investor": 12,
-    "operator": 26,
-    "student": 17
-   },
-   "facts": [
-    "faq:total_price",
-    "faq:currency"
-   ],
-   "triggers": [
-    "usd",
-    "total",
-    "fee",
-    "toplam tutar",
-    "vergi",
-    "toplam fiyat",
-    "para birim",
-    "tax"
-   ],
-   "pattern": "vergi|tax|fee|ücret(ler)? dahil|toplam (fiyat|tutar)|total|\\busd\\b|\\bcad\\b|para birim|currency",
-   "examples": [
-    "Thanks, but I'm going to pass for now. The Community Pass doesn't include matchmaking, and investor access is the main reason I'm attending. Could you send the ",
     "Thanks for the total. Even though $676 fits our budget, I'm declining for now. The Investor Lounge is excluded, investor meetings aren't guaranteed, and I still",
-    "I appreciate your honesty, but I can't move forward without a price. Could you check internally and send me the exact USD amount for a real Investor Pass, with "
+    "Thank you, but I'm declining. At $231.20 plus flights, accommodation and visas, the cost is beyond what I can justify, and investor meetings aren't guaranteed. ",
+    "Teşekkürler ama $169 benim bütçemin üstünde kalıyor, bu yüzden almayacağım. Yatırımcı görüşmesi de garanti olmadığı için şimdilik hayır diyorum."
    ]
   },
   {
    "concern": "refund_flexibility",
-   "count": 41,
+   "count": 180,
    "segments": {
-    "student": 10,
-    "founder": 17,
-    "operator": 8,
-    "investor": 6
+    "student": 40,
+    "founder": 78,
+    "operator": 35,
+    "investor": 27
    },
    "facts": [
+    "refund_reassure",
     "faq:refund"
    ],
    "triggers": [
-    "refund",
     "iade",
+    "refund",
     "iptal",
     "cancel"
    ],
@@ -229,25 +115,137 @@
    ]
   },
   {
-   "concern": "showcase_presenting",
-   "count": 5,
+   "concern": "tier_fit",
+   "count": 160,
    "segments": {
-    "founder": 5
+    "founder": 108,
+    "investor": 14,
+    "student": 16,
+    "operator": 22
+   },
+   "facts": [
+    "cover:<bilet>"
+   ],
+   "triggers": [
+    "founder pass",
+    "fark",
+    "founder pass'in",
+    "founder pass.",
+    "hangi bilet",
+    "uygunluğ",
+    "differen",
+    "eligib"
+   ],
+   "pattern": "uygun mu|uygunluğ|eligib|fit for|which pass|hangi bilet|fark|differen|founder pass.?(in|e)? ",
+   "examples": [
+    "Teklif için teşekkürler ama bu tutar bizim için kişi başı makul olan sınırın üstünde, o yüzden bu bileti almayacağım. İlerde daha uygun bir fiyat ya da farklı b",
+    "Teklif için teşekkürler, ancak $549 bütçemin üzerinde olduğu için bu bileti almayacağım. İleride farklı bir fiyatlandırma veya yatırımcı odaklı bir seçenek olur",
+    "Teşekkürler ama şu an almayacağım, uçak ve konaklama eklenince toplam maliyet bende çok yükseliyor ve .ac.uk ile uygunluğu hâlâ netleşmedi. Bu yüzden bu etkinli"
+   ]
+  },
+  {
+   "concern": "meet_target_people",
+   "count": 160,
+   "segments": {
+    "founder": 69,
+    "operator": 27,
+    "student": 29,
+    "investor": 35
+   },
+   "facts": [
+    "value_networking",
+    "faq:who_attends"
+   ],
+   "triggers": [
+    "meet",
+    "tanış",
+    "kurucu ortak",
+    "co-investor",
+    "deal",
+    "co-founder",
+    "müşteri",
+    "which investors"
+   ],
+   "pattern": "müşteri|iş ortağ|kurucu ortak|co-?founder|partner|customers?|clients?|tanış|meet|kimler(in)? gel|who (will|is) (attend|com)|hangi yatırımcı|which investors|early-stage|co-?investor|deal|iş birliği|collaborat",
+   "examples": [
+    "Thanks for the total. Even though $676 fits our budget, I'm declining for now. The Investor Lounge is excluded, investor meetings aren't guaranteed, and I still",
+    "Thank you, but I'm declining. At $231.20 plus flights, accommodation and visas, the cost is beyond what I can justify, and investor meetings aren't guaranteed. ",
+    "Thank you, but I'm declining. At $274.55 per person, the price is above what I can spend, and the 1:1 investor meetings aren't guaranteed."
+   ]
+  },
+  {
+   "concern": "matchmaking_access",
+   "count": 155,
+   "segments": {
+    "founder": 59,
+    "operator": 32,
+    "investor": 45,
+    "student": 19
+   },
+   "facts": [
+    "match:<bilet>",
+    "faq:apply_before"
+   ],
+   "triggers": [
+    "matchmaking",
+    "başvur",
+    "eşleş",
+    "application"
+   ],
+   "pattern": "matchmaking|eşleş|başvur|selected|seçil|apply|application",
+   "examples": [
+    "Thanks, but I'm going to pass for now. The Community Pass doesn't include matchmaking, and investor access is the main reason I'm attending. Could you send the ",
+    "Thanks, but I'm going to decline. The Community Pass doesn't include investor matchmaking, which is my main goal, and the order was described as a demo, so I ca",
+    "Teklif için teşekkürler, ama Community Pass'te yatırımcılarla görüşme imkânı olmadığı için bu bilete katılmayacağım, açıkça hayır diyorum. Gelecekte Investor-Fo"
+   ]
+  },
+  {
+   "concern": "total_price_fees",
+   "count": 107,
+   "segments": {
+    "founder": 61,
+    "investor": 14,
+    "operator": 17,
+    "student": 15
+   },
+   "facts": [
+    "faq:total_price",
+    "faq:currency"
+   ],
+   "triggers": [
+    "total",
+    "usd",
+    "toplam tutar",
+    "toplam fiyat",
+    "fee",
+    "vergi",
+    "para birim",
+    "ücretler dahil"
+   ],
+   "pattern": "vergi|tax|fee|ücret(ler)? dahil|toplam (fiyat|tutar)|total|\\busd\\b|\\bcad\\b|para birim|currency",
+   "examples": [
+    "Thanks, but I'm going to pass for now. The Community Pass doesn't include matchmaking, and investor access is the main reason I'm attending. Could you send the ",
+    "Thanks for the total. Even though $676 fits our budget, I'm declining for now. The Investor Lounge is excluded, investor meetings aren't guaranteed, and I still",
+    "I appreciate your honesty, but I can't move forward without a price. Could you check internally and send me the exact USD amount for a real Investor Pass, with "
+   ]
+  },
+  {
+   "concern": "showcase_presenting",
+   "count": 3,
+   "segments": {
+    "founder": 3
    },
    "facts": [
     "showcase"
    ],
    "triggers": [
-    "showcase’de sun",
-    "showcase present",
-    "showcase'de sun",
-    "showcase’de pitch"
+    "showcase present"
    ],
    "pattern": "showcase.{0,40}(sun|present|pitch|stand)|(sun|present|pitch).{0,40}showcase",
    "examples": [
     "The price works for me, but I'm not taking it yet. I'd only consider it if you send the refund terms and the Startup Showcase presenting conditions in writing f",
-    "Net bilgi için teşekkürler; birebir görüşme ve yatırım garantisi olmadığını, uçak ve konaklamanın dahil olmadığını anladım. Founder Pass'in nihai USD fiyatını g",
-    "$269 kişi başı works for us, ama dağıtım ortaklarını önceden görüp görüşme isteyebileceğimizi ve Showcase’de sunum için ayrı başvuru gerekip gerekmediğini netle"
+    "I'm declining for now. You said the order would be a demo with no real payment, so I can't treat it as a confirmed ticket purchase, and the Showcase presentatio",
+    "Thank you, but I'll have to decline for now. You couldn't confirm the Showcase presenting conditions or send written pricing, and earlier you said the order wou"
    ]
   }
  ],
@@ -257,16 +255,16 @@
    "tier_fit"
   ],
   "investor": [
-   "travel_cost_worth",
-   "matchmaking_access"
+   "session_access",
+   "travel_cost_worth"
   ],
   "operator": [
    "travel_cost_worth",
-   "matchmaking_access"
+   "session_access"
   ],
   "student": [
-   "travel_cost_worth",
-   "matchmaking_access"
+   "session_access",
+   "travel_cost_worth"
   ]
  }
 }

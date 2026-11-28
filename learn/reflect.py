@@ -62,7 +62,7 @@ RULES = {
     "travel_cost_worth": (r"uçak|uçuş|otel|flight|hotel|seyahat|travel|trip|yolculuk|fly", ["faq:travel", "value_networking"]),
     "guarantee_wanted": (r"garanti|guarantee|kesin(leş)?|confirmed meeting|for sure", ["faq:guarantee", "match:<bilet>"]),
     "showcase_presenting": (r"showcase.{0,40}(sun|present|pitch|stand)|(sun|present|pitch).{0,40}showcase", ["showcase"]),
-    "refund_flexibility": (r"iade|refund|iptal|cancel", ["faq:refund"]),
+    "refund_flexibility": (r"iade|refund|iptal|cancel", ["refund_reassure", "faq:refund"]),
     "budget_exceeded": (r"bütçem(i|in)? (aş|üst)|over my budget|above (what|my)|too high|yüksek|pahalı|expensive|"
                         r"can'?t afford|more than (i|we)", []),
     "discount_wanted": (r"indirim|discount|promo|cheaper|daha ucuz|kampanya", []),

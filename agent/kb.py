@@ -219,6 +219,10 @@ VALUE = {
     "value_ai": ("AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri "
                  "katılabiliyor.",
                  "AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session."),
+    "refund_reassure": ("Etkinliğe daha aylar var; iade kuralımıza göre etkinliğe 30 günden fazla süre varken kısmi iade "
+                        "yapılıyor, yani planlarınız değişirse tamamen kaybetmiş olmazsınız.",
+                        "The event is months away; under our refund rule, a partial refund applies more than 30 days "
+                        "before the event, so if your plans change you don't lose everything."),
     "value_showcase_view": ("Startup Showcase'de diaspora girişimlerini tek salonda görebilirsiniz.",
                             "At the Startup Showcase you can see diaspora startups in one hall."),
 }

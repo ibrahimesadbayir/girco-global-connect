@@ -219,7 +219,7 @@ class SalesAgent:
                 cand = ctx["writer"].rewrite(text, act, last_c, lang)
             else:
                 cand = writer.rewrite(text, act, hist, lang)
-            if cand and writer.accept(cand, text, act) and self.guard.check(cand, r.quoted_prices, lang) == cand:
+            if cand and writer.accept(cand, text, act, lang) and self.guard.check(cand, r.quoted_prices, lang) == cand:
                 text = cand
             text = self.guard.check(text, r.quoted_prices, lang)
             if ch != "voice":  # yazılı kanalda konuşma /messages üzerinden gerçekten gönderilir
