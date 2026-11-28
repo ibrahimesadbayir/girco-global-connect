@@ -17,11 +17,17 @@ Aynı yerdeyiz, ikimiz de Claude Code ile kod yazıyoruz. Kural: **herkes kendi 
 | `contracts/` | Ortak | `runs/*.json` formatı. Değişiklik = ikimizin onayı |
 
 ## Ahmet — görevler (sırayla)
-1. **GirCo'ya sor (hemen):**
-   - Saatte 1 request hakkı kullanılmazsa birikiyor mu, yoksa o saatin hakkı yanıyor mu?
-   - "1 request" tek bir HTTP çağrısı mı, yoksa bir koşu mu?
-   - Bu sınır dev run'lar (reset, `/dev/evaluate`) için de geçerli mi?
-   Cevapları İbrahim'e ilet.
+1. ✅ **GirCo'ya sor — ONAYLANDI** (cevaplar GirCo yetkililerinden, Cmt 28 Kas)
+   - ✅ Saatte 1 request hakkı kullanılmazsa birikiyor mu, yoksa o saatin hakkı yanıyor mu?
+     → **Birikmiyor.** Kullanılmayan hak bir sonraki saate aktarılmaz, o saatin sonunda silinir.
+   - ✅ "1 request" tek bir HTTP çağrısı mı, yoksa bir koşu mu?
+     → **Bir koşu.** Koşu içindeki çağrıların tamamı tek hak sayılır.
+   - ✅ Bu sınır dev run'lar (reset, `/dev/evaluate`) için de geçerli mi?
+     → **Hayır.** Dev çağrıları saatlik haktan düşmez.
+   - ✅ Sınır takım başına mı, anahtar başına mı? *(sonradan eklenen soru)*
+     → **Takım başına.** Takımın tüm anahtarları aynı saatlik hakkı paylaşır; anahtar çoğaltmak hakkı artırmaz.
+
+   **Sonuç:** Her saat bir koşu yapılmazsa o hak kaybolur. Bir koşu içinde istediğimiz kadar çağrı yapabiliriz. Dev uçları (reset, evaluate, faults) serbest. Ek anahtar açmak bir şey kazandırmaz.
 2. **Kurulum**
    ```bash
    git clone https://github.com/ibrahimesadbayir/girco-global-connect.git && cd girco-global-connect
