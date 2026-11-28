@@ -10,11 +10,12 @@ konuşma ANINDA kesilir, teklif/takip yapılmaz, CRM'e işlenir.
 """
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass, field
 
 from agent.booking import book, status_text, with_retry
-from agent import kb, writer
+from agent import kb, playbook, writer
 from agent.understand import channel_request, detect_lang, is_clear_yes, parse_budget, party_size, role_hint
 from agent.guardrails import Guardrails
 from agent.policy import Params, choose_offer
@@ -86,6 +87,7 @@ class _Stop(Exception):
 class SalesAgent:
     def __init__(self, params: Params | None = None, version: str = VERSION):
         self.p = params or Params.load()
+        self.playbook_on = os.getenv("AGENT_PLAYBOOK", "1") != "0"   # öğrenilmiş oyun kitabı (A/B için kapatılabilir)
         self.version = version
         self.guard = Guardrails()
         self._seen_events: set[str] = set()   # event_id tekilleştirme (webhook / GET /events tekrarları)
@@ -257,10 +259,13 @@ class SalesAgent:
         asked_ready = False
         for _ in range(4):
             qa = kb.answers(ans, draft_tier, lang, mem["topics"], lead["region"])
-            if qa:
+            # öğrenilmiş oyun kitabı (tepkisel): müşterinin kaygısını öğrenilen kalıpla yakala, onaylı gerçekle cevapla
+            extra = self.playbook_on and playbook.reactive(ans, draft_tier, lang, lead["region"], mem["topics"])
+            if qa or extra:
                 for topic, _a in qa:
                     mem["topics"].add(topic)
-                ans = say(" ".join(a for _, a in qa) + " " + _t("any_more_q", lang), "answer_objection")
+                body = " ".join([a for _, a in qa] + ([extra] if extra else []))
+                ans = say(body + " " + _t("any_more_q", lang), "answer_objection")
                 asked_ready = True
                 continue
             if kb.is_question(ans) and "unknown_q" not in mem["topics"]:
@@ -270,7 +275,9 @@ class SalesAgent:
                 continue
             if not asked_ready:
                 asked_ready = True
-                ans = say(_t("any_more_q", lang), "answer_objection")
+                # öğrenilmiş oyun kitabı (proaktif): bu segmentte en sık reddetme sebebi olan kaygıları SORULMADAN cevapla
+                pro = self.playbook_on and playbook.proactive(lead["segment"], draft_tier, lang, lead["region"], mem["topics"])
+                ans = say(((pro + " ") if pro else "") + _t("any_more_q", lang), "answer_objection")
                 continue
             break
 

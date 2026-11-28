@@ -201,3 +201,62 @@ SHOWCASE = ("Founder Pass Startup Showcase erişimi içeriyor; Showcase'de sunum
 def tier_pitch(tier_id: str, lang: str) -> str:
     c = COVERAGE[tier_id]
     return c["incl"][0] if lang == "tr" else c["incl"][1]
+
+
+# ---------------------------------------------------------------- kimlikli gerçekler (öğrenme döngüsü için)
+# learn/reflect.py'deki LLM analist SADECE bu kimliklerden seçer; metni kod birleştirir → uydurma bilgi imkânsız.
+VALUE = {
+    "value_networking": ("Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; "
+                         "dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze "
+                         "tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez.",
+                         "The programme has networking areas, the Founder & Investor Networking theme and Community "
+                         "Networking, a place to meet Turkish founders, investors and tech professionals from around the "
+                         "world in person. Meeting a specific person isn't guaranteed."),
+    "value_crossborder": ("Cross-Border Entrepreneurship teması ve Cross-Border Fundraising 101 oturumu, ülkeler arası "
+                          "iş kuran ve yatırım arayan kurucular için tasarlanmış.",
+                          "The Cross-Border Entrepreneurship theme and the Cross-Border Fundraising 101 session are designed "
+                          "for founders building across countries and raising funds."),
+    "value_ai": ("AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri "
+                 "katılabiliyor.",
+                 "AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session."),
+    "value_showcase_view": ("Startup Showcase'de diaspora girişimlerini tek salonda görebilirsiniz.",
+                            "At the Startup Showcase you can see diaspora startups in one hall."),
+}
+
+
+def fact_ids(tier_id: str | None) -> list[str]:
+    ids = [f"faq:{k}" for k, *_ in FAQ] + list(VALUE) + ["showcase"]
+    if tier_id:
+        ids += [f"cover:{tier_id}", f"match:{tier_id}", f"sessions:{tier_id}"]
+    return ids
+
+
+def fact_text(fid: str, tier_id: str | None, lang: str, region: str | None = None) -> str | None:
+    i = 0 if lang == "tr" else 1
+    if fid.startswith("faq:"):
+        k = fid[4:]
+        return next(((tr, en)[i] for key, _rx, tr, en in FAQ if key == k), None)
+    if fid in VALUE:
+        return VALUE[fid][i]
+    if fid == "showcase":
+        return SHOWCASE[i]
+    if not tier_id:
+        return None
+    if fid.startswith("cover:"):
+        return tier_summary(tier_id, lang, region)
+    if fid.startswith("match:"):
+        return MATCH_BY_TIER[tier_id][i]
+    if fid.startswith("sessions:"):
+        ses = ", ".join(sessions_for(tier_id, region))
+        return (f"Bu bilet şu oturumları kapsıyor: {ses}." if lang == "tr" else f"This pass covers: {ses}.")
+    return None
+
+
+FACT_CATALOG = {  # analiste verilen kısa açıklamalar
+    **{f"faq:{k}": tr[:110] for k, _rx, tr, _en in FAQ},
+    **{k: v[0][:110] for k, v in VALUE.items()},
+    "showcase": SHOWCASE[0][:110],
+    "cover:<bilet>": "Önerilen biletin adı, kapsamı, girebildiği oturumlar, kapsam dışı olanlar",
+    "match:<bilet>": "Bu bilette matchmaking başvurusu var mı; seçilmezse ne dahil",
+    "sessions:<bilet>": "Bu biletin girebildiği program oturumları ve saatleri",
+}
