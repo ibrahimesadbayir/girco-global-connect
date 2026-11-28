@@ -85,8 +85,11 @@ class LLMCustomer(Customer):
     def _codex(self, prompt: str) -> dict:
         """Müşteri LLM'i. CUSTOMER_LLM=api → doğrudan HTTP (OpenAI ya da Anthropic, anahtar .env'de): program açılışı
         yok, 50-100 paralel, cevap ~1-3 sn. Varsayılan: Codex CLI (anahtarsız, yavaş: her çağrı ayrı program)."""
-        if os.getenv("CUSTOMER_LLM", "codex") == "api":
+        backend = os.getenv("CUSTOMER_LLM", "codex")
+        if backend == "api":
             return _api_json(prompt)
+        if backend == "claude":
+            return _claude_json(prompt)
         try:
             out = subprocess.run(
                 ["codex", "exec", "--skip-git-repo-check", "-c", "model_reasoning_effort=low", prompt],
@@ -107,6 +110,18 @@ def _env(k: str) -> str | None:
             if line.startswith(k + "="):
                 return line.split("=", 1)[1].strip() or None
     return None
+
+
+def _claude_json(prompt: str) -> dict:
+    """Claude aboneliği (claude CLI, /login ile giriş). Müşteriyi Haiku oynar. Araç kullanımı kapalı, tek cevap."""
+    try:
+        out = subprocess.run(["claude", "-p", "--model", os.getenv("CUSTOMER_MODEL", "haiku"),
+                              "--output-format", "text", "--disallowedTools", "Bash,Edit,Write,Read,WebFetch,WebSearch",
+                              prompt], capture_output=True, text=True, timeout=90, cwd="/tmp").stdout
+        m = re.search(r"\{.*\}", out, re.S)
+        return json.loads(m.group(0)) if m else {"reply": out.strip()[-300:]}
+    except Exception as e:
+        return {"reply": "Hmm, bir düşüneyim.", "decision": "decline", "error": str(e)[:200]}
 
 
 def _api_json(prompt: str) -> dict:
