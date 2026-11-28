@@ -15,6 +15,7 @@ from statistics import mean
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 
 from contracts.models import EvolutionHistory, RunResult
@@ -25,6 +26,8 @@ STATIC = Path(__file__).resolve().parent / "static"
 NO_VERSION = "(sürümsüz)"
 
 app = FastAPI(title="Halâskâr Dashboard")
+# Fontlar ve Chart.js yerelde: demo salonunda internet olmasa da sayfa aynı görünür.
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
 _MTIME: dict[str, float] = {}  # run_id → dosya yazılma zamanı (varsayılan seçim = en son yazılan)
 
 
