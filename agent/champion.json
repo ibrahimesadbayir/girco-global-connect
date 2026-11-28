@@ -1,6 +1,15 @@
 {
-  "trained_at": "2026-11-28T16:33:35+00:00",
-  "reps": 40,
+  "trained_at": "2026-11-28T16:55:09+00:00",
+  "selection": "eğitim tohumlarında (ortalama + en kötü)/2, ihlal=0; rapor test tohumlarında",
+  "seeds": {
+    "train": 10000,
+    "test": 90000
+  },
+  "reps": {
+    "coarse": 40,
+    "train": 120,
+    "test": 300
+  },
   "hypotheses": [
     "merkez",
     "iyimser",
@@ -9,62 +18,129 @@
     "ketum"
   ],
   "params": {
-    "budget_safety": 0.9,
-    "list_margin": 0.2,
+    "mode": "ev",
+    "known_budget_strict": true,
+    "known_list_margin": 0.093,
     "use_usfounder40": true,
     "operator_founder": true,
-    "offer_if_over_budget": true
+    "offer_if_over_budget": true,
+    "budget_safety": 1.021,
+    "budget_mult_founder": 1.094,
+    "budget_mult_investor": 0.902,
+    "budget_mult_operator": 0.943,
+    "budget_mult_student": 0.94,
+    "intent_budget": -0.427,
+    "list_margin": 0.0,
+    "intent_cut": 101.0,
+    "list_margin_hi": 0.0,
+    "ev_spread": 0.295,
+    "ev_price_sens": 0.008,
+    "ev_intent_damp": 0.844,
+    "ev_list_penalty": 0.596,
+    "acceptance_model": "builtin"
   },
   "score": {
-    "mean": 3100.55,
-    "worst": 2313.61,
-    "robust": 2707.08,
+    "mean": 3101.95,
+    "worst": 2204.99,
+    "robust": 2653.47,
     "per_hypothesis": {
-      "merkez": 3276.35,
-      "iyimser": 4064.12,
-      "kötümser": 2313.61,
-      "indirim-avcısı": 2894.28,
-      "ketum": 2954.39
+      "merkez": 3306.01,
+      "iyimser": 4019.79,
+      "kötümser": 2204.99,
+      "indirim-avcısı": 2878.19,
+      "ketum": 3100.77
+    },
+    "violations": 0
+  },
+  "score_train": {
+    "mean": 3088.32,
+    "worst": 2343.67,
+    "robust": 2715.99,
+    "per_hypothesis": {
+      "merkez": 3239.88,
+      "iyimser": 4008.29,
+      "kötümser": 2343.67,
+      "indirim-avcısı": 2829.73,
+      "ketum": 3020.03
     },
     "violations": 0
   },
   "baselines": {
     "v0 (ilk sürüm)": {
-      "mean": 2989.42,
-      "worst": 2208.14,
-      "robust": 2598.78,
+      "mean": 3008.05,
+      "worst": 2139.24,
+      "robust": 2573.65,
       "per_hypothesis": {
-        "merkez": 3209.33,
-        "iyimser": 3992.36,
-        "kötümser": 2208.14,
-        "indirim-avcısı": 2591.66,
-        "ketum": 2945.6
+        "merkez": 3241.24,
+        "iyimser": 4036.61,
+        "kötümser": 2139.24,
+        "indirim-avcısı": 2606.11,
+        "ketum": 3017.07
       },
       "violations": 0
     },
     "platform önerisi (her kurucuya EARLY20)": {
-      "mean": 3094.48,
-      "worst": 2274.19,
-      "robust": 2684.33,
+      "mean": 3158.71,
+      "worst": 2251.68,
+      "robust": 2705.19,
       "per_hypothesis": {
-        "merkez": 3292.72,
-        "iyimser": 3824.41,
-        "kötümser": 2274.19,
-        "indirim-avcısı": 3043.97,
-        "ketum": 3037.09
+        "merkez": 3347.6,
+        "iyimser": 4014.57,
+        "kötümser": 2251.68,
+        "indirim-avcısı": 3096.45,
+        "ketum": 3083.24
       },
       "violations": 0
     },
     "hep liste fiyatı": {
-      "mean": 2927.79,
-      "worst": 2111.28,
-      "robust": 2519.54,
+      "mean": 2867.57,
+      "worst": 1961.89,
+      "robust": 2414.73,
       "per_hypothesis": {
-        "merkez": 3255.56,
-        "iyimser": 4048.57,
-        "kötümser": 2111.28,
-        "indirim-avcısı": 2451.77,
-        "ketum": 2771.79
+        "merkez": 3184.83,
+        "iyimser": 4054.84,
+        "kötümser": 1961.89,
+        "indirim-avcısı": 2440.77,
+        "ketum": 2695.53
+      },
+      "violations": 0
+    },
+    "eski şampiyon (bs=0.9, margin=0.2)": {
+      "mean": 3152.93,
+      "worst": 2244.12,
+      "robust": 2698.53,
+      "per_hypothesis": {
+        "merkez": 3350.16,
+        "iyimser": 4059.01,
+        "kötümser": 2244.12,
+        "indirim-avcısı": 3005.66,
+        "ketum": 3105.71
+      },
+      "violations": 0
+    },
+    "en iyi rule (altın kurallı)": {
+      "mean": 3071.16,
+      "worst": 2249.49,
+      "robust": 2660.33,
+      "per_hypothesis": {
+        "merkez": 3305.54,
+        "iyimser": 3987.59,
+        "kötümser": 2249.49,
+        "indirim-avcısı": 2804.1,
+        "ketum": 3009.09
+      },
+      "violations": 0
+    },
+    "şampiyon, altın kural KAPALI (deney, seçilemez)": {
+      "mean": 3169.91,
+      "worst": 2269.99,
+      "robust": 2719.95,
+      "per_hypothesis": {
+        "merkez": 3369.35,
+        "iyimser": 4002.44,
+        "kötümser": 2269.99,
+        "indirim-avcısı": 3128.71,
+        "ketum": 3079.06
       },
       "violations": 0
     }
@@ -72,301 +148,513 @@
   "leaderboard": [
     {
       "params": {
-        "budget_safety": 0.9,
-        "list_margin": 0.2,
+        "mode": "ev",
+        "known_budget_strict": true,
+        "known_list_margin": 0.093,
         "use_usfounder40": true,
         "operator_founder": true,
-        "offer_if_over_budget": true
+        "offer_if_over_budget": true,
+        "budget_safety": 1.021,
+        "budget_mult_founder": 1.094,
+        "budget_mult_investor": 0.902,
+        "budget_mult_operator": 0.943,
+        "budget_mult_student": 0.94,
+        "intent_budget": -0.427,
+        "list_margin": 0.0,
+        "intent_cut": 101.0,
+        "list_margin_hi": 0.0,
+        "ev_spread": 0.295,
+        "ev_price_sens": 0.008,
+        "ev_intent_damp": 0.844,
+        "ev_list_penalty": 0.596,
+    "acceptance_model": "builtin"
       },
-      "mean": 3100.55,
-      "worst": 2313.61,
-      "robust": 2707.08,
+      "mean": 3088.32,
+      "worst": 2343.67,
+      "robust": 2715.99,
       "per_hypothesis": {
-        "merkez": 3276.35,
-        "iyimser": 4064.12,
-        "kötümser": 2313.61,
-        "indirim-avcısı": 2894.28,
-        "ketum": 2954.39
+        "merkez": 3239.88,
+        "iyimser": 4008.29,
+        "kötümser": 2343.67,
+        "indirim-avcısı": 2829.73,
+        "ketum": 3020.03
       },
       "violations": 0
     },
     {
       "params": {
-        "budget_safety": 0.9,
-        "list_margin": 0.2,
+        "mode": "ev",
+        "known_budget_strict": true,
+        "known_list_margin": 0.093,
+        "use_usfounder40": true,
+        "operator_founder": true,
+        "offer_if_over_budget": true,
+        "budget_safety": 0.944,
+        "budget_mult_founder": 1.143,
+        "budget_mult_investor": 0.994,
+        "budget_mult_operator": 0.944,
+        "budget_mult_student": 0.893,
+        "intent_budget": 0.625,
+        "list_margin": 0.0,
+        "intent_cut": 101.0,
+        "list_margin_hi": 0.0,
+        "ev_spread": 0.337,
+        "ev_price_sens": 0.194,
+        "ev_intent_damp": 0.023,
+        "ev_list_penalty": 0.761
+      },
+      "mean": 3088.32,
+      "worst": 2343.67,
+      "robust": 2715.99,
+      "per_hypothesis": {
+        "merkez": 3239.88,
+        "iyimser": 4008.29,
+        "kötümser": 2343.67,
+        "indirim-avcısı": 2829.73,
+        "ketum": 3020.03
+      },
+      "violations": 0
+    },
+    {
+      "params": {
+        "mode": "ev",
+        "known_budget_strict": true,
+        "known_list_margin": 0.089,
         "use_usfounder40": false,
         "operator_founder": true,
-        "offer_if_over_budget": true
+        "offer_if_over_budget": true,
+        "budget_safety": 1.021,
+        "budget_mult_founder": 1.094,
+        "budget_mult_investor": 0.902,
+        "budget_mult_operator": 0.943,
+        "budget_mult_student": 0.94,
+        "intent_budget": -0.427,
+        "list_margin": 0.0,
+        "intent_cut": 101.0,
+        "list_margin_hi": 0.0,
+        "ev_spread": 0.295,
+        "ev_price_sens": 0.008,
+        "ev_intent_damp": 0.844,
+        "ev_list_penalty": 0.596,
+    "acceptance_model": "builtin"
       },
-      "mean": 3100.53,
-      "worst": 2313.5,
-      "robust": 2707.01,
+      "mean": 3084.64,
+      "worst": 2340.84,
+      "robust": 2712.74,
       "per_hypothesis": {
-        "merkez": 3276.35,
-        "iyimser": 4064.12,
-        "kötümser": 2313.5,
-        "indirim-avcısı": 2894.28,
-        "ketum": 2954.39
+        "merkez": 3228.14,
+        "iyimser": 4019.13,
+        "kötümser": 2340.84,
+        "indirim-avcısı": 2815.06,
+        "ketum": 3020.03
       },
       "violations": 0
     },
     {
       "params": {
-        "budget_safety": 0.9,
-        "list_margin": 99,
+        "mode": "rule",
+        "known_budget_strict": true,
+        "known_list_margin": 0.06,
         "use_usfounder40": true,
         "operator_founder": true,
-        "offer_if_over_budget": true
+        "offer_if_over_budget": true,
+        "budget_safety": 1.109,
+        "budget_mult_founder": 0.859,
+        "budget_mult_investor": 0.879,
+        "budget_mult_operator": 1.06,
+        "budget_mult_student": 0.909,
+        "intent_budget": -0.473,
+        "list_margin": 0.261,
+        "intent_cut": 101.0,
+        "list_margin_hi": 0.051,
+        "ev_spread": 0.15,
+        "ev_price_sens": 0.5,
+        "ev_intent_damp": 0.5,
+        "ev_list_penalty": 0.2
       },
-      "mean": 3112.33,
-      "worst": 2266.21,
-      "robust": 2689.27,
+      "mean": 3079.29,
+      "worst": 2338.71,
+      "robust": 2709.0,
       "per_hypothesis": {
-        "merkez": 3313.32,
-        "iyimser": 3834.0,
-        "kötümser": 2266.21,
-        "indirim-avcısı": 3090.46,
-        "ketum": 3057.68
+        "merkez": 3239.46,
+        "iyimser": 4054.71,
+        "kötümser": 2338.71,
+        "indirim-avcısı": 2694.33,
+        "ketum": 3069.24
       },
       "violations": 0
     },
     {
       "params": {
-        "budget_safety": 0.9,
-        "list_margin": 99,
+        "mode": "rule",
+        "known_budget_strict": true,
+        "known_list_margin": 0.06,
         "use_usfounder40": false,
         "operator_founder": true,
-        "offer_if_over_budget": true
+        "offer_if_over_budget": true,
+        "budget_safety": 1.109,
+        "budget_mult_founder": 0.859,
+        "budget_mult_investor": 0.879,
+        "budget_mult_operator": 1.06,
+        "budget_mult_student": 0.909,
+        "intent_budget": -0.473,
+        "list_margin": 0.261,
+        "intent_cut": 101.0,
+        "list_margin_hi": 0.051,
+        "ev_spread": 0.15,
+        "ev_price_sens": 0.5,
+        "ev_intent_damp": 0.5,
+        "ev_list_penalty": 0.2
       },
-      "mean": 3112.33,
-      "worst": 2266.21,
-      "robust": 2689.27,
+      "mean": 3079.22,
+      "worst": 2338.38,
+      "robust": 2708.8,
       "per_hypothesis": {
-        "merkez": 3313.32,
-        "iyimser": 3834.0,
-        "kötümser": 2266.21,
-        "indirim-avcısı": 3090.46,
-        "ketum": 3057.68
+        "merkez": 3239.46,
+        "iyimser": 4054.71,
+        "kötümser": 2338.38,
+        "indirim-avcısı": 2694.33,
+        "ketum": 3069.24
       },
       "violations": 0
     },
     {
       "params": {
-        "budget_safety": 0.9,
-        "list_margin": 0.1,
-        "use_usfounder40": true,
-        "operator_founder": true,
-        "offer_if_over_budget": true
-      },
-      "mean": 3091.34,
-      "worst": 2283.01,
-      "robust": 2687.18,
-      "per_hypothesis": {
-        "merkez": 3356.58,
-        "iyimser": 3968.93,
-        "kötümser": 2283.01,
-        "indirim-avcısı": 2867.68,
-        "ketum": 2980.51
-      },
-      "violations": 0
-    },
-    {
-      "params": {
-        "budget_safety": 0.9,
-        "list_margin": 0.1,
+        "mode": "ev",
+        "known_budget_strict": true,
+        "known_list_margin": 0.074,
         "use_usfounder40": false,
         "operator_founder": true,
-        "offer_if_over_budget": true
+        "offer_if_over_budget": true,
+        "budget_safety": 0.944,
+        "budget_mult_founder": 1.143,
+        "budget_mult_investor": 0.994,
+        "budget_mult_operator": 0.944,
+        "budget_mult_student": 0.893,
+        "intent_budget": 0.625,
+        "list_margin": 0.0,
+        "intent_cut": 101.0,
+        "list_margin_hi": 0.0,
+        "ev_spread": 0.337,
+        "ev_price_sens": 0.194,
+        "ev_intent_damp": 0.023,
+        "ev_list_penalty": 0.761
       },
-      "mean": 3091.28,
-      "worst": 2282.68,
-      "robust": 2686.98,
+      "mean": 3076.68,
+      "worst": 2328.64,
+      "robust": 2702.66,
       "per_hypothesis": {
-        "merkez": 3356.58,
-        "iyimser": 3968.93,
-        "kötümser": 2282.68,
-        "indirim-avcısı": 2867.68,
-        "ketum": 2980.51
+        "merkez": 3237.02,
+        "iyimser": 3985.68,
+        "kötümser": 2328.64,
+        "indirim-avcısı": 2807.73,
+        "ketum": 3024.35
       },
       "violations": 0
     },
     {
       "params": {
-        "budget_safety": 1.0,
-        "list_margin": 99,
-        "use_usfounder40": true,
-        "operator_founder": true,
-        "offer_if_over_budget": true
-      },
-      "mean": 3094.48,
-      "worst": 2274.19,
-      "robust": 2684.33,
-      "per_hypothesis": {
-        "merkez": 3292.72,
-        "iyimser": 3824.41,
-        "kötümser": 2274.19,
-        "indirim-avcısı": 3043.97,
-        "ketum": 3037.09
-      },
-      "violations": 0
-    },
-    {
-      "params": {
-        "budget_safety": 1.0,
-        "list_margin": 99,
+        "mode": "rule",
+        "known_budget_strict": true,
+        "known_list_margin": 0.082,
         "use_usfounder40": false,
         "operator_founder": true,
-        "offer_if_over_budget": true
+        "offer_if_over_budget": true,
+        "budget_safety": 0.85,
+        "budget_mult_founder": 1.011,
+        "budget_mult_investor": 1.091,
+        "budget_mult_operator": 0.981,
+        "budget_mult_student": 0.963,
+        "intent_budget": -0.152,
+        "list_margin": 0.162,
+        "intent_cut": 70.0,
+        "list_margin_hi": 0.479,
+        "ev_spread": 0.15,
+        "ev_price_sens": 0.5,
+        "ev_intent_damp": 0.5,
+        "ev_list_penalty": 0.2
       },
-      "mean": 3094.48,
-      "worst": 2274.19,
-      "robust": 2684.33,
+      "mean": 3064.64,
+      "worst": 2328.23,
+      "robust": 2696.44,
       "per_hypothesis": {
-        "merkez": 3292.72,
-        "iyimser": 3824.41,
-        "kötümser": 2274.19,
-        "indirim-avcısı": 3043.97,
-        "ketum": 3037.09
+        "merkez": 3202.0,
+        "iyimser": 3991.87,
+        "kötümser": 2328.23,
+        "indirim-avcısı": 2775.32,
+        "ketum": 3025.79
       },
       "violations": 0
     },
     {
       "params": {
-        "budget_safety": 1.1,
-        "list_margin": 99,
-        "use_usfounder40": true,
-        "operator_founder": true,
-        "offer_if_over_budget": true
-      },
-      "mean": 3094.48,
-      "worst": 2274.19,
-      "robust": 2684.33,
-      "per_hypothesis": {
-        "merkez": 3292.72,
-        "iyimser": 3824.41,
-        "kötümser": 2274.19,
-        "indirim-avcısı": 3043.97,
-        "ketum": 3037.09
-      },
-      "violations": 0
-    },
-    {
-      "params": {
-        "budget_safety": 1.1,
-        "list_margin": 99,
+        "mode": "ev",
+        "known_budget_strict": true,
+        "known_list_margin": 0.098,
         "use_usfounder40": false,
         "operator_founder": true,
-        "offer_if_over_budget": true
+        "offer_if_over_budget": true,
+        "budget_safety": 0.98,
+        "budget_mult_founder": 0.969,
+        "budget_mult_investor": 0.968,
+        "budget_mult_operator": 0.994,
+        "budget_mult_student": 0.97,
+        "intent_budget": -0.214,
+        "list_margin": 0.0,
+        "intent_cut": 101.0,
+        "list_margin_hi": 0.0,
+        "ev_spread": 0.09,
+        "ev_price_sens": 0.408,
+        "ev_intent_damp": 0.053,
+        "ev_list_penalty": 0.0
       },
-      "mean": 3094.48,
-      "worst": 2274.19,
-      "robust": 2684.33,
+      "mean": 3083.69,
+      "worst": 2308.68,
+      "robust": 2696.18,
       "per_hypothesis": {
-        "merkez": 3292.72,
-        "iyimser": 3824.41,
-        "kötümser": 2274.19,
-        "indirim-avcısı": 3043.97,
-        "ketum": 3037.09
+        "merkez": 3239.68,
+        "iyimser": 4052.64,
+        "kötümser": 2308.68,
+        "indirim-avcısı": 2757.07,
+        "ketum": 3060.37
       },
       "violations": 0
     },
     {
       "params": {
-        "budget_safety": 1.0,
-        "list_margin": 0.35,
+        "mode": "rule",
+        "known_budget_strict": true,
+        "known_list_margin": 0.095,
         "use_usfounder40": true,
         "operator_founder": true,
-        "offer_if_over_budget": true
+        "offer_if_over_budget": true,
+        "budget_safety": 0.959,
+        "budget_mult_founder": 1.056,
+        "budget_mult_investor": 0.967,
+        "budget_mult_operator": 0.957,
+        "budget_mult_student": 1.028,
+        "intent_budget": 0.027,
+        "list_margin": 0.263,
+        "intent_cut": 60.0,
+        "list_margin_hi": 0.205,
+        "ev_spread": 0.15,
+        "ev_price_sens": 0.5,
+        "ev_intent_damp": 0.5,
+        "ev_list_penalty": 0.2
       },
-      "mean": 3093.7,
-      "worst": 2218.91,
-      "robust": 2656.31,
+      "mean": 3080.62,
+      "worst": 2298.29,
+      "robust": 2689.45,
       "per_hypothesis": {
-        "merkez": 3324.12,
-        "iyimser": 3835.36,
-        "kötümser": 2218.91,
-        "indirim-avcısı": 3061.53,
-        "ketum": 3028.59
+        "merkez": 3278.46,
+        "iyimser": 4000.11,
+        "kötümser": 2298.29,
+        "indirim-avcısı": 2860.45,
+        "ketum": 2965.78
       },
       "violations": 0
     },
     {
       "params": {
-        "budget_safety": 1.0,
-        "list_margin": 0.35,
+        "mode": "rule",
+        "known_budget_strict": true,
+        "known_list_margin": 0.095,
         "use_usfounder40": false,
         "operator_founder": true,
-        "offer_if_over_budget": true
+        "offer_if_over_budget": true,
+        "budget_safety": 0.856,
+        "budget_mult_founder": 1.03,
+        "budget_mult_investor": 1.137,
+        "budget_mult_operator": 1.1,
+        "budget_mult_student": 1.033,
+        "intent_budget": -0.026,
+        "list_margin": 0.235,
+        "intent_cut": 70.0,
+        "list_margin_hi": 0.072,
+        "ev_spread": 0.15,
+        "ev_price_sens": 0.5,
+        "ev_intent_damp": 0.5,
+        "ev_list_penalty": 0.2
       },
-      "mean": 3093.7,
-      "worst": 2218.91,
-      "robust": 2656.31,
+      "mean": 3080.57,
+      "worst": 2298.03,
+      "robust": 2689.3,
       "per_hypothesis": {
-        "merkez": 3324.12,
-        "iyimser": 3835.36,
-        "kötümser": 2218.91,
-        "indirim-avcısı": 3061.53,
-        "ketum": 3028.59
+        "merkez": 3278.46,
+        "iyimser": 4000.11,
+        "kötümser": 2298.03,
+        "indirim-avcısı": 2860.45,
+        "ketum": 2965.78
       },
       "violations": 0
     },
     {
       "params": {
-        "budget_safety": 0.9,
-        "list_margin": 0.35,
+        "mode": "rule",
+        "known_budget_strict": true,
+        "known_list_margin": 0.091,
         "use_usfounder40": true,
         "operator_founder": true,
-        "offer_if_over_budget": true
+        "offer_if_over_budget": true,
+        "budget_safety": 0.89,
+        "budget_mult_founder": 0.982,
+        "budget_mult_investor": 1.092,
+        "budget_mult_operator": 1.124,
+        "budget_mult_student": 1.118,
+        "intent_budget": 0.202,
+        "list_margin": 0.078,
+        "intent_cut": 70.0,
+        "list_margin_hi": 0.039,
+        "ev_spread": 0.15,
+        "ev_price_sens": 0.5,
+        "ev_intent_damp": 0.5,
+        "ev_list_penalty": 0.2
       },
-      "mean": 3096.66,
-      "worst": 2211.09,
-      "robust": 2653.87,
+      "mean": 3072.06,
+      "worst": 2289.91,
+      "robust": 2680.99,
       "per_hypothesis": {
-        "merkez": 3306.27,
-        "iyimser": 3844.94,
-        "kötümser": 2211.09,
-        "indirim-avcısı": 3071.8,
-        "ketum": 3049.18
+        "merkez": 3265.8,
+        "iyimser": 3991.3,
+        "kötümser": 2289.91,
+        "indirim-avcısı": 2847.52,
+        "ketum": 2965.78
       },
       "violations": 0
     },
     {
       "params": {
-        "budget_safety": 0.9,
-        "list_margin": 0.35,
+        "mode": "ev",
+        "known_budget_strict": true,
+        "known_list_margin": 0.085,
         "use_usfounder40": false,
         "operator_founder": true,
-        "offer_if_over_budget": true
+        "offer_if_over_budget": true,
+        "budget_safety": 0.934,
+        "budget_mult_founder": 0.938,
+        "budget_mult_investor": 1.014,
+        "budget_mult_operator": 0.888,
+        "budget_mult_student": 1.1,
+        "intent_budget": 0.032,
+        "list_margin": 0.0,
+        "intent_cut": 101.0,
+        "list_margin_hi": 0.0,
+        "ev_spread": 0.291,
+        "ev_price_sens": 0.825,
+        "ev_intent_damp": 0.983,
+        "ev_list_penalty": 0.543
       },
-      "mean": 3096.66,
-      "worst": 2211.09,
-      "robust": 2653.87,
+      "mean": 3022.16,
+      "worst": 2290.25,
+      "robust": 2656.2,
       "per_hypothesis": {
-        "merkez": 3306.27,
-        "iyimser": 3844.94,
-        "kötümser": 2211.09,
-        "indirim-avcısı": 3071.8,
-        "ketum": 3049.18
+        "merkez": 3145.64,
+        "iyimser": 3949.47,
+        "kötümser": 2290.25,
+        "indirim-avcısı": 2747.2,
+        "ketum": 2978.23
       },
       "violations": 0
     },
     {
       "params": {
-        "budget_safety": 0.8,
-        "list_margin": 99,
+        "mode": "ev",
+        "known_budget_strict": true,
+        "known_list_margin": 0.091,
         "use_usfounder40": true,
         "operator_founder": true,
-        "offer_if_over_budget": true
+        "offer_if_over_budget": true,
+        "budget_safety": 1.031,
+        "budget_mult_founder": 1.112,
+        "budget_mult_investor": 1.118,
+        "budget_mult_operator": 0.948,
+        "budget_mult_student": 0.853,
+        "intent_budget": 0.748,
+        "list_margin": 0.0,
+        "intent_cut": 101.0,
+        "list_margin_hi": 0.0,
+        "ev_spread": 0.044,
+        "ev_price_sens": 0.652,
+        "ev_intent_damp": 0.161,
+        "ev_list_penalty": 0.625
       },
-      "mean": 3035.78,
-      "worst": 2260.38,
-      "robust": 2648.08,
+      "mean": 3041.52,
+      "worst": 2253.21,
+      "robust": 2647.36,
       "per_hypothesis": {
-        "merkez": 3212.9,
-        "iyimser": 3756.17,
-        "kötümser": 2260.38,
-        "indirim-avcısı": 3031.21,
-        "ketum": 2918.24
+        "merkez": 3192.73,
+        "iyimser": 4013.26,
+        "kötümser": 2253.21,
+        "indirim-avcısı": 2765.59,
+        "ketum": 2982.79
+      },
+      "violations": 0
+    },
+    {
+      "params": {
+        "mode": "ev",
+        "known_budget_strict": true,
+        "known_list_margin": 0.093,
+        "use_usfounder40": false,
+        "operator_founder": true,
+        "offer_if_over_budget": true,
+        "budget_safety": 1.055,
+        "budget_mult_founder": 1.119,
+        "budget_mult_investor": 0.992,
+        "budget_mult_operator": 1.026,
+        "budget_mult_student": 0.85,
+        "intent_budget": 0.087,
+        "list_margin": 0.0,
+        "intent_cut": 101.0,
+        "list_margin_hi": 0.0,
+        "ev_spread": 0.39,
+        "ev_price_sens": 0.298,
+        "ev_intent_damp": 0.109,
+        "ev_list_penalty": 0.124
+      },
+      "mean": 3041.46,
+      "worst": 2252.95,
+      "robust": 2647.2,
+      "per_hypothesis": {
+        "merkez": 3192.73,
+        "iyimser": 4013.26,
+        "kötümser": 2252.95,
+        "indirim-avcısı": 2765.59,
+        "ketum": 2982.76
+      },
+      "violations": 0
+    },
+    {
+      "params": {
+        "mode": "rule",
+        "known_budget_strict": true,
+        "known_list_margin": 0.09,
+        "use_usfounder40": false,
+        "operator_founder": true,
+        "offer_if_over_budget": true,
+        "budget_safety": 0.901,
+        "budget_mult_founder": 1.01,
+        "budget_mult_investor": 1.033,
+        "budget_mult_operator": 1.056,
+        "budget_mult_student": 1.143,
+        "intent_budget": -0.364,
+        "list_margin": 0.099,
+        "intent_cut": 70.0,
+        "list_margin_hi": 0.265,
+        "ev_spread": 0.15,
+        "ev_price_sens": 0.5,
+        "ev_intent_damp": 0.5,
+        "ev_list_penalty": 0.2
+      },
+      "mean": 3033.32,
+      "worst": 2250.72,
+      "robust": 2642.02,
+      "per_hypothesis": {
+        "merkez": 3197.37,
+        "iyimser": 4039.53,
+        "kötümser": 2250.72,
+        "indirim-avcısı": 2716.65,
+        "ketum": 2962.33
       },
       "violations": 0
     }
