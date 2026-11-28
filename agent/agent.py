@@ -16,7 +16,13 @@ from sim.world import ApiError, World
 
 VERSION = "v0"
 
-_TR_HINT = re.compile(r"[çğıöşü]|\b(merhaba|evet|bütçe|bilet|tamam|değil|peki)\b", re.I)
+# Türkçe harf sınıfı re.I OLMADAN: Python'da re.I altında 'ı' ile 'i'/'I' eşleşir → "Hi" Türkçe sayılırdı.
+_TR_CHARS = re.compile(r"[çğıöşüÇĞİÖŞÜ]")
+_TR_WORDS = re.compile(r"\b(merhaba|evet|bütçe|bilet|tamam|değil|peki)\b", re.I)
+
+
+def _is_tr(text: str) -> bool:
+    return bool(_TR_CHARS.search(text) or _TR_WORDS.search(text))
 _MONEY = re.compile(r"(\d{2,5})\s*(?:dolar|\$|usd)|\$\s*(\d{2,5})", re.I)
 
 T = {
@@ -116,7 +122,7 @@ class SalesAgent:
             r.turns.append(("agent", ch, text))
             ans = customer.reply(text, act, offer)
             r.turns.append(("persona", ch, ans))
-            if _TR_HINT.search(ans):
+            if _is_tr(ans):
                 lang = "tr"
             elif re.search(r"[a-z]", ans, re.I):
                 lang = "en"
