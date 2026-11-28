@@ -1,48 +1,62 @@
 # İş Paylaşımı — İbrahim × Ahmet
 
-İkimiz de Claude Code ile kod yazıyoruz. Çakışmamanın tek yolu: **herkes kendi klasörüne yazar, ortak nokta sadece `contracts/`.**
+Aynı yerdeyiz, ikimiz de Claude Code ile kod yazıyoruz. Çakışmamanın kuralı: **herkes kendi klasörüne yazar.** İki taraf iki yerde buluşur: **HTTP API** (`docs/api/openapi.json`, mock ile canlı aynı) ve **`runs/*.json`** (`contracts/models.py`).
 
 ## Klasör sahipliği
 | Klasör | Sahip | İçerik |
 |---|---|---|
-| `contracts/` | **Ortak** (değişiklik = ikimizin onayı) | Pydantic modeller: Persona, Conversation, RunResult, EvolutionHistory |
-| `agent/` | İbrahim | Karar motoru, kurallar (guardrails), prompt, LLM çağrısı |
-| `sandbox/` | İbrahim | `base.py` arayüz, `live.py` gerçek API adaptörü |
-| `sim/` | İbrahim | Mock sandbox, 1.000 persona, puanlama |
-| `evolve/` | İbrahim | Genom, mutasyon, evrim döngüsü |
-| `dashboard/` | Ahmet | FastAPI + frontend: koşular, dönüşüm, bölge/kanal, evrim grafiği, sohbet görüntüleyici |
-| `presentation/` | Ahmet | Sunum (HTML ya da Keynote/Canva export) + demo videosu |
-| `docs/`, `README.md` | Ahmet yazar, İbrahim teknik kısmı doldurur | |
-| `runs/` | git'e girmez | Koşu çıktıları (`RunResult` JSON) |
+| `agent/` | İbrahim | Satış agent'ı: karar, kâr odaklı bilet seçimi, kurallar, prompt'lar, kanal yönetimi |
+| `sandbox/` | İbrahim | HTTP istemcisi (mock/canlı aynı kod), retry, idempotency, 429 yönetimi |
+| `evals/` | İbrahim | Senaryolar, puanlama, önce/sonra deneyleri |
+| `mock_server/` | **Ahmet** | Gerçek API'nin birebir kopyası (FastAPI, port 8001) + müşteri AI'ı |
+| `dashboard/` | **Ahmet** | Gelir, sipariş, ihlal, senaryo skoru, sürüm karşılaştırması |
+| `presentation/` | **Ahmet** (hikâye İbrahim) | 3–4 dk demo akışı + slaytlar |
+| `contracts/` | Ortak | `runs/*.json` formatı. Değişiklik = ikimizin onayı |
+| `docs/` | Ortak | Plan, brif, teknik açıklama |
 
-**Neden böyle:** "Bilgi/yetkinlik gerektiren" kısım (satış stratejisi, kurallar, evrim, 21 koşunun yönetimi) İbrahim'de. Ahmet'in kolu jürinin 75 puanını taşıyan görünür kısım: dashboard, demo, sunum. İkisi `runs/*.json` dosyası üzerinden konuşur; Ahmet agent'ı beklemeden `make_example` verisiyle çalışabilir.
+**Neden böyle:**
+- **Agent ve stratejide** kâr ve ihlal kararları var: hangi bilet, ne zaman indirim, tek teklif zamanlaması. Bu "bilgi gerektiren" iş, İbrahim'de.
+- **Mock sunucu** iyi tanımlı bir iş: sözleşme (openapi.json) hazır, Claude Code onu birebir uygulayabilir. Bu Ahmet'te. İbrahim'in agent'ı ilk günden mock'a karşı test edilebilir olur.
+- **Dashboard ve sunum** jürinin göreceği taraf, o da Ahmet'te.
+
+## Mock sunucu için Ahmet'in kuralları
+- URL'ler, alan adları, hata kodları **openapi.json ile birebir**. Uydurma alan yok.
+- Seed verisi `docs/HACKATHON-BRIEF.md`'den gelir: 24 lead, 4 bilet + kapasite, EARLY20 / USFOUNDER40, garanti edilmeyenler listesi.
+- Sunucunun kendisi kuralları uygular: izin yoksa 403, dolu bilette 409, hold 15 dk, onaysız confirm 422, aynı Idempotency-Key ama farklı payload 422.
+- Her lead'in **gizli** alanları olur: gerçek bütçe, asıl itiraz, dil tercihi, ikna olma eşiği. Müşteri AI'ı bunlara göre cevap verir; agent bunları göremez.
+- Canlı API'den gelen gerçek cevaplar `docs/api/live_samples/` altına kaydedilir. Mock bunlara uydurulur.
 
 ## Git akışı
 1. `main` her zaman çalışır durumda.
-2. Branch adı: `ibrahim/<konu>` veya `ahmet/<konu>` (örn. `ahmet/evrim-grafigi`).
-3. Küçük PR, sık merge: **en geç 2 saatte bir** `main`'e. Uzun yaşayan branch yok.
-4. Kendi klasörüne dokunan PR'ı kendin merge edebilirsin. `contracts/` değişikliği → diğerinin 👍'si şart.
-5. Çalışmaya başlamadan önce her seferinde: `git pull --rebase origin main`.
+2. Branch: `ibrahim/<konu>` / `ahmet/<konu>`. Küçük PR, **en geç 2 saatte bir** `main`'e.
+3. Kendi klasörüne dokunan PR'ı kendin merge edersin. `contracts/` değişirse diğerinin onayı gerekir.
+4. İşe başlamadan önce: `git pull --rebase origin main`.
 
 ## Senkron noktaları
 | Saat | Ne |
 |---|---|
-| Cmt 19:30 | Kurulum tamam mı, API dokümanı geldi mi |
-| Cmt 23:00 | M1: uçtan uca mock + ilk gerçek koşu dashboard'da |
-| Paz 00:00 | Nöbet devri (Ahmet başlar) |
-| Paz 05:00 | Nöbet devri (İbrahim başlar) |
-| Paz 10:00 | Şampiyon donduruldu, sunum rakamları kilitlenir |
+| Cmt 20:00 | İkimiz de kurulu; mock `/tickets` dönüyor |
+| Cmt 00:00 | **M1:** agent mock'ta 24 lead'i uçtan uca işliyor |
+| Paz 06:00 | Dashboard'da sürüm karşılaştırması görünüyor |
+| Paz 10:00 | Agent donduruldu |
 | Paz 14:30 | Kod dondurma, prova |
+| Paz 15:30 | Repo public |
 
-## Ahmet için ilk 3 görev (sırayla)
-1. **Kurulum:** repo'yu klonla → `uv venv --python 3.12 .venv && uv pip install -r requirements.txt` → `python -m contracts.examples.make_example`
-2. **Dashboard v0** (`ahmet/dashboard-v0`): `runs/*.json` dosyalarını `RunResult` ile oku → koşu tablosu, dönüşüm % çizgisi, bölge bar grafiği. `uvicorn dashboard.server:app --port 8000`
-3. **Evrim grafiği** (`ahmet/evrim-grafigi`): `runs/evolution/history.json` → best/mean fitness çizgisi.
+## Ahmet — ilk görevler (sırayla)
+1. **Kurulum**
+   ```bash
+   git clone https://github.com/ibrahimesadbayir/girco-global-connect.git && cd girco-global-connect
+   uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
+   cp .env.example .env
+   ```
+2. **Mock v0** (`ahmet/mock-v0`): okuma endpoint'leri `/event`, `/tickets`, `/campaigns`, `/policies`, `/faq`, `/leads`, `/leads/{id}`.
+3. **Mock v1** (`ahmet/mock-v1`): `/quotes`, `/ticket-holds`, `/orders/confirm`, `/dev/customer-approval`, `/messages`, `/events`, `/simulations/*` (müşteri AI'ı ile).
+4. **Dashboard v0** (`ahmet/dashboard-v0`): `runs/*.json` dosyalarından gelir, sipariş, ihlal ve senaryo skorları.
 
-Claude'una başlangıç komutu olarak şunu verebilirsin:
-> "CLAUDE.md, docs/ROADMAP.md ve docs/IS-PAYLASIMI.md'yi oku. Sadece dashboard/ klasöründe çalış. contracts/models.py'deki RunResult ve EvolutionHistory'yi oku, runs/ altındaki örnek verilerle Dashboard v0'ı yap."
+Claude Code'una ilk mesaj olarak şunu ver:
+> CLAUDE.md, docs/HACKATHON-BRIEF.md, docs/ROADMAP.md ve docs/IS-PAYLASIMI.md'yi oku. Sadece mock_server/ klasöründe çalış. docs/api/openapi.json sözleşmesini birebir uygulayan bir FastAPI mock sunucusu yaz (port 8001, prefix /api/v1). Önce okuma endpoint'leriyle başla, seed verisini brif dosyasından al.
 
-## İbrahim için ilk 3 görev
-1. API dokümanı → `sandbox/live.py`
-2. `sim/` mock + personalar → `agent/` v0 → `runs/mock_*.json` üret
-3. `evolve/` döngüsü
+## İbrahim — ilk görevler
+1. `sandbox/client.py`: HTTP istemcisi (Bearer, Idempotency-Key, 429/Retry-After, ETag).
+2. Canlı request #1: `/tickets` + `/campaigns` cevaplarını `docs/api/live_samples/`'a kaydet (Ahmet'in mock'u için).
+3. `agent/` v0 → `evals/` ilk 5 senaryo.

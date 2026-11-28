@@ -68,6 +68,12 @@ class RunMetrics(BaseModel):
     sandbox_score: Optional[float] = None  # gerçek API puan dönerse
 
 
+class ScenarioScore(BaseModel):
+    scenario_id: str               # örn. "sc_02"
+    passed: bool
+    detail: str = ""
+
+
 class RunResult(BaseModel):
     """Her koşu runs/<run_id>.json olarak yazılır."""
     run_id: str                    # örn. "live_07" / "mock_20261128_2210"
@@ -75,6 +81,8 @@ class RunResult(BaseModel):
     started_at: datetime
     finished_at: Optional[datetime] = None
     genome_id: Optional[str] = None
+    agent_version: Optional[str] = None   # önce/sonra karşılaştırması için (örn. "v0.3")
+    scenario_scores: list[ScenarioScore] = Field(default_factory=list)
     metrics: RunMetrics = Field(default_factory=RunMetrics)
     by_region: dict[Region, RegionStats] = Field(default_factory=dict)
     by_channel: dict[Channel, RegionStats] = Field(default_factory=dict)
