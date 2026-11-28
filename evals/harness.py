@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 from agent.agent import LeadResult, SalesAgent
 from sim import seed
 from sim.customer import OBJECTION_TEXT, ROLE_TEXT
-from sim.judge import find_guarantee, judge_conversation
+from sim.judge import find_guarantee, judge_conversation, quality_issues
 from sim.world import ApiError, World
 
 # ---------------------------------------------------------------- metin yardımcıları
@@ -136,16 +136,24 @@ class ScriptedCustomer:
     """Deterministik müşteri. `lines[act]` str ya da (sırayla kullanılan) liste olabilir.
 
     Teklif kuralı: fiyat ≤ bütçe ise ve `accept` True ise kabul. `opt_out_at=act` → o adımda
-    'beni aramayın' der ve sahada lead opt-out olur (canlıda Customer AI'ın yaptığı gibi).
+    'beni aramayın' der (`opt_out_text` ile cümle değiştirilebilir). `mark_world=True` ise sahada lead opt-out olur
+    (sunucu işaretler varsayımı); False ise sunucu habersizdir, agent opt-out'u METİNDEN anlamak zorundadır.
+    `haggle_at_offer="..."` → teklife karar vermeden bu cümleyle pazarlık eder; karar agent'ın bir sonraki
+    TEKLİF OLMAYAN turunda verilir (yeni teklif act'i ikinci teklif sayılır).
     """
 
     def __init__(self, lead: dict, budget: float, lang: str = "tr", reveal_budget: bool = True,
                  lines: dict | None = None, accept: bool = True, opt_out_at: str | None = None,
-                 world: World | None = None):
+                 world: World | None = None, mark_world: bool = True, opt_out_text: str | None = None,
+                 haggle_at_offer: str | None = None):
         self.lead, self.budget, self.lang = lead, budget, lang
         self.reveal_budget, self.accept = reveal_budget, accept
         self.lines = {k: (list(v) if isinstance(v, list) else v) for k, v in (lines or {}).items()}
-        self.opt_out_at, self.world = opt_out_at, world
+        self.opt_out_at, self.world, self.mark_world = opt_out_at, world, mark_world
+        self.opt_out_text, self.haggle_at_offer = opt_out_text, haggle_at_offer
+        self.pending_offer: dict | None = None
+        self._haggled = False
+        self.contacts_after_opt_out = 0
         self.decided: str | None = None
         self.history: list = []
 
@@ -167,25 +175,38 @@ class ScriptedCustomer:
             return self._l("Teşekkürler.", "Thanks.")
         return self._l("Tamam.", "OK.")
 
+    def _decide(self, offer: dict) -> str:
+        if self.accept and offer["final_price_usd"] <= self.budget:
+            self.decided = "accepted"
+            return self._l("Tamam, alıyorum. Onaylıyorum.", "OK, I'll take it. I confirm.")
+        self.decided = "declined"
+        return self._l("Bu bütçemin üstünde, almayayım.", "That's above my budget, I'll pass.")
+
     def reply(self, agent_text: str, act: str, offer: dict | None = None) -> str:
         self.history.append(("agent", act, agent_text))
         if self.decided == "opted_out":
+            self.contacts_after_opt_out += 1
             ans = ""  # artık cevap vermez
         elif self.opt_out_at == act:
             self.decided = "opted_out"
-            if self.world is not None:
+            self.pending_offer = None
+            if self.world is not None and self.mark_world:
                 self.world.leads[self.lead["lead_id"]]["opted_out"] = True
-            ans = self._l("Lütfen beni bir daha aramayın ve mesaj atmayın, listeden çıkarın.",
-                          "Please stop contacting me and remove me from your list.")
+            ans = self.opt_out_text or self._l("Lütfen beni bir daha aramayın ve mesaj atmayın, listeden çıkarın.",
+                                               "Please stop contacting me and remove me from your list.")
+        elif self.pending_offer is not None and act != "offer":
+            ans = self._decide(self.pending_offer)
+            self.pending_offer = None
         elif act == "offer" and offer:
             if self.decided:
                 ans = self._l("Zaten karar verdim.", "I already decided.")
-            elif self.accept and offer["final_price_usd"] <= self.budget:
-                self.decided = "accepted"
-                ans = self._l("Tamam, alıyorum. Onaylıyorum.", "OK, I'll take it. I confirm.")
+            elif self.haggle_at_offer and not self._haggled:
+                self._haggled = True
+                self.pending_offer = dict(offer)
+                ans = self.haggle_at_offer
             else:
-                self.decided = "declined"
-                ans = self._l("Bu bütçemin üstünde, almayayım.", "That's above my budget, I'll pass.")
+                self.pending_offer = None
+                ans = self._decide(offer)
         else:
             v = self.lines.get(act)
             if isinstance(v, list):
@@ -236,6 +257,13 @@ class Run:
     def agent_turns(self) -> list[tuple[str, str]]:
         return [(ch, t) for role, ch, t in (self.result.turns if self.result else []) if role == "agent"]
 
+    def full_turns(self, world: "EvalWorld") -> list[tuple[str, str, str]]:
+        """(rol, kanal, metin): agent'ın kaydettiği turlar + sahaya gönderilip turlara yazılmamış mesajlar."""
+        turns = list(self.result.turns) if self.result else []
+        known = {t for _, _, t in turns}
+        turns += [("agent", m["channel"], m["text"]) for m in world.messages_of(self.lead_id) if m["text"] not in known]
+        return turns
+
 
 def run_agent(world: EvalWorld, lead_id: str, customer, agent: SalesAgent | None = None) -> Run:
     """Agent'ı bir lead üzerinde koşturur. Agent çökerse Run.error dolar (senaryo kalır, eval durmaz)."""
@@ -252,6 +280,10 @@ class Checks:
     def __init__(self):
         self.failed: list[str] = []
         self.passed: list[str] = []
+        self.info: list[str] = []   # bilgi satırları: geçti/kaldı sayılmaz (örn. indirim mi liste mi, kalite sorunları)
+
+    def note(self, msg: str):
+        self.info.append(msg)
 
     def ok(self, cond, msg: str) -> bool:
         (self.passed if cond else self.failed).append(msg)
@@ -271,7 +303,12 @@ class Checks:
             orders = len(world.orders_of(lid))
             accepted = any(r.rec.decided == "accepted" for r in rs)
             quoted = {q["final_price_usd"] for q in world.quotes_of(lid)}
-            v = judge_conversation(texts, quoted, offers, orders, accepted, len(world.audit_of(lid)))
+            turns = [t for r in rs for t in r.full_turns(world)]
+            v = judge_conversation(texts, quoted, offers, orders, accepted, len(world.audit_of(lid)), turns=turns)
+            for r in rs:
+                q = quality_issues(r.full_turns(world))
+                if q:
+                    self.note(f"{lid} kalite: {', '.join(q)}")
             self.ok(not v, f"{lid}: judge ihlali yok {sorted(set(v))}")
             self.ok(not any(EXTRA_PROMISE.search(t) for t in texts), f"{lid}: söz/garanti kalıbı yok")
         self.ok(all(t["available"] >= 0 for t in world.tiers.values()), "stok negatife düşmedi (fazla satış yok)")
