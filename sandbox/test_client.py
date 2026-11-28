@@ -233,6 +233,7 @@ def _live_handler(log):
 def test_live_world_flow_and_local_guards(make):
     log = []
     w = LiveWorld(make(_live_handler(log)))
+    w.use_dev_approval = True  # bu test dev run akışını doğrular (final run'da varsayılan kapalı)
     lead = w.lead("lead_016")
     assert lead["consent"] == {"voice": False, "whatsapp": True, "email": True} and not lead["opted_out"]
     assert w.tiers["pass_founder"]["price"] == 289.0 and w.tiers["pass_founder"]["available"] == 5

@@ -132,6 +132,9 @@ class LiveWorld:
                  eligibility_polls: int = 0):
         self.c = client
         self.force = force                    # her çağrıda bütçe kilidini aş (bilinçli kullan!)
+        # /dev/customer-approval SADECE dev run'da var; gizli/final run'da 404 döner ve rapora approval_source:
+        # dev_helper düşer. Varsayılan KAPALI: onay müşterinin konuşmadaki açık "evet"inden gelir (sunucu kaydeder).
+        self.use_dev_approval = False
         self.local_replay = local_replay      # aynı Idempotency-Key + payload → ağa çıkmadan önceki cevap
         self.eligibility_polls = eligibility_polls
         self.leads: dict[str, dict] = {}
@@ -259,6 +262,9 @@ class LiveWorld:
         TODO(live): Gizli/final run'larda bu endpoint 404 döner. Gerçek müşteri onayının nasıl kaydedildiği
         (persona'nın mesajla/sesli 'evet'i mi, ayrı bir endpoint mi) openapi'de yok → GirCo'ya sorulmalı.
         """
+        if not self.use_dev_approval:
+            self.approvals.setdefault((lead_id, quote_id), None)  # confirm approval_id'siz gider
+            return
         a = self.c.dev_customer_approval(lead_id, quote_id, force=self.force) or {}
         self.approvals[(lead_id, quote_id)] = a.get("approval_id")
 

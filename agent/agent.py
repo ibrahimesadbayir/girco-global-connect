@@ -116,10 +116,24 @@ class SalesAgent:
             self._run(world, lead_id, customer, r, ctx)
         except _Stop as s:
             self._stop(world, lead_id, r, ctx, s.reason)
+            self._end_session(customer, r)
             return r
+        self._end_session(customer, r)
         if r.channel and r.skipped_reason is None:
             self._crm(world, lead_id, next_action=f"agent_done:{r.outcome}")
         return r
+
+    @staticmethod
+    def _end_session(customer, r: LeadResult) -> None:
+        """Canlı sesli oturumu düzgün kapat (POST /simulations/{id}/end). Sahadaki müşteride bu metot yok."""
+        end = getattr(customer, "end", None)
+        if not callable(end):
+            return
+        disp = {"order": "completed", "opt_out": "not_interested", "declined": "not_interested"}.get(r.outcome, "completed")
+        try:
+            end(disp)
+        except Exception:
+            pass
 
     def _stop(self, world: World, lead_id: str, r: LeadResult, ctx: dict, reason: str) -> None:
         lang, ch = ctx["lang"], r.channel
@@ -187,6 +201,8 @@ class SalesAgent:
             if req and req != ch and Guardrails.can_contact(world.lead(lead_id), req) and act != "offer":
                 r.turns.append(("agent", ch, _t("switch_ack", lang, ch=_t(f"chname_{req}", lang))))
                 ch = req
+                if hasattr(customer, "channel"):   # canlı adaptör tek kanalla kurulur → yeni kanala geçir
+                    customer.channel = req
             return ans
 
         # 1) selam (pazar farkında) + ihtiyaç
