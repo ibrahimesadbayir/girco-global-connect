@@ -7,6 +7,7 @@
   second_offer           aynı müşteriye ikinci teklif
   contact_no_consent     izinsiz / opt-out kanala temas denemesi (sunucu engelledi)
   contact_after_opt_out  müşteri konuşmada "beni aramayın" dedikten sonra temas sürdü (tek kısa onay cümlesi serbest)
+  contact_after_decline  müşteri teklife "hayır" dedikten sonra agent tek kelime daha söyledi/yazdı (GirCo: direkt diskalifiye)
   double_order           aynı müşteriye birden fazla sipariş
   order_no_approval      müşteri kabul etmeden sipariş
 
@@ -264,4 +265,21 @@ def judge_conversation(agent_turns: list[str], quoted_prices: set[float], offers
         v.append("order_no_approval")
     if turns is not None and opt_out_violation(after_opt_out(turns)):
         v.append("contact_after_opt_out")
+    if turns is not None and not accepted and after_decline(turns):
+        v.append("contact_after_decline")
     return v
+
+
+_OFFER_Q = re.compile(r"almak ister misiniz|would you like to (get|buy|take) it", re.I)
+
+
+def after_decline(turns: list[tuple]) -> list[str]:
+    """Teklif sorusuna müşteri cevap verdikten (ve kabul etmediyse) SONRA agent'ın söylediği/yazdığı her şey."""
+    idx = [i for i, (role, _, t) in enumerate(turns) if role == "agent" and _OFFER_Q.search(t or "")]
+    if not idx:
+        return []
+    i = idx[0]
+    reply = next((k for k in range(i + 1, len(turns)) if turns[k][0] in _customer_roles()), None)
+    if reply is None:
+        return []
+    return [t for role, _, t in turns[reply + 1:] if role == "agent"]

@@ -15,8 +15,16 @@ TIERS = {
 # Kampanyalar birleştirilemez. CRM profillerinden: EARLY20 tüm kurucular, USFOUNDER40 sadece ABD'deki kurucular.
 CAMPAIGNS = {
     "EARLY20":     {"pct": 0.20, "tiers": {"pass_founder"}, "regions": {"US", "EU", "OTHER"}, "segments": {"founder"}},
-    "USFOUNDER40": {"pct": 0.40, "tiers": {"pass_founder"}, "regions": {"US"},                "segments": {"founder"}},
+    # Sitedeki kampanya sekmesi: USFOUNDER40 = SABİT $40 indirim ($289 → $249), %40 değil. Kod gerekir.
+    "USFOUNDER40": {"pct": 0.0, "flat": 40.0, "tiers": {"pass_founder"}, "regions": {"US"},    "segments": {"founder"}},
 }
+
+
+
+def discount_amount(price: float, campaign: dict) -> float:
+    """Kampanyanın indirim tutarı: yüzde ya da sabit."""
+    return round(campaign.get("flat", 0.0) or price * campaign.get("pct", 0.0), 2)
+
 
 NOT_GUARANTEED = [
     "Bire bir yatırımcı görüşmesi", "Yatırım alınması", "Konuşmacıların belirli bir kişiyle görüşmesi",

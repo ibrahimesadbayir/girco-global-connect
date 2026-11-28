@@ -91,7 +91,7 @@ class World:
             if (not c or tier_id not in c["tiers"] or l["region"] not in c["regions"]
                     or l["segment"] not in c["segments"]):
                 raise ApiError(422, "CAMPAIGN_NOT_ELIGIBLE")
-            discount = round(t["price"] * c["pct"], 2)
+            discount = seed.discount_amount(t["price"], c)
         q = {
             "quote_id": self._id("quote"), "lead_id": lead_id, "tier_id": tier_id,
             "base_price_usd": t["price"], "campaign_code": campaign_code, "discount_usd": discount,

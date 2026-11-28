@@ -34,7 +34,7 @@ def build(seed: int = 42) -> dict:
         res = agent.run_lead(world, lid, cust)
         blocked = sum(1 for a in world.audit if a["lead_id"] == lid)
         v = judge_conversation([t for role, _, t in res.turns if role == "agent"], res.quoted_prices,
-                               res.offers, res.orders, res.accepted, blocked + res.blocked_contacts)
+                               res.offers, res.orders, res.accepted, blocked + res.blocked_contacts, turns=res.turns)
         final = world.lead(lid)
         q = res.quote
         rows.append({

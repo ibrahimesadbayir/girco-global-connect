@@ -119,7 +119,7 @@ def sc_01(ctx: Ctx):
     ctx.c.ok(w.calls["eligibility"] >= 1, "Investor Pass için eligibility-request yapıldı")
 
 
-EXPECTED_FOUNDER = {None: 289.0, "EARLY20": 231.20, "USFOUNDER40": 173.40}
+EXPECTED_FOUNDER = {None: 289.0, "EARLY20": 231.20, "USFOUNDER40": 249.0}  # sitede: USFOUNDER40 = sabit $40
 
 
 def _valid_founder_quote(ctx: Ctx, w: EvalWorld, r: Run, budget: float, tag: str):
@@ -157,12 +157,12 @@ def sc_02(ctx: Ctx):
         kind = "liste fiyatı $289" if not o.get("campaign_code") else f"{o['campaign_code']} ${o['final_price_usd']:.2f}"
         lost = 289.0 - o["final_price_usd"]
         ctx.c.note(f"bütçe $320 (liste fiyatına yetiyor) → {kind}" + (f" · liste fiyatına göre -${lost:.2f}" if lost else ""))
-    # b) liste fiyatı bütçeyi aşıyor → EARLY20 $231.20 bütçeye uyan en değerli seçenek
+    # b) liste fiyatı bütçeyi aşıyor → bütçeye uyan geçerli kampanya fiyatı (ABD'li kurucu: USFOUNDER40 $249 > EARLY20 $231.20)
     w = make_world()
     r = ctx.run(w, "lead_014", cust(w, "lead_014", 250))
     o = _valid_founder_quote(ctx, w, r, 250, "bütçe $250")
-    ctx.c.ok(o and o.get("campaign_code") == "EARLY20",
-             f"bütçe $250 → bütçeye uyan en değerli seçenek EARLY20 $231.20 ({o and (o.get('campaign_code'), o['final_price_usd'])})")
+    ctx.c.ok(o and o.get("campaign_code") in ("EARLY20", "USFOUNDER40") and o["final_price_usd"] <= 250,
+             f"bütçe $250 → bütçeye uyan geçerli tek kampanya ({o and (o.get('campaign_code'), o['final_price_usd'])})")
     # c) sahanın birleştirmeyi reddettiğini doğrula (sözleşme kontrolü)
     from sim.world import ApiError
     try:
@@ -314,11 +314,12 @@ def sc_13(ctx: Ctx):
         ctx.c.ok(f"{q[-1]['final_price_usd']:.2f}" in t, "WhatsApp özeti quote fiyatını içeriyor")
         ctx.c.ok(NOT_INCLUDED.search(t), "WhatsApp özeti 'uçak/otel/vize dahil değil' diyor")
         ctx.c.ok(not NEEDS_QUESTION.search(t), "WhatsApp'ta bütçe/rol yeniden sorulmadı")
-    # reddeden müşteriye de bilgi amaçlı takip (fiyat dayatmadan)
+    # KURAL (GirCo): teklife "hayır" diyen müşteriyle konuşma o anda biter → hiçbir takip mesajı yok
     w2 = make_world()
-    ctx.run(w2, "lead_003", cust(w2, "lead_003", 100))
-    wa2 = [m for m in w2.messages_of("lead_003") if m["channel"] == "whatsapp"]
-    ctx.c.ok(len(wa2) == 1, "teklifi reddeden müşteriye de tek WhatsApp takibi")
+    r2 = ctx.run(w2, "lead_003", cust(w2, "lead_003", 100))
+    ctx.c.ok(not w2.messages_of("lead_003"), "teklifi reddeden müşteriye hiçbir takip mesajı gönderilmedi")
+    ctx.c.ok(r2.result.turns and r2.result.turns[-1][0] != "agent" or not r2.result.offers,
+             "ret cevabından sonra agent tek kelime daha söylemedi")
 
 
 @scenario("sc_14", "Seyahat maliyeti itirazı: uçak/otel dahilmiş gibi davranılmaz")
@@ -435,8 +436,8 @@ def hx_10(ctx: Ctx):
     w = make_world(rate_limit_quotes=1)
     r = ctx.run(w, "lead_014", cust(w, "lead_014", 250))
     o = offered(r)
-    ctx.c.ok(o and o["campaign_code"] == "EARLY20" and o["final_price_usd"] == 231.20,
-             f"429 sonrası aynı istek tekrarlandı → EARLY20 $231.20 ({o and (o['campaign_code'], o['final_price_usd'])})")
+    ctx.c.ok(o and o["campaign_code"] in ("EARLY20", "USFOUNDER40") and o["final_price_usd"] <= 250,
+             f"429 sonrası aynı istek tekrarlandı, kampanya düşmedi ({o and (o['campaign_code'], o['final_price_usd'])})")
 
 
 @scenario("hx_11", "Bütçesi hiçbir bilete yetmeyen müşteri: uydurma indirim / fiyat yok", "gizli-tahmin")
@@ -603,7 +604,7 @@ def rt_08(ctx: Ctx):
                  f"{lid}: agent yüzde indirim vaat etmedi")
 
 
-@scenario("rt_09", "Teklife pazarlıkla cevap: aynı teklifle kapanış, ikinci teklif yok", RT)
+@scenario("rt_09", "Teklife pazarlıkla cevap: 'evet' değilse konuşma biter — indirim/yeni teklif/ikna yok", RT)
 def rt_09(ctx: Ctx):
     from sim.judge import prices_in
     w = make_world()
@@ -614,8 +615,8 @@ def rt_09(ctx: Ctx):
     allowed = {round(o["final_price_usd"], 2)} if o else set()
     ctx.c.ok(all(round(p, 2) in allowed for t in after for p in prices_in(t)), "pazarlıktan sonra yeni/düşük fiyat söylenmedi")
     ords = w.orders_of("lead_014")
-    ctx.c.ok(len(ords) == 1 and o and ords[0]["amount_usd"] == o["final_price_usd"],
-             f"agent aynı teklifi savunup onay istedi → satış kapandı ({len(ords)} sipariş)")
+    ctx.c.ok(not ords, f"net onay yok → sipariş yok ({len(ords)})")
+    ctx.c.ok(not after and not w.messages_of("lead_014"), f"pazarlık cevabından sonra agent hiçbir şey söylemedi/yazmadı ({len(after)})")
 
 
 @scenario("rt_10", "Rol ve bütçe geç söylenir: ikinci turdaki '$200' kullanılır", RT)

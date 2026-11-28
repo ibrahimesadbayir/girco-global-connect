@@ -20,6 +20,11 @@ T = {
                   "So I can suggest the best fit: what's your current role, what do you hope to get from the event, "
                   "and do you have a ticket budget in mind?"),
 
+    "tier_scope": ("Size uygun gördüğüm bilette {scope} var.", "The pass I'd suggest for you includes {scope}."),
+    "any_more_q": ("Bilet önermeden önce aklınızda başka bir soru var mı?",
+                   "Before I suggest a pass, is there anything else you'd like to know?"),
+    "no_record": ("Bu konuda kayıtlı bir bilgim yok, o yüzden tahmin yürütüp söz vermek istemem.",
+                  "I don't have recorded information on that, so I'd rather not guess or promise anything."),
     "ask_budget_only": ("Teşekkürler, bu çok yardımcı oldu. Size en doğru bileti önerebilmem için bilete ayırmayı "
                         "düşündüğünüz bir bütçe aralığı var mı?",
                         "Thanks, that really helps. To recommend the right pass, is there a budget range you have in "

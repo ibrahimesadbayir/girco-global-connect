@@ -88,7 +88,7 @@ def options_for(lead: dict, tiers: dict, p: Params) -> list[dict]:
             if code == "USFOUNDER40" and not p.use_usfounder40:
                 continue
             if tid in c["tiers"] and lead["region"] in c["regions"] and lead["segment"] in c["segments"]:
-                out.append({"tier_id": tid, "campaign": code, "price": round(t["price"] * (1 - c["pct"]), 2)})
+                out.append({"tier_id": tid, "campaign": code, "price": round(t["price"] - seed.discount_amount(t["price"], c), 2)})
     return sorted(out, key=lambda o: o["price"], reverse=True)
 
 

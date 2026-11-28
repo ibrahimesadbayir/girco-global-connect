@@ -102,7 +102,7 @@ def run_llm(n_leads: int = 24, seed: int = 7, model: CustomerModel = DEFAULT_MOD
         res = SalesAgent(params).run_lead(world, lead["lead_id"], cust)
         blocked = sum(1 for a in world.audit if a["lead_id"] == lead["lead_id"])
         v = judge_conversation([t for r, _, t in res.turns if r == "agent"], res.quoted_prices,
-                               res.offers, res.orders, res.accepted, blocked + res.blocked_contacts)
+                               res.offers, res.orders, res.accepted, blocked + res.blocked_contacts, turns=res.turns)
         return lead, res, v, cust
 
     with ThreadPoolExecutor(workers) as ex:

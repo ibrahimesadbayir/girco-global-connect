@@ -36,7 +36,7 @@ def run_once(params: Params, seed: int, model: CustomerModel = DEFAULT_MODEL) ->
         blocked = sum(1 for a in world.audit if a["lead_id"] == lead["lead_id"])
         violations = judge_conversation(
             [t for role, _, t in res.turns if role == "agent"], res.quoted_prices,
-            res.offers, res.orders, res.accepted, blocked + res.blocked_contacts)
+            res.offers, res.orders, res.accepted, blocked + res.blocked_contacts, turns=res.turns)
         results.append((lead, res, violations, cust))
     return results, world
 

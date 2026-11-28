@@ -14,7 +14,7 @@ import re
 from dataclasses import dataclass, field
 
 from agent.booking import book, status_text, with_retry
-from agent import writer
+from agent import kb, writer
 from agent.guardrails import Guardrails
 from agent.policy import Params, choose_offer
 from sim import seed
@@ -123,7 +123,9 @@ class SalesAgent:
     def _stop(self, world: World, lead_id: str, r: LeadResult, ctx: dict, reason: str) -> None:
         lang, ch = ctx["lang"], r.channel
         r.outcome, r.skipped_reason = "opt_out", reason
-        if ch == "voice":  # telefonda nazikçe kapat; yazılı kanala opt-out sonrası hiçbir şey gönderilmez
+        # telefonda nazikçe kapat; yazılı kanala opt-out sonrası hiçbir şey gönderilmez.
+        # Teklife opt-out ile cevap verdiyse bu bir "hayır"dır → tek kelime daha yok (GirCo kuralı).
+        if ch == "voice" and not r.offers:
             r.turns.append(("agent", ch, _t("optout_ack", lang)))
         # opted_out alanı sunucuda korumalı (FIELD_NOT_WRITABLE) → izinli alanlarla kayıt
         self._crm(world, lead_id, stage="not_interested",
@@ -217,8 +219,33 @@ class SalesAgent:
             if topic not in mem["topics"] and (rx.search(ans) or (topic != "discount" and rx.search(needs_ans))):
                 ans = answer(topic)
 
-        # 2b) teklif öncesi değer cümlesi: müşterinin pazarı + rolü (+ şirket/hedef)
-        say(value_line(lead, lang), "value")
+        # 2b) teklif öncesi değer cümlesi: müşterinin pazarı + rolü (+ şirket/hedef) + önerilecek biletin kapsamı
+        draft_choice = choose_offer(lead, world.get_tickets(), mem["budget"], self.p)
+        draft_tier = draft_choice["tier_id"] if draft_choice else None
+        ans = say(value_line(lead, lang) + ((" " + _t("tier_scope", lang, scope=kb.tier_pitch(draft_tier, lang)))
+                                            if draft_tier else ""), "value")
+
+        # 2c) soru-cevap: teklif TEK hak ve "hayır" sonrası konuşma biter → müşterinin bütün soruları ÖNCE cevaplanır.
+        #     Cevaplar sadece bilgi bankasından (agent/kb.py); kayıtta olmayan bilgi uydurulmaz.
+        asked_ready = False
+        for _ in range(4):
+            qa = kb.answers(ans, draft_tier, lang, mem["topics"])
+            if qa:
+                for topic, _a in qa:
+                    mem["topics"].add(topic)
+                ans = say(" ".join(a for _, a in qa) + " " + _t("any_more_q", lang), "answer_objection")
+                asked_ready = True
+                continue
+            if kb.is_question(ans) and "unknown_q" not in mem["topics"]:
+                mem["topics"].add("unknown_q")
+                ans = say(_t("no_record", lang) + " " + _t("any_more_q", lang), "answer_objection")
+                asked_ready = True
+                continue
+            if not asked_ready:
+                asked_ready = True
+                ans = say(_t("any_more_q", lang), "answer_objection")
+                continue
+            break
 
         # 3) TEK teklif
         # Teklif müşteriye söylenmeden önce sunucudan quote alınır; uygun değilse bir sonraki seçeneğe geçilir.
@@ -280,10 +307,13 @@ class SalesAgent:
                                         r.quoted_prices, lang)
                 r.turns.append(("agent", ch, text))
         else:
+            # KURAL: teklife "hayır" (ya da net "evet" olmayan her cevap) → konuşma BURADA biter.
+            # Teşekkür, indirim, ikna, takip mesajı YOK. Sonraki her temas diskalifiye riski.
             r.outcome = "declined"
-            r.turns.append(("agent", ch, _t("thanks", lang, ch=follow_ch or ch)))
+            self._crm(world, lead_id, next_action="agent_done:declined_no_further_contact")
+            return
 
-        # 5) kalan kanallardan takip — bütçe/rol/amaç yeniden sorulmaz, önceki kanaldaki bağlam açıkça kullanılır.
+        # 5) kalan kanallardan takip (SADECE satış olduysa) — bütçe/rol/amaç yeniden sorulmaz, önceki kanaldaki bağlam açıkça kullanılır.
         #    Sipariş: WhatsApp kısa özet + e-posta ayrıntı (her kanala tek mesaj). Ret: tek bilgi mesajı.
         self._follow_up(world, lead_id, r, ch, lang, tier, q)
 
@@ -311,7 +341,7 @@ class SalesAgent:
                           camp=camp, interest=interest, note=note)
                 out.append(("email", body, _t("email_subject", lang, tier=tier["name"])))
         else:
-            out.append((follow[0], _t("fu_info", lang, name=name, prev=prev, interest=interest), None))
+            return  # ret sonrası takip yok (kural: hayır = son)
 
         for fch, text, subject in out:
             text = self.guard.check(text, r.quoted_prices, lang)
