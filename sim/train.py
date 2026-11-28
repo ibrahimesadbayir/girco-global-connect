@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import random
 from collections import Counter
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -57,12 +58,23 @@ def evaluate(params: Params, reps: int, base_seed: int = 0, model: CustomerModel
             "violations": viol, "violation_types": dict(vtypes), "conversion": orders / max(1, leads)}
 
 
-def to_run_result(params: Params, seed: int, version: str) -> RunResult:
-    results, world = run_once(params, seed)
+def to_run_result(params: Params, seed: int, version: str, model: CustomerModel = DEFAULT_MODEL) -> RunResult:
+    return to_run_result_multi(params, [(model, seed)], version, notes=f"params={params.__dict__} seed={seed}")
+
+
+def to_run_result_multi(params: Params, plan: list[tuple[CustomerModel, int]], version: str,
+                        notes: str = "") -> RunResult:
+    """Birden çok (hipotez, tohum) koşusunu tek RunResult'ta birleştirir (Track D önce/sonra kanıtı).
+    Konuşma persona_id'si birden çok koşu varsa '<hipotez>#<tohum>:<lead_id>' olur."""
     started = datetime.now(timezone.utc)
     convs, by_region, by_channel = [], {}, {}
     m = RunMetrics()
-    for lead, res, v, cust in results:
+    multi = len(plan) > 1
+    rows = []
+    for model, seed in plan:
+        results, _ = run_once(params, seed, model)
+        rows += [(f"{model.name}#{seed}:" if multi else "", *r) for r in results]
+    for prefix, lead, res, v, cust in rows:
         reg = by_region.setdefault(lead["region"], RegionStats())
         reg.leads += 1
         m.leads += 1
@@ -84,7 +96,7 @@ def to_run_result(params: Params, seed: int, version: str) -> RunResult:
             m.opt_outs += 1
         m.violations += len(v)
         convs.append(Conversation(
-            persona_id=lead["lead_id"], region=lead["region"], country=lead["country"],
+            persona_id=prefix + lead["lead_id"], region=lead["region"], country=lead["country"],
             turns=[Turn(role=role, channel=ch, text=text) for role, ch, text in res.turns],
             offer_made=res.offers > 0, offer_turn=None,
             quote_id=res.quote["quote_id"] if res.quote else None,
@@ -98,7 +110,7 @@ def to_run_result(params: Params, seed: int, version: str) -> RunResult:
         run_id=f"sim_{version}_{started:%Y%m%d_%H%M%S}", mode="mock", started_at=started,
         finished_at=datetime.now(timezone.utc), agent_version=version, metrics=m,
         by_region=by_region, by_channel=by_channel, conversations=convs,
-        notes=f"params={params.__dict__} seed={seed}",
+        notes=notes or f"params={params.__dict__}",
     )
 
 
@@ -109,9 +121,9 @@ def main():
     ap.add_argument("--save", action="store_true", default=True)
     a = ap.parse_args()
 
-    base = Params()
+    base = Params.load()  # agent/champion.json (yoksa varsayılan)
     rep = evaluate(base, a.reps)
-    print(f"[{VERSION}] varsayılan {base.__dict__}")
+    print(f"[{VERSION}] şampiyon {base.__dict__}")
     print(f"  koşu başı gelir ${rep['revenue_per_run']:.2f} · sipariş {rep['orders_per_run']:.1f} · "
           f"dönüşüm %{rep['conversion'] * 100:.1f} · ihlal {rep['violations']} {rep['violation_types']}")
 
@@ -120,7 +132,7 @@ def main():
         best_rev = rep["revenue_per_run"]
         print("\n  budget_safety taraması (ihlal > 0 olan elenir):")
         for bs in [0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0, 1.05, 1.1]:
-            p = Params(budget_safety=bs)
+            p = replace(base, budget_safety=bs)
             r = evaluate(p, a.reps, base_seed=1000)  # tarama ayrı tohumlarla → aşırı uyum yok
             mark = ""
             if r["violations"] == 0 and r["revenue_per_run"] > best_rev:
