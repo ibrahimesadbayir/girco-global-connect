@@ -1,180 +1,184 @@
 {
  "version": 1,
- "source_conversations": 121,
+ "source_conversations": 535,
  "concerns": [
   {
-   "concern": "travel_cost_worth",
-   "count": 22,
-   "segments": {
-    "operator": 5,
-    "founder": 13,
-    "investor": 4
-   },
-   "facts": [
-    "faq:travel",
-    "value_networking"
-   ],
-   "triggers": [
-    "otel",
-    "uçak",
-    "trip",
-    "hotel",
-    "flight",
-    "uçuş",
-    "fly",
-    "seyahat"
-   ],
-   "pattern": "uçak|uçuş|otel|flight|hotel|seyahat|travel|trip|yolculuk|fly",
-   "examples": [
-    "Kişi başı $169 bütçemize uyuyor, ama AI ekipleriyle doğrudan konuşma fırsatımız olup olmadığı hâlâ belirsiz. For this trip, I’ll pass.",
-    "Teşekkürler, fiyat bütçeme uyuyor. Ama NovaLabs için kurucu ortak bulabileceğim somut bir fırsat hâlâ netleşmediği için uçak ve otel masrafına girmeyeceğim. Fou",
-    "Thanks, ama bu sefer Founder Pass’i almayacağım. OrbitTech için Türkiye’de potansiyel müşteri veya iş ortaklarıyla nasıl tanışacağım netleşmedi, so I can’t just"
-   ]
-  },
-  {
-   "concern": "meet_target_people",
-   "count": 19,
-   "segments": {
-    "founder": 11,
-    "student": 2,
-    "investor": 5,
-    "operator": 1
-   },
-   "facts": [
-    "value_networking",
-    "faq:who_attends"
-   ],
-   "triggers": [
-    "tanış",
-    "müşteri",
-    "meet",
-    "early-stage",
-    "kurucu ortak",
-    "co-investor",
-    "co-founder",
-    "iş birliği"
-   ],
-   "pattern": "müşteri|iş ortağ|kurucu ortak|co-?founder|partner|customers?|clients?|tanış|meet|kimler(in)? gel|who (will|is) (attend|com)|hangi yatırımcı|which investors|early-stage|co-?investor|deal|iş birliği|collaborat",
-   "examples": [
-    "Teşekkürler, fiyat bütçeme uyuyor. Ama NovaLabs için kurucu ortak bulabileceğim somut bir fırsat hâlâ netleşmediği için uçak ve otel masrafına girmeyeceğim. Fou",
-    "Thanks, ama bu sefer Founder Pass’i almayacağım. OrbitTech için Türkiye’de potansiyel müşteri veya iş ortaklarıyla nasıl tanışacağım netleşmedi, so I can’t just",
-    "Teşekkürler, Student Pass’i almayacağım. Yatırımcı eşleşmesine başvuramadığım ve kurucularla tanışma formatı belirsiz kaldığı için San Jose’den gelmeye değeceği"
-   ]
-  },
-  {
    "concern": "matchmaking_access",
-   "count": 19,
+   "count": 110,
    "segments": {
-    "founder": 10,
-    "student": 4,
-    "operator": 3,
-    "investor": 2
+    "student": 24,
+    "founder": 45,
+    "operator": 33,
+    "investor": 8
    },
    "facts": [
     "match:<bilet>",
     "faq:apply_before"
    ],
    "triggers": [
-    "eşleş",
     "başvur",
     "matchmaking",
+    "eşleş",
     "apply",
     "selected"
    ],
    "pattern": "matchmaking|eşleş|başvur|selected|seçil|apply|application",
    "examples": [
-    "Teşekkürler, fiyat bütçeme uyuyor ama eşleştirme süreci ve katılacak yatırımcılar netleşmediği için bu sefer bilet almayacağım.",
-    "Teşekkürler, Student Pass’i almayacağım. Yatırımcı eşleşmesine başvuramadığım ve kurucularla tanışma formatı belirsiz kaldığı için San Jose’den gelmeye değeceği",
-    "249 dolar kişi başı makul, ama yatırımcı listesi ve eşleşme takvimi belli olmadan dört kişilik İstanbul seyahatine değeceğine ikna olmadım. Bu teklifi pas geçec"
+    "Thanks, fiyat makul ama Student Pass’le investor matchmaking’e başvuru uygunluğum ve staj için organize intro olup olmadığı netleşmedi. Bu yüzden bileti almayac",
+    "Teşekkürler, bu teklifi kabul etmiyorum. DeltaAI için önceliğim yatırımcılarla tanışmak ve Community Pass’in Founder & Investor Networking’e erişim ya da birebi",
+    "Teşekkürler, fiyat makul ama bu sefer pas geçeceğim. İstanbul’a gelmeye karar vermem için 1:1 matchmaking’e başvurabildiğimi ya da internship için görüşebileceğ"
+   ]
+  },
+  {
+   "concern": "travel_cost_worth",
+   "count": 110,
+   "segments": {
+    "founder": 39,
+    "operator": 31,
+    "investor": 23,
+    "student": 17
+   },
+   "facts": [
+    "faq:travel",
+    "value_networking"
+   ],
+   "triggers": [
+    "trip",
+    "uçak",
+    "otel",
+    "flight",
+    "hotel",
+    "uçuş",
+    "fly",
+    "seyahat"
+   ],
+   "pattern": "uçak|uçuş|otel|flight|hotel|seyahat|travel|trip|yolculuk|fly",
+   "examples": [
+    "I’ll pass. At $169 per person, the price works, but I still don’t know how the event would help us meet potential customers or local partners we couldn’t reach ",
+    "Thanks for being upfront. I’ll pass because I’m still unsure whether I’d meet people hiring for product roles, and that’s what would make the trip worthwhile fo",
+    "I’ll pass on the two Community Passes. Without the option to apply for one-on-one investor meetings, the trip from Boston isn’t worth it for us."
+   ]
+  },
+  {
+   "concern": "meet_target_people",
+   "count": 95,
+   "segments": {
+    "founder": 44,
+    "operator": 15,
+    "student": 15,
+    "investor": 21
+   },
+   "facts": [
+    "value_networking",
+    "faq:who_attends"
+   ],
+   "triggers": [
+    "meet",
+    "tanış",
+    "müşteri",
+    "early-stage",
+    "kurucu ortak",
+    "co-investor",
+    "customers",
+    "partner"
+   ],
+   "pattern": "müşteri|iş ortağ|kurucu ortak|co-?founder|partner|customers?|clients?|tanış|meet|kimler(in)? gel|who (will|is) (attend|com)|hangi yatırımcı|which investors|early-stage|co-?investor|deal|iş birliği|collaborat",
+   "examples": [
+    "I’ll pass. At $169 per person, the price works, but I still don’t know how the event would help us meet potential customers or local partners we couldn’t reach ",
+    "Teşekkürler, bu teklifi kabul etmiyorum. DeltaAI için önceliğim yatırımcılarla tanışmak ve Community Pass’in Founder & Investor Networking’e erişim ya da birebi",
+    "Thanks for being upfront. I’ll pass because I’m still unsure whether I’d meet people hiring for product roles, and that’s what would make the trip worthwhile fo"
    ]
   },
   {
    "concern": "session_access",
-   "count": 9,
+   "count": 29,
    "segments": {
-    "investor": 4,
-    "operator": 4,
-    "student": 1
+    "founder": 6,
+    "investor": 12,
+    "operator": 9,
+    "student": 2
    },
    "facts": [
     "sessions:<bilet>",
     "value_ai"
    ],
    "triggers": [
+    "oturum",
     "roundtable",
-    "session",
-    "ai &",
     "program",
-    "oturum"
+    "session",
+    "lounge",
+    "ai &"
    ],
    "pattern": "oturum|session|program|agenda|ai &|ai ve|ai oturum|roundtable|lounge|networking etkinlik",
    "examples": [
-    "I’ll pass. The price works, but I still don’t know whether the roundtables would help me meet early-stage co-investors, which is my main reason to fly to Istanb",
-    "I’ll pass. $549 is within budget, but I still don’t know whether we can clear eligibility before ordering or whether the roundtables will put us in touch with e",
-    "Evet, 549 dolara Investor Pass’i almak istiyorum. Investor Roundtables ve eşleşmeye başvuru hakkı benim için yeterli, erken aşama katılımının henüz teyit edilme"
+    "Teşekkürler, bu teklifi kabul etmiyorum. DeltaAI için önceliğim yatırımcılarla tanışmak ve Community Pass’in Founder & Investor Networking’e erişim ya da birebi",
+    "Thanks, bu fiyat uygun. Cross-Border oturumları NovaTech için değerli görünüyor. Founder Pass’i alıyorum.",
+    "Teşekkürler, Community Pass’i almayacağım. Erken aşamadaki Türk kurucularla tanışmak için sorduğum oturumlara erişim ve önceden randevu imkânı teyit edilmedi."
    ]
   },
   {
    "concern": "tier_fit",
-   "count": 7,
+   "count": 27,
    "segments": {
-    "investor": 3,
-    "founder": 2,
-    "student": 1,
-    "operator": 1
+    "student": 5,
+    "founder": 14,
+    "operator": 3,
+    "investor": 5
    },
    "facts": [
     "cover:<bilet>"
    ],
    "triggers": [
     "founder pass",
-    "eligib",
+    "uygunluğ",
     "founder pass’in",
     "founder pass’e",
-    "uygunluğ",
+    "eligib",
     "fit for"
    ],
    "pattern": "uygun mu|uygunluğ|eligib|fit for|which pass|hangi bilet|fark|differen|founder pass.?(in|e)? ",
    "examples": [
-    "Thanks, $289 bütçeme uyuyor ama tek başına gelen bir melek yatırımcı olarak Founder Pass’e uygunluğum ve Showcase’de pre-seed veya seed pitch’leri olacağı teyit",
-    "I’ll pass. $549 is within budget, but I still don’t know whether we can clear eligibility before ordering or whether the roundtables will put us in touch with e",
-    "Teşekkürler, Founder Pass bu fiyata bütçemi aşıyor. Bu yüzden bilet almayacağım."
+    "Thanks, fiyat makul ama Student Pass’le investor matchmaking’e başvuru uygunluğum ve staj için organize intro olup olmadığı netleşmedi. Bu yüzden bileti almayac",
+    "Teşekkürler. Founder Pass içerik olarak bize uygun görünüyor ama kişi başı $260.10 bütçemizi aşıyor, bu yüzden bu teklifi pas geçeceğiz.",
+    "Teşekkürler, ancak Founder Pass bu fiyatla bütçeme uymuyor. Bu sefer bilet almayacağım."
    ]
   },
   {
    "concern": "total_price_fees",
-   "count": 7,
+   "count": 19,
    "segments": {
-    "operator": 2,
-    "founder": 2,
-    "investor": 2,
-    "student": 1
+    "investor": 3,
+    "operator": 7,
+    "founder": 4,
+    "student": 5
    },
    "facts": [
     "faq:total_price",
     "faq:currency"
    ],
    "triggers": [
-    "toplam fiyat",
-    "vergi",
-    "fee",
     "usd",
-    "cad",
+    "toplam fiyat",
+    "fee",
+    "total",
+    "vergi",
     "ücretler dahil",
+    "cad",
     "para birim"
    ],
    "pattern": "vergi|tax|fee|ücret(ler)? dahil|toplam (fiyat|tutar)|total|\\busd\\b|\\bcad\\b|para birim|currency",
    "examples": [
-    "Community Pass bana uygun görünüyor ama bu fiyata almayacağım. Bir kampanya olursa feel free to reach out.",
-    "Teşekkürler. Kişi başı 260,10 USD, uçak ve konaklama masraflarını da düşününce bizim için yüksek kalıyor. Bu teklifi kabul etmiyorum.",
-    "Şimdilik almayacağım. $549’un CAD mi USD mi olduğu belli değil ve early-stage pitch’lerin programda olup olmadığını öğrenemedim."
+    "Thanks, Community Pass’i almayacağım. Matchmaking’e başvuru hakkı benim için önemli, o yüzden Investor Pass’in toplam fiyatını duymak isterim.",
+    "Thanks for the offer. Kişi başı 169 USD, uçak ve oteli de ekleyince bizim için yüksek kalıyor. Bu sefer iki bileti de almayacağız.",
+    "Teşekkürler, Community Pass’i almayacağım. Benim için öncelik investor one-on-one matchmaking’e başvurabilmek. Founder Pass’in ücretler dahil toplam fiyatını te"
    ]
   },
   {
    "concern": "showcase_presenting",
-   "count": 3,
+   "count": 6,
    "segments": {
-    "founder": 2,
+    "founder": 5,
     "investor": 1
    },
    "facts": [
@@ -182,33 +186,54 @@
    ],
    "triggers": [
     "showcase’de sun",
-    "showcase’de pre-seed veya seed pitch",
-    "showcase’de pitch"
+    "showcase’de pitch",
+    "showcase’de pre-seed veya seed pitch"
    ],
    "pattern": "showcase.{0,40}(sun|present|pitch|stand)|(sun|present|pitch).{0,40}showcase",
    "examples": [
-    "Kişi başı fiyat makul, ama potansiyel müşterilerle organize tanışma ve AdaLabs’ı Showcase’de sunma koşulları hâlâ belirsiz. I’ll pass, teşekkürler.",
-    "Thanks, $289 bütçeme uyuyor ama tek başına gelen bir melek yatırımcı olarak Founder Pass’e uygunluğum ve Showcase’de pre-seed veya seed pitch’leri olacağı teyit",
-    "Teşekkürler, bu teklifi almayacağım. Kişi başı $279 olsa da potansiyel müşterilerle eşleşme imkânı ve AdaLabs’in Showcase’de pitch yapma koşulları hâlâ net deği"
+    "$269 kişi başı works for us, ama dağıtım ortaklarını önceden görüp görüşme isteyebileceğimizi ve Showcase’de sunum için ayrı başvuru gerekip gerekmediğini netle",
+    "Thanks, iki kişi için toplam $538 makul. Ama Showcase’de pitch yapma koşulları ve potansiyel partner’larla tanışabileceğimiz networking formatı hâlâ netleşmediğ",
+    "Teşekkürler, ancak Türkiye’deki potansiyel müşteri ve iş ortaklarıyla önceden görüşme talep edip edemeyeceğim ve Maviio’yu Showcase’de sunmak için başvuru gerek"
+   ]
+  },
+  {
+   "concern": "guarantee_wanted",
+   "count": 3,
+   "segments": {
+    "investor": 1,
+    "founder": 2
+   },
+   "facts": [
+    "faq:guarantee",
+    "match:<bilet>"
+   ],
+   "triggers": [
+    "garanti"
+   ],
+   "pattern": "garanti|guarantee|kesin(leş)?|confirmed meeting|for sure",
+   "examples": [
+    "Evet, 549 dolara Investor Pass’i almak istiyorum. Uçak, konaklama ve vizenin hariç olduğunu, birebir görüşmelerin de garanti edilmediğini anladım. Başvuruyu nas",
+    "Evet, Founder Pass’i alıyorum. Matchmaking’in garanti olmadığını anladım, ama networking ve Cross-Border Fundraising oturumu Lumenio için bu fiyata değer.",
+    "Evet, $249’a Founder Pass’i alıyorum. Eşleşme garantisi olmadığını anladım ama Startup Showcase ve yüz yüze networking NovaAI için denemeye değer. Let’s book it"
    ]
   }
  ],
  "proactive_by_segment": {
   "founder": [
-   "travel_cost_worth",
+   "matchmaking_access",
    "meet_target_people"
   ],
   "investor": [
-   "meet_target_people",
-   "travel_cost_worth"
+   "travel_cost_worth",
+   "meet_target_people"
   ],
   "operator": [
-   "travel_cost_worth",
-   "session_access"
+   "matchmaking_access",
+   "travel_cost_worth"
   ],
   "student": [
    "matchmaking_access",
-   "meet_target_people"
+   "travel_cost_worth"
   ]
  }
 }
