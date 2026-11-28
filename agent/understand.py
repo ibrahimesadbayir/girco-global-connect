@@ -557,6 +557,18 @@ _HARD_NO = re.compile(
     r"\bunable\b|\brather not\b)", re.I)
 
 
+# Müşterinin BİZİM söylediğimiz istisnaları onaylaması ("uçak dahil değil", "meetings aren't guaranteed") ret değildir.
+# Sadece bu kalıplar nötrlenir; satın almayı reddeden fiil (almayacağım, won't buy…) ayrıca yakalanmaya devam eder.
+_ACK_NEG = re.compile(
+    r"\b(flights?|airfare|accommodation|hotels?|visas?|travel|lodging|meetings?|1:1|one-on-one|matchmaking|investor meetings?|"
+    r"investment|it|they|that|those|these|what|roundtables?|investor lounge|lounge|sessions?|speakers?|"
+    r"uçak|uçuş|otel|konaklama|vize|seyahat|görüşme\w*|matchmaking|yatırım\w*|roundtable\w*|oturum\w*)\b"
+    r"[^.;!?]{0,60}?\b(are not|aren'?t|is not|isn'?t|not)\s+(included|guaranteed|covered|part of|confirmed)\b|"
+    r"\b(not|n't)\s+(included|guaranteed|covered)\b|"
+    r"\b(dahil|garanti|kapsam\w*)\s+(değil\w*|olmadığını|olmaması\w*|olmasa\w*|edilmediğini|edilmiyor\w*)\b|"
+    r"\bgaranti (vermediğinizi|edilmediğini|olmadığını)\b", re.I)
+
+
 def is_clear_yes_v3(text: str) -> bool:
     """Teklife verilen cevap TEK BAŞINA bakıldığında şartsız, açık bir satın alma taahhüdü mü?
     - tırnak içi alıntılar çıkarılır (müşteri agent'ın cümlesini alıntılayıp reddedebilir)
@@ -568,6 +580,7 @@ def is_clear_yes_v3(text: str) -> bool:
     t = _QUOTED.sub(" ", text)
     low = t.lower()
     concessive_free = _CONCESSIVE_CLAUSE.sub(" ", low)   # taviz yan cümleleri ret değildir
+    concessive_free = _ACK_NEG.sub(" ", concessive_free)  # bizim istisnalarımızı onaylamak ret değildir
     if _HARD_NO.search(concessive_free) or _RETRACT.search(concessive_free):
         return False
     sents = [x for x in re.split(r"(?<=[.!?])\s+", t.strip()) if x.strip()]

@@ -18,7 +18,10 @@ YES = ["Tamam, alıyorum. Onaylıyorum.", "Evet, Founder Pass'i 249 dolara almak
        "Fiyat bütçemize uyuyor, bu yüzden Founder Pass'i almaya karar verdim. Ödeme ve kayıt bilgilerini gönderir misiniz?",
        "Tamam, Founder Pass'i alabilirim; yüz yüze networking bana somut fayda sağlayabilir. Lütfen ödeme ve kayıt adımlarını e-postayla gönderin.",
        "Kişi başı $549 bütçeme uygun, Investor Pass için kaydımı yapabilirsiniz.",
-       "Student Pass'i almak istiyorum; öğrenci doğrulamasını nasıl tamamlayacağımı paylaşabilir misiniz?"]
+       "Student Pass'i almak istiyorum; öğrenci doğrulamasını nasıl tamamlayacağımı paylaşabilir misiniz?",
+       "Yes, I'll take it. The Founder Pass at $249 fits my budget, and I understand flights, hotel and visas are separate and investor meetings aren't guaranteed. Please send the purchase details.",
+       "Yes, I'll take it. Thanks for being clear that matchmaking isn't guaranteed and that flights, accommodation and visas are not included.",
+       "Tamam, Founder Pass'i alıyorum; uçak ve konaklamanın dahil olmadığını, yatırımcı görüşmesinin garanti olmadığını anladım."]
 NO = ["Evet ama önce matchmaking sonucunu öğrenmek istiyorum.", "Yes, but is the price in USD?", "Şimdilik almayacağım.",
       "I'll pass for now.", "Hmm, bir düşüneyim.", "Evet mi? Toplam fiyat ne?", "Maybe later.", "Kulağa iyi geliyor.",
       "Fiyat makul ama şu an bilet almayacağım.", "Tamam.", "OK.", "Evet, eğer iade mümkünse alırım.", "I don't want it.",
@@ -45,7 +48,9 @@ NO = ["Evet ama önce matchmaking sonucunu öğrenmek istiyorum.", "Yes, but is 
       "I'm not going ahead with the Investor Pass at this time. The $549 price fits my budget, but I have no visa information.",
       "I'm not ready to take it yet. I'd like the refund terms confirmed in writing first, and if they are, I'm likely to go ahead with the Community Pass.",
       "Thanks for the details, but $169 is above what I can spend, so I'm declining the Community Pass. Please don't count me in for this ticket.",
-      "Yes, subject to the eligibility review."]
+      "Yes, subject to the eligibility review.",
+      "It's not guaranteed, so I won't buy it.", "Flights aren't included, so I'll pass for now.",
+      "Uçak dahil değil, bu yüzden almayacağım.", "Since meetings aren't guaranteed, I'm declining."]
 
 
 @pytest.mark.parametrize("t", YES)
