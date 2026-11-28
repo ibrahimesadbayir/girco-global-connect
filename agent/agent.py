@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from agent.booking import book
+from agent.booking import book, status_text, with_retry
 from agent.guardrails import Guardrails
 from agent.policy import Params, choose_offer
 from sim import seed
@@ -105,13 +105,19 @@ class SalesAgent:
             if choice is None:
                 break
             tried.add((choice["tier_id"], choice["campaign"]))
-            if tickets[choice["tier_id"]]["approval"] and \
-                    world.request_eligibility(lead_id, choice["tier_id"]) != "approved":
-                continue
+            # Onaylı bilet: sadece "denied" elenir. "pending" teklif edilebilir → sipariş pending_approval olur.
+            if tickets[choice["tier_id"]]["approval"]:
+                try:
+                    elig = with_retry(lambda: world.request_eligibility(lead_id, choice["tier_id"]))
+                except (ApiError, TimeoutError, ConnectionError):
+                    elig = "denied"
+                if elig not in ("approved", "pending"):
+                    continue
             try:
-                q = world.create_quote(lead_id, choice["tier_id"], campaign_code=choice["campaign"])
+                # 429/5xx/timeout → Retry-After kadar bekle, AYNI isteği tekrarla (kampanya sessizce düşmez)
+                q = with_retry(lambda: world.create_quote(lead_id, choice["tier_id"], campaign_code=choice["campaign"]))
                 break
-            except ApiError:
+            except (ApiError, TimeoutError, ConnectionError):
                 q = None
         if q is None:
             r.outcome = "declined"
@@ -132,11 +138,19 @@ class SalesAgent:
             r.turns.extend(("system", ch, n) for n in b.notes)
             if b.order:
                 r.order, r.orders, r.outcome = b.order, 1, "order"
+                if b.quote and b.quote is not q:   # yeniden quote (aynı fiyat) alındıysa kayıt güncel olsun
+                    r.quote = b.quote
+                    r.quoted_prices.add(b.quote["final_price_usd"])
                 msg = "pending" if b.order["state"] == "pending_approval" else "confirmed"
                 r.turns.append(("agent", ch, _t(msg, lang, ch=follow_ch or ch)))
                 world.update_lead(lead_id, stage="booked")
             else:
-                r.outcome = "error"
+                # Hata sonrası "onaylandı" denmez; durum dürüstçe söylenir, fiyatlı yeni teklif yapılmaz.
+                r.outcome = "error"   # contracts.Outcome'da "sold_out" yok; neden turns'teki order_failed notunda
+                kind = "sold_out" if b.error_code == "TIER_SOLD_OUT" else "failed"
+                text = self.guard.check(status_text(kind, lang, tier=tier["name"], ch=follow_ch or ch),
+                                        r.quoted_prices, lang)
+                r.turns.append(("agent", ch, text))
         else:
             r.outcome = "declined"
             r.turns.append(("agent", ch, _t("thanks", lang, ch=follow_ch or ch)))
