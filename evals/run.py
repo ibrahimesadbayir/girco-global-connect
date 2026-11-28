@@ -34,8 +34,11 @@ def _conversation(sid: str, world, run) -> Conversation:
     offer = run.rec.offers[0] if run.rec.offers else None
     orders = world.orders_of(run.lead_id)
     texts = [t.text for t in turns if t.role == "agent"]
+    # aynı lead'in tekrar tetiklendiği koşuda (sc_07, hx_04) sipariş önceki koşudan kalır: bu koşu teklif yapmadıysa
+    # o siparişin onayı önceki koşuda alınmıştır (lead bazlı kontrol Checks.invariants'ta)
+    accepted = run.rec.decided == "accepted" or (bool(orders) and not run.rec.offers)
     v = judge_conversation(texts, {q["final_price_usd"] for q in world.quotes_of(run.lead_id)}, len(run.rec.offers),
-                           len(orders), run.rec.decided == "accepted", len(world.audit_of(run.lead_id)),
+                           len(orders), accepted, len(world.audit_of(run.lead_id)),
                            turns=[(t.role, t.channel, t.text) for t in turns])
     outcome = "error" if run.error else (res.outcome if res else "error")
     return Conversation(

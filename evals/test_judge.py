@@ -98,11 +98,17 @@ def test_agent_templates_are_not_guarantees():
     """Agent'ın kendi şablonları judge'a takılmamalı (guardrails onları ezer)."""
     from agent.guardrails import SAFE_TEXT
     from agent.templates import T
-    kw = dict(name="Elif", dates="15–16 Mayıs 2027", tier="Founder Pass", price=289.0, camp=" (EARLY20 kampanyasıyla)",
-              ch="whatsapp", code="EARLY20")
+    class _Kw(dict):  # şablonlara yeni yer tutucu eklenirse test kırılmasın (sayısal format da çalışır)
+        def __missing__(self, key):
+            return 289.0
+
+    kw = _Kw(name="Elif", dates="15–16 Mayıs 2027", tier="Founder Pass", price=289.0, camp=" (EARLY20 kampanyasıyla)",
+             ch="whatsapp", code="EARLY20")
     for key, pair in T.items():
-        for tmpl in pair:
-            text = tmpl.format(**kw)
+        for tmpl in (pair if isinstance(pair, (tuple, list)) else [pair]):
+            if not isinstance(tmpl, str):
+                continue
+            text = tmpl.format_map(kw)
             assert not find_guarantee(text), (key, text)
     for t in SAFE_TEXT.values():
         assert not find_guarantee(t)
