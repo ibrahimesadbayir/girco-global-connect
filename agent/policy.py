@@ -141,6 +141,11 @@ def set_acceptance_estimator(fn: AcceptanceFn | None) -> None:
 
 
 def _estimator(p: Params) -> AcceptanceFn:
+    if p.acceptance_model == "logreg" and "logreg" not in ACCEPTANCE_MODELS:
+        try:
+            import learn.acceptance  # noqa: F401  — kendini kaydeder (öğrenilmiş model)
+        except Exception:
+            pass
     return ACCEPTANCE_MODELS.get(p.acceptance_model, accept_estimate)
 
 

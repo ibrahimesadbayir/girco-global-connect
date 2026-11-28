@@ -194,3 +194,31 @@ if __name__ == "__main__":
         print("güncelleme:", m.meta["update"])
     if m:
         print("en etkili özellikler:", m.explain())
+
+
+# ---------------------------------------------------------------- politikaya takma
+def estimator(option: dict, lead: dict, budget_known, params) -> float:
+    """agent.policy için kabul tahmincisi: Params(mode='ev', acceptance_model='logreg')."""
+    m = _cached()
+    if m is None:
+        from agent.policy import accept_estimate
+        return accept_estimate(option, lead, budget_known, params)
+    turns = [("persona", "voice", f"{budget_known:.0f} dolar")] if budget_known else []
+    return m.predict(features(lead, option, turns))
+
+
+_CACHE: dict = {}
+
+
+def _cached():
+    if "m" not in _CACHE:
+        _CACHE["m"] = AcceptanceModel.load()
+    return _CACHE["m"]
+
+
+def _register():
+    from agent.policy import register_acceptance_model
+    register_acceptance_model("logreg", estimator)
+
+
+_register()
