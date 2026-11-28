@@ -114,6 +114,8 @@ FAQ = [
      "bilet almak görüşmeyi garanti etmiyor. Sonucun bilet alımından önce açıklanacağına dair kayıtlı bir bilgim yok.",
      "Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and "
      "buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase."),
+    ("currency", r"\bcad\b|\beur\b|euro|\bgbp\b|sterlin|pound|aud\b|aed\b|dirhem|para birimi|currency|usd mi|in usd|dolar mı",
+     "Bütün fiyatlar ABD doları (USD) cinsinden.", "All prices are in US dollars (USD)."),
     ("refund", r"iade|refund|cancel|iptal",
      "İade kuralı: etkinliğe 30 günden fazla varsa %80 iade; 30 gün veya daha az kaldığında iade yok.",
      "Refund rule: more than 30 days before the event, 80% refund; 30 days or less, no refund."),

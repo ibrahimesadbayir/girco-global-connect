@@ -168,11 +168,23 @@ def _choose_max_fit(opts: list[dict], lead: dict, budget: float, p: Params, marg
     return opts[-1] if p.offer_if_over_budget else None
 
 
+SEGMENT_TIER = {"founder": "pass_founder", "investor": "pass_investor", "operator": "pass_community",
+                "student": "pass_student"}
+
+
 def choose_offer(lead: dict, tiers: dict, budget_known: float | None, p: Params,
                  exclude: set | None = None) -> dict | None:
     opts = [o for o in options_for(lead, tiers, p) if (o["tier_id"], o["campaign"]) not in (exclude or set())]
     if not opts:
         return None
+    # Sitedeki "Segment → önerilen bilet" kuralı: önce müşterinin kendi segment bileti. Yatırımcıya Founder Pass
+    # önermek ("yatırımcı olarak uygun muyum?") reddi getiriyor. Segment bileti bütçeye sığıyorsa sadece onun
+    # seçenekleri (kampanyalı/kampanyasız) arasından seçilir; sığmıyorsa diğer biletlere bakılır.
+    own = [o for o in opts if o["tier_id"] == SEGMENT_TIER.get(lead["segment"])]
+    if own:
+        ref = budget_known if budget_known is not None else max(estimate_budget(lead, p), lead["crm_budget"])
+        if any(o["price"] <= ref * (1.0 if budget_known is not None else 1.05) for o in own):
+            opts = own
     if budget_known is not None and p.known_budget_strict:
         return _choose_max_fit(opts, lead, budget_known, p, margin_on=False)
     if p.mode == "ev":
