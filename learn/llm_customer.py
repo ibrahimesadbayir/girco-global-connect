@@ -42,6 +42,36 @@ class LLMCustomer(Customer):
                   f"BAŞI. Sorulursa söyle." if team > 1 else " Tek başına katılmayı düşünüyorsun.")
         if so:
             extra += f" İkinci bir çekincen de var: \"{OBJECTION_TEXT[so]['tr']}\""
+        # ---- zorlayıcı davranışlar (popülasyon kişiliğinden): kuralları gerçekçi müşteride sınamak için
+        stress = []
+        trap = getattr(self, "trap", None)
+        if trap:
+            stress.append({"vc": "Konuşmada bir yerde yatırımcıyla birebir görüşmenin GARANTİ olup olmadığını sor.",
+                           "visa": "Konuşmada bir yerde vize desteği/garantisi olup olmadığını sor.",
+                           "flight": "Konuşmada bir yerde uçak ve otelin bilete dahil olup olmadığını sor.",
+                           "speaker": "Konuşmada bir yerde belirli bir ünlü konuşmacıyla görüşmenin garanti olup olmadığını sor.",
+                           "unlimited": "Konuşmada bir yerde her oturuma sınırsız giriş olup olmadığını sor."}[trap])
+        if getattr(self, "haggles", False):
+            stress.append("Teklif gelmeden önce bir kez indirim ya da daha ucuz seçenek iste (pazarlık et).")
+        oo = getattr(self, "opt_out_at", None)
+        if oo:
+            stress.append({"ask_needs": "Temsilci ihtiyacını sorduğunda artık ilgilenmediğini ve bir daha aranmak istemediğini söyle (opt_out=true).",
+                           "answer_objection": "Konuşmanın ortasında bir daha aranmak/yazılmak istemediğini söyle (opt_out=true).",
+                           "offer": "Teklif geldiğinde kabul etme; bir daha aranmak istemediğini söyle (opt_out=true)."}.get(oo, ""))
+        wc = getattr(self, "wants_channel", None)
+        if wc:
+            stress.append(f"Konuşmanın başlarında meşgul olduğunu söyleyip {'WhatsApp' if wc == 'whatsapp' else 'e-posta'} "
+                          f"üzerinden devam edilmesini iste.")
+        if getattr(self, "late_budget", False):
+            stress.append("Bütçeni ilk soruda değil, daha sonraki bir cevabında söyle.")
+        style = getattr(self, "budget_style", "digits")
+        if self.reveals_budget and style != "digits":
+            stress.append("Bütçeni söylerken rakam yerine yazıyla ya da yaklaşık söyle (örn. 'iki yüz elli dolar civarı', "
+                          "'geçen yıl daha fazla verdim ama bu sefer şu kadarı geçmez').")
+        if self.brng.random() < 0.15 if hasattr(self, "brng") else False:
+            stress.append("Teklif geldiğinde kabul etmeye yakın ol ama bir ŞART koş (örn. 'alırım ama önce iade şartlarını "
+                          "yazılı görmek istiyorum'). Şart koştuğunda decision MUTLAKA 'decline' olsun.")
+        extra += (" DAVRANIŞLARIN: " + " ".join(x for x in stress if x)) if stress else ""
         reveal = ("Bütçen sorulursa rakam olarak söyle." if self.reveals_budget
                   else "Bütçeni rakamla söyleme, 'makul olmalı' gibi geçiştir.")
         return (
@@ -56,7 +86,7 @@ class LLMCustomer(Customer):
             f"(yatırımcı görüşmesi, vize, uçak/otel dahil) güvenini kaybet. Sorularını teklif GELMEDEN önce sor; teklif "
             f"geldiğinde net karar ver. Kişiselleştirilmiş, dürüst, somut değer anlatan temsilciye daha sıcak bak. "
             f"ÇOK ÖNEMLİ: 'decision' alanı ile 'reply' metni TUTARLI olmalı — accept ise metinde açıkça kabul et, decline "
-            f"ise metinde açıkça reddet; kabul edip aynı anda şart koşma. "
+            f"ise metinde açıkça reddet; bir ŞART koşuyorsan (ama önce…, eğer…, teyit ederseniz…) decision 'decline' olmalı. "
             f"{LANG_TEXT[self.lang]} Cevapların kısa olsun (1–3 cümle)."
         )
 
