@@ -337,10 +337,17 @@ class SalesAgent:
                 party = mem.get("party", 1) if choice["tier_id"] in ("pass_founder", "pass_community") else 1
                 # grup: kişi başı bütçe liste fiyatına yetiyorsa N kişilik kampanyasız teklif; yetmiyorsa tek kişilik
                 # grup: politikanın KİŞİ BAŞI seçtiği seçenek (gerekirse kampanyalı) × kişi sayısı. Tutarı sunucu hesaplar.
+                q = None
                 if party > 1 and tickets[choice["tier_id"]]["available"] >= party:
-                    q = with_retry(lambda: world.create_quote(lead_id, choice["tier_id"], campaign_code=choice["campaign"],
-                                                              quantity=party))
-                else:
+                    gq = with_retry(lambda: world.create_quote(lead_id, choice["tier_id"], campaign_code=choice["campaign"],
+                                                               quantity=party))
+                    # kampanya gruba bir kez uygulanabildiği için KİŞİ BAŞI fiyat tek kişilikten yüksek olabilir:
+                    # bilinen bütçeyi aşıyorsa grup teklifi yapılmaz (müşteri "kişi başı bütçemi aşıyor" diye reddediyor)
+                    per = gq["final_price_usd"] / max(1, gq.get("quantity", party))
+                    ref = mem["budget"] if mem["budget"] is not None else lead["crm_budget"]
+                    if per <= ref:
+                        q = gq
+                if q is None:
                     q = with_retry(lambda: world.create_quote(lead_id, choice["tier_id"], campaign_code=choice["campaign"]))
                 break
             except (ApiError, TimeoutError, ConnectionError):

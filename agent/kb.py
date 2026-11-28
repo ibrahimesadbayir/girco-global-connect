@@ -104,10 +104,10 @@ FAQ = [
      "Speaker names aren't guaranteed; the session titles are set. Attendees are Turkish founders, investors and tech "
      "professionals from the US, Europe and beyond."),
     ("total_price", r"vergi|tax|fee|ücret(ler)? dahil|toplam (fiyat|tutar)|total (price|cost)|hidden|gizli|işlem ücret",
-     "Size söyleyeceğim fiyat, sunucunun hesapladığı nihai bilet fiyatı; bu ortamda gerçek ödeme alınmıyor, sipariş "
-     "demo (mock) olarak oluşturuluyor. Uçak, konaklama ve vize ise ayrı ve bilete dahil değil.",
-     "The price I'll quote is the final ticket price calculated by our system; no real payment is taken here, the order "
-     "is created as a demo (mock). Flights, accommodation and visas are separate and not included."),
+     "Size söyleyeceğim fiyat, sistemimizin hesapladığı nihai bilet fiyatı; ek bilet ücreti bilgisi kayıtlarımızda yok. "
+     "Uçak, konaklama ve vize ise ayrı ve bilete dahil değil.",
+     "The price I'll quote is the final ticket price calculated by our system; there's no extra ticket fee on record. "
+     "Flights, accommodation and visas are separate and not included."),
     ("apply_before", r"(başvuru|matchmaking)[^?]{0,60}(önce|before)|(önce|before)[^?]{0,40}(bilet|ticket)[^?]{0,30}(al|buy)|"
                      r"sonuc[^?]{0,40}(önce|before)|result[^?]{0,40}before",
      "Matchmaking başvurusu bilet sahiplerine açık; başvurunun sonucu kontenjana ve organizatör onayına bağlı ve "
