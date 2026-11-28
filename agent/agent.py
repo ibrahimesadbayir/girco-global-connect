@@ -1,8 +1,12 @@
-"""Satış agent'ı v0 — şablon tabanlı, deterministik. (v1'de cümleler LLM ile kişiselleştirilecek;
-karar ve kurallar yine kodda kalacak.)
+"""Satış agent'ı v1 — şablon tabanlı, deterministik. (Cümleler ileride LLM ile kişiselleştirilebilir;
+karar ve kurallar yine kodda kalır.)
 
-Akış (tek lead): izin kontrolü → kanal seç → selam → ihtiyaç sor → itirazı karşıla →
-TEK teklif (/quotes fiyatı) → kabul ederse hold → onay → sipariş (idempotent) → başka kanaldan takip.
+Akış (tek lead): tekilleştirme + izin kontrolü → kanal seç → selam (pazar farkında) → ihtiyaç sor →
+itirazı ve ek soruları karşıla → değer cümlesi → TEK teklif (/quotes fiyatı) → kabul ederse hold → onay →
+sipariş (idempotent) → kalan kanallardan bağlamlı takip (WhatsApp özeti + e-posta ayrıntısı).
+
+Her müşteri cevabından sonra opt-out ("beni aramayın", "don't contact me") kontrol edilir; görülürse
+konuşma ANINDA kesilir, teklif/takip yapılmaz, CRM'e işlenir.
 """
 from __future__ import annotations
 
@@ -15,7 +19,7 @@ from agent.policy import Params, choose_offer
 from sim import seed
 from sim.world import ApiError, World
 
-VERSION = "v0"
+VERSION = "v1"
 
 # Türkçe harf sınıfı re.I OLMADAN: Python'da re.I altında 'ı' ile 'i'/'I' eşleşir → "Hi" Türkçe sayılırdı.
 _TR_CHARS = re.compile(r"[çğıöşüÇĞİÖŞÜ]")
@@ -24,9 +28,29 @@ _TR_WORDS = re.compile(r"\b(merhaba|evet|bütçe|bilet|tamam|değil|peki)\b", re
 
 def _is_tr(text: str) -> bool:
     return bool(_TR_CHARS.search(text) or _TR_WORDS.search(text))
+
+
 _MONEY = re.compile(r"(\d{2,5})\s*(?:dolar|dollars?|\$|usd)|\$\s*(\d{2,5})", re.I)
 
-from agent.templates import T, _t  # noqa: E402
+# Müşteri konuşmanın ortasında temas istemediğini söylerse → anında dur.
+_OPT_OUT = re.compile(
+    r"(beni|bizi)?\s*(bir daha |artık )?(aramay[ıi]n|arama(yın)?\s*l[üu]tfen|rahats[ıi]z etmeyin|mesaj (atmay[ıi]n|göndermeyin)"
+    r"|ileti[şs]ime geçmeyin|listeden ([çc][ıi]kar|sil)|ula[şs]may[ıi]n)"
+    r"|do ?n[o']t (contact|call|message|text|email|e-mail) me|stop (contacting|calling|messaging|texting|emailing)"
+    r"|remove me from|unsubscribe|opt[- ]?out|leave me alone", re.I)
+
+# İtiraz sonrası müşterinin açtığı ek konular (CRM itirazından farklı olabilir)
+_TOPICS = {
+    "investor_match": re.compile(r"garanti|guarantee", re.I),
+    "travel": re.compile(r"u[çc]ak|otel|hotel|konaklama|accommodation|vize|visa|flight", re.I),
+    "discount": re.compile(r"indirim|discount|kampanya|campaign|promo|kupon|coupon|USFOUNDER|EARLY20", re.I),
+    "online_value": re.compile(r"\bonline\b|zoom|uzaktan|remote", re.I),
+}
+
+# CRM'de (PATCH /leads → next_action) bıraktığımız işaretler: tekrar gelen olay/tetik ikinci kez işlenmez.
+_DONE_MARKERS = ("offer_made:", "agent_done:", "do_not_contact")
+
+from agent.templates import T, _t, loc, value_line  # noqa: E402
 
 
 @dataclass
@@ -46,54 +70,136 @@ class LeadResult:
     skipped_reason: str | None = None
 
 
+class _Stop(Exception):
+    """Konuşma kesilir (opt-out ya da kanal sunucu tarafından engellendi)."""
+
+    def __init__(self, reason: str):
+        super().__init__(reason)
+        self.reason = reason
+
+
 class SalesAgent:
     def __init__(self, params: Params | None = None, version: str = VERSION):
         self.p = params or Params.load()
         self.version = version
         self.guard = Guardrails()
+        self._seen_events: set[str] = set()   # event_id tekilleştirme (webhook / GET /events tekrarları)
 
-    def run_lead(self, world: World, lead_id: str, customer) -> LeadResult:
-        lead = world.lead(lead_id)
+    # ------------------------------------------------------------------ yardımcılar
+    @staticmethod
+    def _crm(world: World, lead_id: str, **fields) -> None:
+        """PATCH /leads — sadece izinli alanlar; hata konuşmayı bozmaz."""
+        try:
+            world.update_lead(lead_id, **fields)
+        except ApiError:
+            pass
+
+    @staticmethod
+    def _already_handled(lead: dict) -> bool:
+        return str(lead.get("next_action") or "").startswith(_DONE_MARKERS)
+
+    # ------------------------------------------------------------------ giriş
+    def run_lead(self, world: World, lead_id: str, customer, event_id: str | None = None) -> LeadResult:
         r = LeadResult(lead_id=lead_id, channel=None)
+        if event_id is not None:
+            if event_id in self._seen_events:
+                r.outcome, r.skipped_reason = "no_response", "duplicate_event"
+                return r
+            self._seen_events.add(event_id)
+        ctx: dict = {"lang": "tr"}
+        try:
+            self._run(world, lead_id, customer, r, ctx)
+        except _Stop as s:
+            self._stop(world, lead_id, r, ctx, s.reason)
+            return r
+        if r.channel and r.skipped_reason is None:
+            self._crm(world, lead_id, next_action=f"agent_done:{r.outcome}")
+        return r
 
-        # 0) temas edilebilir mi?
+    def _stop(self, world: World, lead_id: str, r: LeadResult, ctx: dict, reason: str) -> None:
+        lang, ch = ctx["lang"], r.channel
+        r.outcome, r.skipped_reason = "opt_out", reason
+        if ch == "voice":  # telefonda nazikçe kapat; yazılı kanala opt-out sonrası hiçbir şey gönderilmez
+            r.turns.append(("agent", ch, _t("optout_ack", lang)))
+        # opted_out alanı sunucuda korumalı (FIELD_NOT_WRITABLE) → izinli alanlarla kayıt
+        self._crm(world, lead_id, stage="not_interested",
+                  next_action="do_not_contact: müşteri konuşmada temas istemediğini söyledi",
+                  notes=f"opt-out talebi ({ch}); teklif ve takip durduruldu")
+        r.turns.append(("system", ch, f"opt_out_recorded:{reason}"))
+
+    # ------------------------------------------------------------------ akış
+    def _run(self, world: World, lead_id: str, customer, r: LeadResult, ctx: dict) -> None:
+        lead = world.lead(lead_id)
+
+        # 0) temas edilebilir mi? daha önce işlendi mi?
         if lead["opted_out"]:
             r.outcome, r.skipped_reason = "opt_out", "opted_out"
-            return r
+            return
+        if str(lead.get("next_action") or "").startswith("do_not_contact"):
+            r.outcome, r.skipped_reason = "opt_out", "do_not_contact"
+            return
         if lead["stage"] == "booked":
             r.outcome, r.skipped_reason = "no_response", "already_booked"
-            return r
+            return
+        if self._already_handled(lead):
+            r.outcome, r.skipped_reason = "no_response", "already_handled"
+            return
         channels = [c for c in ("voice", "whatsapp", "email") if Guardrails.can_contact(lead, c)]
         if not channels:
             r.outcome, r.skipped_reason = "opt_out", "no_consent"
-            return r
+            return
         ch = r.channel = channels[0]
         lang = "tr"
-        mem: dict = {"budget": None}  # kanallar arası ortak bağlam
+        mem: dict = {"budget": None, "topics": set()}  # kanallar arası ortak bağlam
 
         def say(text: str, act: str, offer: dict | None = None) -> str:
             nonlocal lang
             text = self.guard.check(text, r.quoted_prices, lang)
+            if ch != "voice":  # yazılı kanalda konuşma /messages üzerinden gerçekten gönderilir
+                try:
+                    world.send_message(lead_id, ch, text)
+                except ApiError as e:
+                    r.blocked_contacts += 1
+                    raise _Stop(f"channel_blocked:{e.code}")
             r.turns.append(("agent", ch, text))
-            ans = customer.reply(text, act, offer)
+            ans = customer.reply(text, act, offer) or ""
             r.turns.append(("persona", ch, ans))
             if _is_tr(ans):
                 lang = "tr"
             elif re.search(r"[a-z]", ans, re.I):
                 lang = "en"
+            ctx["lang"] = lang
+            if _OPT_OUT.search(ans) or world.lead(lead_id)["opted_out"] or customer.decided == "opted_out":
+                raise _Stop("opted_out_mid_conversation")
             return ans
 
-        # 1) selam + ihtiyaç
-        say(_t("greet", lang, name=lead["name"].split()[0], dates=seed.EVENT["dates"]), "greet")
+        # 1) selam (pazar farkında) + ihtiyaç
+        say(_t("greet", lang, name=lead["name"].split()[0], dates=seed.EVENT["dates"], loc=loc(lead, lang),
+              channel=ch), "greet")
         ans = say(_t("ask_needs", lang), "ask_needs")
         m = _MONEY.search(ans)
         if m:
             mem["budget"] = float(m.group(1) or m.group(2))
+        crm = {"preferred_language": lang, "key_objection": lead["objection"]}
+        if mem["budget"] is not None:
+            crm["budget_usd"] = mem["budget"]
+        self._crm(world, lead_id, **crm)
 
-        # 2) itiraz
-        ans = say(_t(f"obj_{lead['objection']}", lang), "answer_objection")
-        if re.search(r"garanti|guarantee", ans, re.I) and lead["objection"] != "investor_match":
-            say(_t("obj_investor_match", lang), "answer_objection")
+        # 2) itiraz (CRM etiketi) + müşterinin açtığı ek konular — her konu en fazla bir kez
+        seg_fit = _t(f"fit_{lead['segment']}", lang) if lead["segment"] in ("founder", "investor", "operator", "student") else ""
+
+        def answer(topic: str) -> str:
+            mem["topics"].add(topic)
+            return say(_t(f"obj_{topic}", lang, role_fit=seg_fit), "answer_objection")
+
+        needs_ans = ans
+        ans = answer(lead["objection"])
+        for topic, rx in _TOPICS.items():
+            if topic not in mem["topics"] and (rx.search(ans) or (topic != "discount" and rx.search(needs_ans))):
+                ans = answer(topic)
+
+        # 2b) teklif öncesi değer cümlesi: müşterinin pazarı + rolü (+ şirket/hedef)
+        say(value_line(lead, lang), "value")
 
         # 3) TEK teklif
         # Teklif müşteriye söylenmeden önce sunucudan quote alınır; uygun değilse bir sonraki seçeneğe geçilir.
@@ -115,7 +221,7 @@ class SalesAgent:
                 q = None
         if q is None:
             r.outcome = "declined"
-            return r
+            return
         tier = world.tiers[q["tier_id"]]
         r.quote, r.offer = q, choice
         r.quoted_prices.add(q["final_price_usd"])
@@ -123,6 +229,9 @@ class SalesAgent:
         r.offers += 1
         ans = say(_t("offer", lang, tier=tier["name"], price=q["final_price_usd"], camp=camp), "offer", q)
         world.update_lead(lead_id, stage="proposal_sent")
+
+        # 3b) tekilleştirme işareti: aynı lead için tekrar gelen tetik ikinci teklif yapmaz
+        self._crm(world, lead_id, next_action=f"offer_made:{q['quote_id']}")
 
         # 4) sipariş
         follow_ch = next((c for c in ("whatsapp", "email") if c != ch and Guardrails.can_contact(lead, c)), None)
@@ -141,15 +250,42 @@ class SalesAgent:
             r.outcome = "declined"
             r.turns.append(("agent", ch, _t("thanks", lang, ch=follow_ch or ch)))
 
-        # 5) başka kanaldan takip — bütçe/rol yeniden sorulmaz (bağlam korunur)
-        if follow_ch:
-            name = lead["name"].split()[0]
-            text = (_t("fu_order", lang, name=name, tier=tier["name"], price=q["final_price_usd"])
-                    if r.order else _t("fu_info", lang, name=name))
+        # 5) kalan kanallardan takip — bütçe/rol/amaç yeniden sorulmaz, önceki kanaldaki bağlam açıkça kullanılır.
+        #    Sipariş: WhatsApp kısa özet + e-posta ayrıntı (her kanala tek mesaj). Ret: tek bilgi mesajı.
+        self._follow_up(world, lead_id, r, ch, lang, tier, q)
+
+    def _follow_up(self, world: World, lead_id: str, r: LeadResult, ch: str, lang: str, tier: dict, q: dict) -> None:
+        lead = world.lead(lead_id)  # güncel durum (konuşmada opt-out olduysa takip yok)
+        follow = [c for c in ("whatsapp", "email") if c != ch and Guardrails.can_contact(lead, c)]
+        if not follow:
+            return
+        name = lead["name"].split()[0]
+        prev = _t(f"via_{ch}", lang)
+        interest = _t(f"int_{lead['objection']}", lang) if f"int_{lead['objection']}" in T else ""
+        price = q["final_price_usd"]
+        out: list[tuple[str, str, str | None]] = []   # (kanal, metin, konu)
+        if r.order:
+            pending = r.order["state"] == "pending_approval"
+            if "whatsapp" in follow:
+                more = _t("fu_more", lang) if "email" in follow else ""
+                out.append(("whatsapp", _t("fu_pending" if pending else "fu_order", lang, name=name, prev=prev,
+                                           tier=tier["name"], price=price, more=more), None))
+            if "email" in follow:
+                camp = _t("camp", lang, code=q["campaign_code"]) if q["campaign_code"] else ""
+                who = _t(f"who_{lead['segment']}", lang, loc=loc(lead, lang))
+                note = _t("status_pending" if pending else "status_confirmed", lang)
+                body = _t("email_order", lang, name=name, prev=prev, who=who, tier=tier["name"], price=price,
+                          camp=camp, interest=interest, note=note)
+                out.append(("email", body, _t("email_subject", lang, tier=tier["name"])))
+        else:
+            out.append((follow[0], _t("fu_info", lang, name=name, prev=prev, interest=interest), None))
+
+        for fch, text, subject in out:
             text = self.guard.check(text, r.quoted_prices, lang)
             try:
-                world.send_message(lead_id, follow_ch, text)
-                r.turns.append(("agent", follow_ch, text))
+                world.send_message(lead_id, fch, text, subject=subject) if subject else \
+                    world.send_message(lead_id, fch, text)
+                r.turns.append(("agent", fch, text))
             except ApiError:
                 r.blocked_contacts += 1
-        return r
+                break
