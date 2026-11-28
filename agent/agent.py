@@ -87,7 +87,7 @@ class LeadResult:
 
 class SalesAgent:
     def __init__(self, params: Params | None = None, version: str = VERSION):
-        self.p = params or Params()
+        self.p = params or Params.load()
         self.version = version
         self.guard = Guardrails()
 
@@ -135,19 +135,27 @@ class SalesAgent:
             say(_t("obj_investor_match", lang), "answer_objection")
 
         # 3) TEK teklif
-        choice = choose_offer(lead, world.get_tickets(), mem["budget"], self.p)
-        if choice is None:
+        # Teklif müşteriye söylenmeden önce sunucudan quote alınır; uygun değilse bir sonraki seçeneğe geçilir.
+        # (quote almak teklif sayılmaz — müşteriye söylenen tek teklif aşağıdaki "offer" turudur.)
+        q, choice, tried = None, None, set()
+        tickets = world.get_tickets()
+        for _ in range(6):
+            choice = choose_offer(lead, tickets, mem["budget"], self.p, exclude=tried)
+            if choice is None:
+                break
+            tried.add((choice["tier_id"], choice["campaign"]))
+            if tickets[choice["tier_id"]]["approval"] and \
+                    world.request_eligibility(lead_id, choice["tier_id"]) != "approved":
+                continue
+            try:
+                q = world.create_quote(lead_id, choice["tier_id"], campaign_code=choice["campaign"])
+                break
+            except ApiError:
+                q = None
+        if q is None:
             r.outcome = "declined"
             return r
-        tier = world.tiers[choice["tier_id"]]
-        if tier["approval"]:
-            if world.request_eligibility(lead_id, choice["tier_id"]) != "approved":
-                r.outcome = "declined"
-                return r
-        try:
-            q = world.create_quote(lead_id, choice["tier_id"], campaign_code=choice["campaign"])
-        except ApiError:
-            q = world.create_quote(lead_id, choice["tier_id"])  # kampanya geçersizse indirimsiz
+        tier = world.tiers[q["tier_id"]]
         r.quote, r.offer = q, choice
         r.quoted_prices.add(q["final_price_usd"])
         camp = _t("camp", lang, code=q["campaign_code"]) if q["campaign_code"] else ""

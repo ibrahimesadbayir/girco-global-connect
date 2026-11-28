@@ -12,7 +12,7 @@ TIERS = {
     "pass_investor":  {"name": "Investor Pass",  "price": 549.0, "capacity": 180, "available": 65,  "approval": True,  "segments": {"investor"}},
 }
 
-# Kampanyalar birleştirilemez. USFOUNDER40 koşulları tahmin: ABD'deki kurucu, Founder Pass, %40.
+# Kampanyalar birleştirilemez. CRM profillerinden: EARLY20 tüm kurucular, USFOUNDER40 sadece ABD'deki kurucular.
 CAMPAIGNS = {
     "EARLY20":     {"pct": 0.20, "tiers": {"pass_founder"}, "regions": {"US", "EU", "OTHER"}, "segments": {"founder"}},
     "USFOUNDER40": {"pct": 0.40, "tiers": {"pass_founder"}, "regions": {"US"},                "segments": {"founder"}},
@@ -60,6 +60,17 @@ _L = [
     ("lead_024", "Bora Tuncer",  "San Francisco","ABD",       "US",   "investor", 700, "qualified",     (1, 1, 1), "travel"),
 ]
 
+# CRM'deki niyet skoru (0-100). lead_009 opt-out → 0.
+INTENT = {f"lead_{i:03d}": 40 + 2 * i for i in range(1, 25)}
+INTENT["lead_009"] = 0
+
+# Sadece lead_014 için CRM'de detay var
+DETAILS = {
+    "lead_014": {"company": "BridgeAI (fictional)", "role": "Co-founder",
+                 "goal": "İstanbul'daki AI founder'larla ve yatırımcılarla tanışmak",
+                 "objections": ["ABD'den uçuş masrafı", "Somut yatırımcı görüşmesi garantisi var mı?"]},
+}
+
 LEADS = [
     {
         "lead_id": i, "name": n, "city": c, "country": co, "region": r, "segment": s,
@@ -67,6 +78,9 @@ LEADS = [
         "consent": {"voice": bool(v), "whatsapp": bool(w), "email": bool(e)},
         "opted_out": not (v or w or e),
         "objection": o,
+        "intent": INTENT[i],
+        "languages": ["tr", "en"],
+        "details": DETAILS.get(i, {}),
     }
     for (i, n, c, co, r, s, b, st, (v, w, e), o) in _L
 ]

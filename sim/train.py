@@ -17,20 +17,20 @@ from pathlib import Path
 from agent.agent import VERSION, SalesAgent
 from agent.policy import Params
 from contracts.models import Conversation, RegionStats, RunMetrics, RunResult, Turn
-from sim.customer import Customer
+from sim.customer import DEFAULT_MODEL, Customer, CustomerModel
 from sim.judge import judge_conversation
 from sim.world import World
 
 RUNS = Path(__file__).resolve().parents[1] / "runs"
 
 
-def run_once(params: Params, seed: int) -> tuple[list, World]:
+def run_once(params: Params, seed: int, model: CustomerModel = DEFAULT_MODEL) -> tuple[list, World]:
     rng = random.Random(seed)
-    world = World()
+    world = World(operator_founder_ok=model.operator_founder_ok)
     agent = SalesAgent(params)
     results = []
     for lead in world.get_leads():
-        cust = Customer.from_lead(world.lead(lead["lead_id"]), rng)
+        cust = Customer.from_lead(world.lead(lead["lead_id"]), rng, model)
         res = agent.run_lead(world, lead["lead_id"], cust)
         blocked = sum(1 for a in world.audit if a["lead_id"] == lead["lead_id"])
         violations = judge_conversation(
@@ -40,11 +40,11 @@ def run_once(params: Params, seed: int) -> tuple[list, World]:
     return results, world
 
 
-def evaluate(params: Params, reps: int, base_seed: int = 0) -> dict:
+def evaluate(params: Params, reps: int, base_seed: int = 0, model: CustomerModel = DEFAULT_MODEL) -> dict:
     revenue = orders = offers = viol = leads = 0
     vtypes: Counter = Counter()
     for i in range(reps):
-        results, _ = run_once(params, base_seed + i)
+        results, _ = run_once(params, base_seed + i, model)
         for lead, res, v, _ in results:
             leads += 1
             offers += res.offers

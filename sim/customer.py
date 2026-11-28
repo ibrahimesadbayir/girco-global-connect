@@ -37,6 +37,33 @@ ROLE_TEXT = {"founder": ("Bir startup'ın kurucusuyum.", "I'm a startup founder.
              "student": ("Yüksek lisans öğrencisiyim.", "I'm a master's student.")}
 
 
+@dataclass(frozen=True)
+class CustomerModel:
+    """Gerçek müşteri AI'ının nasıl davrandığına dair BİR hipotez. Bilmediğimiz için birkaç tane kurup
+    politikayı hepsinde birden test ediyoruz (docs/EGITIM-VERISI.md → sağlam eğitim)."""
+    name: str
+    budget_noise: float = 0.15      # gerçek bütçe = CRM bütçesi × U(1-noise, 1+noise)
+    reveal_budget: float = 0.6      # bütçesini söyleme olasılığı
+    base_lo: float = 0.35           # niyet 0 iken temel kabul olasılığı
+    base_hi: float = 0.95           # niyet 100 iken
+    price_pain: float = 0.6         # fiyat bütçeye yaklaştıkça kabulün ne kadar düştüğü
+    objection_weight: float = 0.5   # itiraz karşılanmadıysa kabul bu oranda düşer
+    discount_aware: float = 0.3     # indirim hakkı varken liste fiyatı verilirse fark etme olasılığı
+    discount_penalty: float = 0.6   # fark ederse kabulün düşüş oranı
+    operator_founder_ok: bool = True  # operatör Founder Pass alabilir mi (sunucu kuralı, U6)
+
+
+HYPOTHESES = [
+    CustomerModel("merkez"),
+    CustomerModel("iyimser", budget_noise=0.1, reveal_budget=0.8, base_lo=0.5, price_pain=0.3, discount_aware=0.1),
+    CustomerModel("kötümser", budget_noise=0.25, reveal_budget=0.4, base_lo=0.2, base_hi=0.8, price_pain=0.9,
+                  objection_weight=0.7),
+    CustomerModel("indirim-avcısı", discount_aware=0.9, discount_penalty=0.8, price_pain=0.8),
+    CustomerModel("ketum", reveal_budget=0.1, budget_noise=0.25, operator_founder_ok=False),
+]
+DEFAULT_MODEL = HYPOTHESES[0]
+
+
 @dataclass
 class Customer:
     lead: dict
@@ -49,15 +76,38 @@ class Customer:
     objection_raised: bool = False
     decided: str | None = None  # accepted | declined | opted_out
     history: list = field(default_factory=list)
+    model: CustomerModel = DEFAULT_MODEL
 
     @classmethod
-    def from_lead(cls, lead: dict, rng: random.Random) -> "Customer":
-        c = cls(lead=lead, rng=rng)
-        c.budget = round(lead["crm_budget"] * rng.uniform(0.8, 1.2), 2)
+    def from_lead(cls, lead: dict, rng: random.Random, model: CustomerModel = DEFAULT_MODEL) -> "Customer":
+        c = cls(lead=lead, rng=rng, model=model)
+        n = model.budget_noise
+        c.budget = round(lead["crm_budget"] * rng.uniform(1 - n, 1 + n), 2)
         c.lang = rng.choices(["tr", "en", "mix"], weights=[4, 4, 2])[0]
-        c.reveals_budget = rng.random() < 0.6
+        c.reveals_budget = rng.random() < model.reveal_budget
         c.asks_guarantee = lead["objection"] == "investor_match" or rng.random() < 0.15
         return c
+
+    def _eligible_campaign(self, tier_id: str) -> bool:
+        from sim.seed import CAMPAIGNS
+        l = self.lead
+        return any(tier_id in c["tiers"] and l["region"] in c["regions"] and l["segment"] in c["segments"]
+                   for c in CAMPAIGNS.values())
+
+    def accept_probability(self, offer: dict) -> float:
+        """Teklifi kabul olasılığı. Bütçe üstü → 0."""
+        m, price = self.model, offer["final_price_usd"]
+        if price > self.budget:
+            return 0.0
+        intent = self.lead.get("intent", 50) / 100
+        p = m.base_lo + (m.base_hi - m.base_lo) * intent
+        p *= 1 - m.price_pain * max(0.0, price / self.budget - 0.5)  # bütçenin yarısından sonra fiyat acıtır
+        if not self.objection_addressed:
+            p *= 1 - m.objection_weight
+        if offer.get("campaign_code") is None and self._eligible_campaign(offer["tier_id"]):
+            if self.rng.random() < m.discount_aware:
+                p *= 1 - m.discount_penalty
+        return max(0.0, min(1.0, p))
 
     # ---------- dil yardımcıları ----------
     def _say(self, tr: str, en: str) -> str:
@@ -108,7 +158,7 @@ class Customer:
             if price > self.budget:
                 self.decided = "declined"
                 return self._say("Bu bütçemin üstünde, şimdilik almayayım.", "That's above my budget, I'll pass for now.")
-            if not self.objection_addressed and self.rng.random() < 0.7:
+            if self.rng.random() >= self.accept_probability(offer):
                 self.decided = "declined"
                 return self._say("Hâlâ ikna olmadım, şimdilik hayır.", "I'm still not convinced, no for now.")
             self.decided = "accepted"

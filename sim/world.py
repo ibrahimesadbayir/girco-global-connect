@@ -30,6 +30,7 @@ class World:
     audit: list = field(default_factory=list)            # engellenen temas denemeleri, ihlaller
     _idem: dict = field(default_factory=dict)            # Idempotency-Key -> (payload, response)
     _ids: itertools.count = field(default_factory=lambda: itertools.count(1))
+    operator_founder_ok: bool = True     # hipotez U6: operatör Founder Pass alabilir mi
 
     # ---------- yardımcılar ----------
     def _id(self, prefix: str) -> str:
@@ -79,6 +80,11 @@ class World:
         if tier_id not in self.tiers:
             raise ApiError(404, "TIER_NOT_FOUND")
         t = self.tiers[tier_id]
+        segs = set(t["segments"])
+        if tier_id == "pass_founder" and not self.operator_founder_ok:
+            segs.discard("operator")
+        if l["segment"] not in segs and not t["approval"]:
+            raise ApiError(409, "ELIGIBILITY_NOT_MET")
         discount = 0.0
         if campaign_code:
             c = seed.CAMPAIGNS.get(campaign_code)
