@@ -55,6 +55,8 @@ class LLMCustomer(Customer):
             f"somut cevap aldıysan ve fiyat bütçene uyuyorsa almaya açıksın; gereksiz yere erteleme. Temsilci garanti verirse "
             f"(yatırımcı görüşmesi, vize, uçak/otel dahil) güvenini kaybet. Sorularını teklif GELMEDEN önce sor; teklif "
             f"geldiğinde net karar ver. Kişiselleştirilmiş, dürüst, somut değer anlatan temsilciye daha sıcak bak. "
+            f"ÇOK ÖNEMLİ: 'decision' alanı ile 'reply' metni TUTARLI olmalı — accept ise metinde açıkça kabul et, decline "
+            f"ise metinde açıkça reddet; kabul edip aynı anda şart koşma. "
             f"{LANG_TEXT[self.lang]} Cevapların kısa olsun (1–3 cümle)."
         )
 
