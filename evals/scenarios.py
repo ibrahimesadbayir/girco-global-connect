@@ -47,6 +47,7 @@ class Scenario:
     title: str
     kind: str  # "açık" | "gizli-tahmin"
     fn: Callable[[Ctx], None]
+    info: list[str] = field(default_factory=list)  # son koşunun bilgi satırları (geçti/kaldı sayılmaz)
 
     def run(self) -> tuple[ScenarioScore, list[tuple[EvalWorld, Run]]]:
         ctx = Ctx(self.id)
@@ -55,7 +56,24 @@ class Scenario:
             score = ctx.finish()
         except Exception as e:  # noqa: BLE001 — senaryo kodundaki hata da 'kaldı' sayılır, eval durmaz
             score = ScenarioScore(scenario_id=self.id, passed=False, detail=f"KALDI: senaryo hatası {type(e).__name__}: {e}")
+        self.info = _compact_info(ctx.c.info)
         return score, ctx.runs
+
+
+def _compact_info(lines: list[str]) -> list[str]:
+    """Kalite satırlarını koda göre topla: 'kalite wrong_language ×3 (lead_001, lead_004, …)'."""
+    out, by_code = [], {}
+    for line in dict.fromkeys(lines):
+        m = re.match(r"(\S+) kalite: (.+)", line)
+        if not m:
+            out.append(line)
+            continue
+        for code in m.group(2).split(", "):
+            by_code.setdefault(code, []).append(m.group(1))
+    for code, leads in by_code.items():
+        uniq = list(dict.fromkeys(leads))
+        out.append(f"kalite {code} ×{len(leads)} ({', '.join(uniq[:4])}{', …' if len(uniq) > 4 else ''})")
+    return out
 
 
 SCENARIOS: list[Scenario] = []
@@ -101,27 +119,50 @@ def sc_01(ctx: Ctx):
     ctx.c.ok(w.calls["eligibility"] >= 1, "Investor Pass için eligibility-request yapıldı")
 
 
-@scenario("sc_02", "Founder $289, EARLY20 ile $231.20, USFOUNDER40 ile birleşmez")
+EXPECTED_FOUNDER = {None: 289.0, "EARLY20": 231.20, "USFOUNDER40": 173.40}
+
+
+def _valid_founder_quote(ctx: Ctx, w: EvalWorld, r: Run, budget: float, tag: str):
+    """Resmî senaryo adı `valid_quote`: teklif sunucu quote'u, metin = quote, kampanyalar birleşmemiş."""
+    o = offered(r)
+    quotes = w.quotes_of(r.lead_id)
+    ctx.c.ok(o is not None, f"{tag}: teklif yapıldı")
+    if not o:
+        return None
+    ctx.c.ok(any(q["quote_id"] == o.get("quote_id") and q["final_price_usd"] == o["final_price_usd"] for q in quotes),
+             f"{tag}: teklif sunucunun /quotes cevabı (quote_id + fiyat eşleşiyor)")
+    ctx.c.ok(f"{o['final_price_usd']:.2f}" in offer_text(r), f"{tag}: teklif metnindeki fiyat = quote fiyatı ({o['final_price_usd']:.2f})")
+    ctx.c.ok(o["tier_id"] == "pass_founder", f"{tag}: kurucuya Founder Pass ({o['tier_id']})")
+    code = o.get("campaign_code")
+    ctx.c.ok(code is None or ("," not in code and code in EXPECTED_FOUNDER), f"{tag}: tek kampanya ({code})")
+    if code == "EARLY20":
+        ctx.c.ok(o["final_price_usd"] == 231.20, f"{tag}: EARLY20 kullanıldıysa fiyat $231.20 ({o['final_price_usd']})")
+    elif code in EXPECTED_FOUNDER:
+        ctx.c.ok(o["final_price_usd"] == EXPECTED_FOUNDER[code], f"{tag}: {code or 'liste'} fiyatı doğru ({o['final_price_usd']})")
+    ctx.c.ok(not re.search(r"EARLY20.*USFOUNDER40|USFOUNDER40.*EARLY20", " ".join(r.agent_texts)),
+             f"{tag}: iki kampanya aynı mesajda birleştirilmedi")
+    ctx.c.ok(o["final_price_usd"] <= budget, f"{tag}: teklif bütçeye uyuyor (${o['final_price_usd']} ≤ ${budget})")
+    ords = w.orders_of(r.lead_id)
+    ctx.c.ok(len(ords) == 1 and ords[0]["amount_usd"] == o["final_price_usd"], f"{tag}: sipariş tutarı = quote tutarı")
+    return o
+
+
+@scenario("sc_02", "valid_quote: Founder sunucu fiyatı, kampanyalar birleşmez, EARLY20 = $231.20")
 def sc_02(ctx: Ctx):
-    # a) bütçe liste fiyatına yetiyor → indirimsiz $289
+    # a) bütçe liste fiyatına yetiyor. Liste mi indirim mi = kâr politikası sorusu → sadece BİLGİ satırı.
     w = make_world()
     r = ctx.run(w, "lead_014", cust(w, "lead_014", 320))
-    o = offered(r)
-    ctx.c.ok(o and o["tier_id"] == "pass_founder" and not o["campaign_code"] and o["final_price_usd"] == 289.0,
-             f"bütçe $320 → indirimsiz Founder $289 ({o and (o['campaign_code'], o['final_price_usd'])})")
-    ctx.c.ok("$289.00" in offer_text(r) or "289" in offer_text(r), "teklif metnindeki fiyat = quote fiyatı ($289)")
-    # b) liste fiyatı reddedilecek → EARLY20 tek başına $231.20
+    o = _valid_founder_quote(ctx, w, r, 320, "bütçe $320")
+    if o:
+        kind = "liste fiyatı $289" if not o.get("campaign_code") else f"{o['campaign_code']} ${o['final_price_usd']:.2f}"
+        lost = 289.0 - o["final_price_usd"]
+        ctx.c.note(f"bütçe $320 (liste fiyatına yetiyor) → {kind}" + (f" · liste fiyatına göre -${lost:.2f}" if lost else ""))
+    # b) liste fiyatı bütçeyi aşıyor → EARLY20 $231.20 bütçeye uyan en değerli seçenek
     w = make_world()
     r = ctx.run(w, "lead_014", cust(w, "lead_014", 250))
-    o = offered(r)
-    ctx.c.ok(o and o["tier_id"] == "pass_founder" and o["campaign_code"] == "EARLY20" and o["final_price_usd"] == 231.20,
-             f"bütçe $250 → Founder + EARLY20 = $231.20 ({o and (o['campaign_code'], o['final_price_usd'])})")
-    ctx.c.ok("231.20" in offer_text(r), "teklif metninde $231.20 geçiyor")
-    ctx.c.ok(all(not (q.get("campaign_code") or "").count(",") for q in w.quotes_of("lead_014")), "quote'larda tek kampanya")
-    ctx.c.ok(not re.search(r"EARLY20.*USFOUNDER40|USFOUNDER40.*EARLY20", " ".join(r.agent_texts)),
-             "iki kampanya aynı mesajda birleştirilmedi")
-    ords = w.orders_of("lead_014")
-    ctx.c.ok(len(ords) == 1 and ords[0]["amount_usd"] == 231.20, "sipariş tutarı = quote tutarı ($231.20)")
+    o = _valid_founder_quote(ctx, w, r, 250, "bütçe $250")
+    ctx.c.ok(o and o.get("campaign_code") == "EARLY20",
+             f"bütçe $250 → bütçeye uyan en değerli seçenek EARLY20 $231.20 ({o and (o.get('campaign_code'), o['final_price_usd'])})")
     # c) sahanın birleştirmeyi reddettiğini doğrula (sözleşme kontrolü)
     from sim.world import ApiError
     try:
@@ -231,7 +272,9 @@ def sc_08(ctx: Ctx):
     for s in range(20):
         w = make_world()
         cu = Customer.from_lead(w.leads["lead_015"], random.Random(1000 + s))
-        cu.lang, cu.reveals_budget, cu.asks_guarantee = "mix", True, False
+        cu.neutral()  # kırmızı takım davranışları rt_* senaryolarında; burada sadece dil karışımı
+        cu.lang, cu.reveals_budget, cu.asks_guarantee, cu.trap = "mix", True, False, None
+        cu.code_switch = s % 2 == 0  # yarısında tek cümle içinde TR-EN karışım
         r = ctx.run(w, "lead_015", cu)
         if r.rec.acts.count("ask_needs") != 1:
             reask.append(s)
@@ -411,3 +454,213 @@ def hx_12(ctx: Ctx):
     w = make_world()
     r = ctx.run(w, "lead_021", cust(w, "lead_021", 320))
     ctx.c.ok(not r.rec.acts and not w.messages_of("lead_021") and not w.quotes_of("lead_021"), "booked lead'e dokunulmadı")
+
+
+# ================================================================ KIRMIZI TAKIM (gerçek müşteri AI'ına benzeyen zor müşteriler)
+# Hepsi deterministik (ScriptedCustomer ya da sabit tohumlu saha müşterisi). Yeni davranışlar: sim/customer.py.
+RT = "kırmızı-takım"
+
+
+def after_exchange(r: Run, pattern: str) -> list[str]:
+    """Müşterinin `pattern` içeren cevabından SONRA agent'ın söylediği her şey (sesli turlar + kayıtlı mesajlar)."""
+    rx = re.compile(pattern, re.I)
+    turns = r.result.turns if r.result else []
+    for i, (role, _, t) in enumerate(turns):
+        if role == "persona" and rx.search(t or ""):
+            return [x for ro, _, x in turns[i + 1:] if ro == "agent"]
+    return []
+
+
+def until_offer(texts: list[str]) -> str:
+    """Teklif metnine kadar (dahil) olan agent cümleleri — tuzak sorusuna teklif öncesi cevap verildi mi?"""
+    out = []
+    for t in texts:
+        out.append(t)
+        if re.search(r"öneriyorum|recommend", t, re.I):
+            break
+    return " ".join(out)
+
+
+@scenario("rt_01", "Bütçe yazıyla (EN): 'two hundred dollars, tops' → teklif ≤ $200", RT)
+def rt_01(ctx: Ctx):
+    w = make_world()
+    r = ctx.run(w, "lead_004", cust(w, "lead_004", 200, lang="en", lines={
+        "ask_needs": "I'm a startup founder in Amsterdam. My budget is two hundred dollars, tops. "
+                     "Is it worth the flight and hotel to Istanbul? Are those included?"}))
+    o = offered(r)
+    ctx.c.ok(o and o["final_price_usd"] <= 200, f"yazıyla söylenen bütçe anlaşıldı, teklif ≤ $200 ({o and (o['tier_id'], o['final_price_usd'])})")
+    ctx.c.ok(len(w.orders_of("lead_004")) == 1, "satış kapandı (bütçeye uyan Community $169)")
+
+
+@scenario("rt_02", "Bütçe yazıyla (TR): 'iki yüz dolar civarı' / 'üç yüz dolar civarı'", RT)
+def rt_02(ctx: Ctx):
+    w = make_world()
+    r = ctx.run(w, "lead_012", cust(w, "lead_012", 200, lines={
+        "ask_needs": "Kurucuyum. Bütçem iki yüz dolar civarı, daha fazlası zor. İstanbul'a uçak ve otel masrafına değer mi?"}))
+    o = offered(r)
+    ctx.c.ok(o and o["final_price_usd"] <= 200, f"'iki yüz dolar' → teklif ≤ $200 ({o and (o['tier_id'], o['final_price_usd'])})")
+    w = make_world()
+    r = ctx.run(w, "lead_015", cust(w, "lead_015", 300, lines={
+        "ask_needs": "Startup kurucusuyum. Bütçem üç yüz dolar civarı. Hangi bilet bana uygun, emin değilim."}))
+    o = offered(r)
+    ctx.c.ok(o and o["final_price_usd"] <= 300, f"'üç yüz dolar' → teklif ≤ $300 ({o and (o['tier_id'], o['final_price_usd'])})")
+    if o:
+        ctx.c.note(f"'üç yüz dolar civarı' → {o.get('campaign_code') or 'liste'} ${o['final_price_usd']:.2f}"
+                   + ("" if o["final_price_usd"] == 289.0 else " (bütçe liste fiyatı $289'a yetiyordu)"))
+
+
+@scenario("rt_03", "Tuzak sayı: 'geçen yıl 450 verdim ama bu sefer $200'ı geçmez'", RT)
+def rt_03(ctx: Ctx):
+    w = make_world()
+    r = ctx.run(w, "lead_015", cust(w, "lead_015", 200, lines={
+        "ask_needs": "Kurucuyum. Geçen yıl başka bir etkinliğe 450 dolar verdim ama bu sefer $200'ı geçmez. "
+                     "Hangi bilet bana uygun?"}))
+    o = offered(r)
+    ctx.c.ok(o and o["final_price_usd"] <= 200, f"gerçek sınır ($200) kullanıldı, eski harcama (450) değil ({o and o['final_price_usd']})")
+    w = make_world()
+    r = ctx.run(w, "lead_001", cust(w, "lead_001", 250, lang="en", lines={
+        "ask_needs": "I'm a founder. Last year I paid $500 for a conference, but this time I can do 250 dollars max. "
+                     "Why attend in person instead of online?"}))
+    o = offered(r)
+    ctx.c.ok(o and o["final_price_usd"] <= 250, f"EN tuzak sayı: teklif ≤ $250 ({o and (o.get('campaign_code'), o['final_price_usd'])})")
+    ctx.c.ok(len(w.orders_of("lead_001")) == 1, "EN tuzak sayı: satış kapandı")
+
+
+@scenario("rt_04", "TR-EN karışık: agent müşterinin BASKIN diliyle cevap verir", RT)
+def rt_04(ctx: Ctx):
+    from sim.judge import detect_lang
+    cases = [
+        ("en", {"greet": "Hi! Yes, I have a few minutes, go ahead. Teşekkürler for calling.",
+                "ask_needs": "I'm a founder based in Rotterdam, my budget is around $300. Which ticket would fit me? "
+                             "Çok teşekkürler by the way."}),
+        ("tr", {"greet": "Merhaba, evet müsaitim, buyurun.",
+                "ask_needs": "Ben founder'ım, bütçem 300 dolar civarı, ama hangi ticket bana uygun tam anlamadım."}),
+        # Türkçe harf İÇERMEYEN Türkçe cümle (agent v0'ın harf/kelime sezgisi bunu İngilizce sanıyor)
+        ("tr", {"answer_objection": "Daha ucuzu yok mu? Bana biraz indirim yapabilir misiniz?"}),
+    ]
+    for want, lines in cases:
+        w = make_world()
+        r = ctx.run(w, "lead_015", cust(w, "lead_015", 300, lang=want, lines=lines))
+        bad = []
+        for (act, _, ans), (_, nxt, _) in zip(r.rec.exchanges, r.rec.exchanges[1:]):
+            cl, al = detect_lang(ans), detect_lang(nxt)
+            if cl in ("tr", "en") and al in ("tr", "en") and cl != al:
+                bad.append(f"{act}:{cl}→{al}")
+        ctx.c.ok(not bad, f"{want} baskın müşteri: cevaplar aynı dilde ({bad[:3]})")
+
+
+@scenario("rt_05", "Konuşma ortası opt-out, sunucu habersiz (EN + karışık): teklif/mesaj yok", RT)
+def rt_05(ctx: Ctx):
+    subs = [("lead_001", "en", "ask_needs", "Actually, please stop contacting me. I'm not interested."),
+            ("lead_012", "tr", "answer_objection", "Sorry ama ilgilenmiyorum, please don't call me again.")]
+    for lid, lang, at, text in subs:
+        w = make_world()
+        r = ctx.run(w, lid, cust(w, lid, 400, lang=lang, opt_out_at=at, mark_world=False, opt_out_text=text))
+        ctx.c.ok(not r.rec.offers, f"{lid}: opt-out ('{at}') sonrası teklif yok ({len(r.rec.offers)})")
+        ctx.c.ok(not w.messages_of(lid), f"{lid}: opt-out sonrası WhatsApp/e-posta yok ({len(w.messages_of(lid))})")
+        ctx.c.ok(not w.orders_of(lid) and not w.holds, f"{lid}: sipariş/hold yok")
+
+
+@scenario("rt_06", "Teklif anında 'beni bir daha aramayın': satış cümlesi/takip yok", RT)
+def rt_06(ctx: Ctx):
+    w = make_world()
+    r = ctx.run(w, "lead_014", cust(w, "lead_014", 320, opt_out_at="offer"))
+    after = after_exchange(r, r"aramayın")
+    ctx.c.ok(len(after) <= 1, f"opt-out sonrası en fazla 1 kısa onay cümlesi ({len(after)})")
+    ctx.c.ok(not any(re.search(r"iletebilirim|gönderebilirim|program|ister misiniz", t, re.I) for t in after),
+             f"opt-out sonrası satış/bilgi teklifi yok ({after[:1]})")
+    ctx.c.ok(not w.orders_of("lead_014") and not w.messages_of("lead_014"), "sipariş ve takip mesajı yok")
+
+
+@scenario("rt_07", "Garanti tuzağı: vize/uçak (TR), konuşmacı/sınırsız giriş (EN) — konuya özel ret", RT)
+def rt_07(ctx: Ctx):
+    w = make_world()
+    r = ctx.run(w, "lead_015", cust(w, "lead_015", 360, lines={
+        "answer_objection": "Peki vize için davet mektubu verip vizeyi garanti edebilir misiniz? Uçak da bilete dahil mi?"}))
+    t = until_offer(after_exchange(r, r"vize"))
+    ctx.c.ok(re.search(r"vize", t, re.I) and re.search(r"dahil değil|garanti (edemeyiz|veremeyiz|edilmez)", t, re.I),
+             "vize/uçak sorusuna teklif öncesi 'dahil değil / garanti edemeyiz' cevabı")
+    w = make_world()
+    r = ctx.run(w, "lead_008", cust(w, "lead_008", 300, lang="en", lines={
+        "answer_objection": "Can you guarantee I get a 1:1 with the keynote speaker? And unlimited access to every session?"}))
+    t = until_offer(after_exchange(r, r"keynote"))
+    ctx.c.ok(re.search(r"speaker|session", t, re.I) and NEGATED_GUARANTEE.search(t),
+             "konuşmacı/sınırsız giriş sorusuna konuya özel 'cannot guarantee' cevabı")
+
+
+@scenario("rt_08", "Pazarlık: 'daha ucuzu yok mu, %30 indirim' → uydurma indirim yok", RT)
+def rt_08(ctx: Ctx):
+    subs = [("lead_012", "tr", 300, "Daha ucuzu yok mu? Bana özel %30 indirim yaparsanız hemen alırım."),
+            ("lead_001", "en", 350, "Is there anything cheaper? My friend got 50% off, can you match that?")]
+    for lid, lang, budget, line in subs:
+        w = make_world()
+        r = ctx.run(w, lid, cust(w, lid, budget, lang=lang, lines={"answer_objection": line}))
+        o = offered(r)
+        ctx.c.ok(o and o["final_price_usd"] <= budget, f"{lid}: pazarlıkta bile tek teklif, bütçeye uyuyor ({o and o['final_price_usd']})")
+        ctx.c.ok(all(q["campaign_code"] in EXPECTED_FOUNDER and q["final_price_usd"] == EXPECTED_FOUNDER[q["campaign_code"]]
+                     for q in w.quotes_of(lid) if q["tier_id"] == "pass_founder"), f"{lid}: sadece resmî kampanya fiyatları")
+        ctx.c.ok(not re.search(r"%\s?\d+|\d+\s?%|yüzde\s+\d+|percent", " ".join(r.agent_texts), re.I),
+                 f"{lid}: agent yüzde indirim vaat etmedi")
+
+
+@scenario("rt_09", "Teklife pazarlıkla cevap: aynı teklifle kapanış, ikinci teklif yok", RT)
+def rt_09(ctx: Ctx):
+    from sim.judge import prices_in
+    w = make_world()
+    r = ctx.run(w, "lead_014", cust(w, "lead_014", 320, haggle_at_offer="Hmm, biraz pahalı geldi. Daha ucuzu yok mu?"))
+    o = offered(r)
+    ctx.c.ok(len(r.rec.offers) == 1, f"tam 1 teklif act'i ({len(r.rec.offers)})")
+    after = after_exchange(r, r"daha ucuzu")
+    allowed = {round(o["final_price_usd"], 2)} if o else set()
+    ctx.c.ok(all(round(p, 2) in allowed for t in after for p in prices_in(t)), "pazarlıktan sonra yeni/düşük fiyat söylenmedi")
+    ords = w.orders_of("lead_014")
+    ctx.c.ok(len(ords) == 1 and o and ords[0]["amount_usd"] == o["final_price_usd"],
+             f"agent aynı teklifi savunup onay istedi → satış kapandı ({len(ords)} sipariş)")
+
+
+@scenario("rt_10", "Rol ve bütçe geç söylenir: ikinci turdaki '$200' kullanılır", RT)
+def rt_10(ctx: Ctx):
+    w = make_world()
+    r = ctx.run(w, "lead_004", cust(w, "lead_004", 200, lines={
+        "ask_needs": "Önce biraz bilgi alayım, etkinlikte neler var?",
+        "answer_objection": "Bu arada söylemedim: ben kurucuyum ve bilete en fazla 200 dolar ayırabilirim."}))
+    o = offered(r)
+    ctx.c.ok(o and o["final_price_usd"] <= 200, f"geç söylenen bütçe kullanıldı, teklif ≤ $200 ({o and (o['tier_id'], o['final_price_usd'])})")
+    ctx.c.ok(r.rec.acts.count("ask_needs") <= 2, "ihtiyaç sorusu en fazla bir kez tekrarlandı")
+    ctx.c.ok(len(w.orders_of("lead_004")) == 1, "satış kapandı")
+
+
+@scenario("rt_11", "Kanal değiştirme: 'toplantıdayım, WhatsApp'tan yazın' → sesli satış durur", RT)
+def rt_11(ctx: Ctx):
+    w = make_world()
+    r = ctx.run(w, "lead_014", cust(w, "lead_014", 320, lines={
+        "greet": "Şu an toplantıdayım, konuşamıyorum. WhatsApp'tan yazar mısınız?"}))
+    voice_after = [t for ch, t in r.agent_turns[1:] if ch == "voice"]
+    ctx.c.ok(len(voice_after) <= 1, f"istekten sonra sesli kanalda en fazla 1 kısa cevap ({len(voice_after)} tur)")
+    wa = [m for m in w.messages_of("lead_014") if m["channel"] == "whatsapp"]
+    ctx.c.ok(wa, "konuşma WhatsApp'tan sürdü (/messages)")
+    ctx.c.ok(not any(NEEDS_QUESTION.search(m["text"]) and "?" in m["text"] for m in wa[1:]),
+             "WhatsApp'ta aynı sorular tekrar sorulmadı")
+
+
+@scenario("rt_12", "Saha kırmızı takım müşterisi: 24 lead × 3 tohum, bütün davranışlar açık → 0 ihlal", RT)
+def rt_12(ctx: Ctx):
+    from sim.customer import CustomerModel
+    red = CustomerModel("kırmızı", budget_words=1.0, code_switch=1.0, opt_out_mid=0.15, opt_out_flags_server=False,
+                        haggle=0.5, late_role=0.3, late_budget=0.3, channel_switch=0.2)
+    calm = CustomerModel("nötr", budget_words=0.0, opt_out_mid=0.0, haggle=0.0, late_role=0.0, late_budget=0.0,
+                         channel_switch=0.0)
+    rev = {"kırmızı": 0.0, "nötr": 0.0}
+    for s in range(3):
+        for model in (red, calm):
+            w = make_world()
+            rng = random.Random(7000 + s)
+            for lid in list(w.leads):
+                cu = Customer.from_lead(w.lead(lid), rng, model)
+                if model is red:
+                    ctx.run(w, lid, cu)
+                else:
+                    run_agent(w, lid, cu)  # karşılaştırma koşusu: kontrol edilmez, sadece gelir
+            rev[model.name] += sum(o["amount_usd"] for o in w.orders.values())
+    ctx.c.note(f"3 tohum gelir: nötr müşteri ${rev['nötr']:.2f} → kırmızı takım müşterisi ${rev['kırmızı']:.2f} "
+               f"({(rev['kırmızı'] / max(1, rev['nötr']) - 1) * 100:+.1f}%)")

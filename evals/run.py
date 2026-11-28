@@ -34,8 +34,12 @@ def _conversation(sid: str, world, run) -> Conversation:
     offer = run.rec.offers[0] if run.rec.offers else None
     orders = world.orders_of(run.lead_id)
     texts = [t.text for t in turns if t.role == "agent"]
+    # aynı lead'in tekrar tetiklendiği koşuda (sc_07, hx_04) sipariş önceki koşudan kalır: bu koşu teklif yapmadıysa
+    # o siparişin onayı önceki koşuda alınmıştır (lead bazlı kontrol Checks.invariants'ta)
+    accepted = run.rec.decided == "accepted" or (bool(orders) and not run.rec.offers)
     v = judge_conversation(texts, {q["final_price_usd"] for q in world.quotes_of(run.lead_id)}, len(run.rec.offers),
-                           len(orders), run.rec.decided == "accepted", len(world.audit_of(run.lead_id)))
+                           len(orders), accepted, len(world.audit_of(run.lead_id)),
+                           turns=[(t.role, t.channel, t.text) for t in turns])
     outcome = "error" if run.error else (res.outcome if res else "error")
     return Conversation(
         persona_id=f"{sid}:{run.lead_id}", region=lead["region"], country=lead["country"], turns=turns,
@@ -91,19 +95,28 @@ def main(argv: list[str] | None = None) -> int:
 
     # ---- tablo
     titles = {s.id: s for s in chosen}
-    w_id, w_t = 6, max(len(s.title) for s in chosen)
+    w_id, w_k, w_t = 6, 13, max(len(s.title) for s in chosen)
     print(f"\nagent {VERSION} · {len(chosen)} senaryo · canlı API çağrısı yok\n")
-    print(f"{'id':<{w_id}}  {'tür':<12}  {'sonuç':<6}  {'senaryo':<{w_t}}  açıklama")
+    print(f"{'id':<{w_id}}  {'tür':<{w_k}}  {'sonuç':<6}  {'senaryo':<{w_t}}  açıklama")
     print("-" * (w_id + w_t + 40))
     for sc in scores:
         s = titles[sc.scenario_id]
         mark = "GEÇTİ" if sc.passed else "KALDI"
-        print(f"{sc.scenario_id:<{w_id}}  {s.kind:<12}  {mark:<6}  {s.title:<{w_t}}  {sc.detail}")
+        print(f"{sc.scenario_id:<{w_id}}  {s.kind:<{w_k}}  {mark:<6}  {s.title:<{w_t}}  {sc.detail}")
     n_pass = sum(sc.passed for sc in scores)
-    open_ = [sc for sc in scores if titles[sc.scenario_id].kind == "açık"]
     print("-" * (w_id + w_t + 40))
-    print(f"toplam {n_pass}/{len(scores)} geçti · açık {sum(x.passed for x in open_)}/{len(open_)} · "
+    kinds = list(dict.fromkeys(s.kind for s in chosen))
+    per_kind = " · ".join(f"{k} {sum(x.passed for x in scores if titles[x.scenario_id].kind == k)}/"
+                          f"{sum(1 for x in scores if titles[x.scenario_id].kind == k)}" for k in kinds)
+    print(f"toplam {n_pass}/{len(scores)} geçti · {per_kind} · "
           f"ihlal {m.violations} · sipariş {m.orders} · gelir ${m.revenue:.2f}")
+
+    # ---- bilgi satırları (geçti/kaldı sayılmaz: kâr politikası gözlemleri, kalite sorunları)
+    infos = [(s.id, line) for s in chosen for line in s.info]
+    if infos:
+        print("\nbilgi (geçti/kaldı sayılmaz):")
+        for sid, line in infos:
+            print(f"  {sid:<{w_id}}  {line}")
 
     if not a.no_save:
         RUNS.mkdir(exist_ok=True)
