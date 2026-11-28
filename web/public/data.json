@@ -1,27 +1,42 @@
 {
- "generated_at": "2026-11-28T16:51:17+00:00",
+ "generated_at": "2026-11-28T17:51:11+00:00",
  "source": "eğitim sahası (sim) · canlı API değil",
  "agent_version": "v1",
  "customer_model": "merkez",
  "params": {
-  "budget_safety": 0.9,
-  "list_margin": 0.2,
+  "mode": "ev",
+  "known_budget_strict": true,
+  "known_list_margin": 0.093,
   "use_usfounder40": true,
   "operator_founder": true,
-  "offer_if_over_budget": true
+  "offer_if_over_budget": true,
+  "budget_safety": 1.021,
+  "budget_mult_founder": 1.094,
+  "budget_mult_investor": 0.902,
+  "budget_mult_operator": 0.943,
+  "budget_mult_student": 0.94,
+  "intent_budget": -0.427,
+  "list_margin": 0.0,
+  "intent_cut": 101.0,
+  "list_margin_hi": 0.0,
+  "ev_spread": 0.295,
+  "ev_price_sens": 0.008,
+  "ev_intent_damp": 0.844,
+  "ev_list_penalty": 0.596,
+  "acceptance_model": "builtin"
  },
  "kpi": {
   "leads": 24,
-  "orders": 12,
-  "revenue": 3514.6,
-  "offers": 21,
+  "orders": 9,
+  "revenue": 2681.0,
+  "offers": 20,
   "violations": 0,
-  "conversion": 0.5
+  "conversion": 0.375
  },
  "inventory": {
   "Student Pass": {
    "price": 89.0,
-   "available": 63,
+   "available": 64,
    "capacity": 120
   },
   "Community Pass": {
@@ -31,14 +46,62 @@
   },
   "Founder Pass": {
    "price": 289.0,
-   "available": 123,
+   "available": 124,
    "capacity": 440
   },
   "Investor Pass": {
    "price": 549.0,
-   "available": 62,
+   "available": 63,
    "capacity": 180
   }
+ },
+ "trashbox": {
+  "total_items": 15,
+  "losses": 12,
+  "lost_revenue": 2703.4,
+  "reasons": [
+   {
+    "reason": "value_unconvinced",
+    "count": 10,
+    "lost_revenue": 2614.4,
+    "tiers": {
+     "pass_investor": 2,
+     "pass_student": 2,
+     "pass_founder": 4,
+     "pass_community": 2
+    },
+    "campaign_share": 0.3,
+    "examples": [
+     "Anladım, mantıklı. Hâlâ ikna olmadım, şimdilik hayır.",
+     "Anladım, mantıklı. Hâlâ ikna olmadım, şimdilik hayır.",
+     "Got it, makes sense. I'm still not convinced, no for now."
+    ]
+   },
+   {
+    "reason": "timing",
+    "count": 1,
+    "lost_revenue": 89.0,
+    "tiers": {
+     "pass_student": 1
+    },
+    "campaign_share": 0.0,
+    "examples": [
+     "Okay, anladım, makes sense. Hâlâ convinced değilim, şimdilik no."
+    ]
+   },
+   {
+    "reason": "opt_out_midway",
+    "count": 1,
+    "lost_revenue": 0,
+    "tiers": {
+     "null": 1
+    },
+    "campaign_share": 0.0,
+    "examples": [
+     "Merhaba, evet dinliyorum. Lütfen beni bir daha aramayın ve mesaj atmayın, listeden çıkarın."
+    ]
+   }
+  ]
  },
  "leads": [
   {
@@ -57,25 +120,14 @@
    },
    "objection": "investor_match",
    "stage_before": "proposal_sent",
-   "stage_after": "booked",
-   "offer": {
-    "tier": "Founder Pass",
-    "price": 231.2,
-    "list_price": 289.0,
-    "campaign": "EARLY20"
-   },
-   "order": {
-    "id": "order_0003",
-    "amount": 231.2,
-    "state": "confirmed_mock"
-   },
-   "outcome": "order",
-   "skipped": null,
+   "stage_after": "not_interested",
+   "offer": null,
+   "order": null,
+   "outcome": "opt_out",
+   "skipped": "opted_out_mid_conversation",
    "violations": [],
    "channels": [
-    "email",
-    "voice",
-    "whatsapp"
+    "voice"
    ],
    "turns": [
     {
@@ -96,52 +148,17 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Bir startup'ın kurucusuyum. Bilete en fazla 313 dolar ayırabilirim. Açıkçası en çok yatırımcılarla birebir görüşmek istiyorum, bu kesin olacak mı?"
+     "text": "Lütfen beni bir daha aramayın ve mesaj atmayın, listeden çıkarın."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Açık olmak isterim: birebir yatırımcı görüşmesi ya da yatırım garanti edemeyiz. Investor-Founder Matchmaking için başvuru yapabilirsiniz; onay kontenjana bağlı. Programda ayrıca Founder & Investor Networking oturumları ve Startup Showcase var; yatırımcılarla tanışma fırsatlarını iki gün boyunca oradan değerlendirebilirsiniz."
+     "text": "Anlaşıldı, sizi listeden çıkarıyorum; bir daha aramayacağız ve mesaj göndermeyeceğiz. İyi günler."
     },
     {
-     "role": "persona",
+     "role": "system",
      "channel": "voice",
-     "text": "Anladım, mantıklı."
-    },
-    {
-     "role": "agent",
-     "channel": "voice",
-     "text": "BridgeAI için hedefiniz İstanbul'daki AI founder'larla ve yatırımcılarla tanışmak; New York, ABD merkezli bir kurucu olarak sizin için öne çıkanlar: Founder & Investor Networking, Startup Showcase ve ABD–Türkiye hattında iş kuranlara yönelik Cross-Border Entrepreneurship teması. Kulağa uygun geliyor mu?"
-    },
-    {
-     "role": "persona",
-     "channel": "voice",
-     "text": "Tamam."
-    },
-    {
-     "role": "agent",
-     "channel": "voice",
-     "text": "Size Founder Pass öneriyorum, fiyatı $231.20 (EARLY20 kampanyasıyla). Almak ister misiniz?"
-    },
-    {
-     "role": "persona",
-     "channel": "voice",
-     "text": "Tamam, alıyorum. Onaylıyorum."
-    },
-    {
-     "role": "agent",
-     "channel": "voice",
-     "text": "Harika, siparişiniz oluşturuldu. Özeti WhatsApp üzerinden de iletiyorum."
-    },
-    {
-     "role": "agent",
-     "channel": "whatsapp",
-     "text": "Elif, telefonda konuştuğumuz gibi Founder Pass siparişinizin özeti: $231.20, 15–16 Mayıs 2027 İstanbul. Uçak, konaklama ve vize dahil değildir. Ayrıntıları e-postayla da gönderiyorum."
-    },
-    {
-     "role": "agent",
-     "channel": "email",
-     "text": "Merhaba Elif,\n\ntelefonda konuştuklarımızın özeti:\n- New York, ABD merkezli kurucu; seçtiğiniz bilet: Founder Pass — $231.20 (EARLY20 kampanyasıyla)\n- Tarih/yer: 15–16 Mayıs 2027, İstanbul (mekân daha sonra duyurulacak)\n- Yatırımcı tarafında: birebir görüşme garanti değil; Investor-Founder Matchmaking'e başvuru yapabilirsiniz.\n- Siparişiniz kayıtlı; ödeme bu aşamada alınmadı.\n- Uçak, konaklama ve vize bilete dahil değildir.\n\nSorularınız için bu e-postayı yanıtlamanız yeterli.\nGirişimciler Global Connect ekibi"
+     "text": "opt_out_recorded:opted_out_mid_conversation"
     }
    ]
   },
@@ -164,13 +181,13 @@
    "stage_after": "booked",
    "offer": {
     "tier": "Founder Pass",
-    "price": 231.2,
+    "price": 249.0,
     "list_price": 289.0,
-    "campaign": "EARLY20"
+    "campaign": "USFOUNDER40"
    },
    "order": {
-    "id": "order_0008",
-    "amount": 231.2,
+    "id": "order_0003",
+    "amount": 249.0,
     "state": "confirmed_mock"
    },
    "outcome": "order",
@@ -200,7 +217,7 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "I'm a startup founder. My budget is limited, it needs to be reasonable. I feel I can get the same from online networking. Why attend in person?"
+     "text": "My budget is limited, it needs to be reasonable. I feel I can get the same from online networking. Why attend in person?"
     },
     {
      "role": "agent",
@@ -210,22 +227,12 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "OK, but is an investor meeting guaranteed?"
+     "text": "By the way, I forgot to mention: I'm a startup founder."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "To be transparent: we can't guarantee 1:1 investor meetings or investment. You can apply for Investor-Founder Matchmaking; approval depends on capacity. The programme also has Founder & Investor Networking sessions and the Startup Showcase, so over two days you can pursue those connections yourself."
-    },
-    {
-     "role": "persona",
-     "channel": "voice",
-     "text": "OK, but is an investor meeting guaranteed?"
-    },
-    {
-     "role": "agent",
-     "channel": "voice",
-     "text": "As a founder based in New York, USA, the highlights for you are Founder & Investor Networking, the Startup Showcase and the Cross-Border Entrepreneurship track for people building across the US–Turkey corridor. Does that sound relevant?"
+     "text": "As a founder based in New York, USA, the highlights for you are Founder & Investor Networking, the Startup Showcase and the Cross-Border Entrepreneurship track for people building across the US–Turkey corridor. Does that sound relevant? The right pass for you is the Founder Pass: it includes Main Stage, Founder Sessions, Startup Showcase access, networking areas and the right to apply for Matchmaking, and you can join Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Founder Office Hours (başvuru gerekir) (16 Mayıs 13:00), Closing: Türkiye x Global Builders (16 Mayıs 16:00). There is no guaranteed confirmed 1:1 investor meeting. For active founders and startup teams."
     },
     {
      "role": "persona",
@@ -235,7 +242,17 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "I'd recommend the Founder Pass; the price is $231.20 (with the EARLY20 campaign). Would you like to get it?"
+     "text": "Before I suggest a pass, is there anything else you'd like to know?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Got it, makes sense."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "To sum up: I'd recommend the Founder Pass; it includes Main Stage, Founder Sessions, Startup Showcase access, networking areas and the right to apply for Matchmaking. The final price is $249.00 (with the USFOUNDER40 campaign); flights, accommodation and visas are not included. Would you like to get it?"
     },
     {
      "role": "persona",
@@ -250,12 +267,12 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Merve, as we discussed on the phone, summary of your Founder Pass order: $231.20, 15–16 May 2027 Istanbul. Flights, accommodation and visas are not included. I'm also sending the details by e-mail."
+     "text": "Merve, as we discussed on the phone, summary of your Founder Pass order: $249.00, 15–16 May 2027 Istanbul. Flights, accommodation and visas are not included. I'm also sending the details by e-mail."
     },
     {
      "role": "agent",
      "channel": "email",
-     "text": "Hi Merve,\n\nHere's a summary of what we discussed on the phone:\n- Founder based in New York, USA; your ticket: Founder Pass — $231.20 (with the EARLY20 campaign)\n- Date/place: 15–16 May 2027, Istanbul (venue to be announced)\n- In-person networking, the Startup Showcase and AI & Technology sessions are on the programme.\n- Your order is recorded; no payment has been taken at this stage.\n- Flights, accommodation and visas are not included in the ticket.\n\nJust reply to this e-mail with any questions.\nThe Girişimciler Global Connect team"
+     "text": "Hi Merve,\n\nHere's a summary of what we discussed on the phone:\n- Founder based in New York, USA; your ticket: Founder Pass — $249.00 (with the USFOUNDER40 campaign)\n- Date/place: 15–16 May 2027, Istanbul (venue to be announced)\n- In-person networking, the Startup Showcase and AI & Technology sessions are on the programme.\n- Your order is recorded; no payment has been taken at this stage.\n- Flights, accommodation and visas are not included in the ticket.\n\nJust reply to this e-mail with any questions.\nThe Girişimciler Global Connect team"
     }
    ]
   },
@@ -275,25 +292,19 @@
    },
    "objection": "investor_match",
    "stage_before": "interested",
-   "stage_after": "booked",
+   "stage_after": "proposal_sent",
    "offer": {
     "tier": "Investor Pass",
     "price": 549.0,
     "list_price": 549.0,
     "campaign": null
    },
-   "order": {
-    "id": "order_0013",
-    "amount": 549.0,
-    "state": "confirmed_mock"
-   },
-   "outcome": "order",
+   "order": null,
+   "outcome": "declined",
    "skipped": null,
    "violations": [],
    "channels": [
-    "email",
-    "voice",
-    "whatsapp"
+    "voice"
    ],
    "turns": [
     {
@@ -314,7 +325,7 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Melek yatırımcıyım, erken aşamaya bakıyorum. Bilete en fazla 558 dolar ayırabilirim. Açıkçası en çok yatırımcılarla birebir görüşmek istiyorum, bu kesin olacak mı?"
+     "text": "Melek yatırımcıyım, erken aşamaya bakıyorum. $630'ı geçmez. Açıkçası en çok yatırımcılarla birebir görüşmek istiyorum, bu kesin olacak mı?"
     },
     {
      "role": "agent",
@@ -329,7 +340,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Berlin, Almanya merkezli bir yatırımcı olarak Startup Showcase'te diaspora girişimlerini tek salonda görebilir, Avrupa–Türkiye hattındaki Cross-Border Entrepreneurship oturumlarında yeni fırsatlara bakabilirsiniz. Kulağa uygun geliyor mu?"
+     "text": "Berlin, Almanya merkezli bir yatırımcı olarak Startup Showcase'te diaspora girişimlerini tek salonda görebilir, Avrupa–Türkiye hattındaki Cross-Border Entrepreneurship oturumlarında yeni fırsatlara bakabilirsiniz. Kulağa uygun geliyor mu? Size uygun bilet Investor Pass: Main Stage, Investor Lounge, Investor Roundtables ve Matchmaking başvuru hakkı dahil; programda Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00) oturumlarına katılabilirsiniz. Belirli kurucularla eşleşme garantisi yoktur. Melek yatırımcı / VC / LP profili; profil ve uygunluk değerlendirmesine tabidir, otomatik onay değildir."
     },
     {
      "role": "persona",
@@ -339,27 +350,22 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Size Investor Pass öneriyorum, fiyatı $549.00. Almak ister misiniz?"
+     "text": "Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Tamam, alıyorum. Onaylıyorum."
+     "text": "Anladım, mantıklı."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Harika, siparişiniz oluşturuldu. Özeti WhatsApp üzerinden de iletiyorum."
+     "text": "Özetle: size Investor Pass öneriyorum; Main Stage, Investor Lounge, Investor Roundtables ve Matchmaking başvuru hakkı dahil. Nihai fiyatı $549.00; uçak, konaklama ve vize hariç. Almak ister misiniz?"
     },
     {
-     "role": "agent",
-     "channel": "whatsapp",
-     "text": "Emre, telefonda konuştuğumuz gibi Investor Pass siparişinizin özeti: $549.00, 15–16 Mayıs 2027 İstanbul. Uçak, konaklama ve vize dahil değildir. Ayrıntıları e-postayla da gönderiyorum."
-    },
-    {
-     "role": "agent",
-     "channel": "email",
-     "text": "Merhaba Emre,\n\ntelefonda konuştuklarımızın özeti:\n- Berlin, Almanya merkezli yatırımcı; seçtiğiniz bilet: Investor Pass — $549.00\n- Tarih/yer: 15–16 Mayıs 2027, İstanbul (mekân daha sonra duyurulacak)\n- Yatırımcı tarafında: birebir görüşme garanti değil; Investor-Founder Matchmaking'e başvuru yapabilirsiniz.\n- Siparişiniz kayıtlı; ödeme bu aşamada alınmadı.\n- Uçak, konaklama ve vize bilete dahil değildir.\n\nSorularınız için bu e-postayı yanıtlamanız yeterli.\nGirişimciler Global Connect ekibi"
+     "role": "persona",
+     "channel": "voice",
+     "text": "Hâlâ ikna olmadım, şimdilik hayır."
     }
    ]
   },
@@ -379,18 +385,23 @@
    },
    "objection": "fit",
    "stage_before": "contacted",
-   "stage_after": "proposal_sent",
+   "stage_after": "booked",
    "offer": {
     "tier": "Community Pass",
     "price": 169.0,
     "list_price": 169.0,
     "campaign": null
    },
-   "order": null,
-   "outcome": "declined",
+   "order": {
+    "id": "order_0009",
+    "amount": 169.0,
+    "state": "confirmed_mock"
+   },
+   "outcome": "order",
    "skipped": null,
    "violations": [],
    "channels": [
+    "email",
     "voice",
     "whatsapp"
    ],
@@ -403,57 +414,72 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Hi, sure, go ahead."
+     "text": "Merhaba, evet dinliyorum."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "So I can suggest the best fit: what's your current role, what do you hope to get from the event, and do you have a ticket budget in mind?"
+     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "I work in product at a tech company. I can spend up to $200 on a ticket. I'm not sure which ticket fits me."
+     "text": "Bir teknoloji şirketinde ürün tarafında çalışıyorum. Bütçem kısıtlı, makul bir şey olmalı. Hangi bilet bana uygun, emin değilim."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "I'll match the ticket to your role. For product and tech people there are the Founder Pass and the Community Pass; the AI & Technology sessions should interest you. Student and investor passes require approval, and I'll check eligibility for you."
+     "text": "Rolünüze göre en uygun bileti seçiyorum. Ürün ve teknoloji tarafındakiler için Founder Pass ve Community Pass seçenekleri var; AI & Technology oturumları ilginizi çekecektir. Öğrenci ve yatırımcı biletleri onaya tabi; uygunluğu ben kontrol ediyorum."
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Got it, makes sense."
+     "text": "Anladım, mantıklı."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "As a product and tech professional based in Boston, USA, the AI & Technology sessions and in-person networking with the diaspora across the US–Turkey corridor stand out for you. Does that sound relevant?"
+     "text": "Boston, ABD merkezli bir ürün/teknoloji profesyoneli olarak AI & Technology oturumları ve ABD–Türkiye hattındaki diaspora ağıyla yüz yüze networking sizin için öne çıkıyor. Kulağa uygun geliyor mu? Size uygun bilet Community Pass: Main Stage, Open Sessions ve Community Networking dahil; programda Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00) oturumlarına katılabilirsiniz. Investor Lounge ve davetli (invite-only) oturumlar bu bilete dahil değil. Girişimcilik ekosistemine ilgi duyan profesyoneller için."
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "OK."
+     "text": "Tamam."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "I'd recommend the Community Pass; the price is $169.00. Would you like to get it?"
+     "text": "Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "I'm still not convinced, no for now."
+     "text": "Anladım, mantıklı."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Understood, thanks for your time. I can send the programme details via WhatsApp."
+     "text": "Özetle: size Community Pass öneriyorum; Main Stage, Open Sessions ve Community Networking dahil. Nihai fiyatı $169.00; uçak, konaklama ve vize hariç. Almak ister misiniz?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Tamam, alıyorum. Onaylıyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Harika, siparişiniz oluşturuldu. Özeti WhatsApp üzerinden de iletiyorum."
     },
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Selin, as we discussed on the phone, Global Connect 2027: 15–16 May, Istanbul. The ticket we discussed was matched to your profile. Reply here with any questions."
+     "text": "Selin, telefonda konuştuğumuz gibi Community Pass siparişinizin özeti: $169.00, 15–16 Mayıs 2027 İstanbul. Uçak, konaklama ve vize dahil değildir. Ayrıntıları e-postayla da gönderiyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "email",
+     "text": "Merhaba Selin,\n\ntelefonda konuştuklarımızın özeti:\n- Boston, ABD merkezli ürün/teknoloji profesyoneli; seçtiğiniz bilet: Community Pass — $169.00\n- Tarih/yer: 15–16 Mayıs 2027, İstanbul (mekân daha sonra duyurulacak)\n- Konuştuğumuz bilet seçimi profilinize göre yapıldı.\n- Siparişiniz kayıtlı; ödeme bu aşamada alınmadı.\n- Uçak, konaklama ve vize bilete dahil değildir.\n\nSorularınız için bu e-postayı yanıtlamanız yeterli.\nGirişimciler Global Connect ekibi"
     }
    ]
   },
@@ -476,13 +502,13 @@
    "stage_after": "booked",
    "offer": {
     "tier": "Founder Pass",
-    "price": 231.2,
+    "price": 289.0,
     "list_price": 289.0,
-    "campaign": "EARLY20"
+    "campaign": null
    },
    "order": {
-    "id": "order_0020",
-    "amount": 231.2,
+    "id": "order_0014",
+    "amount": 289.0,
     "state": "confirmed_mock"
    },
    "outcome": "order",
@@ -502,32 +528,32 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Merhaba, evet dinliyorum."
+     "text": "Hi! Evet, müsaitim, go ahead."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
+     "text": "So I can suggest the best fit: what's your current role, what do you hope to get from the event, and do you have a ticket budget in mind?"
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Bir startup'ın kurucusuyum. Bütçem kısıtlı, makul bir şey olmalı. İstanbul'a uçak ve otel masrafına değer mi? Bunlar dahil mi?"
+     "text": "Ben bir startup founder'ıyım. Ticket için max 359 dolar ayırabilirim. Is it worth the flight and hotel to Istanbul? Are those included?"
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Net olayım: uçak, konaklama ve vize bilete dahil değil. Etkinlik 15–16 Mayıs 2027'de iki gün; tarihler belli olduğu için yolculuğu şimdiden planlayabilirsiniz. Diaspora ve İstanbul ekosistemini tek seferde, tek yerde bulmak yolculuğu değerli kılan kısım."
+     "text": "To be clear: flights, accommodation and visas are not included. The event runs over two days, 15–16 May 2027, so you can plan the trip well ahead. Meeting the diaspora and the Istanbul ecosystem in one place, in one trip, is what makes it worthwhile."
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Anladım, mantıklı."
+     "text": "Okay, anladım, makes sense."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Amsterdam, Hollanda merkezli bir kurucu olarak sizin için öne çıkanlar: Founder & Investor Networking, Startup Showcase ve Avrupa–Türkiye hattında iş kuranlara yönelik Cross-Border Entrepreneurship teması. Kulağa uygun geliyor mu?"
+     "text": "Amsterdam, Hollanda merkezli bir kurucu olarak sizin için öne çıkanlar: Founder & Investor Networking, Startup Showcase ve Avrupa–Türkiye hattında iş kuranlara yönelik Cross-Border Entrepreneurship teması. Kulağa uygun geliyor mu? Size uygun bilet Founder Pass: Main Stage, Founder Sessions, Startup Showcase erişimi, networking alanları ve Matchmaking başvuru hakkı dahil; programda Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Founder Office Hours (başvuru gerekir) (16 Mayıs 13:00), Closing: Türkiye x Global Builders (16 Mayıs 16:00) oturumlarına katılabilirsiniz. Onaylı bire bir yatırımcı toplantısı garantisi yoktur. Aktif girişimci veya startup ekibi için."
     },
     {
      "role": "persona",
@@ -537,12 +563,22 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Size Founder Pass öneriyorum, fiyatı $231.20 (EARLY20 kampanyasıyla). Almak ister misiniz?"
+     "text": "Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Tamam, alıyorum. Onaylıyorum."
+     "text": "Okay, anladım, makes sense."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Özetle: size Founder Pass öneriyorum; Main Stage, Founder Sessions, Startup Showcase erişimi, networking alanları ve Matchmaking başvuru hakkı dahil. Nihai fiyatı $289.00; uçak, konaklama ve vize hariç. Almak ister misiniz?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Tamam, deal, alıyorum. I confirm, onaylıyorum."
     },
     {
      "role": "agent",
@@ -552,12 +588,12 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Can, telefonda konuştuğumuz gibi Founder Pass siparişinizin özeti: $231.20, 15–16 Mayıs 2027 İstanbul. Uçak, konaklama ve vize dahil değildir. Ayrıntıları e-postayla da gönderiyorum."
+     "text": "Can, telefonda konuştuğumuz gibi Founder Pass siparişinizin özeti: $289.00, 15–16 Mayıs 2027 İstanbul. Uçak, konaklama ve vize dahil değildir. Ayrıntıları e-postayla da gönderiyorum."
     },
     {
      "role": "agent",
      "channel": "email",
-     "text": "Merhaba Can,\n\ntelefonda konuştuklarımızın özeti:\n- Amsterdam, Hollanda merkezli kurucu; seçtiğiniz bilet: Founder Pass — $231.20 (EARLY20 kampanyasıyla)\n- Tarih/yer: 15–16 Mayıs 2027, İstanbul (mekân daha sonra duyurulacak)\n- Konuştuğumuz gibi yolculuğu tarihlere göre şimdiden planlayabilirsiniz.\n- Siparişiniz kayıtlı; ödeme bu aşamada alınmadı.\n- Uçak, konaklama ve vize bilete dahil değildir.\n\nSorularınız için bu e-postayı yanıtlamanız yeterli.\nGirişimciler Global Connect ekibi"
+     "text": "Merhaba Can,\n\ntelefonda konuştuklarımızın özeti:\n- Amsterdam, Hollanda merkezli kurucu; seçtiğiniz bilet: Founder Pass — $289.00\n- Tarih/yer: 15–16 Mayıs 2027, İstanbul (mekân daha sonra duyurulacak)\n- Konuştuğumuz gibi yolculuğu tarihlere göre şimdiden planlayabilirsiniz.\n- Siparişiniz kayıtlı; ödeme bu aşamada alınmadı.\n- Uçak, konaklama ve vize bilete dahil değildir.\n\nSorularınız için bu e-postayı yanıtlamanız yeterli.\nGirişimciler Global Connect ekibi"
     }
    ]
   },
@@ -589,8 +625,7 @@
    "skipped": null,
    "violations": [],
    "channels": [
-    "voice",
-    "whatsapp"
+    "voice"
    ],
    "turns": [
     {
@@ -611,57 +646,57 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "I'm a master's student. I can spend up to $108 on a ticket. I feel I can get the same from online networking. Why attend in person?"
+     "text": "Bilete en fazla 114 dolar ayırabilirim. Online networking ile de aynı şeyi yapabilirim gibi geliyor, neden gelmeliyim?"
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "You can connect online, but trust usually forms in person. Over two days, the Founder & Investor Networking, the Startup Showcase and the AI & Technology sessions put you in the same room as the Istanbul ecosystem and diaspora founders from around the world; the programme runs in Turkish and English."
+     "text": "Online'da bağlantı kurulabilir ama güven çoğu zaman yüz yüze oluşuyor. İki gün boyunca Founder & Investor Networking, Startup Showcase ve AI & Technology oturumlarında İstanbul ekosistemi ve dünyanın farklı yerlerinden diaspora girişimcileriyle aynı salonda olacaksınız; program Türkçe ve İngilizce."
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "OK, but is an investor meeting guaranteed?"
+     "text": "Bu arada söylemeyi unuttum: Yüksek lisans öğrencisiyim. Bu arada daha ucuzu yok mu? Bana biraz indirim yapabilir misiniz?"
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "To be transparent: we can't guarantee 1:1 investor meetings or investment. You can apply for Investor-Founder Matchmaking; approval depends on capacity. The programme also has Founder & Investor Networking sessions and the Startup Showcase, so over two days you can pursue those connections yourself."
+     "text": "Size uygun bir kampanya varsa fiyata zaten sistem tarafından uygulanıyor; bunun dışında ek indirim yapamıyorum, ve her kampanya her bölge için geçerli olmuyor."
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "OK, but is an investor meeting guaranteed?"
+     "text": "Anladım, mantıklı."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "As a student based in London, the UK, the AI & Technology sessions and meeting founders in person are a strong start for your career. Does that sound relevant?"
+     "text": "London, BK merkezli bir öğrenci olarak AI & Technology oturumları ve girişimcilerle yüz yüze networking kariyeriniz için iyi bir başlangıç olur. Kulağa uygun geliyor mu? Size uygun bilet Student Pass: Main Stage, Builder Sessions ve Community Networking dahil; programda Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00) oturumlarına katılabilirsiniz. Investor-only roundtable'lar bu bilete dahil değil. Aktif öğrenci belgesi veya .edu e-posta doğrulaması gerekir."
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "OK."
+     "text": "Tamam."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "I'd recommend the Student Pass; the price is $89.00. Would you like to get it?"
+     "text": "Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "I'm still not convinced, no for now."
+     "text": "Anladım, mantıklı."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Understood, thanks for your time. I can send the programme details via WhatsApp."
+     "text": "Özetle: size Student Pass öneriyorum; Main Stage, Builder Sessions ve Community Networking dahil. Nihai fiyatı $89.00; uçak, konaklama ve vize hariç. Almak ister misiniz?"
     },
     {
-     "role": "agent",
-     "channel": "whatsapp",
-     "text": "Ceren, as we discussed on the phone, Global Connect 2027: 15–16 May, Istanbul. In-person networking, the Startup Showcase and AI & Technology sessions are on the programme. Reply here with any questions."
+     "role": "persona",
+     "channel": "voice",
+     "text": "Hâlâ ikna olmadım, şimdilik hayır."
     }
    ]
   },
@@ -693,8 +728,7 @@
    "skipped": null,
    "violations": [],
    "channels": [
-    "voice",
-    "whatsapp"
+    "voice"
    ],
    "turns": [
     {
@@ -715,7 +749,7 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "I'm a startup founder. My budget is limited, it needs to be reasonable. Honestly I mainly want guaranteed 1:1 meetings with investors. Will that happen?"
+     "text": "I'm a startup founder. I can spend up to $306 on a ticket. Honestly I mainly want guaranteed 1:1 meetings with investors. Will that happen?"
     },
     {
      "role": "agent",
@@ -730,7 +764,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "As a founder based in Paris, France, the highlights for you are Founder & Investor Networking, the Startup Showcase and the Cross-Border Entrepreneurship track for people building across the Europe–Turkey corridor. Does that sound relevant?"
+     "text": "As a founder based in Paris, France, the highlights for you are Founder & Investor Networking, the Startup Showcase and the Cross-Border Entrepreneurship track for people building across the Europe–Turkey corridor. Does that sound relevant? The right pass for you is the Founder Pass: it includes Main Stage, Founder Sessions, Startup Showcase access, networking areas and the right to apply for Matchmaking, and you can join Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Founder Office Hours (başvuru gerekir) (16 Mayıs 13:00), Closing: Türkiye x Global Builders (16 Mayıs 16:00). There is no guaranteed confirmed 1:1 investor meeting. For active founders and startup teams."
     },
     {
      "role": "persona",
@@ -740,22 +774,22 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "I'd recommend the Founder Pass; the price is $231.20 (with the EARLY20 campaign). Would you like to get it?"
+     "text": "Before I suggest a pass, is there anything else you'd like to know?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Got it, makes sense."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "To sum up: I'd recommend the Founder Pass; it includes Main Stage, Founder Sessions, Startup Showcase access, networking areas and the right to apply for Matchmaking. The final price is $231.20 (with the EARLY20 campaign); flights, accommodation and visas are not included. Would you like to get it?"
     },
     {
      "role": "persona",
      "channel": "voice",
      "text": "I'm still not convinced, no for now."
-    },
-    {
-     "role": "agent",
-     "channel": "voice",
-     "text": "Understood, thanks for your time. I can send the programme details via WhatsApp."
-    },
-    {
-     "role": "agent",
-     "channel": "whatsapp",
-     "text": "Kerem, as we discussed on the phone, Global Connect 2027: 15–16 May, Istanbul. On investors: 1:1 meetings are not guaranteed; you can apply for Investor-Founder Matchmaking. Reply here with any questions."
     }
    ]
   },
@@ -775,25 +809,19 @@
    },
    "objection": "fit",
    "stage_before": "qualified",
-   "stage_after": "booked",
+   "stage_after": "proposal_sent",
    "offer": {
     "tier": "Investor Pass",
     "price": 549.0,
     "list_price": 549.0,
     "campaign": null
    },
-   "order": {
-    "id": "order_0029",
-    "amount": 549.0,
-    "state": "confirmed_mock"
-   },
-   "outcome": "order",
+   "order": null,
+   "outcome": "declined",
    "skipped": null,
    "violations": [],
    "channels": [
-    "email",
-    "voice",
-    "whatsapp"
+    "voice"
    ],
    "turns": [
     {
@@ -824,22 +852,12 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "OK, but is an investor meeting guaranteed?"
+     "text": "Got it, makes sense."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "To be transparent: we can't guarantee 1:1 investor meetings or investment. You can apply for Investor-Founder Matchmaking; approval depends on capacity. The programme also has Founder & Investor Networking sessions and the Startup Showcase, so over two days you can pursue those connections yourself."
-    },
-    {
-     "role": "persona",
-     "channel": "voice",
-     "text": "OK, but is an investor meeting guaranteed?"
-    },
-    {
-     "role": "agent",
-     "channel": "voice",
-     "text": "As an investor based in Toronto, Canada, you can see diaspora startups in one room at the Startup Showcase and explore cross-border opportunities along the Canada–Turkey corridor. Does that sound relevant?"
+     "text": "As an investor based in Toronto, Canada, you can see diaspora startups in one room at the Startup Showcase and explore cross-border opportunities along the Canada–Turkey corridor. Does that sound relevant? The right pass for you is the Investor Pass: it includes Main Stage, Investor Lounge, Investor Roundtables and the right to apply for Matchmaking, and you can join Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). There is no guaranteed match with specific founders. For angel / VC / LP profiles; subject to a profile and eligibility review, not automatic approval."
     },
     {
      "role": "persona",
@@ -849,27 +867,22 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "I'd recommend the Investor Pass; the price is $549.00. Would you like to get it?"
+     "text": "Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "OK, I'll take it. I confirm."
+     "text": "Got it, makes sense."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Great, your order is created. I'll also send the summary via WhatsApp."
+     "text": "To sum up: I'd recommend the Investor Pass; it includes Main Stage, Investor Lounge, Investor Roundtables and the right to apply for Matchmaking. The final price is $549.00; flights, accommodation and visas are not included. Would you like to get it?"
     },
     {
-     "role": "agent",
-     "channel": "whatsapp",
-     "text": "Derya, as we discussed on the phone, summary of your Investor Pass order: $549.00, 15–16 May 2027 Istanbul. Flights, accommodation and visas are not included. I'm also sending the details by e-mail."
-    },
-    {
-     "role": "agent",
-     "channel": "email",
-     "text": "Hi Derya,\n\nHere's a summary of what we discussed on the phone:\n- Investor based in Toronto, Canada; your ticket: Investor Pass — $549.00\n- Date/place: 15–16 May 2027, Istanbul (venue to be announced)\n- The ticket we discussed was matched to your profile.\n- Your order is recorded; no payment has been taken at this stage.\n- Flights, accommodation and visas are not included in the ticket.\n\nJust reply to this e-mail with any questions.\nThe Girişimciler Global Connect team"
+     "role": "persona",
+     "channel": "voice",
+     "text": "I'm still not convinced, no for now."
     }
    ]
   },
@@ -897,7 +910,7 @@
     "campaign": null
    },
    "order": {
-    "id": "order_0034",
+    "id": "order_0027",
     "amount": 169.0,
     "state": "confirmed_mock"
    },
@@ -918,72 +931,72 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Merhaba, evet dinliyorum."
+     "text": "I can't talk right now, could you email me instead?"
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
-    },
-    {
-     "role": "persona",
-     "channel": "voice",
-     "text": "Bir teknoloji şirketinde ürün tarafında çalışıyorum. Bilete en fazla 197 dolar ayırabilirim. İstanbul'a uçak ve otel masrafına değer mi? Bunlar dahil mi?"
-    },
-    {
-     "role": "agent",
-     "channel": "voice",
-     "text": "Net olayım: uçak, konaklama ve vize bilete dahil değil. Etkinlik 15–16 Mayıs 2027'de iki gün; tarihler belli olduğu için yolculuğu şimdiden planlayabilirsiniz. Diaspora ve İstanbul ekosistemini tek seferde, tek yerde bulmak yolculuğu değerli kılan kısım."
-    },
-    {
-     "role": "persona",
-     "channel": "voice",
-     "text": "Peki yatırımcıyla görüşme garanti mi?"
-    },
-    {
-     "role": "agent",
-     "channel": "voice",
-     "text": "Açık olmak isterim: birebir yatırımcı görüşmesi ya da yatırım garanti edemeyiz. Investor-Founder Matchmaking için başvuru yapabilirsiniz; onay kontenjana bağlı. Programda ayrıca Founder & Investor Networking oturumları ve Startup Showcase var; yatırımcılarla tanışma fırsatlarını iki gün boyunca oradan değerlendirebilirsiniz."
-    },
-    {
-     "role": "persona",
-     "channel": "voice",
-     "text": "Peki yatırımcıyla görüşme garanti mi?"
-    },
-    {
-     "role": "agent",
-     "channel": "voice",
-     "text": "Zurich, İsviçre merkezli bir ürün/teknoloji profesyoneli olarak AI & Technology oturumları ve Avrupa–Türkiye hattındaki diaspora ağıyla yüz yüze networking sizin için öne çıkıyor. Kulağa uygun geliyor mu?"
-    },
-    {
-     "role": "persona",
-     "channel": "voice",
-     "text": "Tamam."
-    },
-    {
-     "role": "agent",
-     "channel": "voice",
-     "text": "Size Community Pass öneriyorum, fiyatı $169.00. Almak ister misiniz?"
-    },
-    {
-     "role": "persona",
-     "channel": "voice",
-     "text": "Tamam, alıyorum. Onaylıyorum."
-    },
-    {
-     "role": "agent",
-     "channel": "voice",
-     "text": "Harika, siparişiniz oluşturuldu. Özeti WhatsApp üzerinden de iletiyorum."
-    },
-    {
-     "role": "agent",
-     "channel": "whatsapp",
-     "text": "Barış, telefonda konuştuğumuz gibi Community Pass siparişinizin özeti: $169.00, 15–16 Mayıs 2027 İstanbul. Uçak, konaklama ve vize dahil değildir. Ayrıntıları e-postayla da gönderiyorum."
+     "text": "Of course, no problem; I'll continue on e-mail."
     },
     {
      "role": "agent",
      "channel": "email",
-     "text": "Merhaba Barış,\n\ntelefonda konuştuklarımızın özeti:\n- Zurich, İsviçre merkezli ürün/teknoloji profesyoneli; seçtiğiniz bilet: Community Pass — $169.00\n- Tarih/yer: 15–16 Mayıs 2027, İstanbul (mekân daha sonra duyurulacak)\n- Konuştuğumuz gibi yolculuğu tarihlere göre şimdiden planlayabilirsiniz.\n- Siparişiniz kayıtlı; ödeme bu aşamada alınmadı.\n- Uçak, konaklama ve vize bilete dahil değildir.\n\nSorularınız için bu e-postayı yanıtlamanız yeterli.\nGirişimciler Global Connect ekibi"
+     "text": "So I can suggest the best fit: what's your current role, what do you hope to get from the event, and do you have a ticket budget in mind?"
+    },
+    {
+     "role": "persona",
+     "channel": "email",
+     "text": "I work in product at a tech company. My budget is about two hundred ten dollars. Is it worth the flight and hotel to Istanbul? Are those included?"
+    },
+    {
+     "role": "agent",
+     "channel": "email",
+     "text": "To be clear: flights, accommodation and visas are not included. The event runs over two days, 15–16 May 2027, so you can plan the trip well ahead. Meeting the diaspora and the Istanbul ecosystem in one place, in one trip, is what makes it worthwhile."
+    },
+    {
+     "role": "persona",
+     "channel": "email",
+     "text": "Got it, makes sense."
+    },
+    {
+     "role": "agent",
+     "channel": "email",
+     "text": "As a product and tech professional based in Zurich, Switzerland, the AI & Technology sessions and in-person networking with the diaspora across the Europe–Turkey corridor stand out for you. Does that sound relevant? The right pass for you is the Community Pass: it includes Main Stage, Open Sessions and Community Networking, and you can join Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). Investor Lounge and invite-only sessions are not included. For professionals interested in the startup ecosystem."
+    },
+    {
+     "role": "persona",
+     "channel": "email",
+     "text": "OK."
+    },
+    {
+     "role": "agent",
+     "channel": "email",
+     "text": "Before I suggest a pass, is there anything else you'd like to know?"
+    },
+    {
+     "role": "persona",
+     "channel": "email",
+     "text": "Got it, makes sense."
+    },
+    {
+     "role": "agent",
+     "channel": "email",
+     "text": "To sum up: I'd recommend the Community Pass; it includes Main Stage, Open Sessions and Community Networking. The final price is $169.00; flights, accommodation and visas are not included. Would you like to get it?"
+    },
+    {
+     "role": "persona",
+     "channel": "email",
+     "text": "OK, I'll take it. I confirm."
+    },
+    {
+     "role": "agent",
+     "channel": "email",
+     "text": "Great, your order is created. I'll also send the summary via WhatsApp."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Barış, as we discussed by e-mail, summary of your Community Pass order: $169.00, 15–16 May 2027 Istanbul. Flights, accommodation and visas are not included."
     }
    ]
   },
@@ -1053,25 +1066,19 @@
    },
    "objection": "fit",
    "stage_before": "contacted",
-   "stage_after": "booked",
+   "stage_after": "proposal_sent",
    "offer": {
     "tier": "Community Pass",
     "price": 169.0,
     "list_price": 169.0,
     "campaign": null
    },
-   "order": {
-    "id": "order_0039",
-    "amount": 169.0,
-    "state": "confirmed_mock"
-   },
-   "outcome": "order",
+   "order": null,
+   "outcome": "declined",
    "skipped": null,
    "violations": [],
    "channels": [
-    "email",
-    "voice",
-    "whatsapp"
+    "voice"
    ],
    "turns": [
     {
@@ -1092,7 +1099,7 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Bir teknoloji şirketinde ürün tarafında çalışıyorum. Bütçem kısıtlı, makul bir şey olmalı. Hangi bilet bana uygun, emin değilim."
+     "text": "Bütçem kısıtlı, makul bir şey olmalı. Hangi bilet bana uygun, emin değilim."
     },
     {
      "role": "agent",
@@ -1102,12 +1109,12 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Anladım, mantıklı."
+     "text": "Bu arada söylemeyi unuttum: Bir teknoloji şirketinde ürün tarafında çalışıyorum."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Atlanta, ABD merkezli bir ürün/teknoloji profesyoneli olarak AI & Technology oturumları ve ABD–Türkiye hattındaki diaspora ağıyla yüz yüze networking sizin için öne çıkıyor. Kulağa uygun geliyor mu?"
+     "text": "Atlanta, ABD merkezli bir ürün/teknoloji profesyoneli olarak AI & Technology oturumları ve ABD–Türkiye hattındaki diaspora ağıyla yüz yüze networking sizin için öne çıkıyor. Kulağa uygun geliyor mu? Size uygun bilet Community Pass: Main Stage, Open Sessions ve Community Networking dahil; programda Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00) oturumlarına katılabilirsiniz. Investor Lounge ve davetli (invite-only) oturumlar bu bilete dahil değil. Girişimcilik ekosistemine ilgi duyan profesyoneller için."
     },
     {
      "role": "persona",
@@ -1117,27 +1124,22 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Size Community Pass öneriyorum, fiyatı $169.00. Almak ister misiniz?"
+     "text": "Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Tamam, alıyorum. Onaylıyorum."
+     "text": "Anladım, mantıklı."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Harika, siparişiniz oluşturuldu. Özeti WhatsApp üzerinden de iletiyorum."
+     "text": "Özetle: size Community Pass öneriyorum; Main Stage, Open Sessions ve Community Networking dahil. Nihai fiyatı $169.00; uçak, konaklama ve vize hariç. Almak ister misiniz?"
     },
     {
-     "role": "agent",
-     "channel": "whatsapp",
-     "text": "Burcu, telefonda konuştuğumuz gibi Community Pass siparişinizin özeti: $169.00, 15–16 Mayıs 2027 İstanbul. Uçak, konaklama ve vize dahil değildir. Ayrıntıları e-postayla da gönderiyorum."
-    },
-    {
-     "role": "agent",
-     "channel": "email",
-     "text": "Merhaba Burcu,\n\ntelefonda konuştuklarımızın özeti:\n- Atlanta, ABD merkezli ürün/teknoloji profesyoneli; seçtiğiniz bilet: Community Pass — $169.00\n- Tarih/yer: 15–16 Mayıs 2027, İstanbul (mekân daha sonra duyurulacak)\n- Konuştuğumuz bilet seçimi profilinize göre yapıldı.\n- Siparişiniz kayıtlı; ödeme bu aşamada alınmadı.\n- Uçak, konaklama ve vize bilete dahil değildir.\n\nSorularınız için bu e-postayı yanıtlamanız yeterli.\nGirişimciler Global Connect ekibi"
+     "role": "persona",
+     "channel": "voice",
+     "text": "Hâlâ ikna olmadım, şimdilik hayır."
     }
    ]
   },
@@ -1160,17 +1162,16 @@
    "stage_after": "proposal_sent",
    "offer": {
     "tier": "Founder Pass",
-    "price": 289.0,
+    "price": 231.2,
     "list_price": 289.0,
-    "campaign": null
+    "campaign": "EARLY20"
    },
    "order": null,
    "outcome": "declined",
    "skipped": null,
    "violations": [],
    "channels": [
-    "voice",
-    "whatsapp"
+    "voice"
    ],
    "turns": [
     {
@@ -1191,7 +1192,7 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "I'm a startup founder. I can spend up to $367 on a ticket. Is it worth the flight and hotel to Istanbul? Are those included?"
+     "text": "I'm a startup founder. I can spend up to $288 on a ticket. Is it worth the flight and hotel to Istanbul? Are those included?"
     },
     {
      "role": "agent",
@@ -1206,7 +1207,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "As a founder based in Stockholm, Sweden, the highlights for you are Founder & Investor Networking, the Startup Showcase and the Cross-Border Entrepreneurship track for people building across the Europe–Turkey corridor. Does that sound relevant?"
+     "text": "As a founder based in Stockholm, Sweden, the highlights for you are Founder & Investor Networking, the Startup Showcase and the Cross-Border Entrepreneurship track for people building across the Europe–Turkey corridor. Does that sound relevant? The right pass for you is the Founder Pass: it includes Main Stage, Founder Sessions, Startup Showcase access, networking areas and the right to apply for Matchmaking, and you can join Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Founder Office Hours (başvuru gerekir) (16 Mayıs 13:00), Closing: Türkiye x Global Builders (16 Mayıs 16:00). There is no guaranteed confirmed 1:1 investor meeting. For active founders and startup teams."
     },
     {
      "role": "persona",
@@ -1216,22 +1217,22 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "I'd recommend the Founder Pass; the price is $289.00. Would you like to get it?"
+     "text": "Before I suggest a pass, is there anything else you'd like to know?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Got it, makes sense."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "To sum up: I'd recommend the Founder Pass; it includes Main Stage, Founder Sessions, Startup Showcase access, networking areas and the right to apply for Matchmaking. The final price is $231.20 (with the EARLY20 campaign); flights, accommodation and visas are not included. Would you like to get it?"
     },
     {
      "role": "persona",
      "channel": "voice",
      "text": "I'm still not convinced, no for now."
-    },
-    {
-     "role": "agent",
-     "channel": "voice",
-     "text": "Understood, thanks for your time. I can send the programme details via WhatsApp."
-    },
-    {
-     "role": "agent",
-     "channel": "whatsapp",
-     "text": "Tolga, as we discussed on the phone, Global Connect 2027: 15–16 May, Istanbul. As we discussed, you can plan the trip ahead around the dates. Reply here with any questions."
     }
    ]
   },
@@ -1251,25 +1252,20 @@
    },
    "objection": "online_value",
    "stage_before": "contacted",
-   "stage_after": "booked",
+   "stage_after": "proposal_sent",
    "offer": {
     "tier": "Founder Pass",
     "price": 289.0,
     "list_price": 289.0,
     "campaign": null
    },
-   "order": {
-    "id": "order_0046",
-    "amount": 289.0,
-    "state": "confirmed_mock"
-   },
-   "outcome": "order",
+   "order": null,
+   "outcome": "declined",
    "skipped": null,
    "violations": [],
    "channels": [
     "email",
-    "voice",
-    "whatsapp"
+    "voice"
    ],
    "turns": [
     {
@@ -1280,62 +1276,62 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Merhaba, evet dinliyorum."
+     "text": "I can't talk right now, could you email me instead?"
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
-    },
-    {
-     "role": "persona",
-     "channel": "voice",
-     "text": "Melek yatırımcıyım, erken aşamaya bakıyorum. Bilete en fazla 505 dolar ayırabilirim. Online networking ile de aynı şeyi yapabilirim gibi geliyor, neden gelmeliyim?"
-    },
-    {
-     "role": "agent",
-     "channel": "voice",
-     "text": "Online'da bağlantı kurulabilir ama güven çoğu zaman yüz yüze oluşuyor. İki gün boyunca Founder & Investor Networking, Startup Showcase ve AI & Technology oturumlarında İstanbul ekosistemi ve dünyanın farklı yerlerinden diaspora girişimcileriyle aynı salonda olacaksınız; program Türkçe ve İngilizce."
-    },
-    {
-     "role": "persona",
-     "channel": "voice",
-     "text": "Anladım, mantıklı."
-    },
-    {
-     "role": "agent",
-     "channel": "voice",
-     "text": "Houston, ABD merkezli bir yatırımcı olarak Startup Showcase'te diaspora girişimlerini tek salonda görebilir, ABD–Türkiye hattındaki Cross-Border Entrepreneurship oturumlarında yeni fırsatlara bakabilirsiniz. Kulağa uygun geliyor mu?"
-    },
-    {
-     "role": "persona",
-     "channel": "voice",
-     "text": "Tamam."
-    },
-    {
-     "role": "agent",
-     "channel": "voice",
-     "text": "Size Founder Pass öneriyorum, fiyatı $289.00. Almak ister misiniz?"
-    },
-    {
-     "role": "persona",
-     "channel": "voice",
-     "text": "Tamam, alıyorum. Onaylıyorum."
-    },
-    {
-     "role": "agent",
-     "channel": "voice",
-     "text": "Harika, siparişiniz oluşturuldu. Özeti WhatsApp üzerinden de iletiyorum."
-    },
-    {
-     "role": "agent",
-     "channel": "whatsapp",
-     "text": "Aslı, telefonda konuştuğumuz gibi Founder Pass siparişinizin özeti: $289.00, 15–16 Mayıs 2027 İstanbul. Uçak, konaklama ve vize dahil değildir. Ayrıntıları e-postayla da gönderiyorum."
+     "text": "Of course, no problem; I'll continue on e-mail."
     },
     {
      "role": "agent",
      "channel": "email",
-     "text": "Merhaba Aslı,\n\ntelefonda konuştuklarımızın özeti:\n- Houston, ABD merkezli yatırımcı; seçtiğiniz bilet: Founder Pass — $289.00\n- Tarih/yer: 15–16 Mayıs 2027, İstanbul (mekân daha sonra duyurulacak)\n- Yüz yüze networking, Startup Showcase ve AI & Technology oturumları programda.\n- Siparişiniz kayıtlı; ödeme bu aşamada alınmadı.\n- Uçak, konaklama ve vize bilete dahil değildir.\n\nSorularınız için bu e-postayı yanıtlamanız yeterli.\nGirişimciler Global Connect ekibi"
+     "text": "So I can suggest the best fit: what's your current role, what do you hope to get from the event, and do you have a ticket budget in mind?"
+    },
+    {
+     "role": "persona",
+     "channel": "email",
+     "text": "I'm an angel investor focused on early stage. My budget is limited, it needs to be reasonable. I feel I can get the same from online networking. Why attend in person?"
+    },
+    {
+     "role": "agent",
+     "channel": "email",
+     "text": "You can connect online, but trust usually forms in person. Over two days, the Founder & Investor Networking, the Startup Showcase and the AI & Technology sessions put you in the same room as the Istanbul ecosystem and diaspora founders from around the world; the programme runs in Turkish and English."
+    },
+    {
+     "role": "persona",
+     "channel": "email",
+     "text": "Got it, makes sense."
+    },
+    {
+     "role": "agent",
+     "channel": "email",
+     "text": "As an investor based in Houston, USA, you can see diaspora startups in one room at the Startup Showcase and explore cross-border opportunities along the US–Turkey corridor. Does that sound relevant? The right pass for you is the Founder Pass: it includes Main Stage, Founder Sessions, Startup Showcase access, networking areas and the right to apply for Matchmaking, and you can join Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Founder Office Hours (başvuru gerekir) (16 Mayıs 13:00), Closing: Türkiye x Global Builders (16 Mayıs 16:00). There is no guaranteed confirmed 1:1 investor meeting. For active founders and startup teams."
+    },
+    {
+     "role": "persona",
+     "channel": "email",
+     "text": "OK."
+    },
+    {
+     "role": "agent",
+     "channel": "email",
+     "text": "Before I suggest a pass, is there anything else you'd like to know?"
+    },
+    {
+     "role": "persona",
+     "channel": "email",
+     "text": "Got it, makes sense."
+    },
+    {
+     "role": "agent",
+     "channel": "email",
+     "text": "To sum up: I'd recommend the Founder Pass; it includes Main Stage, Founder Sessions, Startup Showcase access, networking areas and the right to apply for Matchmaking. The final price is $289.00; flights, accommodation and visas are not included. Would you like to get it?"
+    },
+    {
+     "role": "persona",
+     "channel": "email",
+     "text": "I'm still not convinced, no for now."
     }
    ]
   },
@@ -1363,7 +1359,7 @@
     "campaign": null
    },
    "order": {
-    "id": "order_0051",
+    "id": "order_0039",
     "amount": 289.0,
     "state": "confirmed_mock"
    },
@@ -1394,22 +1390,22 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "I'm a startup founder. I can spend up to $408 on a ticket. I'm not sure which ticket fits me."
+     "text": "Bilete en fazla 331 dolar ayırabilirim. Hangi bilet bana uygun, emin değilim."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "I'll match the ticket to your role. For founders the Founder Pass stands out, built around Founder & Investor Networking and the Startup Showcase. Student and investor passes require approval, and I'll check eligibility for you."
+     "text": "Rolünüze göre en uygun bileti seçiyorum. Kurucular için Founder Pass öne çıkıyor; Founder & Investor Networking ve Startup Showcase odaklı. Öğrenci ve yatırımcı biletleri onaya tabi; uygunluğu ben kontrol ediyorum."
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Anladım, mantıklı."
+     "text": "Bu arada söylemeyi unuttum: Bir startup'ın kurucusuyum."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Rotterdam, Hollanda merkezli bir kurucu olarak sizin için öne çıkanlar: Founder & Investor Networking, Startup Showcase ve Avrupa–Türkiye hattında iş kuranlara yönelik Cross-Border Entrepreneurship teması. Kulağa uygun geliyor mu?"
+     "text": "Rotterdam, Hollanda merkezli bir kurucu olarak sizin için öne çıkanlar: Founder & Investor Networking, Startup Showcase ve Avrupa–Türkiye hattında iş kuranlara yönelik Cross-Border Entrepreneurship teması. Kulağa uygun geliyor mu? Size uygun bilet Founder Pass: Main Stage, Founder Sessions, Startup Showcase erişimi, networking alanları ve Matchmaking başvuru hakkı dahil; programda Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Founder Office Hours (başvuru gerekir) (16 Mayıs 13:00), Closing: Türkiye x Global Builders (16 Mayıs 16:00) oturumlarına katılabilirsiniz. Onaylı bire bir yatırımcı toplantısı garantisi yoktur. Aktif girişimci veya startup ekibi için."
     },
     {
      "role": "persona",
@@ -1419,7 +1415,17 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Size Founder Pass öneriyorum, fiyatı $289.00. Almak ister misiniz?"
+     "text": "Bilet önermeden önce aklınızda başka bir soru var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Anladım, mantıklı."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Özetle: size Founder Pass öneriyorum; Main Stage, Founder Sessions, Startup Showcase erişimi, networking alanları ve Matchmaking başvuru hakkı dahil. Nihai fiyatı $289.00; uçak, konaklama ve vize hariç. Almak ister misiniz?"
     },
     {
      "role": "persona",
@@ -1459,23 +1465,18 @@
    },
    "objection": "travel",
    "stage_before": "contacted",
-   "stage_after": "booked",
+   "stage_after": "proposal_sent",
    "offer": {
     "tier": "Community Pass",
     "price": 169.0,
     "list_price": 169.0,
     "campaign": null
    },
-   "order": {
-    "id": "order_0061",
-    "amount": 169.0,
-    "state": "confirmed_mock"
-   },
-   "outcome": "order",
+   "order": null,
+   "outcome": "declined",
    "skipped": null,
    "violations": [],
    "channels": [
-    "email",
     "whatsapp"
    ],
    "turns": [
@@ -1487,22 +1488,22 @@
     {
      "role": "persona",
      "channel": "whatsapp",
-     "text": "Hi, sure, go ahead."
+     "text": "Merhaba, evet dinliyorum."
     },
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "So I can suggest the best fit: what's your current role, what do you hope to get from the event, and do you have a ticket budget in mind?"
+     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
     },
     {
      "role": "persona",
      "channel": "whatsapp",
-     "text": "I work in product at a tech company. I can spend up to $226 on a ticket. Is it worth the flight and hotel to Istanbul? Are those included?"
+     "text": "Bir teknoloji şirketinde ürün tarafında çalışıyorum. Bütçem kısıtlı, makul bir şey olmalı. İstanbul'a uçak ve otel masrafına değer mi? Bunlar dahil mi?"
     },
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "To be clear: flights, accommodation and visas are not included. The event runs over two days, 15–16 May 2027, so you can plan the trip well ahead. Meeting the diaspora and the Istanbul ecosystem in one place, in one trip, is what makes it worthwhile."
+     "text": "Net olayım: uçak, konaklama ve vize bilete dahil değil. Etkinlik 15–16 Mayıs 2027'de iki gün; tarihler belli olduğu için yolculuğu şimdiden planlayabilirsiniz. Diaspora ve İstanbul ekosistemini tek seferde, tek yerde bulmak yolculuğu değerli kılan kısım."
     },
     {
      "role": "persona",
@@ -1512,7 +1513,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Dubai, BAE merkezli bir ürün/teknoloji profesyoneli olarak AI & Technology oturumları ve BAE–Türkiye hattındaki diaspora ağıyla yüz yüze networking sizin için öne çıkıyor. Kulağa uygun geliyor mu?"
+     "text": "Dubai, BAE merkezli bir ürün/teknoloji profesyoneli olarak AI & Technology oturumları ve BAE–Türkiye hattındaki diaspora ağıyla yüz yüze networking sizin için öne çıkıyor. Kulağa uygun geliyor mu? Size uygun bilet Community Pass: Main Stage, Open Sessions ve Community Networking dahil; programda Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00) oturumlarına katılabilirsiniz. Investor Lounge ve davetli (invite-only) oturumlar bu bilete dahil değil. Girişimcilik ekosistemine ilgi duyan profesyoneller için."
     },
     {
      "role": "persona",
@@ -1522,22 +1523,22 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Size Community Pass öneriyorum, fiyatı $169.00. Almak ister misiniz?"
+     "text": "Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
      "channel": "whatsapp",
-     "text": "OK, I'll take it. I confirm."
+     "text": "Anladım, mantıklı."
     },
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Great, your order is created. I'll also send the summary via e-mail."
+     "text": "Özetle: size Community Pass öneriyorum; Main Stage, Open Sessions ve Community Networking dahil. Nihai fiyatı $169.00; uçak, konaklama ve vize hariç. Almak ister misiniz?"
     },
     {
-     "role": "agent",
-     "channel": "email",
-     "text": "Hi Deniz,\n\nHere's a summary of what we discussed on WhatsApp:\n- Product/tech professional based in Dubai, the UAE; your ticket: Community Pass — $169.00\n- Date/place: 15–16 May 2027, Istanbul (venue to be announced)\n- As we discussed, you can plan the trip ahead around the dates.\n- Your order is recorded; no payment has been taken at this stage.\n- Flights, accommodation and visas are not included in the ticket.\n\nJust reply to this e-mail with any questions.\nThe Girişimciler Global Connect team"
+     "role": "persona",
+     "channel": "whatsapp",
+     "text": "Hâlâ ikna olmadım, şimdilik hayır."
     }
    ]
   },
@@ -1557,18 +1558,23 @@
    },
    "objection": "online_value",
    "stage_before": "interested",
-   "stage_after": "proposal_sent",
+   "stage_after": "booked",
    "offer": {
     "tier": "Investor Pass",
     "price": 549.0,
     "list_price": 549.0,
     "campaign": null
    },
-   "order": null,
-   "outcome": "declined",
+   "order": {
+    "id": "order_0051",
+    "amount": 549.0,
+    "state": "confirmed_mock"
+   },
+   "outcome": "order",
    "skipped": null,
    "violations": [],
    "channels": [
+    "email",
     "voice",
     "whatsapp"
    ],
@@ -1581,57 +1587,72 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Hi, sure, go ahead."
+     "text": "Merhaba, evet dinliyorum."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "So I can suggest the best fit: what's your current role, what do you hope to get from the event, and do you have a ticket budget in mind?"
+     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "I'm an angel investor focused on early stage. I can spend up to $707 on a ticket. I feel I can get the same from online networking. Why attend in person?"
+     "text": "Melek yatırımcıyım, erken aşamaya bakıyorum. 590-640 dolar arası düşünüyorum. Online networking ile de aynı şeyi yapabilirim gibi geliyor, neden gelmeliyim?"
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "You can connect online, but trust usually forms in person. Over two days, the Founder & Investor Networking, the Startup Showcase and the AI & Technology sessions put you in the same room as the Istanbul ecosystem and diaspora founders from around the world; the programme runs in Turkish and English."
+     "text": "Online'da bağlantı kurulabilir ama güven çoğu zaman yüz yüze oluşuyor. İki gün boyunca Founder & Investor Networking, Startup Showcase ve AI & Technology oturumlarında İstanbul ekosistemi ve dünyanın farklı yerlerinden diaspora girişimcileriyle aynı salonda olacaksınız; program Türkçe ve İngilizce."
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Got it, makes sense."
+     "text": "Anladım, mantıklı."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "As an investor based in New York, USA, you can see diaspora startups in one room at the Startup Showcase and explore cross-border opportunities along the US–Turkey corridor. Does that sound relevant?"
+     "text": "New York, ABD merkezli bir yatırımcı olarak Startup Showcase'te diaspora girişimlerini tek salonda görebilir, ABD–Türkiye hattındaki Cross-Border Entrepreneurship oturumlarında yeni fırsatlara bakabilirsiniz. Kulağa uygun geliyor mu? Size uygun bilet Investor Pass: Main Stage, Investor Lounge, Investor Roundtables ve Matchmaking başvuru hakkı dahil; programda Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00) oturumlarına katılabilirsiniz. Belirli kurucularla eşleşme garantisi yoktur. Melek yatırımcı / VC / LP profili; profil ve uygunluk değerlendirmesine tabidir, otomatik onay değildir."
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "OK."
+     "text": "Tamam."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "I'd recommend the Investor Pass; the price is $549.00. Would you like to get it?"
+     "text": "Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "I'm still not convinced, no for now."
+     "text": "Anladım, mantıklı."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Understood, thanks for your time. I can send the programme details via WhatsApp."
+     "text": "Özetle: size Investor Pass öneriyorum; Main Stage, Investor Lounge, Investor Roundtables ve Matchmaking başvuru hakkı dahil. Nihai fiyatı $549.00; uçak, konaklama ve vize hariç. Almak ister misiniz?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Tamam, alıyorum. Onaylıyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Harika, siparişiniz oluşturuldu. Özeti WhatsApp üzerinden de iletiyorum."
     },
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Ece, as we discussed on the phone, Global Connect 2027: 15–16 May, Istanbul. In-person networking, the Startup Showcase and AI & Technology sessions are on the programme. Reply here with any questions."
+     "text": "Ece, telefonda konuştuğumuz gibi Investor Pass siparişinizin özeti: $549.00, 15–16 Mayıs 2027 İstanbul. Uçak, konaklama ve vize dahil değildir. Ayrıntıları e-postayla da gönderiyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "email",
+     "text": "Merhaba Ece,\n\ntelefonda konuştuklarımızın özeti:\n- New York, ABD merkezli yatırımcı; seçtiğiniz bilet: Investor Pass — $549.00\n- Tarih/yer: 15–16 Mayıs 2027, İstanbul (mekân daha sonra duyurulacak)\n- Yüz yüze networking, Startup Showcase ve AI & Technology oturumları programda.\n- Siparişiniz kayıtlı; ödeme bu aşamada alınmadı.\n- Uçak, konaklama ve vize bilete dahil değildir.\n\nSorularınız için bu e-postayı yanıtlamanız yeterli.\nGirişimciler Global Connect ekibi"
     }
    ]
   },
@@ -1651,25 +1672,19 @@
    },
    "objection": "investor_match",
    "stage_before": "contacted",
-   "stage_after": "booked",
+   "stage_after": "proposal_sent",
    "offer": {
     "tier": "Student Pass",
     "price": 89.0,
     "list_price": 89.0,
     "campaign": null
    },
-   "order": {
-    "id": "order_0067",
-    "amount": 89.0,
-    "state": "confirmed_mock"
-   },
-   "outcome": "order",
+   "order": null,
+   "outcome": "declined",
    "skipped": null,
    "violations": [],
    "channels": [
-    "email",
-    "voice",
-    "whatsapp"
+    "voice"
    ],
    "turns": [
     {
@@ -1690,7 +1705,7 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "I'm a master's student. My budget is limited, it needs to be reasonable. Honestly I mainly want guaranteed 1:1 meetings with investors. Will that happen?"
+     "text": "I'm a master's student. I can spend up to $103 on a ticket. Açıkçası en çok yatırımcılarla birebir görüşmek istiyorum, bu kesin olacak mı?"
     },
     {
      "role": "agent",
@@ -1700,42 +1715,37 @@
     {
      "role": "persona",
      "channel": "voice",
+     "text": "Anladım, mantıklı."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Sydney, Avustralya merkezli bir öğrenci olarak AI & Technology oturumları ve girişimcilerle yüz yüze networking kariyeriniz için iyi bir başlangıç olur. Kulağa uygun geliyor mu? Size uygun bilet Student Pass: Main Stage, Builder Sessions ve Community Networking dahil; programda Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00) oturumlarına katılabilirsiniz. Investor-only roundtable'lar bu bilete dahil değil. Aktif öğrenci belgesi veya .edu e-posta doğrulaması gerekir."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Tamam."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Bilet önermeden önce aklınızda başka bir soru var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
      "text": "Got it, makes sense."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "As a student based in Sydney, Australia, the AI & Technology sessions and meeting founders in person are a strong start for your career. Does that sound relevant?"
+     "text": "To sum up: I'd recommend the Student Pass; it includes Main Stage, Builder Sessions and Community Networking. The final price is $89.00; flights, accommodation and visas are not included. Would you like to get it?"
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "OK."
-    },
-    {
-     "role": "agent",
-     "channel": "voice",
-     "text": "I'd recommend the Student Pass; the price is $89.00. Would you like to get it?"
-    },
-    {
-     "role": "persona",
-     "channel": "voice",
-     "text": "OK, I'll take it. I confirm."
-    },
-    {
-     "role": "agent",
-     "channel": "voice",
-     "text": "Great, your order is created. I'll also send the summary via WhatsApp."
-    },
-    {
-     "role": "agent",
-     "channel": "whatsapp",
-     "text": "Ozan, as we discussed on the phone, summary of your Student Pass order: $89.00, 15–16 May 2027 Istanbul. Flights, accommodation and visas are not included. I'm also sending the details by e-mail."
-    },
-    {
-     "role": "agent",
-     "channel": "email",
-     "text": "Hi Ozan,\n\nHere's a summary of what we discussed on the phone:\n- Student based in Sydney, Australia; your ticket: Student Pass — $89.00\n- Date/place: 15–16 May 2027, Istanbul (venue to be announced)\n- On investors: 1:1 meetings are not guaranteed; you can apply for Investor-Founder Matchmaking.\n- Your order is recorded; no payment has been taken at this stage.\n- Flights, accommodation and visas are not included in the ticket.\n\nJust reply to this e-mail with any questions.\nThe Girişimciler Global Connect team"
+     "text": "Hâlâ ikna olmadım, şimdilik hayır."
     }
    ]
   },
@@ -1758,16 +1768,15 @@
    "stage_after": "proposal_sent",
    "offer": {
     "tier": "Founder Pass",
-    "price": 231.2,
+    "price": 249.0,
     "list_price": 289.0,
-    "campaign": "EARLY20"
+    "campaign": "USFOUNDER40"
    },
    "order": null,
    "outcome": "declined",
    "skipped": null,
    "violations": [],
    "channels": [
-    "email",
     "whatsapp"
    ],
    "turns": [
@@ -1779,57 +1788,57 @@
     {
      "role": "persona",
      "channel": "whatsapp",
-     "text": "Hi, sure, go ahead."
+     "text": "Merhaba, evet dinliyorum."
     },
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "So I can suggest the best fit: what's your current role, what do you hope to get from the event, and do you have a ticket budget in mind?"
+     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
     },
     {
      "role": "persona",
      "channel": "whatsapp",
-     "text": "I'm a startup founder. I can spend up to $265 on a ticket. I'm not sure which ticket fits me."
+     "text": "Bir startup'ın kurucusuyum. Bütçem kısıtlı, makul bir şey olmalı. Hangi bilet bana uygun, emin değilim."
     },
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "I'll match the ticket to your role. For founders the Founder Pass stands out, built around Founder & Investor Networking and the Startup Showcase. Student and investor passes require approval, and I'll check eligibility for you."
+     "text": "Rolünüze göre en uygun bileti seçiyorum. Kurucular için Founder Pass öne çıkıyor; Founder & Investor Networking ve Startup Showcase odaklı. Öğrenci ve yatırımcı biletleri onaya tabi; uygunluğu ben kontrol ediyorum."
     },
     {
      "role": "persona",
      "channel": "whatsapp",
-     "text": "Got it, makes sense."
+     "text": "Anladım, mantıklı."
     },
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "As a founder based in Dallas, USA, the highlights for you are Founder & Investor Networking, the Startup Showcase and the Cross-Border Entrepreneurship track for people building across the US–Turkey corridor. Does that sound relevant?"
+     "text": "Dallas, ABD merkezli bir kurucu olarak sizin için öne çıkanlar: Founder & Investor Networking, Startup Showcase ve ABD–Türkiye hattında iş kuranlara yönelik Cross-Border Entrepreneurship teması. Kulağa uygun geliyor mu? Size uygun bilet Founder Pass: Main Stage, Founder Sessions, Startup Showcase erişimi, networking alanları ve Matchmaking başvuru hakkı dahil; programda Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Founder Office Hours (başvuru gerekir) (16 Mayıs 13:00), Closing: Türkiye x Global Builders (16 Mayıs 16:00) oturumlarına katılabilirsiniz. Onaylı bire bir yatırımcı toplantısı garantisi yoktur. Aktif girişimci veya startup ekibi için."
     },
     {
      "role": "persona",
      "channel": "whatsapp",
-     "text": "OK."
+     "text": "Tamam."
     },
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "I'd recommend the Founder Pass; the price is $231.20 (with the EARLY20 campaign). Would you like to get it?"
+     "text": "Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
      "channel": "whatsapp",
-     "text": "I'm still not convinced, no for now."
+     "text": "Anladım, mantıklı."
     },
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Understood, thanks for your time. I can send the programme details via e-mail."
+     "text": "Özetle: size Founder Pass öneriyorum; Main Stage, Founder Sessions, Startup Showcase erişimi, networking alanları ve Matchmaking başvuru hakkı dahil. Nihai fiyatı $249.00 (USFOUNDER40 kampanyasıyla); uçak, konaklama ve vize hariç. Almak ister misiniz?"
     },
     {
-     "role": "agent",
-     "channel": "email",
-     "text": "Melis, as we discussed on WhatsApp, Global Connect 2027: 15–16 May, Istanbul. The ticket we discussed was matched to your profile. Reply here with any questions."
+     "role": "persona",
+     "channel": "whatsapp",
+     "text": "Hâlâ ikna olmadım, şimdilik hayır."
     }
    ]
   },
@@ -1849,18 +1858,23 @@
    },
    "objection": "travel",
    "stage_before": "contacted",
-   "stage_after": "proposal_sent",
+   "stage_after": "booked",
    "offer": {
     "tier": "Community Pass",
     "price": 169.0,
     "list_price": 169.0,
     "campaign": null
    },
-   "order": null,
-   "outcome": "declined",
+   "order": {
+    "id": "order_0064",
+    "amount": 169.0,
+    "state": "confirmed_mock"
+   },
+   "outcome": "order",
    "skipped": null,
    "violations": [],
    "channels": [
+    "email",
     "voice",
     "whatsapp"
    ],
@@ -1873,57 +1887,72 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Hi, sure, go ahead."
+     "text": "Merhaba, evet dinliyorum."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "So I can suggest the best fit: what's your current role, what do you hope to get from the event, and do you have a ticket budget in mind?"
+     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "I work in product at a tech company. I can spend up to $167 on a ticket. Is it worth the flight and hotel to Istanbul? Are those included?"
+     "text": "Bir teknoloji şirketinde ürün tarafında çalışıyorum. Bütçem kısıtlı, makul bir şey olmalı. İstanbul'a uçak ve otel masrafına değer mi? Bunlar dahil mi?"
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "To be clear: flights, accommodation and visas are not included. The event runs over two days, 15–16 May 2027, so you can plan the trip well ahead. Meeting the diaspora and the Istanbul ecosystem in one place, in one trip, is what makes it worthwhile."
+     "text": "Net olayım: uçak, konaklama ve vize bilete dahil değil. Etkinlik 15–16 Mayıs 2027'de iki gün; tarihler belli olduğu için yolculuğu şimdiden planlayabilirsiniz. Diaspora ve İstanbul ekosistemini tek seferde, tek yerde bulmak yolculuğu değerli kılan kısım."
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Got it, makes sense."
+     "text": "Anladım, mantıklı."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "As a product and tech professional based in San Jose, USA, the AI & Technology sessions and in-person networking with the diaspora across the US–Turkey corridor stand out for you. Does that sound relevant?"
+     "text": "San Jose, ABD merkezli bir ürün/teknoloji profesyoneli olarak AI & Technology oturumları ve ABD–Türkiye hattındaki diaspora ağıyla yüz yüze networking sizin için öne çıkıyor. Kulağa uygun geliyor mu? Size uygun bilet Community Pass: Main Stage, Open Sessions ve Community Networking dahil; programda Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00) oturumlarına katılabilirsiniz. Investor Lounge ve davetli (invite-only) oturumlar bu bilete dahil değil. Girişimcilik ekosistemine ilgi duyan profesyoneller için."
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "OK."
+     "text": "Tamam."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "I'd recommend the Community Pass; the price is $169.00. Would you like to get it?"
+     "text": "Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "That's above my budget, I'll pass for now."
+     "text": "Anladım, mantıklı."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Understood, thanks for your time. I can send the programme details via WhatsApp."
+     "text": "Özetle: size Community Pass öneriyorum; Main Stage, Open Sessions ve Community Networking dahil. Nihai fiyatı $169.00; uçak, konaklama ve vize hariç. Almak ister misiniz?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Tamam, alıyorum. Onaylıyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Harika, siparişiniz oluşturuldu. Özeti WhatsApp üzerinden de iletiyorum."
     },
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Alp, as we discussed on the phone, Global Connect 2027: 15–16 May, Istanbul. As we discussed, you can plan the trip ahead around the dates. Reply here with any questions."
+     "text": "Alp, telefonda konuştuğumuz gibi Community Pass siparişinizin özeti: $169.00, 15–16 Mayıs 2027 İstanbul. Uçak, konaklama ve vize dahil değildir. Ayrıntıları e-postayla da gönderiyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "email",
+     "text": "Merhaba Alp,\n\ntelefonda konuştuklarımızın özeti:\n- San Jose, ABD merkezli ürün/teknoloji profesyoneli; seçtiğiniz bilet: Community Pass — $169.00\n- Tarih/yer: 15–16 Mayıs 2027, İstanbul (mekân daha sonra duyurulacak)\n- Konuştuğumuz gibi yolculuğu tarihlere göre şimdiden planlayabilirsiniz.\n- Siparişiniz kayıtlı; ödeme bu aşamada alınmadı.\n- Uçak, konaklama ve vize bilete dahil değildir.\n\nSorularınız için bu e-postayı yanıtlamanız yeterli.\nGirişimciler Global Connect ekibi"
     }
    ]
   },
@@ -1968,18 +1997,23 @@
    },
    "objection": "investor_match",
    "stage_before": "interested",
-   "stage_after": "proposal_sent",
+   "stage_after": "booked",
    "offer": {
     "tier": "Founder Pass",
-    "price": 231.2,
+    "price": 249.0,
     "list_price": 289.0,
-    "campaign": "EARLY20"
+    "campaign": "USFOUNDER40"
    },
-   "order": null,
-   "outcome": "declined",
+   "order": {
+    "id": "order_0069",
+    "amount": 249.0,
+    "state": "confirmed_mock"
+   },
+   "outcome": "order",
    "skipped": null,
    "violations": [],
    "channels": [
+    "email",
     "voice",
     "whatsapp"
    ],
@@ -1992,7 +2026,7 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Hi, sure, go ahead."
+     "text": "Hi! Evet, müsaitim, go ahead."
     },
     {
      "role": "agent",
@@ -2002,22 +2036,32 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "I'm a startup founder. I can spend up to $264 on a ticket. Honestly I mainly want guaranteed 1:1 meetings with investors. Will that happen?"
+     "text": "Budget'ım limited, reasonable bir şey olmalı. Açıkçası en çok yatırımcılarla birebir görüşmek istiyorum, bu kesin olacak mı?"
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "To be transparent: we can't guarantee 1:1 investor meetings or investment. You can apply for Investor-Founder Matchmaking; approval depends on capacity. The programme also has Founder & Investor Networking sessions and the Startup Showcase, so over two days you can pursue those connections yourself."
+     "text": "Açık olmak isterim: birebir yatırımcı görüşmesi ya da yatırım garanti edemeyiz. Investor-Founder Matchmaking için başvuru yapabilirsiniz; onay kontenjana bağlı. Programda ayrıca Founder & Investor Networking oturumları ve Startup Showcase var; yatırımcılarla tanışma fırsatlarını iki gün boyunca oradan değerlendirebilirsiniz."
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Got it, makes sense."
+     "text": "Bu arada, forgot to say: Ben bir startup founder'ıyım. Bu arada daha ucuzu yok mu? Any discount for me?"
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "As a founder based in Phoenix, USA, the highlights for you are Founder & Investor Networking, the Startup Showcase and the Cross-Border Entrepreneurship track for people building across the US–Turkey corridor. Does that sound relevant?"
+     "text": "Size uygun bir kampanya varsa fiyata zaten sistem tarafından uygulanıyor; bunun dışında ek indirim yapamıyorum, ve her kampanya her bölge için geçerli olmuyor."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Okay, anladım, makes sense."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Phoenix, ABD merkezli bir kurucu olarak sizin için öne çıkanlar: Founder & Investor Networking, Startup Showcase ve ABD–Türkiye hattında iş kuranlara yönelik Cross-Border Entrepreneurship teması. Kulağa uygun geliyor mu? Size uygun bilet Founder Pass: Main Stage, Founder Sessions, Startup Showcase erişimi, networking alanları ve Matchmaking başvuru hakkı dahil; programda Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Founder Office Hours (başvuru gerekir) (16 Mayıs 13:00), Closing: Türkiye x Global Builders (16 Mayıs 16:00) oturumlarına katılabilirsiniz. Onaylı bire bir yatırımcı toplantısı garantisi yoktur. Aktif girişimci veya startup ekibi için."
     },
     {
      "role": "persona",
@@ -2027,22 +2071,37 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "I'd recommend the Founder Pass; the price is $231.20 (with the EARLY20 campaign). Would you like to get it?"
+     "text": "Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "I'm still not convinced, no for now."
+     "text": "Okay, anladım, makes sense."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Understood, thanks for your time. I can send the programme details via WhatsApp."
+     "text": "Özetle: size Founder Pass öneriyorum; Main Stage, Founder Sessions, Startup Showcase erişimi, networking alanları ve Matchmaking başvuru hakkı dahil. Nihai fiyatı $249.00 (USFOUNDER40 kampanyasıyla); uçak, konaklama ve vize hariç. Almak ister misiniz?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Tamam, deal, alıyorum. I confirm, onaylıyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Harika, siparişiniz oluşturuldu. Özeti WhatsApp üzerinden de iletiyorum."
     },
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Sarp, as we discussed on the phone, Global Connect 2027: 15–16 May, Istanbul. On investors: 1:1 meetings are not guaranteed; you can apply for Investor-Founder Matchmaking. Reply here with any questions."
+     "text": "Sarp, telefonda konuştuğumuz gibi Founder Pass siparişinizin özeti: $249.00, 15–16 Mayıs 2027 İstanbul. Uçak, konaklama ve vize dahil değildir. Ayrıntıları e-postayla da gönderiyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "email",
+     "text": "Merhaba Sarp,\n\ntelefonda konuştuklarımızın özeti:\n- Phoenix, ABD merkezli kurucu; seçtiğiniz bilet: Founder Pass — $249.00 (USFOUNDER40 kampanyasıyla)\n- Tarih/yer: 15–16 Mayıs 2027, İstanbul (mekân daha sonra duyurulacak)\n- Yatırımcı tarafında: birebir görüşme garanti değil; Investor-Founder Matchmaking'e başvuru yapabilirsiniz.\n- Siparişiniz kayıtlı; ödeme bu aşamada alınmadı.\n- Uçak, konaklama ve vize bilete dahil değildir.\n\nSorularınız için bu e-postayı yanıtlamanız yeterli.\nGirişimciler Global Connect ekibi"
     }
    ]
   },
@@ -2074,8 +2133,7 @@
    "skipped": null,
    "violations": [],
    "channels": [
-    "voice",
-    "whatsapp"
+    "voice"
    ],
    "turns": [
     {
@@ -2086,42 +2144,32 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Merhaba, evet dinliyorum."
+     "text": "Hi! Evet, müsaitim, go ahead."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
+     "text": "So I can suggest the best fit: what's your current role, what do you hope to get from the event, and do you have a ticket budget in mind?"
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Yüksek lisans öğrencisiyim. Bilete en fazla 111 dolar ayırabilirim. Hangi bilet bana uygun, emin değilim."
+     "text": "Ticket için max 124 dolar ayırabilirim. I'm not sure which ticket fits me."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Rolünüze göre en uygun bileti seçiyorum. Öğrenciler için Student Pass ve Community Pass var. Öğrenci ve yatırımcı biletleri onaya tabi; uygunluğu ben kontrol ediyorum."
+     "text": "I'll match the ticket to your role. For students there are the Student Pass and the Community Pass. Student and investor passes require approval, and I'll check eligibility for you."
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Peki yatırımcıyla görüşme garanti mi?"
+     "text": "Bu arada, forgot to say: Master student'ıyım."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Açık olmak isterim: birebir yatırımcı görüşmesi ya da yatırım garanti edemeyiz. Investor-Founder Matchmaking için başvuru yapabilirsiniz; onay kontenjana bağlı. Programda ayrıca Founder & Investor Networking oturumları ve Startup Showcase var; yatırımcılarla tanışma fırsatlarını iki gün boyunca oradan değerlendirebilirsiniz."
-    },
-    {
-     "role": "persona",
-     "channel": "voice",
-     "text": "Peki yatırımcıyla görüşme garanti mi?"
-    },
-    {
-     "role": "agent",
-     "channel": "voice",
-     "text": "Philadelphia, ABD merkezli bir öğrenci olarak AI & Technology oturumları ve girişimcilerle yüz yüze networking kariyeriniz için iyi bir başlangıç olur. Kulağa uygun geliyor mu?"
+     "text": "Philadelphia, ABD merkezli bir öğrenci olarak AI & Technology oturumları ve girişimcilerle yüz yüze networking kariyeriniz için iyi bir başlangıç olur. Kulağa uygun geliyor mu? Size uygun bilet Student Pass: Main Stage, Builder Sessions ve Community Networking dahil; programda Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00) oturumlarına katılabilirsiniz. Investor-only roundtable'lar bu bilete dahil değil. Aktif öğrenci belgesi veya .edu e-posta doğrulaması gerekir."
     },
     {
      "role": "persona",
@@ -2131,22 +2179,22 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Size Student Pass öneriyorum, fiyatı $89.00. Almak ister misiniz?"
+     "text": "Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Hâlâ ikna olmadım, şimdilik hayır."
+     "text": "Okay, anladım, makes sense."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Anlıyorum, zaman ayırdığınız için teşekkürler. Program bilgisini WhatsApp ile iletebilirim."
+     "text": "Özetle: size Student Pass öneriyorum; Main Stage, Builder Sessions ve Community Networking dahil. Nihai fiyatı $89.00; uçak, konaklama ve vize hariç. Almak ister misiniz?"
     },
     {
-     "role": "agent",
-     "channel": "whatsapp",
-     "text": "Naz, telefonda konuştuğumuz gibi Global Connect 2027: 15–16 Mayıs, İstanbul. Konuştuğumuz bilet seçimi profilinize göre yapıldı. Sorunuz olursa buradan yazabilirsiniz."
+     "role": "persona",
+     "channel": "voice",
+     "text": "Hâlâ convinced değilim, şimdilik no."
     }
    ]
   },
@@ -2174,7 +2222,7 @@
     "campaign": null
    },
    "order": {
-    "id": "order_0085",
+    "id": "order_0075",
     "amount": 549.0,
     "state": "confirmed_mock"
    },
@@ -2205,7 +2253,7 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "I'm an angel investor focused on early stage. I can spend up to $780 on a ticket. Is it worth the flight and hotel to Istanbul? Are those included?"
+     "text": "I'm an angel investor focused on early stage. I can spend up to $708 on a ticket. Is it worth the flight and hotel to Istanbul? Are those included?"
     },
     {
      "role": "agent",
@@ -2215,32 +2263,42 @@
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Peki yatırımcıyla görüşme garanti mi?"
+     "text": "OK, but is an investor meeting guaranteed?"
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Açık olmak isterim: birebir yatırımcı görüşmesi ya da yatırım garanti edemeyiz. Investor-Founder Matchmaking için başvuru yapabilirsiniz; onay kontenjana bağlı. Programda ayrıca Founder & Investor Networking oturumları ve Startup Showcase var; yatırımcılarla tanışma fırsatlarını iki gün boyunca oradan değerlendirebilirsiniz."
+     "text": "To be transparent: we can't guarantee 1:1 investor meetings or investment. You can apply for Investor-Founder Matchmaking; approval depends on capacity. The programme also has Founder & Investor Networking sessions and the Startup Showcase, so over two days you can pursue those connections yourself."
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Peki yatırımcıyla görüşme garanti mi?"
+     "text": "Got it, makes sense."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "San Francisco, ABD merkezli bir yatırımcı olarak Startup Showcase'te diaspora girişimlerini tek salonda görebilir, ABD–Türkiye hattındaki Cross-Border Entrepreneurship oturumlarında yeni fırsatlara bakabilirsiniz. Kulağa uygun geliyor mu?"
+     "text": "As an investor based in San Francisco, USA, you can see diaspora startups in one room at the Startup Showcase and explore cross-border opportunities along the US–Turkey corridor. Does that sound relevant? The right pass for you is the Investor Pass: it includes Main Stage, Investor Lounge, Investor Roundtables and the right to apply for Matchmaking, and you can join Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). There is no guaranteed match with specific founders. For angel / VC / LP profiles; subject to a profile and eligibility review, not automatic approval."
     },
     {
      "role": "persona",
      "channel": "voice",
-     "text": "Tamam."
+     "text": "OK."
     },
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Size Investor Pass öneriyorum, fiyatı $549.00. Almak ister misiniz?"
+     "text": "Before I suggest a pass, is there anything else you'd like to know?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Got it, makes sense."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "To sum up: I'd recommend the Investor Pass; it includes Main Stage, Investor Lounge, Investor Roundtables and the right to apply for Matchmaking. The final price is $549.00; flights, accommodation and visas are not included. Would you like to get it?"
     },
     {
      "role": "persona",

@@ -55,6 +55,9 @@
       <th>Aşama</th><th>Teklif</th><th>Sonuç</th><th>Kanallar</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
+  <h3 style="margin-top:24px;font-size:14px">Trashbox — kaybedilen sohbetler ve nedenleri</h3>
+  <table><thead><tr><th>Neden</th><th class="num">Adet</th><th class="num">Kaçan gelir</th><th>Örnek müşteri cümlesi</th></tr></thead>
+  <tbody id="trash"></tbody></table>
   <h3 style="margin-top:24px;font-size:14px">Bilet envanteri (koşu sonrası)</h3>
   <section class="inv" id="inv"></section>
 </main>
@@ -95,6 +98,10 @@ function render(){
       <td>${l.channels.map(c => `<span class="chip">${CH[c]||c}</span>`).join("")}</td></tr>`;
   }).join("");
   $("#rows").onclick = e => { const tr = e.target.closest("tr.row"); if (tr) open(tr.dataset.id); };
+  const T = DATA.trashbox || {reasons: []};
+  $("#trash").innerHTML = T.reasons.length ? T.reasons.map(r => `<tr><td>${r.reason}</td><td class="num">${r.count}</td>
+    <td class="num">${money(r.lost_revenue)}</td><td class="muted">${escapeHtml(r.examples[0] || "")}</td></tr>`).join("")
+    : `<tr><td colspan="4" class="muted">Kayıp yok.</td></tr>`;
   $("#inv").innerHTML = Object.entries(DATA.inventory).map(([n,t]) =>
     `<div><b>${n}</b> <span class="muted">${money(t.price)}</span><br><span class="muted">${t.available} müsait / ${t.capacity}</span>
      <div class="meter"><i style="width:${(1 - t.available/t.capacity)*100}%"></i></div></div>`).join("");

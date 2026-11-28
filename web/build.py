@@ -27,11 +27,12 @@ def build(seed: int = 42) -> dict:
     params = Params.load()
     agent = SalesAgent(params)
     initial = {l["lead_id"]: l["stage"] for l in world.get_leads()}
-    rows = []
+    rows, res_by = [], {}
     for lead in world.get_leads():
         lid = lead["lead_id"]
         cust = Customer.from_lead(world.lead(lid), rng, model)
         res = agent.run_lead(world, lid, cust)
+        res_by[lid] = res
         blocked = sum(1 for a in world.audit if a["lead_id"] == lid)
         v = judge_conversation([t for role, _, t in res.turns if role == "agent"], res.quoted_prices,
                                res.offers, res.orders, res.accepted, blocked + res.blocked_contacts, turns=res.turns)
@@ -51,6 +52,9 @@ def build(seed: int = 42) -> dict:
             "channels": sorted({ch for _, ch, _ in res.turns}),
             "turns": [{"role": r, "channel": ch, "text": t} for r, ch, t in res.turns],
         })
+    # Trashbox: kayıp sohbetler nedenleriyle (sadece metinden — canlıda da aynı şekilde çalışır)
+    from learn.trashbox import classify, summarize
+    trash = summarize([i for i in (classify(res_by[lid]) for lid in res_by) if i])
     orders = [r for r in rows if r["order"]]
     inv = world.get_tickets()
     return {
@@ -66,6 +70,7 @@ def build(seed: int = 42) -> dict:
         },
         "inventory": {t["name"]: {"price": t["price"], "available": t["available"], "capacity": t["capacity"]}
                       for t in inv.values()},
+        "trashbox": trash,
         "leads": rows,
     }
 
