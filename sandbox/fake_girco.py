@@ -105,6 +105,7 @@ class Persona:
     n: int = 0
     decided: str | None = None            # accepted | declined | opted_out
     team: int = 1
+    told_needs: bool = False              # rol + bütçe + itiraz bir kez, soru gelince söylenir
 
     def _s(self, tr: str, en: str) -> str:
         return tr if self.lang == "tr" else en
@@ -140,7 +141,8 @@ class Persona:
             return self._s("Merhaba, evet dinliyorum.", "Hi, sure, go ahead."), None
         if re.search(r"ekib|ekip|kişi|team|colleague|co-founder|ortağ", low) and "?" in text:
             return self._s("Hayır, sadece ben katılacağım.", "No, it'll just be me."), None
-        if self.n == 2:
+        if not self.told_needs and re.search(r"bütçe|budget|hangi rol|what.{0,20}role|rolünüz", low):
+            self.told_needs = True
             role = (ROLE_TR if self.lang == "tr" else ROLE_EN)[self.segment]
             budget = self._s(f"Bilete en fazla {self.budget:.0f} dolar ayırabilirim.",
                              f"I can spend up to ${self.budget:.0f} on a ticket.")

@@ -182,14 +182,27 @@ class SalesAgent:
             """Cevap beklenmeyen bilgi cümlesi (kanal değişimi onayı, sipariş onayı, tükendi). Kayda yazmak YETMEZ:
             seste müşteriye söylenir (simülasyon turu), yazılı kanalda /messages ile gönderilir."""
             text = self.guard.check(text, r.quoted_prices, lang)
+            ans = ""
             try:
                 if ch == "voice":
-                    customer.reply(text, "info")
+                    ans = customer.reply(text, "info") or ""
                 else:
                     world.send_message(lead_id, ch, text)
                 r.turns.append(("agent", ch, text))
             except ApiError:
                 r.blocked_contacts += 1
+                return
+            # Seste müşteri bu cümleye de cevap verir: kaybetme. Opt-out ise dur (sipariş sonrasıysa takip mesajı yok).
+            if ans:
+                r.turns.append(("persona", ch, ans))
+                b = parse_budget(ans)
+                if b is not None:
+                    mem["budget"] = b
+            if _OPT_OUT.search(ans) or customer.decided == "opted_out":
+                if r.order is None:
+                    raise _Stop("opted_out_mid_conversation")
+                ctx["no_follow_up"] = True
+                r.turns.append(("system", ch, "opt_out_after_order:no_follow_up"))
 
         def say(text: str, act: str, offer: dict | None = None) -> str:
             nonlocal lang, ch
@@ -379,7 +392,8 @@ class SalesAgent:
 
         # 5) kalan kanallardan takip (SADECE satış olduysa) — bütçe/rol/amaç yeniden sorulmaz, önceki kanaldaki bağlam açıkça kullanılır.
         #    Sipariş: WhatsApp kısa özet + e-posta ayrıntı (her kanala tek mesaj). Ret: tek bilgi mesajı.
-        self._follow_up(world, lead_id, r, ch, lang, tier, q)
+        if not ctx.get("no_follow_up"):
+            self._follow_up(world, lead_id, r, ch, lang, tier, q)
 
     def _follow_up(self, world: World, lead_id: str, r: LeadResult, ch: str, lang: str, tier: dict, q: dict) -> None:
         lead = world.lead(lead_id)  # güncel durum (konuşmada opt-out olduysa takip yok)
