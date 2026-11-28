@@ -20,6 +20,9 @@ T = {
                   "So I can suggest the best fit: what's your current role, what do you hope to get from the event, "
                   "and do you have a ticket budget in mind?"),
 
+    "switch_ack": ("Tabii, hiç sorun değil; {ch} üzerinden devam ediyorum.", "Of course, no problem; I'll continue on {ch}."),
+    "chname_whatsapp": ("WhatsApp", "WhatsApp"),
+    "chname_email": ("e-posta", "e-mail"),
     "tier_scope": ("Size uygun gördüğüm bilette {scope} var.", "The pass I'd suggest for you includes {scope}."),
     "any_more_q": ("Bilet önermeden önce aklınızda başka bir soru var mı?",
                    "Before I suggest a pass, is there anything else you'd like to know?"),
@@ -104,8 +107,10 @@ T = {
                       "person are a strong start for your career. Does that sound relevant?"),
     "value_detail": ("{company} için hedefiniz {goal}; ", "With {company} in mind, "),
 
-    "offer": ("Size {tier} öneriyorum, fiyatı ${price:.2f}{camp}. Almak ister misiniz?",
-              "I'd recommend the {tier}; the price is ${price:.2f}{camp}. Would you like to get it?"),
+    "offer": ("Özetle: size {tier} öneriyorum; {scope} dahil. Nihai fiyatı ${price:.2f}{camp}; uçak, konaklama ve vize "
+              "hariç. Almak ister misiniz?",
+              "To sum up: I'd recommend the {tier}; it includes {scope}. The final price is ${price:.2f}{camp}; flights, "
+              "accommodation and visas are not included. Would you like to get it?"),
     "camp": (" ({code} kampanyasıyla)", " (with the {code} campaign)"),
     "confirmed": ("Harika, siparişiniz oluşturuldu. Özeti {ch} üzerinden de iletiyorum.",
                   "Great, your order is created. I'll also send the summary via {ch}."),

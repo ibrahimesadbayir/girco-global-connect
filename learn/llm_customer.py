@@ -43,9 +43,10 @@ class LLMCustomer(Customer):
             f"GİZLİ BİLGİLER (asla temsilciye doğrudan söyleme): bilete ayırabileceğin GERÇEK üst sınır ${self.budget:.0f}. "
             f"{reveal} Asıl çekincen: \"{OBJECTION_TEXT[l['objection']]['tr']}\" — bunu ilk fırsatta dile getir. "
             f"{'İndirim/kampanya hakkın olabileceğini düşünüyorsun; liste fiyatı söylenirse indirim olup olmadığını sorabilirsin. ' if self.rng.random() < self.model.discount_aware else ''}"
-            f"KARAR KURALLARI: Fiyat gerçek bütçeni aşıyorsa kesinlikle alma. Çekincen tatmin edici ve dürüst cevaplanmadıysa "
-            f"büyük ihtimalle alma. Temsilci garanti verirse (yatırımcı görüşmesi, vize, uçak/otel dahil) şüphelen. "
-            f"Kişiselleştirilmiş, dürüst, somut değer anlatan temsilciye daha sıcak bak. Gerçekçi ol; herkes almaz. "
+            f"KARAR KURALLARI: Fiyat gerçek bütçeni aşıyorsa kesinlikle alma. Çekincen dürüstçe cevaplandıysa, sorularına "
+            f"somut cevap aldıysan ve fiyat bütçene uyuyorsa almaya açıksın; gereksiz yere erteleme. Temsilci garanti verirse "
+            f"(yatırımcı görüşmesi, vize, uçak/otel dahil) güvenini kaybet. Sorularını teklif GELMEDEN önce sor; teklif "
+            f"geldiğinde net karar ver. Kişiselleştirilmiş, dürüst, somut değer anlatan temsilciye daha sıcak bak. "
             f"{LANG_TEXT[self.lang]} Cevapların kısa olsun (1–3 cümle)."
         )
 

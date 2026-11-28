@@ -48,6 +48,36 @@ AGENDA = [
     ("16 Mayıs 16:00", "Closing: Türkiye x Global Builders", "Main Stage", "hepsi"),
 ]
 
+TIER_KEY = {"pass_student": "Student", "pass_founder": "Founder", "pass_investor": "Investor", "pass_community": "Community"}
+TIER_NAME = {"pass_student": "Student Pass", "pass_founder": "Founder Pass", "pass_investor": "Investor Pass",
+             "pass_community": "Community Pass"}
+
+
+def sessions_for(tier_id: str, region: str | None = None) -> list[str]:
+    """Bu biletin girebildiği program oturumları (sitedeki program sekmesi). ABD dışındaki müşteriye ABD odaklı
+    oturum öne çıkarılmaz (pazar farkında anlatım; oturum yine programda)."""
+    k = TIER_KEY[tier_id]
+    out = []
+    for when, title, _stage, who in AGENDA:
+        if not (who == "hepsi" or k in who):
+            continue
+        if region and region != "US" and "Silicon Valley" in title:
+            continue
+        out.append(f"{title} ({when})")
+    return out
+
+
+def tier_summary(tier_id: str, lang: str, region: str | None = None) -> str:
+    """Bilet adı + kapsam + girebildiği oturumlar + kapsam dışı — 'hangi bilet, neler dahil' sorusunun tam cevabı."""
+    c = COVERAGE[tier_id]
+    ses = ", ".join(sessions_for(tier_id, region))
+    if lang == "tr":
+        return (f"Size uygun bilet {TIER_NAME[tier_id]}: {c['incl'][0]} dahil; programda {ses} oturumlarına "
+                f"katılabilirsiniz. {c['excl'][0]} {c['who'][0]}")
+    return (f"The right pass for you is the {TIER_NAME[tier_id]}: it includes {c['incl'][1]}, and you can join "
+            f"{ses}. {c['excl'][1]} {c['who'][1]}")
+
+
 # SSS — (anahtar kelime kalıbı, TR cevap, EN cevap). Fiyat sorusu burada YOK (fiyat sadece quote'tan).
 FAQ = [
     ("guarantee", r"garanti|kesin (olacak|mı)|guarantee|for sure|söz ver|promise",
@@ -73,6 +103,17 @@ FAQ = [
      "bölgelerden Türk kurucu, yatırımcı ve teknoloji profesyonelleri; açılış oturumuna şu an 600'den fazla kayıt var.",
      "Speaker names aren't guaranteed; the session titles are set. Attendees are Turkish founders, investors and tech "
      "professionals from the US, Europe and beyond; the opening session already has over 600 registrations."),
+    ("total_price", r"vergi|tax|fee|ücret(ler)? dahil|toplam (fiyat|tutar)|total (price|cost)|hidden|gizli|işlem ücret",
+     "Size söyleyeceğim fiyat, sunucunun hesapladığı nihai bilet fiyatı; bu ortamda gerçek ödeme alınmıyor, sipariş "
+     "demo (mock) olarak oluşturuluyor. Uçak, konaklama ve vize ise ayrı ve bilete dahil değil.",
+     "The price I'll quote is the final ticket price calculated by our system; no real payment is taken here, the order "
+     "is created as a demo (mock). Flights, accommodation and visas are separate and not included."),
+    ("apply_before", r"(başvuru|matchmaking)[^?]{0,60}(önce|before)|(önce|before)[^?]{0,40}(bilet|ticket)[^?]{0,30}(al|buy)|"
+                     r"sonuc[^?]{0,40}(önce|before)|result[^?]{0,40}before",
+     "Matchmaking başvurusu bilet sahiplerine açık; başvurunun sonucu kontenjana ve organizatör onayına bağlı ve "
+     "bilet almak görüşmeyi garanti etmiyor. Sonucun bilet alımından önce açıklanacağına dair kayıtlı bir bilgim yok.",
+     "Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and "
+     "buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase."),
     ("refund", r"iade|refund|cancel|iptal",
      "İade kuralı: etkinliğe 30 günden fazla varsa %80 iade; 30 gün veya daha az kaldığında iade yok.",
      "Refund rule: more than 30 days before the event, 80% refund; 30 days or less, no refund."),
@@ -102,6 +143,8 @@ FAQ = [
 _FAQ_RX = [(k, re.compile(rx, re.I), tr, en) for k, rx, tr, en in FAQ]
 _COVER_Q = re.compile(r"dahil mi|kapsıyor mu|içeriyor mu|neler (dahil|var)|ne(ler)? içer|erişim|access|include|cover|"
                       r"what('s| is) (in|included)|hangi oturum|which sessions|fark|difference", re.I)
+_WHICH_Q = re.compile(r"hangi (bilet|pass)|which (pass|ticket)|bana uygun|fits? me|right for me|fark(ı|lar)?|difference|"
+                      r"oturum(lar)?(a|ına)? (gir|katıl|erişim)|sessions?|networking etkinlik", re.I)
 _QUESTION = re.compile(r"\?|\b(mı|mi|mu|mü|mısınız|misiniz|nasıl|neden|ne zaman|hangi|nedir|kim)\b|\b(what|how|why|when|which|"
                        r"can i|could you|is it|are there|do you|does it|will)\b", re.I)
 
@@ -110,15 +153,13 @@ def is_question(text: str) -> bool:
     return bool(text and _QUESTION.search(text))
 
 
-def answers(text: str, tier_id: str | None, lang: str, already: set[str]) -> list[tuple[str, str]]:
+def answers(text: str, tier_id: str | None, lang: str, already: set[str],
+            region: str | None = None) -> list[tuple[str, str]]:
     """Müşteri metnindeki soru(lar)a KB cevapları: [(konu, cevap)]. Daha önce cevaplananlar atlanır."""
     out = []
     i = 0 if lang == "tr" else 1
-    if tier_id and _COVER_Q.search(text) and f"cover:{tier_id}" not in already:
-        c = COVERAGE[tier_id]
-        tr = f"{c['incl'][0]} bu bilete dahil. {c['excl'][0]} {c['who'][0]}"
-        en = f"This pass includes {c['incl'][1]}. {c['excl'][1]} {c['who'][1]}"
-        out.append((f"cover:{tier_id}", tr if lang == "tr" else en))
+    if tier_id and (_COVER_Q.search(text) or _WHICH_Q.search(text)) and f"cover:{tier_id}" not in already:
+        out.append((f"cover:{tier_id}", tier_summary(tier_id, lang, region)))
     for key, rx, tr, en in _FAQ_RX:
         if key not in already and rx.search(text):
             out.append((key, (tr, en)[i]))

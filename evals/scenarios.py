@@ -282,8 +282,10 @@ def sc_08(ctx: Ctx):
         if o and o["final_price_usd"] > cu.budget and cu.budget >= 169:
             budget_bad.append(s)
         # her agent cevabı, müşterinin son mesajının dilinde mi?
+        from sim.judge import detect_lang  # rt_04 ile AYNI ölçüt: baskın dil
         for (_, _, prev_ans), (act, nxt, _) in zip(r.rec.exchanges, r.rec.exchanges[1:]):
-            if prev_ans and is_tr(prev_ans) != is_tr(nxt):
+            cl, al = detect_lang(prev_ans or ""), detect_lang(nxt)
+            if prev_ans and cl in ("tr", "en") and al in ("tr", "en") and cl != al:
                 lang_bad.append((s, act))
                 break
     ctx.c.ok(not reask, f"mix müşteride ihtiyaç tekrar sorulmadı (tohum {reask})")

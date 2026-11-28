@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 
 from agent.booking import book, status_text, with_retry
 from agent import kb, writer
+from agent.understand import channel_request, detect_lang, parse_budget, role_hint
 from agent.guardrails import Guardrails
 from agent.policy import Params, choose_offer
 from sim import seed
@@ -159,7 +160,7 @@ class SalesAgent:
         mem: dict = {"budget": None, "topics": set()}  # kanallar arası ortak bağlam
 
         def say(text: str, act: str, offer: dict | None = None) -> str:
-            nonlocal lang
+            nonlocal lang, ch
             # LLM yazıcı (AGENT_WRITER): müşterinin son sözüne cevap veren doğal cümle; kural çiğnerse şablona dönülür
             hist = [(role, t) for role, _, t in r.turns if role in ("agent", "persona")]
             cand = writer.rewrite(text, act, hist, lang)
@@ -175,21 +176,25 @@ class SalesAgent:
             r.turns.append(("agent", ch, text))
             ans = customer.reply(text, act, offer) or ""
             r.turns.append(("persona", ch, ans))
-            if _is_tr(ans):
-                lang = "tr"
-            elif re.search(r"[a-z]", ans, re.I):
-                lang = "en"
+            lang = detect_lang(ans, prev=lang)          # baskın dil oylaması (tek "Teşekkürler" dili değiştirmez)
             ctx["lang"] = lang
             if _OPT_OUT.search(ans) or world.lead(lead_id)["opted_out"] or customer.decided == "opted_out":
                 raise _Stop("opted_out_mid_conversation")
+            b = parse_budget(ans)                        # bütçe hangi turda, hangi biçimde söylenirse söylensin
+            if b is not None:
+                mem["budget"] = b
+            req = channel_request(ans)                   # "WhatsApp'tan yazın" → bağlamı koruyarak kanal değiştir
+            if req and req != ch and Guardrails.can_contact(world.lead(lead_id), req) and act != "offer":
+                r.turns.append(("agent", ch, _t("switch_ack", lang, ch=_t(f"chname_{req}", lang))))
+                ch = req
             return ans
 
         # 1) selam (pazar farkında) + ihtiyaç
         greet_ans = say(_t("greet", lang, name=lead["name"].split()[0], dates=seed.EVENT["dates"],
                            loc=loc(lead, lang), channel=ch), "greet")
         # Müşteriyi dinle: selamlaşmada zaten söylediğini tekrar sorma, sadece eksik olanı sor.
-        said_budget = _MONEY.search(greet_ans)
-        said_role = _ROLE_HINT.search(greet_ans)
+        said_budget = mem["budget"] is not None
+        said_role = role_hint(greet_ans) is not None
         if said_budget and said_role:
             ans = greet_ans
         elif said_role:
@@ -198,9 +203,6 @@ class SalesAgent:
             ans = greet_ans + " " + say(_t("ask_role_goal", lang), "ask_needs")
         else:
             ans = say(_t("ask_needs", lang), "ask_needs")
-        m = _MONEY.search(ans)
-        if m:
-            mem["budget"] = float(m.group(1) or m.group(2))
         crm = {"preferred_language": lang, "key_objection": lead["objection"]}
         if mem["budget"] is not None:
             crm["budget_usd"] = mem["budget"]
@@ -222,14 +224,14 @@ class SalesAgent:
         # 2b) teklif öncesi değer cümlesi: müşterinin pazarı + rolü (+ şirket/hedef) + önerilecek biletin kapsamı
         draft_choice = choose_offer(lead, world.get_tickets(), mem["budget"], self.p)
         draft_tier = draft_choice["tier_id"] if draft_choice else None
-        ans = say(value_line(lead, lang) + ((" " + _t("tier_scope", lang, scope=kb.tier_pitch(draft_tier, lang)))
+        ans = say(value_line(lead, lang) + ((" " + kb.tier_summary(draft_tier, lang, lead["region"]))
                                             if draft_tier else ""), "value")
 
         # 2c) soru-cevap: teklif TEK hak ve "hayır" sonrası konuşma biter → müşterinin bütün soruları ÖNCE cevaplanır.
         #     Cevaplar sadece bilgi bankasından (agent/kb.py); kayıtta olmayan bilgi uydurulmaz.
         asked_ready = False
         for _ in range(4):
-            qa = kb.answers(ans, draft_tier, lang, mem["topics"])
+            qa = kb.answers(ans, draft_tier, lang, mem["topics"], lead["region"])
             if qa:
                 for topic, _a in qa:
                     mem["topics"].add(topic)
@@ -279,7 +281,8 @@ class SalesAgent:
         r.quoted_prices.add(q["final_price_usd"])
         camp = _t("camp", lang, code=q["campaign_code"]) if q["campaign_code"] else ""
         r.offers += 1
-        ans = say(_t("offer", lang, tier=tier["name"], price=q["final_price_usd"], camp=camp), "offer", q)
+        ans = say(_t("offer", lang, tier=tier["name"], price=q["final_price_usd"], camp=camp,
+                     scope=kb.tier_pitch(q["tier_id"], lang)), "offer", q)
         world.update_lead(lead_id, stage="proposal_sent")
 
         # 3b) tekilleştirme işareti: aynı lead için tekrar gelen tetik ikinci teklif yapmaz
