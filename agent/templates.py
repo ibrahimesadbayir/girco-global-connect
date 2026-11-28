@@ -23,6 +23,9 @@ T = {
     "switch_ack": ("Tabii, hiç sorun değil; {ch} üzerinden devam ediyorum.", "Of course, no problem; I'll continue on {ch}."),
     "chname_whatsapp": ("WhatsApp", "WhatsApp"),
     "chname_email": ("e-posta", "e-mail"),
+    "budget_pref_q": ("Size en doğru seçeneği sunabilmem için: bilette daha ekonomik bir seçeneği mi, yoksa tam kapsamlı "
+                      "olanı mı tercih edersiniz?",
+                      "So I can offer the right option: would you prefer a more economical option, or the full-scope one?"),
     "team_q": ("Bu arada, ekibinizden ya da kurucu ortağınızdan sizinle birlikte katılmak isteyen var mı? Varsa "
                "biletleri tek seferde birlikte ayarlayabilirim.",
                "By the way, is anyone from your team or a co-founder planning to join you? If so, I can arrange "

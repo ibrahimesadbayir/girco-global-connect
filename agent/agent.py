@@ -50,6 +50,8 @@ _TOPICS = {
     "online_value": re.compile(r"\bonline\b|zoom|uzaktan|remote", re.I),
 }
 
+_ECONOMY = re.compile(r"ekonomik|uygun fiyat|daha ucuz|en uygun|bütçe(m|miz)? (kısıtlı|sınırlı|dar)|indirimli|kampanyalı|"
+                      r"economical|cheaper|affordable|budget|lower[- ]cost|discount|cost-?effective|the cheaper", re.I)
 _PRICE_Q = re.compile(r"(?=[^.!]*\?)[^.!?]*\b(fiyat\w*|ücret\w*|tutar\w*|price\w*|cost\w*|ne kadar|how much)\b[^.!?]*\?|"
                       r"fiyat\w*\s*(ne|nedir|kaç|bilmeden|öğren|söyle|paylaş|iletir|gönder)|ne kadar|kaç (dolar|para|usd)|"
                       r"net (tutar|fiyat)|how much|without (knowing )?the price|(send|tell|share|give) me (the )?(\w+ ){0,3}(price|cost)|"
@@ -323,6 +325,22 @@ class SalesAgent:
                 ans = say(((pro + " ") if pro else "") + _t("any_more_q", lang), "answer_objection")
                 continue
             break
+
+        # 2d) bütçe bilinmiyorsa ve daha ucuz uygun seçenek varsa: RAKAMSIZ tercih sorusu (ekonomik mi, tam kapsamlı mı).
+        #     5 turun kayıp analizi: bütçesini söylemeyen müşteriye pahalı seçenek önermek ~%4 satış kaybettiriyordu.
+        if mem["budget"] is None and "budget_pref" not in mem["topics"]:
+            from agent.policy import options_for
+            opts = options_for(lead, world.get_tickets(), self.p)
+            seg_t = draft_tier
+            prices = sorted({o["price"] for o in opts if o["tier_id"] == seg_t})
+            if len(prices) > 1 or (seg_t == "pass_investor" and any(o["tier_id"] == "pass_community" for o in opts)):
+                mem["topics"].add("budget_pref")
+                pa = say(_t("budget_pref_q", lang), "budget_pref")
+                if mem["budget"] is None and _ECONOMY.search(pa or ""):
+                    cheapest = min(o["price"] for o in opts if o["tier_id"] == seg_t) if len(prices) > 1 else \
+                        min(o["price"] for o in opts if o["tier_id"] == "pass_community")
+                    mem["budget"] = cheapest          # politika bütçeye sığan en değerli = en ekonomik seçeneği seçer
+                    mem["pref"] = "economy"
 
         # 3) TEK teklif
         # Teklif müşteriye söylenmeden önce sunucudan quote alınır; uygun değilse bir sonraki seçeneğe geçilir.
