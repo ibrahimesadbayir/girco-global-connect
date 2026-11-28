@@ -7,7 +7,8 @@
 |---|---|
 | `client.py` | `SandboxClient` (httpx): Bearer auth, otomatik Idempotency-Key, tipli `ApiError`, 429/503'te Retry-After'a uyup aynı key ile tekrar, `PATCH /leads` için ETag/If-Match, `X-Request-Id` + `X-RateLimit-*` loglama, bütçe kilidi, örnek kaydı |
 | `live_world.py` | `LiveWorld`: `sim.world.World` ile aynı imzalar → `agent/agent.py` değişmeden canlıya bağlanır. Eşlenemeyen yerler `TODO(live)` |
-| `test_client.py` | MockTransport testleri (canlıya hiç gitmez) |
+| `live_customer.py` | `LiveCustomer`: `sim.customer.Customer` arayüzü (`reply`, `.decided`, `.lead`) ile canlı müşteri (organizatörün AI'ı). Sesli: `/simulations/start` + `/turns` + transkript polling. Yazılı: `/messages` + `/events` polling, `event_id` tekilleştirme |
+| `test_client.py`, `test_live_customer.py` | MockTransport testleri (canlıya hiç gitmez) |
 
 ## Kurulum ve kullanım
 `.env` (commit edilmez):
@@ -51,3 +52,44 @@ Bir lead'in tam akışı ~6–8 çağrıdır; saatte 1 hakla `LiveWorld` ancak l
 3. **`GET /campaigns`**: Kampanya kuralları (`USFOUNDER40` koşulları şu an tahmin). Gelir doğrudan buna bağlı, çünkü `agent/policy.py` indirimi bu kurallara göre seçiyor.
 
 Sonrası: run başladıktan sonra **`GET /runs/{run_id}/state`** tek çağrıda leads (stage, izinler, version), stok, siparişler, sayaçlar ve son olay cursor'ını verir. Bir aksiyonun öncesi/sonrası farkını görmek için en verimli çağrı budur. `run_id` web panelinde görünmüyorsa önce `GET /me` (team_id, run_id, scopes).
+
+## Canlı koşu nasıl yapılır (kilit açıldıktan sonra)
+
+> Kilidi **yalnızca İbrahim** açar (repo kökünde `LIVE_UNLOCK` + `HALASKAR_LIVE=1`). Bu bölüm kilit açıkken
+> **tek koşuda 1 lead** ile uçtan uca akışı tarif eder. Bir koşu = 1 saatlik hak (GirCo cevabı); koşu içindeki
+> çağrılar tek hak sayılır, ama `LiveBudget` her HTTP denemesini sayar → koşu öncesi
+> `SANDBOX_MAX_CALLS_PER_HOUR`'ı koşunun çağrı sayısına göre (ör. 60) ayarla. Koşu bitince `1`'e geri çek
+> ve kilidi kapat (`LIVE_UNLOCK` dosyasını sil).
+
+1. **Hazırlık (ağa çıkmadan):** `.venv/bin/python -m pytest sandbox -q` yeşil olmalı. `.env`'de anahtar,
+   `SANDBOX_RUN_ID` ve yükseltilmiş `SANDBOX_MAX_CALLS_PER_HOUR` olsun. Lead'i önceden seç (izinli kanal,
+   açık bütçe; ör. `lead_001`, sesli izinli founder).
+2. **Koşu (tek süreç, tek lead):**
+   ```python
+   from sandbox.client import SandboxClient
+   from sandbox.live_world import LiveWorld
+   from sandbox.live_customer import LiveCustomer
+   from agent.agent import SalesAgent
+
+   c = SandboxClient.from_env()
+   world = LiveWorld(c)
+   lead = world.lead("lead_001")                     # GET /leads/lead_001
+   ch = next(x for x in ("voice", "whatsapp", "email") if lead["consent"].get(x) and not lead["opted_out"])
+   # Agent yazılı kanalda mesajı world.send_message ile kendisi gönderir → adaptör sadece cevabı bekler.
+   cust = LiveCustomer(c, lead, ch, send_written=False)
+   res = SalesAgent().run_lead(world, "lead_001", cust)
+   cust.end("completed")                             # sesli ise oturumu kapat
+   print(res.outcome, res.order, cust.simulation_id, cust.get_approval_id(res.quote["quote_id"]) if res.quote else None)
+   ```
+   Akış: `GET /leads/{id}` → (sesli) `POST /simulations/start` → `POST /simulations/{id}/turns` + `GET
+   /simulations/{id}` polling → `POST /quotes` → teklif turu → müşteri net "evet" derse `POST /ticket-holds` →
+   onay → `POST /orders/confirm` (aynı Idempotency-Key) → `PATCH /leads/{id}`.
+3. **Onay adımı (açık soru):** `LiveWorld.record_approval` şu an `POST /dev/customer-approval` çağırıyor; bu
+   gizli/final run'da **404** döner ve dev run'da raporda `approval_source: dev_helper` olarak işaretlenir.
+   Final koşuda onayın müşterinin konuşmadaki "evet"inden sunucuca kaydedildiği varsayılıyor; confirm
+   `approval_id`'siz (alan opsiyonel) ya da `cust.get_approval_id(quote_id)` doluysa onunla gönderilmeli.
+   `GUEST_CONFIRMATION_MISSING` gelirse **tekrar teklif yapma**; durumu dürüstçe söyle ve kayıtları incele.
+4. **Koşu sonrası (ağa çıkmadan):** `docs/api/live_samples/` altındaki kayıtlarla şunları doğrula ve
+   `live_customer.py`'deki `TODO(live)`'ları düzelt: `/events` Event şekli ve müşteri mesajı olay tipi
+   (`message.received` varsayımı), transkript `turns[]` alanları, `/turns` 202 gövdesinde `next` olup
+   olmadığı, onay kaydının izi (olay tipi / `approval_id`). Kayıtları commit etmeden önce gözden geçir.
