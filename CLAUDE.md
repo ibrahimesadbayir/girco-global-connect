@@ -12,9 +12,11 @@ Ekip: İbrahim + Ahmet, ikisi de Claude Code kullanıyor.
 - İşe başlamadan `git pull --rebase origin main`. Branch adı `ibrahim/...` / `ahmet/...`. Küçük commit, sık PR.
 - `.env`, API anahtarları ve gerçek kişisel veri **asla** commit edilmez. Repo public olacak.
 
-## Canlı API — dikkat
-- Canlı API'ye (`https://hackathon.girisimciler.co/api/v1`) **saatte 1 request** hakkımız var.
-- Kullanıcı açıkça istemedikçe canlı API'ye hiçbir çağrı yapma. Bütün geliştirme ve testler `sim/` sahasında yapılır.
+## Canlı API — KİLİTLİ (en önemli kural)
+- **Canlı API'ye atılan HER istek puanlanıyor. İlk istekte bile tek bir kural ihlali = takım elenir.**
+- Sistem ve eğitim tamamen bitmeden, İbrahim açıkça "şimdi at" demeden **hiçbir canlı istek atılmaz** — test, okuma, deneme dahil.
+- Kod düzeyinde kilit: `sandbox/client.py` → `LiveLocked`. Kilidi yalnızca İbrahim açar (repo kökünde `LIVE_UNLOCK` dosyası + `HALASKAR_LIVE=1`). `force=True` kilidi AŞMAZ. Kilidi açma, curl/fetch/tarayıcıyla API'yi çağırma.
+- Bütün geliştirme ve testler `sim/` sahasında ve `evals/` senaryolarında yapılır. Saatte 1 request kuralı da geçerli.
 
 ## Kazanma ölçütü ve agent'ın altın kuralları
 **Hiç ihlal yapmadan en yüksek gelir.** Aşağıdaki kurallar deterministik kodla uygulanır, LLM'e bırakılmaz:

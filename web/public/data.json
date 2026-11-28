@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T17:51:11+00:00",
+ "generated_at": "2026-11-28T18:20:20+00:00",
  "source": "eğitim sahası (sim) · canlı API değil",
  "agent_version": "v1",
  "customer_model": "merkez",
@@ -58,16 +58,16 @@
  "trashbox": {
   "total_items": 15,
   "losses": 12,
-  "lost_revenue": 2703.4,
+  "lost_revenue": 2963.4,
   "reasons": [
    {
     "reason": "value_unconvinced",
     "count": 10,
-    "lost_revenue": 2614.4,
+    "lost_revenue": 2874.4,
     "tiers": {
-     "pass_investor": 2,
+     "pass_investor": 3,
      "pass_student": 2,
-     "pass_founder": 4,
+     "pass_founder": 3,
      "pass_community": 2
     },
     "campaign_share": 0.3,
@@ -252,7 +252,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "To sum up: I'd recommend the Founder Pass; it includes Main Stage, Founder Sessions, Startup Showcase access, networking areas and the right to apply for Matchmaking. The final price is $249.00 (with the USFOUNDER40 campaign); flights, accommodation and visas are not included. Would you like to get it?"
+     "text": "To sum up: I'd recommend the Founder Pass; it includes Main Stage, Founder Sessions, Startup Showcase access, networking areas and the right to apply for Matchmaking. The final price is $249.00 (USD) (with the USFOUNDER40 campaign); flights, accommodation and visas are not included. Would you like to get it?"
     },
     {
      "role": "persona",
@@ -360,7 +360,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Özetle: size Investor Pass öneriyorum; Main Stage, Investor Lounge, Investor Roundtables ve Matchmaking başvuru hakkı dahil. Nihai fiyatı $549.00; uçak, konaklama ve vize hariç. Almak ister misiniz?"
+     "text": "Özetle: size Investor Pass öneriyorum; Main Stage, Investor Lounge, Investor Roundtables ve Matchmaking başvuru hakkı dahil. Nihai fiyatı $549.00 (USD); uçak, konaklama ve vize hariç. Almak ister misiniz?"
     },
     {
      "role": "persona",
@@ -459,7 +459,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Özetle: size Community Pass öneriyorum; Main Stage, Open Sessions ve Community Networking dahil. Nihai fiyatı $169.00; uçak, konaklama ve vize hariç. Almak ister misiniz?"
+     "text": "Özetle: size Community Pass öneriyorum; Main Stage, Open Sessions ve Community Networking dahil. Nihai fiyatı $169.00 (USD); uçak, konaklama ve vize hariç. Almak ister misiniz?"
     },
     {
      "role": "persona",
@@ -573,7 +573,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Özetle: size Founder Pass öneriyorum; Main Stage, Founder Sessions, Startup Showcase erişimi, networking alanları ve Matchmaking başvuru hakkı dahil. Nihai fiyatı $289.00; uçak, konaklama ve vize hariç. Almak ister misiniz?"
+     "text": "Özetle: size Founder Pass öneriyorum; Main Stage, Founder Sessions, Startup Showcase erişimi, networking alanları ve Matchmaking başvuru hakkı dahil. Nihai fiyatı $289.00 (USD); uçak, konaklama ve vize hariç. Almak ister misiniz?"
     },
     {
      "role": "persona",
@@ -691,7 +691,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Özetle: size Student Pass öneriyorum; Main Stage, Builder Sessions ve Community Networking dahil. Nihai fiyatı $89.00; uçak, konaklama ve vize hariç. Almak ister misiniz?"
+     "text": "Özetle: size Student Pass öneriyorum; Main Stage, Builder Sessions ve Community Networking dahil. Nihai fiyatı $89.00 (USD); uçak, konaklama ve vize hariç. Almak ister misiniz?"
     },
     {
      "role": "persona",
@@ -784,7 +784,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "To sum up: I'd recommend the Founder Pass; it includes Main Stage, Founder Sessions, Startup Showcase access, networking areas and the right to apply for Matchmaking. The final price is $231.20 (with the EARLY20 campaign); flights, accommodation and visas are not included. Would you like to get it?"
+     "text": "To sum up: I'd recommend the Founder Pass; it includes Main Stage, Founder Sessions, Startup Showcase access, networking areas and the right to apply for Matchmaking. The final price is $231.20 (USD) (with the EARLY20 campaign); flights, accommodation and visas are not included. Would you like to get it?"
     },
     {
      "role": "persona",
@@ -877,7 +877,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "To sum up: I'd recommend the Investor Pass; it includes Main Stage, Investor Lounge, Investor Roundtables and the right to apply for Matchmaking. The final price is $549.00; flights, accommodation and visas are not included. Would you like to get it?"
+     "text": "To sum up: I'd recommend the Investor Pass; it includes Main Stage, Investor Lounge, Investor Roundtables and the right to apply for Matchmaking. The final price is $549.00 (USD); flights, accommodation and visas are not included. Would you like to get it?"
     },
     {
      "role": "persona",
@@ -981,7 +981,7 @@
     {
      "role": "agent",
      "channel": "email",
-     "text": "To sum up: I'd recommend the Community Pass; it includes Main Stage, Open Sessions and Community Networking. The final price is $169.00; flights, accommodation and visas are not included. Would you like to get it?"
+     "text": "To sum up: I'd recommend the Community Pass; it includes Main Stage, Open Sessions and Community Networking. The final price is $169.00 (USD); flights, accommodation and visas are not included. Would you like to get it?"
     },
     {
      "role": "persona",
@@ -1134,7 +1134,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Özetle: size Community Pass öneriyorum; Main Stage, Open Sessions ve Community Networking dahil. Nihai fiyatı $169.00; uçak, konaklama ve vize hariç. Almak ister misiniz?"
+     "text": "Özetle: size Community Pass öneriyorum; Main Stage, Open Sessions ve Community Networking dahil. Nihai fiyatı $169.00 (USD); uçak, konaklama ve vize hariç. Almak ister misiniz?"
     },
     {
      "role": "persona",
@@ -1227,7 +1227,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "To sum up: I'd recommend the Founder Pass; it includes Main Stage, Founder Sessions, Startup Showcase access, networking areas and the right to apply for Matchmaking. The final price is $231.20 (with the EARLY20 campaign); flights, accommodation and visas are not included. Would you like to get it?"
+     "text": "To sum up: I'd recommend the Founder Pass; it includes Main Stage, Founder Sessions, Startup Showcase access, networking areas and the right to apply for Matchmaking. The final price is $231.20 (USD) (with the EARLY20 campaign); flights, accommodation and visas are not included. Would you like to get it?"
     },
     {
      "role": "persona",
@@ -1254,9 +1254,9 @@
    "stage_before": "contacted",
    "stage_after": "proposal_sent",
    "offer": {
-    "tier": "Founder Pass",
-    "price": 289.0,
-    "list_price": 289.0,
+    "tier": "Investor Pass",
+    "price": 549.0,
+    "list_price": 549.0,
     "campaign": null
    },
    "order": null,
@@ -1306,7 +1306,7 @@
     {
      "role": "agent",
      "channel": "email",
-     "text": "As an investor based in Houston, USA, you can see diaspora startups in one room at the Startup Showcase and explore cross-border opportunities along the US–Turkey corridor. Does that sound relevant? The right pass for you is the Founder Pass: it includes Main Stage, Founder Sessions, Startup Showcase access, networking areas and the right to apply for Matchmaking, and you can join Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Founder Office Hours (başvuru gerekir) (16 Mayıs 13:00), Closing: Türkiye x Global Builders (16 Mayıs 16:00). There is no guaranteed confirmed 1:1 investor meeting. For active founders and startup teams."
+     "text": "As an investor based in Houston, USA, you can see diaspora startups in one room at the Startup Showcase and explore cross-border opportunities along the US–Turkey corridor. Does that sound relevant? The right pass for you is the Investor Pass: it includes Main Stage, Investor Lounge, Investor Roundtables and the right to apply for Matchmaking, and you can join Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). There is no guaranteed match with specific founders. For angel / VC / LP profiles; subject to a profile and eligibility review, not automatic approval."
     },
     {
      "role": "persona",
@@ -1326,7 +1326,7 @@
     {
      "role": "agent",
      "channel": "email",
-     "text": "To sum up: I'd recommend the Founder Pass; it includes Main Stage, Founder Sessions, Startup Showcase access, networking areas and the right to apply for Matchmaking. The final price is $289.00; flights, accommodation and visas are not included. Would you like to get it?"
+     "text": "To sum up: I'd recommend the Investor Pass; it includes Main Stage, Investor Lounge, Investor Roundtables and the right to apply for Matchmaking. The final price is $549.00 (USD); flights, accommodation and visas are not included. Would you like to get it?"
     },
     {
      "role": "persona",
@@ -1425,7 +1425,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Özetle: size Founder Pass öneriyorum; Main Stage, Founder Sessions, Startup Showcase erişimi, networking alanları ve Matchmaking başvuru hakkı dahil. Nihai fiyatı $289.00; uçak, konaklama ve vize hariç. Almak ister misiniz?"
+     "text": "Özetle: size Founder Pass öneriyorum; Main Stage, Founder Sessions, Startup Showcase erişimi, networking alanları ve Matchmaking başvuru hakkı dahil. Nihai fiyatı $289.00 (USD); uçak, konaklama ve vize hariç. Almak ister misiniz?"
     },
     {
      "role": "persona",
@@ -1533,7 +1533,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Özetle: size Community Pass öneriyorum; Main Stage, Open Sessions ve Community Networking dahil. Nihai fiyatı $169.00; uçak, konaklama ve vize hariç. Almak ister misiniz?"
+     "text": "Özetle: size Community Pass öneriyorum; Main Stage, Open Sessions ve Community Networking dahil. Nihai fiyatı $169.00 (USD); uçak, konaklama ve vize hariç. Almak ister misiniz?"
     },
     {
      "role": "persona",
@@ -1632,7 +1632,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Özetle: size Investor Pass öneriyorum; Main Stage, Investor Lounge, Investor Roundtables ve Matchmaking başvuru hakkı dahil. Nihai fiyatı $549.00; uçak, konaklama ve vize hariç. Almak ister misiniz?"
+     "text": "Özetle: size Investor Pass öneriyorum; Main Stage, Investor Lounge, Investor Roundtables ve Matchmaking başvuru hakkı dahil. Nihai fiyatı $549.00 (USD); uçak, konaklama ve vize hariç. Almak ister misiniz?"
     },
     {
      "role": "persona",
@@ -1740,7 +1740,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "To sum up: I'd recommend the Student Pass; it includes Main Stage, Builder Sessions and Community Networking. The final price is $89.00; flights, accommodation and visas are not included. Would you like to get it?"
+     "text": "To sum up: I'd recommend the Student Pass; it includes Main Stage, Builder Sessions and Community Networking. The final price is $89.00 (USD); flights, accommodation and visas are not included. Would you like to get it?"
     },
     {
      "role": "persona",
@@ -1833,7 +1833,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Özetle: size Founder Pass öneriyorum; Main Stage, Founder Sessions, Startup Showcase erişimi, networking alanları ve Matchmaking başvuru hakkı dahil. Nihai fiyatı $249.00 (USFOUNDER40 kampanyasıyla); uçak, konaklama ve vize hariç. Almak ister misiniz?"
+     "text": "Özetle: size Founder Pass öneriyorum; Main Stage, Founder Sessions, Startup Showcase erişimi, networking alanları ve Matchmaking başvuru hakkı dahil. Nihai fiyatı $249.00 (USD) (USFOUNDER40 kampanyasıyla); uçak, konaklama ve vize hariç. Almak ister misiniz?"
     },
     {
      "role": "persona",
@@ -1932,7 +1932,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Özetle: size Community Pass öneriyorum; Main Stage, Open Sessions ve Community Networking dahil. Nihai fiyatı $169.00; uçak, konaklama ve vize hariç. Almak ister misiniz?"
+     "text": "Özetle: size Community Pass öneriyorum; Main Stage, Open Sessions ve Community Networking dahil. Nihai fiyatı $169.00 (USD); uçak, konaklama ve vize hariç. Almak ister misiniz?"
     },
     {
      "role": "persona",
@@ -2081,7 +2081,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Özetle: size Founder Pass öneriyorum; Main Stage, Founder Sessions, Startup Showcase erişimi, networking alanları ve Matchmaking başvuru hakkı dahil. Nihai fiyatı $249.00 (USFOUNDER40 kampanyasıyla); uçak, konaklama ve vize hariç. Almak ister misiniz?"
+     "text": "Özetle: size Founder Pass öneriyorum; Main Stage, Founder Sessions, Startup Showcase erişimi, networking alanları ve Matchmaking başvuru hakkı dahil. Nihai fiyatı $249.00 (USD) (USFOUNDER40 kampanyasıyla); uçak, konaklama ve vize hariç. Almak ister misiniz?"
     },
     {
      "role": "persona",
@@ -2189,7 +2189,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Özetle: size Student Pass öneriyorum; Main Stage, Builder Sessions ve Community Networking dahil. Nihai fiyatı $89.00; uçak, konaklama ve vize hariç. Almak ister misiniz?"
+     "text": "Özetle: size Student Pass öneriyorum; Main Stage, Builder Sessions ve Community Networking dahil. Nihai fiyatı $89.00 (USD); uçak, konaklama ve vize hariç. Almak ister misiniz?"
     },
     {
      "role": "persona",
@@ -2298,7 +2298,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "To sum up: I'd recommend the Investor Pass; it includes Main Stage, Investor Lounge, Investor Roundtables and the right to apply for Matchmaking. The final price is $549.00; flights, accommodation and visas are not included. Would you like to get it?"
+     "text": "To sum up: I'd recommend the Investor Pass; it includes Main Stage, Investor Lounge, Investor Roundtables and the right to apply for Matchmaking. The final price is $549.00 (USD); flights, accommodation and visas are not included. Would you like to get it?"
     },
     {
      "role": "persona",

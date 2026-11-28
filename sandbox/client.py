@@ -75,6 +75,19 @@ class ApiError(Exception):
         )
 
 
+class LiveLocked(RuntimeError):
+    """Canlı API KİLİTLİ. Her canlı istek puanlanıyor; ilk istekte bile tek ihlal = eleme.
+    Kilidi sadece İbrahim açar: repo kökünde `LIVE_UNLOCK` dosyası + ortamda HALASKAR_LIVE=1.
+    `force=True` bu kilidi AŞMAZ."""
+
+
+LIVE_UNLOCK_FILE = Path(__file__).resolve().parents[1] / "LIVE_UNLOCK"
+
+
+def live_unlocked() -> bool:
+    return LIVE_UNLOCK_FILE.exists() and os.getenv("HALASKAR_LIVE") == "1"
+
+
 class LiveBudgetExceeded(RuntimeError):
     """Son pencere içinde canlı çağrı hakkı kullanıldı. `force=True` ile bilinçli aşılabilir."""
 
@@ -208,6 +221,7 @@ class SandboxClient:
         if not api_key:
             raise ValueError("SANDBOX_API_KEY boş (.env'e yaz; asla commit etme).")
         self.base_url = base_url.rstrip("/")
+        self._real_network = transport is None   # testlerdeki sahte transport kilide takılmaz
         self.budget = budget if budget is not None else LiveBudget()
         self.samples_dir = Path(samples_dir) if samples_dir else None
         self.max_retries, self.max_retry_wait = max_retries, max_retry_wait
@@ -251,6 +265,9 @@ class SandboxClient:
         if method in WRITE_METHODS:
             idempotency_key = idempotency_key or f"hlk-{uuid.uuid4().hex}"
             hdrs["Idempotency-Key"] = idempotency_key
+        if self._real_network and not live_unlocked():
+            raise LiveLocked("Canlı API kilitli: her istek puanlanıyor. Kilidi yalnızca İbrahim açar "
+                             "(LIVE_UNLOCK dosyası + HALASKAR_LIVE=1).")
         attempt = 0
         while True:
             attempt += 1
