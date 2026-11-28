@@ -1,0 +1,401 @@
+"""Müşteri metnini anlama — deterministik, LLM'siz, dışa bağımlılıksız.
+
+    parse_budget(text)            -> float | None   bilete ayrılabilecek ÜST sınır (rakam/yazı/aralık/tuzak sayı)
+    detect_lang(text, prev="tr")  -> "tr" | "en"    baskın dil (kararsızsa prev)
+    channel_request(text)         -> "whatsapp" | "email" | None   kanal değiştirme isteği
+    role_hint(text)               -> "founder" | "investor" | "operator" | "student" | None
+
+Tasarım ilkesi: emin olmadığında None / prev döner. Yanlış bütçe (fazla yüksek) teklif reddine, yanlış dil
+kalite cezasına yol açar; "bilmiyorum" ise agent'ın soru sormasına — en ucuz hata budur.
+"""
+from __future__ import annotations
+
+import re
+
+__all__ = ["parse_budget", "detect_lang", "channel_request", "role_hint"]
+
+
+def _lower(text: str) -> str:
+    # Python'da "İ".lower() → "i̇" (birleşik nokta) olur; önce elle düzelt.
+    return (text or "").replace("İ", "i").lower()
+
+
+# =============================================================================== yazıyla sayılar
+_EN_UNITS = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+             "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15,
+             "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19}
+_EN_TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fourty": 40, "fifty": 50, "sixty": 60, "seventy": 70,
+            "eighty": 80, "ninety": 90}
+_TR_UNITS = {"bir": 1, "iki": 2, "üç": 3, "dört": 4, "beş": 5, "altı": 6, "yedi": 7, "sekiz": 8, "dokuz": 9}
+_TR_TENS = {"on": 10, "yirmi": 20, "otuz": 30, "kırk": 40, "elli": 50, "altmış": 60, "yetmiş": 70, "seksen": 80,
+            "doksan": 90}
+_EN_WORDS_RX = "|".join(sorted(list(_EN_UNITS) + list(_EN_TENS) + ["hundred", "thousand", "a"], key=len, reverse=True))
+_TR_WORDS_RX = "|".join(sorted(list(_TR_UNITS) + list(_TR_TENS) + ["yüz", "bin"], key=len, reverse=True))
+# "two hundred and fifty", "twenty-five", "a hundred" / "iki yüz elli", "bin iki yüz"
+_EN_SEQ = re.compile(rf"\b(?:{_EN_WORDS_RX})(?:(?:\s+and\s+|[\s-]+)(?:{_EN_WORDS_RX}))*\b")
+_TR_SEQ = re.compile(rf"(?<![\wçğıöşü])(?:{_TR_WORDS_RX})(?:\s+(?:{_TR_WORDS_RX}))*(?![\wçğıöşü])")
+
+
+def _en_value(words: list[str]) -> int | None:
+    total, cur, seen = 0, 0, False
+    for w in words:
+        if w == "a":
+            cur = cur or 1  # "a hundred"
+            continue
+        if w in _EN_UNITS:
+            cur += _EN_UNITS[w]
+        elif w in _EN_TENS:
+            cur += _EN_TENS[w]
+        elif w == "hundred":
+            cur = (cur or 1) * 100
+        elif w == "thousand":
+            total += (cur or 1) * 1000
+            cur = 0
+        seen = seen or w != "a"
+    return total + cur if seen else None
+
+
+def _tr_value(words: list[str]) -> int:
+    total, cur = 0, 0
+    for w in words:
+        if w in _TR_UNITS:
+            cur += _TR_UNITS[w]
+        elif w in _TR_TENS:
+            cur += _TR_TENS[w]
+        elif w == "yüz":
+            cur = (cur or 1) * 100
+        elif w == "bin":
+            total += (cur or 1) * 1000
+            cur = 0
+    return total + cur
+
+
+def _words_to_digits(low: str) -> str:
+    """Yazıyla sayıları rakama çevirir. Tek başına "a"/"bir"/"on" gibi belirsiz kelimeler dokunulmadan kalır."""
+    def en_sub(m: re.Match) -> str:
+        words = [w for w in re.split(r"[\s-]+", m.group(0)) if w and w != "and"]
+        if words == ["a"] or (len(words) == 1 and words[0] in ("one",)):
+            return m.group(0)
+        # baştaki "a" yalnızca "a hundred/thousand" ise sayıya dahil
+        if words[0] == "a" and (len(words) < 2 or words[1] not in ("hundred", "thousand")):
+            rest = m.group(0)[1:]
+            return "a" + _EN_SEQ.sub(en_sub, rest)
+        v = _en_value(words)
+        return str(v) if v is not None else m.group(0)
+
+    def tr_sub(m: re.Match) -> str:
+        words = m.group(0).split()
+        if len(words) == 1 and words[0] in ("bir", "on", "altı", "yüz"):
+            if words[0] == "yüz" and re.match(r"\s*(?:dolar|dollar|\$|usd)", m.string[m.end():]):
+                return "100"  # "yüz dolar"
+            return m.group(0)  # "bir etkinlik", "on whatsapp", "200'ün altı", "yüz yüze"
+        if words[0] == "bir" and words[1:2] not in (["yüz"], ["bin"]):
+            return "bir " + _TR_SEQ.sub(tr_sub, m.group(0)[4:])
+        return str(_tr_value(words))
+
+    return _TR_SEQ.sub(tr_sub, _EN_SEQ.sub(en_sub, low))
+
+
+# =============================================================================== bütçe
+_CUR_BEFORE = r"(?:\$|usd|us\$|€|eur)"
+_CUR_AFTER = r"(?:\$|usd|dolar[a-zçğıöşü]*|dollars?|bucks|€|euros?)"
+_NUM = r"(?:\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d{1,2})?)"
+_NUM_RX = re.compile(
+    rf"(?P<pre>{_CUR_BEFORE}\s*)?(?P<n>{_NUM})(?P<k>k\b)?(?P<post>\s*'?\s*{_CUR_AFTER})?", re.I)
+_RANGE_RX = re.compile(
+    rf"(?:between\s+)?{_CUR_BEFORE}?\s*(?P<a>{_NUM})\s*{_CUR_AFTER}?\s*(?:-|–|—|to|and|ile|ila|veya)\s*"
+    rf"{_CUR_BEFORE}?\s*(?P<b>{_NUM})", re.I)
+_MONTHS = (r"(?:ocak|şubat|mart|nisan|mayıs|mayis|haziran|temmuz|ağustos|agustos|eylül|eylul|ekim|kasım|kasim|aralık|aralik"
+           r"|january|february|march|april|may|june|july|august|september|october|november|december"
+           r"|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)")
+_UNIT_AFTER = re.compile(
+    r"^\s*'?(?:[a-zçğıöşü]{0,4})?\s*(?:kişi|kisi|people|persons?|pax|tickets?|bilet|adet|attendees|guests|misafir"
+    r"|gün|gun|days?|nights?|gece|saat|hours?|hrs?|dakika|minutes?|mins?|yıl|yil|years?|yaş|yas|ay\b|months?"
+    r"|hafta|weeks?|sessions?|oturum|th\b|st\b|nd\b|rd\b|pm\b|am\b|x\b|%|percent|yüzde|employees|çalışan"
+    r"|founders?|kurucu|startups?|şirket|companies|countries|ülke|members?|üye)", re.I)
+_UNIT_BEFORE = re.compile(r"(?:team\s+of|saat|at|%|yüzde|lead_|no\.?|#|top|over\s+the\s+last|son)\s*$", re.I)
+_CAP = re.compile(
+    r"\b(?:en\s+fazla|en\s+çok|max(?:imum)?|maks(?:imum)?|tops|at\s+most|up\s+to|no\s+more\s+than|not\s+more\s+than"
+    r"|this\s+time|this\s+year|bu\s+sefer|bu\s+kez|bu\s+yıl|bu\s+sene|limit(?:im)?|geçmez|geçemez|geçmesin"
+    r"|aşmaz|aşamaz|daha\s+fazla(?:sı)?\s+(?:olmaz|zor)|won'?t\s+go\s+over|can'?t\s+go\s+(?:over|above|beyond)"
+    r"|under|below|altında|ayırabilirim|harcayabilirim|verebilirim|can\s+(?:do|spend|pay|afford)"
+    r"|budget|bütçe\w*|afford)\b", re.I)
+_CONTRAST = re.compile(r"\b(?:ama|fakat|ancak|lakin|but|however|though|yet)\b", re.I)
+_PAST = re.compile(
+    r"\b(?:geçen\s+(?:yıl|sene|sefer|ay|hafta)|last\s+(?:year|time|month|week)|previously|daha\s+önce|önceden"
+    r"|eskiden|verdim|ödedim|harcadım|paid|spent|used\s+to)\b", re.I)
+# Müşterinin bize söylediği bilet fiyatı/indirim (bütçe değil): "arkadaşım 150 dolara almış", "friend got it for $150"
+_THIRD = re.compile(r"\b(?:arkadaşım|friend|colleague|meslektaşım)\b", re.I)
+# "$289 pahalı geldi" / "too expensive": söylenen sayı sınırın ÜSTÜNDE — bütçe değil
+_TOO_HIGH = re.compile(r"\b(?:pahalı|pahali|pricey|too\s+(?:much|expensive|high)|çok\s+fazla|fazla\s+geldi|yüksek\s+geldi"
+                       r"|out\s+of\s+my\s+(?:budget|range)|bütçemi\s+aşıyor)\b", re.I)
+_CLAUSE_SPLIT = re.compile(r"[.;!?\n]+|\s*,?\s*\b(?:ama|fakat|ancak|lakin|but|however)\b", re.I)
+
+
+def _to_float(s: str) -> float:
+    if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", s):
+        return float(re.sub(r"[.,]", "", s))
+    return float(s.replace(",", "."))
+
+
+def _clause_bounds(text: str) -> list[tuple[int, int, bool]]:
+    """(başlangıç, bitiş, karşıtlıkla mı başlıyor) — cümle/karşıtlık bağlacıyla bölünmüş yan cümleler."""
+    out, start, contrast = [], 0, False
+    for m in _CLAUSE_SPLIT.finditer(text):
+        out.append((start, m.start(), contrast))
+        start, contrast = m.start(), bool(_CONTRAST.search(m.group(0)))
+    out.append((start, len(text), contrast))
+    return out
+
+
+def parse_budget(text: str) -> float | None:
+    """Müşteri metninden bilete ayırabileceği ÜST sınırı çıkarır; bulamazsa None.
+
+    Eski harcama ("geçen yıl 450 verdim"), yıl/tarih/saat/kişi sayısı/yüzde elenir; birden fazla aday kalırsa
+    sınır işareti (en fazla / max / tops / geçmez / bu sefer / but …) taşıyan yan cümledeki seçilir."""
+    if not text:
+        return None
+    low = _words_to_digits(_lower(text))
+    low = re.sub(r"\b1\s*:\s*1\b|\b\d{1,2}[:.]\d{2}\b(?!\s*(?:\$|usd|dolar|dollar))", " ", low)  # 1:1, saat 14:00
+    low = re.sub(r"%\s*\d+|\d+\s*%|yüzde\s*\d+|\d+\s*percent", " ", low)
+    clauses = _clause_bounds(low)
+    # Mesajın tamamı bir sayı/aralıksa ("two hundred fifty", "220-270") bütçe cevabıdır.
+    only_number = bool(re.fullmatch(rf"[\s$€.,!'~≈-]*(?:{_CUR_BEFORE}|about|around|yaklaşık|civarı)?[\s$€]*{_NUM}"
+                                    rf"(?:\s*(?:-|–|—|to)\s*[$€]?\s*{_NUM})?\s*(?:{_CUR_AFTER}|civarı|gibi)?[\s.!~]*", low))
+
+    cands: list[tuple[float, float, int]] = []  # (skor, değer, konum)
+    taken: list[tuple[int, int]] = []
+
+    def clause_of(pos: int) -> tuple[str, bool]:
+        for s, e, c in clauses:
+            if s <= pos < e or (pos == e == len(low)):
+                return low[s:e], c
+        return low, False
+
+    def score(pos: int, end: int, has_cur: bool, value: float, is_range: bool) -> float | None:
+        clause, contrast = clause_of(pos)
+        if re.search(rf"^\s*-?\s*{_MONTHS}\b", low[end:end + 12]) or re.search(rf"\b{_MONTHS}\s*$", low[max(0, pos - 10):pos]):
+            return None  # tarih: "15 Mayıs", "May 15"
+        if not has_cur and (_UNIT_AFTER.search(low[end:end + 16]) or _UNIT_BEFORE.search(low[max(0, pos - 16):pos])):
+            return None
+        if not has_cur and 1900 <= value <= 2100 and float(value).is_integer():
+            return None  # yıl
+        lo_ok = 5 if has_cur else 20
+        if not (lo_ok <= value <= 100000):
+            return None
+        cap, past = bool(_CAP.search(clause)), bool(_PAST.search(clause))
+        if not has_cur and not cap and not is_range and not only_number:
+            return None  # çıplak sayı: bütçe bağlamı yoksa kişi/adet/kod olabilir
+        if not has_cur and is_range and not cap and not only_number and not re.search(r"dolar|dollar|\$|usd|arası|between", clause):
+            return None
+        s = 1.0 + (2 if has_cur else 0) + (4 if cap else 0) + (2 if contrast else 0) + (1 if is_range else 0)
+        if past:
+            s -= 8
+        if _THIRD.search(clause):
+            s -= 4
+        if _TOO_HIGH.search(clause):
+            s -= 8
+        return s
+
+    for m in _RANGE_RX.finditer(low):
+        a, b = _to_float(m.group("a")), _to_float(m.group("b"))
+        if not (a < b <= a * 4):
+            continue
+        tail_cur = re.match(rf"\s*'?\s*{_CUR_AFTER}", low[m.end():m.end() + 12])
+        has_cur = bool(re.search(r"\$|usd|€|dolar|dollar", m.group(0)) or tail_cur)
+        if not has_cur and 1900 <= a <= 2100:
+            continue
+        sc = score(m.start(), m.end(), has_cur, b, True)
+        taken.append((m.start(), m.end()))
+        if sc is not None:
+            cands.append((sc, b, m.start("b")))
+
+    for m in _NUM_RX.finditer(low):
+        if any(s <= m.start("n") < e for s, e in taken):
+            continue
+        raw = m.group("n")
+        if len(re.sub(r"\D", "", raw)) > 6:
+            continue  # telefon vb.
+        v = _to_float(raw) * (1000 if m.group("k") else 1)
+        has_cur = bool(m.group("pre") or m.group("post"))
+        prev_ch = low[m.start("n") - 1] if m.start("n") > 0 else " "
+        if prev_ch.isalpha() or prev_ch == "_":
+            continue  # "lead_004", "ab12"
+        sc = score(m.start("n"), m.end(), has_cur, v, False)
+        if sc is not None:
+            cands.append((sc, v, m.start("n")))
+
+    if not cands:
+        return None
+    best = max(cands, key=lambda c: (c[0], c[2]))  # eşitlikte metinde sonra geleni (güncel olan) al
+    if best[0] <= 0:
+        return None  # yalnızca eski harcama / üçüncü kişi fiyatı var
+    return float(best[1])
+
+
+# =============================================================================== dil
+_TR_CHARS = re.compile(r"[çğıöşüÇĞİÖŞÜ]")  # re.I YOK: re.I altında 'ı' ile 'i' eşleşir
+_TR_WORDS = {
+    "merhaba", "selam", "evet", "hayır", "hayir", "tamam", "peki", "bilet", "bilete", "biletin", "bütçe", "butce", "dolar",
+    "ve", "veya", "ya", "bir", "bu", "şu", "su", "o", "için", "icin", "ben", "sen", "biz", "siz", "mi", "mı", "mu", "mü",
+    "var", "yok", "ama", "fakat", "ancak", "çok", "cok", "ne", "nasıl", "nasil", "neden", "niye", "olur", "olmaz", "lütfen",
+    "lutfen", "teşekkürler", "tesekkurler", "teşekkür", "sağol", "sagol", "şimdi", "simdi", "sonra", "önce", "once",
+    "daha", "en", "fazla", "kadar", "gibi", "ile", "de", "da", "ki", "misiniz", "musunuz", "misin", "musun", "miyim",
+    "istiyorum", "almak", "dahil", "değil", "degil", "anladım", "anladim", "kurucuyum", "civarı", "civari", "arası",
+    "arasi", "bana", "beni", "benim", "biraz", "indirim", "ucuz", "ucuzu", "pahalı", "pahali", "arada", "yapabilir",
+    "sizin", "hangi", "uygun", "emin", "olsun", "buyurun", "abi", "hocam", "bey", "hanım", "yani", "zaten", "hemen",
+    "sadece", "bilgi", "alayım", "alayim", "etkinlik", "etkinlikte", "neler", "herkese", "iyi", "günler", "gunler",
+    "akşamlar", "aksamlar", "kolay", "gelsin", "tabii", "tabi", "olabilir", "belki", "ister", "isterim", "yazın",
+    "yazin", "atın", "atin", "bakarım", "bakarim", "düşünüyorum", "dusunuyorum", "gerçekten", "gercekten", "kim",
+    "nerede", "nereden", "neresi", "kaç", "kac", "para", "fiyat", "fiyatı", "fiyati", "ücret", "ucret", "şey", "sey",
+    "galiba", "aslında", "aslinda", "hiç", "hic", "her", "hep", "artık", "artik", "hala", "hâlâ", "bence", "sanırım",
+    "sanirim", "olarak", "üzerinden", "uzerinden", "toplantıdayım", "konuşamıyorum", "müsaitim", "musaitim",
+}
+_EN_WORDS = {
+    "the", "and", "is", "are", "was", "were", "i", "i'm", "im", "i've", "i'd", "i'll", "my", "you", "your", "you're",
+    "it", "it's", "to", "for", "of", "a", "an", "ticket", "tickets", "budget", "please", "thanks", "thank", "yes", "no",
+    "would", "can", "could", "should", "what", "which", "how", "why", "when", "where", "who", "sure", "hi", "hello",
+    "hey", "but", "not", "don't", "dont", "can't", "won't", "with", "that", "this", "these", "those", "go", "ahead",
+    "get", "got", "will", "be", "been", "do", "does", "did", "me", "we", "our", "us", "in", "on", "at", "about", "max",
+    "up", "anything", "something", "cheaper", "included", "have", "has", "had", "few", "minutes", "time", "fit",
+    "worth", "flight", "hotel", "if", "so", "or", "there", "here", "any", "some", "just", "really", "very", "much",
+    "more", "than", "then", "also", "too", "by", "way", "from", "into", "as", "like", "know", "think", "want", "need",
+    "send", "text", "email", "call", "calling", "talk", "right", "now", "later", "maybe", "good", "great", "fine",
+    "interested", "attend", "person", "online", "event", "conference", "dollars", "price", "discount", "spend",
+    "afford", "around", "between", "tops", "last", "year", "paid", "founder", "investor", "student", "based",
+    "guarantee", "guaranteed", "access", "meeting", "meetings", "they", "them", "their", "he", "she", "his", "her",
+    "all", "only", "still", "already", "over", "out", "off", "let", "let's", "it'll", "that's", "what's", "honestly",
+    "actually", "mainly", "same", "networking", "instead", "of", "go", "going", "come", "coming", "see", "sounds",
+}
+_NEUTRAL = {"ok", "okay", "hmm", "hm", "super", "süper", "bravo", "merci", "whatsapp", "istanbul", "pass", "community",
+            "founder", "ticket", "meeting", "startup", "email", "mail", "online", "network", "networking"}
+_EN_APOS = re.compile(r"'(?:s|t|m|re|ll|ve|d)$")
+_TR_SUFFIX_STRONG = re.compile(r"(?:misiniz|musunuz|mısınız|müsünüz|abilir|ebilir|iyor|ıyor|uyor|üyor|yorum|yoruz"
+                               r"|iyorsunuz|uyorsunuz|madım|medim|mıyım|miyim)$")
+_TR_SUFFIX = re.compile(r"(?:ıyım|iyim|uyum|üyüm|sınız|siniz|ları|leri|lar|ler|dır|dir|tır|tir|den|dan)$")
+_TOKEN = re.compile(r"[A-Za-zÇĞİÖŞÜçğıöşü']+")
+
+
+def _votes(text: str) -> tuple[float, float]:
+    tr = en = 0.0
+    for tok in _TOKEN.findall(text or ""):
+        low = _lower(tok).strip("'")
+        if not low:
+            continue
+        base, _, suf = low.partition("'")
+        if suf and not _EN_APOS.search("'" + suf):
+            tr += 1  # "founder'ım", "WhatsApp'tan", "meeting'deyim": Türkçe ek → Türkçe kelime
+            continue
+        if low in _NEUTRAL or base in _NEUTRAL and not suf:
+            continue
+        if _TR_CHARS.search(tok) or low in _TR_WORDS:
+            tr += 1
+        elif low in _EN_WORDS or (suf and base in _EN_WORDS):
+            en += 1
+        elif len(low) > 5 and _TR_SUFFIX_STRONG.search(low):
+            tr += 1  # "yapabilir", "geliyorum", "ilgilenmiyorum" (Türkçe harfsiz)
+        elif len(low) > 5 and _TR_SUFFIX.search(low) and not re.search(r"(?:ers|ing|tion|ness|ment|dden|lden|rden|oden|ldan)$", low):
+            tr += 0.5  # "listeden", "bakarlar" — zayıf oy
+    return tr, en
+
+
+def detect_lang(text: str, prev: str = "tr") -> str:
+    """Baskın dil: "tr" | "en". Kelime oylaması; Türkçe harf / Türkçe ek / yaygın TR kelime TR oy alır.
+    İngilizce cümledeki tek "Teşekkürler" dili değiştirmez (oy sayısı az kalır). Eşitlik/boş → prev."""
+    tr, en = _votes(text)
+    if tr == en:
+        return prev if prev in ("tr", "en") else "tr"
+    return "tr" if tr > en else "en"
+
+
+# =============================================================================== kanal isteği
+_WA = r"(?:whats\s?app|wp|wa\b|whatsap)"
+_MAIL = r"(?:e-?posta|e-?mail|\bmail)"
+_REQ_WA = re.compile(
+    rf"{_WA}\s*'?\s*(?:tan|dan|ten|den)\b|{_WA}\s+(?:üzerinden|uzerinden|ile|la|le)\b"
+    rf"|(?:on|via|over|through|by)\s+{_WA}|{_WA}\s+(?:me|edin|eder\s+misiniz|atın|atin|yazın|yazin|please)\b"
+    rf"|(?:text|message|msg|ping|write|reach|contact|send)\s+(?:me|us)?\s*(?:a\s+message\s+)?(?:on|via|over|through|by)?\s*{_WA}"
+    rf"|\btext\s+me\b|\bsms\b|mesaj(?:la)?\s+(?:atın|atin|atar|atabilir|yazın|yazın|gönderin|gonderin|gönderir|olarak)"
+    rf"|\bmesajdan\b", re.I)
+_REQ_MAIL = re.compile(
+    rf"{_MAIL}\s*'?\s*(?:den|dan|ten|tan|le|la|yle|yla)\b|{_MAIL}\s+(?:ile|üzerinden|uzerinden|yoluyla|olarak)\b"
+    rf"|{_MAIL}\s+(?:atın|atin|atar|atabilir|atarsanız|gönderin|gonderin|gönderir|gonderir|yazın|yazin|at\b|me\b|instead\b|please\b)"
+    rf"|(?:send|drop|shoot|write)\s+(?:me|us)\s+(?:an?\s+)?(?:e-?mail|mail|line)|(?:by|via|over|through|per)\s+e-?mail"
+    rf"|\be-?mail\s+(?:me|us)\b|(?:send|write)\s+(?:it|that|this|them|the\s+details|details)\s+(?:to\s+me\s+)?(?:by|via|over)\s+e-?mail"
+    rf"|bana\s+{_MAIL}", re.I)
+
+
+_NEG_BEFORE = re.compile(r"(?:don'?t|do\s+not|never|no\s+longer|stop|not|rather\s+not)\s+(?:\w+\s+){0,2}$", re.I)
+_NEG_AFTER = re.compile(r"^\W*(?:\w+\s+)?(?:\w*(?:yazmay|atmay|göndermey|gondermey|ulaşmay|ulasmay|aramay)"
+                        r"|istemiyorum|kullanmıyorum|kullanmiyorum|yok\b|değil|degil)", re.I)
+
+
+def _negated(low: str, start: int, end: int) -> bool:
+    return bool(_NEG_BEFORE.search(low[max(0, start - 24):start]) or _NEG_AFTER.search(low[end:end + 24]))
+
+
+def channel_request(text: str) -> str | None:
+    """Müşteri yazılı kanala geçmek istiyorsa "whatsapp" | "email"; değilse None.
+    Kanal-özel opt-out ("WhatsApp'tan yazmayın", "don't email me") istek SAYILMAZ."""
+    if not text:
+        return None
+    low = _lower(text)
+    hits: list[tuple[int, str]] = []
+    for kind, rx in (("whatsapp", _REQ_WA), ("email", _REQ_MAIL)):
+        for m in rx.finditer(low):
+            if not _negated(low, m.start(), m.end()):
+                hits.append((m.start(), kind))
+                break
+    if not hits:
+        return None
+    return min(hits)[1]
+
+
+# =============================================================================== rol
+_NOT_SELF = r"(?!\s*(?:pass|bilet|ticket|biletine|bileti|indirim|discount|kampanya|campaign|fiyat|price|tier|paket))"
+_ROLE_RX = {
+    "founder": re.compile(
+        rf"\b(?:co-?)?founder(?!s\b|'?(?:lar|ler))(?:'?\w*)?{_NOT_SELF}|kurucu(?!lar)\w*{_NOT_SELF}|kurucu\s+ortağ\w*"
+        r"|girişimciyim|girisimciyim|girişimci\s+olarak|\bstartup'?(?:ım|im|umuz|ımız)\b|\bmy\s+(?:own\s+)?(?:startup|company)\b"
+        r"|\bour\s+startup\b|\b(?:run|running|building|started|founded|own)\s+(?:a|my)\s+(?:startup|company)\b"
+        r"|\bceo\b|şirketimi\s+kurdum|startup\s+kurdum", re.I),
+    "investor": re.compile(
+        rf"yatırımcı(?:yım|yim|ım|yız|\s+olarak)|(?:melek|angel)\s+(?:yatırımcı|investor)\w*|\binvestor'\w+"
+        rf"|\b(?:i'?m|i\s+am|as|ben)\s+(?:an?\s+)?(?:angel\s+|early[- ]stage\s+|active\s+)?investor(?!s)\b"
+        r"|\bvc'?(?:yim|yiz)\b|\b(?:i|we)\s+invest\b|yatırım\s+yapıyorum|\b(?:i|we)\s+(?:run|manage)\s+a\s+(?:fund|vc)"
+        r"|\bour\s+fund\b|fonumuz|fon\s+yönet\w*|family\s+office|\bi'?m\s+a\s+vc\b", re.I),
+    "student": re.compile(
+        rf"öğrenci(?!ler|lere|lerle)\w*{_NOT_SELF}|ogrenci(?!ler)\w*{_NOT_SELF}|\bstudent(?!s)(?:'\w+)?{_NOT_SELF}"
+        r"|yüksek\s+lisans|doktora|\bphd\b|\bmaster'?s?\b(?=.*\b(?:student|öğrenci|program|degree|yapıyorum|okuyorum))"
+        r"|üniversitede\s+okuyorum|\bi\s+study\b|\bstudying\b|\bundergrad", re.I),
+    "operator": re.compile(
+        r"\b(?:product|ürün)\s+(?:manager|tarafında|tarafindayim|tarafındayım|side|team|lead|owner|yöneticisi|müdürü)\b"
+        r"|\bi\s+work\s+(?:in|at|for|as)\b|\bworking\s+(?:at|for)\b|çalışıyorum|calisiyorum|çalışanıyım"
+        r"|\b(?:software\s+)?engineer\b|mühendis\w*|\bdeveloper\b|yazılımcı\w*|\bdesigner\b|tasarımcı\w*"
+        r"|\bhead\s+of\b|\b(?:marketing|operations|growth|sales)\s+(?:manager|lead|director)\b|\bpm\s+at\b"
+        r"|\bemployee\b|\boperator\b|tarafındayım|tarafındayim", re.I),
+}
+_NEG_ROLE_BEFORE = re.compile(r"(?:not|n't|never|no\s+longer|artık|eskiden|used\s+to\s+be|former|ex-?)\s+(?:an?\s+)?(?:\w+\s+)?$", re.I)
+_NEG_ROLE_AFTER = re.compile(r"^\w*\s*(?:değil|degil)", re.I)
+
+
+def role_hint(text: str) -> str | None:
+    """Müşterinin KENDİSİ için söylediği rol: founder | investor | operator | student | None.
+    "Yatırımcılarla görüşmek istiyorum", "Founder Pass ne kadar?", "I'm not an investor" rol SAYILMAZ.
+    Birden fazla rol varsa operatör en düşük önceliklidir; kalanlardan metinde ilk geçen seçilir."""
+    if not text:
+        return None
+    low = _lower(text)
+    found: list[tuple[int, str]] = []
+    for role, rx in _ROLE_RX.items():
+        for m in rx.finditer(low):
+            before = low[max(0, m.start() - 24):m.start()]
+            after = low[m.end():m.end() + 12]
+            if _NEG_ROLE_BEFORE.search(before) or _NEG_ROLE_AFTER.search(after):
+                continue
+            found.append((m.start(), role))
+            break
+    if not found:
+        return None
+    strong = [f for f in found if f[1] != "operator"]
+    return min(strong or found)[1]
