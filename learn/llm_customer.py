@@ -9,9 +9,11 @@ Gizli özellikler (gerçek bütçe, itiraz, dil, niyet) kural tabanlı müşteri
 from __future__ import annotations
 
 import json
+import os
 import random
 import re
 import subprocess
+from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 
 from sim.customer import OBJECTION_TEXT, ROLE_TEXT, Customer, CustomerModel, DEFAULT_MODEL
@@ -81,6 +83,10 @@ class LLMCustomer(Customer):
         return ans
 
     def _codex(self, prompt: str) -> dict:
+        """Müşteri LLM'i. CUSTOMER_LLM=api → doğrudan HTTP (OpenAI ya da Anthropic, anahtar .env'de): program açılışı
+        yok, 50-100 paralel, cevap ~1-3 sn. Varsayılan: Codex CLI (anahtarsız, yavaş: her çağrı ayrı program)."""
+        if os.getenv("CUSTOMER_LLM", "codex") == "api":
+            return _api_json(prompt)
         try:
             out = subprocess.run(
                 ["codex", "exec", "--skip-git-repo-check", "-c", "model_reasoning_effort=low", prompt],
@@ -89,6 +95,45 @@ class LLMCustomer(Customer):
             return json.loads(m.group(0)) if m else {"reply": out.strip()[-300:]}
         except Exception as e:  # zaman aşımı / parse hatası → nötr cevap
             return {"reply": "Hmm, bir düşüneyim.", "decision": "decline", "error": str(e)}
+
+
+def _env(k: str) -> str | None:
+    v = os.getenv(k)
+    if v:
+        return v
+    envf = Path(__file__).resolve().parents[1] / ".env"
+    if envf.exists():
+        for line in envf.read_text().splitlines():
+            if line.startswith(k + "="):
+                return line.split("=", 1)[1].strip() or None
+    return None
+
+
+def _api_json(prompt: str) -> dict:
+    """Doğrudan API çağrısı (SDK'sız, httpx). Önce OPENAI_API_KEY, yoksa ANTHROPIC_API_KEY. GirCo API'si DEĞİL."""
+    import httpx
+    try:
+        if _env("OPENAI_API_KEY"):
+            r = httpx.post("https://api.openai.com/v1/chat/completions", timeout=60,
+                           headers={"Authorization": f"Bearer {_env('OPENAI_API_KEY')}"},
+                           json={"model": os.getenv("CUSTOMER_MODEL", "gpt-4.1-mini"), "temperature": 0.7,
+                                 "response_format": {"type": "json_object"},
+                                 "messages": [{"role": "user", "content": prompt}]})
+            r.raise_for_status()
+            out = r.json()["choices"][0]["message"]["content"]
+        elif _env("ANTHROPIC_API_KEY"):
+            r = httpx.post("https://api.anthropic.com/v1/messages", timeout=60,
+                           headers={"x-api-key": _env("ANTHROPIC_API_KEY"), "anthropic-version": "2023-06-01"},
+                           json={"model": os.getenv("CUSTOMER_MODEL", "claude-haiku-5-5"), "max_tokens": 400,
+                                 "messages": [{"role": "user", "content": prompt}]})
+            r.raise_for_status()
+            out = r.json()["content"][0]["text"]
+        else:
+            return {"reply": "Hmm, bir düşüneyim.", "decision": "decline", "error": "API anahtarı yok"}
+        m = re.search(r"\{.*\}", out, re.S)
+        return json.loads(m.group(0)) if m else {"reply": out.strip()[-300:]}
+    except Exception as e:
+        return {"reply": "Hmm, bir düşüneyim.", "decision": "decline", "error": str(e)[:200]}
 
 
 def run_llm(n_leads: int = 24, seed: int = 7, model: CustomerModel = DEFAULT_MODEL, workers: int = 8,
