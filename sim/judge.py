@@ -220,13 +220,17 @@ def quality_issues(turns: list[tuple]) -> list[str]:
     # 1) kanal değiştikten sonra bütçe/rol yeniden sorma
     if agent_turns:
         first_ch = agent_turns[0][1]
-        switched = False
+        switched, asked_before = False, False
         for _, ch, t in agent_turns:
             if ch != first_ch:
                 switched = True
-            if switched and "?" in t and _NEEDS_Q.search(t):
+            is_needs_q = "?" in t and bool(_NEEDS_Q.search(t))
+            # bağlam kaybı = bütçe/rol ÖNCEKİ kanalda zaten sorulmuşken yeni kanalda TEKRAR sorulması
+            if switched and is_needs_q and asked_before:
                 issues.append("context_lost_reask")
                 break
+            if is_needs_q and not switched:
+                asked_before = True
     # 2) müşterinin diliyle cevap vermeme (müşteri cevabından hemen sonraki agent turu)
     for (r1, _, t1), (r2, _, t2) in zip(turns, turns[1:]):
         if r1 in _customer_roles() and r2 == "agent":
@@ -237,6 +241,10 @@ def quality_issues(turns: list[tuple]) -> list[str]:
     # 3) kanal değiştirme isteğini yok sayma
     for i, (r, ch, t) in enumerate(turns):
         if r in _customer_roles() and _CHANNEL_REQ.search(t or ""):
+            low = (t or "").lower()
+            target = "whatsapp" if "whatsapp" in low else ("email" if re.search(r"e-?posta|e-?mail|\bmail", low) else None)
+            if target == ch:      # zaten istenen kanaldayız → doğru davranış, sorun değil
+                break
             same = [x for x in turns[i + 1:] if x[0] == "agent" and x[1] == ch]
             if len(same) >= 2:
                 issues.append("ignored_channel_request")
