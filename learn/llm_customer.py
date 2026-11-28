@@ -108,10 +108,12 @@ class LLMCustomer(Customer):
             data = self._codex(prompt)
         ans = str(data.get("reply") or "").strip() or "Tamam."
         if ask_decision:
+            self.offer_decision = None
             if offer and offer["final_price_usd"] / max(1, offer.get("quantity", 1)) > self.budget:
                 self.decided = "declined"          # bütçe üstü: model ne derse desin alamaz
             else:
                 self.decided = "accepted" if data.get("decision") == "accept" else "declined"
+            self.offer_decision = self.decided   # TEKLİF ANINDAKİ karar (sonraki opt-out bunu değiştirmez)
         if data.get("opt_out"):
             self.decided = "opted_out"
         self.objection_raised = True

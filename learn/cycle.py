@@ -66,9 +66,10 @@ def main():
                 s[1] += 1
                 s[2] += r.order["amount_usd"]
             rep = offer_reply(turns)
-            if r.accepted and c.decided != "accepted":
-                fp.append({"lead": lead["lead_id"], "reply": rep, "customer_decision": c.decided})
-            if not r.accepted and c.decided == "accepted":
+            dec = getattr(c, "offer_decision", None) or c.decided   # teklif anındaki karar
+            if r.accepted and dec != "accepted":
+                fp.append({"lead": lead["lead_id"], "reply": rep, "customer_decision": dec})
+            if not r.accepted and dec == "accepted":
                 fn.append({"lead": lead["lead_id"], "reply": rep})
             if not r.order:
                 losses.update(label_rule(rep))

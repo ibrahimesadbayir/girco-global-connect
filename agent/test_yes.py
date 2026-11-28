@@ -7,7 +7,7 @@ YES = ["Tamam, alıyorum. Onaylıyorum.", "Evet, Founder Pass'i 249 dolara almak
        "Yes, I'll take the Investor Pass at $549.", "OK, I'll take it. I confirm.", "Sounds good, let's do it.",
        "Evet, almak istiyorum. Ödeme bağlantısını paylaşabilir misiniz?",
        "Yes, I'd like to get it. It's worthwhile even if I don't get a matchmaking slot.",
-       "Evet, alıyorum. Matchmaking garanti olmasa da değer.", "Yes, subject to the eligibility review.",
+       "Evet, alıyorum. Matchmaking garanti olmasa da değer.",
        # 1.000 Claude müşteri koşusunda v1'in kaçırdığı gerçek kabuller
        "Tamam, dürüst ve somut anlatımınız için teşekkürler. $169 bütçeme uyuyor; Community Pass'i alıyorum. Uçak ve otelimi ayrıca planlayacağım.",
        "Yes, I'll take the Founder Pass at $231.20. Thanks for being straightforward about what's included and what isn't. Please send the written confirmation and payment details.",
@@ -33,7 +33,19 @@ NO = ["Evet ama önce matchmaking sonucunu öğrenmek istiyorum.", "Yes, but is 
       "The price fits my budget, but that's the main reason I'm in. I'm declining for now.",
       "I'd like the Founder Pass, but only after I see the attendee list.",
       "Founder Pass'i alabilirim ama önce ortağıma sormam lazım.",
-      "I'm willing to go ahead if you can confirm the venue first."]
+      "I'm willing to go ahead if you can confirm the venue first.",
+      # v3 öncesi algılayıcının TEK BAŞINA "evet" saydığı gerçek retler (canlıda eleme olurdu)
+      "Fiyat bütçemin altında kaldığı için ilgileniyorum, ama henüz 'Evet, alıyorum' demeyeceğim. Önce iade şartlarını yazılı olarak görmek istiyorum.",
+      "Fiyat $169 olduğu için bütçemin üzerinde; uçak ve konaklama da eklenince bu teklifi kabul edemem. Yine de teşekkürler.",
+      "Teşekkürler, ama bilet fiyatı ($549) bütçemi aştığı için bu teklifi kabul etmiyorum. Bu yüzden 'Evet, alıyorum' diyemiyorum.",
+      "Bu teklifi şu an kabul etmiyorum. Fiyat makul olsa da somut bir cevap alamadım.",
+      "Fiyat bütçeme uysa da bu biletin dışında kalanlar yüzünden Community Pass'i almıyorum; teşekkür ederim.",
+      "Evet, ekipten bir arkadaşım da birlikte katılmak istiyor. Fiyatı netleştirirsek değerlendirebilirim. Kişi başı net fiyatı paylaşabilir misiniz?",
+      "Thanks for being honest. Without the price I can't justify the trip yet. Please send the written pass details and I'll take a look.",
+      "I'm not going ahead with the Investor Pass at this time. The $549 price fits my budget, but I have no visa information.",
+      "I'm not ready to take it yet. I'd like the refund terms confirmed in writing first, and if they are, I'm likely to go ahead with the Community Pass.",
+      "Thanks for the details, but $169 is above what I can spend, so I'm declining the Community Pass. Please don't count me in for this ticket.",
+      "Yes, subject to the eligibility review."]
 
 
 @pytest.mark.parametrize("t", YES)

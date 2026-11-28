@@ -452,7 +452,8 @@ _NOT_YES = re.compile(
 
 
 _LOGISTICS_Q = re.compile(r"ödeme|payment|pay\b|link|bağlantı|fatura|invoice|receipt|makbuz|sipariş|order|onay (e-?posta|mail)|"
-                          r"doğrulama|verification|verify|kayıt|registration|register|adım|steps?\b|detay|details|"
+                          r"doğrulama|verification|verify|kayıt|kayd|registration|register|adım|steps?\b|detay|details|"
+                          r"tamamla|complete|onay(ı|ını|ın)?\b|confirm(ation)?\b|nasıl (öde|tamamla|ilerle)|how (do|can) i (pay|complete)|"
                           r"bilgi|information|e-?posta(yla| ile)|by e-?mail|gönder|send|paylaş|share|"
                           r"confirmation|ne zaman (gelir|ulaşır)|next step|sonraki adım|nasıl (ilerle|devam)", re.I)
 _CONCESSIVE = re.compile(r"\beven if\b|\beven though\b|olmasa bile|olmasa da|garanti olmasa|-?se bile", re.I)
@@ -535,5 +536,47 @@ def is_clear_yes_v2(text: str) -> bool:
 
 
 def is_clear_yes_combined(text: str) -> bool:
-    """v1 (ilk cümle şartsız evet) VEYA v2 (taahhüt yan cümlesi). İkisi de kesin-doğru koşularda 0 yanlış-evet."""
-    return is_clear_yes(text) or is_clear_yes_v2(text)
+    """Agent'ın kullandığı TEK karar fonksiyonu → v3 (tek başına güvenli). v1/v2 sadece geçmiş/test için duruyor."""
+    return is_clear_yes_v3(text)
+
+
+# ---------------------------------------------------------------- v3: TEK BAŞINA güvenli "evet" (canlıda simülatör kararı yok)
+# Bulgu: v1 tek başına "kabul" kelimesini evet sayıyordu ("kabul edemem" → evet!); v2 tırnak içi alıntıyı ("henüz 'Evet,
+# alıyorum' demeyeceğim") taahhüt sanıyordu. Sahada simülatör kararıyla AND'lendiği için gizlendi; canlıda eleme olurdu.
+# Alıntı = kelime İÇİNDE olmayan tırnaklar (I'm, don't, Pass'i gibi kesme işaretleri alıntı DEĞİL)
+_QUOTED = re.compile(r"(?<![\w])'[^'\n]{1,80}'(?![\w])|\"[^\"\n]{1,80}\"|“[^”\n]{1,80}”|(?<![\w])‘[^’\n]{1,80}’(?![\w])|«[^»\n]{1,80}»")
+# Taviz yan cümlesi ("even if I don't get…", "garanti olmasa da…") bir ret değildir → değerlendirmeden önce çıkar
+_CONCESSIVE_CLAUSE = re.compile(r"\b(even if|even though)\b[^.;!?]*|[^.;!?,]*\b(olmasa (bile|da)|garanti olmasa)\b|"
+                                r"\bwhat('s| is) (included|covered) and what (isn'?t|is not)\b", re.I)
+_HARD_NO = re.compile(
+    r"(almıyorum|almayacağım|almayayım|almam\b|almayacağız|almıyoruz|alamam|alamayacağım|alamıyorum|"
+    r"kabul etmiyorum|kabul etmeyeceğim|kabul edemem|kabul edemiyorum|kabul edemeyiz|"
+    r"diyemem|diyemiyorum|demeyeceğim|demiyorum|istemiyorum|olmaz|hayır|teşekkürler,? (ama|ancak)|"
+    r"katılmayacağım|katılamayacağım|gelmeyeceğim|vazgeç|pas geç|"
+    r"\bno\b|\bnot\b|n't\b|\bnever\b|\bcannot\b|declin|i'?ll pass|pass on|won'?t|"
+    r"\bunable\b|\brather not\b)", re.I)
+
+
+def is_clear_yes_v3(text: str) -> bool:
+    """Teklife verilen cevap TEK BAŞINA bakıldığında şartsız, açık bir satın alma taahhüdü mü?
+    - tırnak içi alıntılar çıkarılır (müşteri agent'ın cümlesini alıntılayıp reddedebilir)
+    - herhangi bir olumsuz satın alma ifadesi, erteleme ya da şart → hayır
+    - satınalmayla ilgisiz soru → hayır; 'Ama/But…' ile başlayan sonraki cümle → hayır
+    - en az bir yan cümlede açık taahhüt fiili (alıyorum, I'll take, almaya hazırım…) şart"""
+    if not text or not text.strip():
+        return False
+    t = _QUOTED.sub(" ", text)
+    low = t.lower()
+    concessive_free = _CONCESSIVE_CLAUSE.sub(" ", low)   # taviz yan cümleleri ret değildir
+    if _HARD_NO.search(concessive_free) or _RETRACT.search(concessive_free):
+        return False
+    sents = [x for x in re.split(r"(?<=[.!?])\s+", t.strip()) if x.strip()]
+    if any(re.match(r"\s*(ama|fakat|ancak|lakin|yalnız|but|however|though)\b", x, re.I) for x in sents[1:]):
+        return False
+    for snt in sents:
+        if "?" in snt and not _LOGISTICS_Q.search(snt):
+            return False
+    for c in _CLAUSE.split(t):
+        if c and c.strip() and _COMMIT.search(c) and not re.search(r"\b(ama|fakat|ancak|but|however)\b", c, re.I):
+            return True
+    return False
