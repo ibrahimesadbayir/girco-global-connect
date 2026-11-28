@@ -7,7 +7,11 @@ DIR="${TMPDIR:-/tmp}/halaskar-crm-deploy"
 mkdir -p "$DIR/.vercel"
 # Bütün statik dosyalar (index.html, data.json, chart.umd.min.js, fonts/)
 cp -R web/public/. "$DIR/"
-# Proje bağlantısı repoda saklanır (web/vercel-project.json) → her seferinde aynı projeye gider
+# Proje bağlantısı yerelde saklanır (web/vercel-project.json, gitignore'da — repo public) → her seferinde aynı projeye gider
+if [ ! -f web/vercel-project.json ]; then
+  echo "web/vercel-project.json yok: {\"projectId\":\"prj_...\",\"orgId\":\"team_...\",\"projectName\":\"halaskar-crm\"} ile oluştur" >&2
+  exit 1
+fi
 cp web/vercel-project.json "$DIR/.vercel/project.json"
 cd "$DIR" && npx -y vercel@latest deploy --prod --yes >/dev/null
 echo "yayında: https://halaskar-crm.vercel.app"

@@ -31,7 +31,7 @@ Tarih: 29 Kasım 2026. Kapsam: bütün git geçmişi (`git fetch --all` sonrası
    - İbrahim'in 54 commit'i gerçek ad soyad ve `keyzap@ibrahim-MacBook-Air.local` ile yazılmış (bilgisayar adı, gerçek e-posta değil).
    - GitHub merge commit'leri zaten `noreply` adresiyle.
    - **Öneri:** hackathon için büyük olasılıkla sorun değil. Gizlemek istenirse iki yol var. (a) Bundan sonrası için: `git config user.email "<id>+<kullanıcı>@users.noreply.github.com"`. (b) Geçmişi temizlemek için `git filter-repo --mailmap mailmap.txt` + force push. (b) bütün açık PR'ları ve klonları bozar; teslim öncesi önerilmez, karar ekibin.
-2. **`web/vercel-project.json`** Vercel `projectId`/`orgId` içeriyor. Bunlar gizli anahtar değil (Vercel deploy için ayrıca token ister), ama hangi Vercel hesabına bağlı olduğunu gösteriyor. İstenirse dosya gitignore'a alınıp `web/deploy.sh` ortam değişkeninden okuyabilir (bu `web/` klasöründe kod değişikliği demek, sahibi İbrahim).
+2. **`web/vercel-project.json`** ✅ gitignore'a alındı ve git takibinden çıkarıldı. Dosya yerelde duruyor, `web/deploy.sh` onu okuyor; yoksa nasıl oluşturulacağını söyleyip duruyor. Vercel `projectId`/`orgId` gizli anahtar değil (deploy için ayrıca token gerekir) ama eski commit'lerde hâlâ görünüyor. Geçmişten de silmek force push gerektirir, önerilmez.
 3. **GitHub kullanıcı adı** `docs/IS-PAYLASIMI.md` içindeki clone URL'sinde ve merge commit mesajlarında geçiyor. Repo zaten bu hesapta olacağı için normal.
 4. **Sentetik lead verisi** (`sim/seed.py`, `web/public/data.json`): adlar ve bütçeler kurgusal, hackathon sitesinden ya da üretilmiş. Gerçek kişi verisi değil.
 
