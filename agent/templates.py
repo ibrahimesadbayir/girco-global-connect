@@ -20,6 +20,13 @@ T = {
                   "So I can suggest the best fit: what's your current role, what do you hope to get from the event, "
                   "and do you have a ticket budget in mind?"),
 
+    "ask_budget_only": ("Teşekkürler, bu çok yardımcı oldu. Size en doğru bileti önerebilmem için bilete ayırmayı "
+                        "düşündüğünüz bir bütçe aralığı var mı?",
+                        "Thanks, that really helps. To recommend the right pass, is there a budget range you have in "
+                        "mind for the ticket?"),
+    "ask_role_goal": ("Not aldım. Şu an hangi roldesiniz ve etkinlikten en çok ne bekliyorsunuz?",
+                      "Noted. What's your current role, and what would you most like to get from the event?"),
+
     # ---- itirazlar: önce dürüst sınır, sonra brief'teki somut değer
     "obj_investor_match": ("Açık olmak isterim: birebir yatırımcı görüşmesi ya da yatırım garanti edemeyiz. "
                            "Investor-Founder Matchmaking için başvuru yapabilirsiniz; onay kontenjana bağlı. "

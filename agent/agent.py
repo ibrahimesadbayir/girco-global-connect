@@ -14,6 +14,7 @@ import re
 from dataclasses import dataclass, field
 
 from agent.booking import book, status_text, with_retry
+from agent import writer
 from agent.guardrails import Guardrails
 from agent.policy import Params, choose_offer
 from sim import seed
@@ -46,6 +47,9 @@ _TOPICS = {
     "discount": re.compile(r"indirim|discount|kampanya|campaign|promo|kupon|coupon|USFOUNDER|EARLY20", re.I),
     "online_value": re.compile(r"\bonline\b|zoom|uzaktan|remote", re.I),
 }
+
+_ROLE_HINT = re.compile(r"kurucu|founder|co-founder|yatırımcı|investor|angel|öğrenci|student|ürün|product|"
+                        r"mühendis|engineer|çalışıyorum|i work|i'm a|i am a|ceo|cto", re.I)
 
 # CRM'de (PATCH /leads → next_action) bıraktığımız işaretler: tekrar gelen olay/tetik ikinci kez işlenmez.
 _DONE_MARKERS = ("offer_made:", "agent_done:", "do_not_contact")
@@ -154,6 +158,11 @@ class SalesAgent:
 
         def say(text: str, act: str, offer: dict | None = None) -> str:
             nonlocal lang
+            # LLM yazıcı (AGENT_WRITER): müşterinin son sözüne cevap veren doğal cümle; kural çiğnerse şablona dönülür
+            hist = [(role, t) for role, _, t in r.turns if role in ("agent", "persona")]
+            cand = writer.rewrite(text, act, hist, lang)
+            if cand and writer.accept(cand, text, act) and self.guard.check(cand, r.quoted_prices, lang) == cand:
+                text = cand
             text = self.guard.check(text, r.quoted_prices, lang)
             if ch != "voice":  # yazılı kanalda konuşma /messages üzerinden gerçekten gönderilir
                 try:
@@ -174,9 +183,19 @@ class SalesAgent:
             return ans
 
         # 1) selam (pazar farkında) + ihtiyaç
-        say(_t("greet", lang, name=lead["name"].split()[0], dates=seed.EVENT["dates"], loc=loc(lead, lang),
-              channel=ch), "greet")
-        ans = say(_t("ask_needs", lang), "ask_needs")
+        greet_ans = say(_t("greet", lang, name=lead["name"].split()[0], dates=seed.EVENT["dates"],
+                           loc=loc(lead, lang), channel=ch), "greet")
+        # Müşteriyi dinle: selamlaşmada zaten söylediğini tekrar sorma, sadece eksik olanı sor.
+        said_budget = _MONEY.search(greet_ans)
+        said_role = _ROLE_HINT.search(greet_ans)
+        if said_budget and said_role:
+            ans = greet_ans
+        elif said_role:
+            ans = greet_ans + " " + say(_t("ask_budget_only", lang), "ask_needs")
+        elif said_budget:
+            ans = greet_ans + " " + say(_t("ask_role_goal", lang), "ask_needs")
+        else:
+            ans = say(_t("ask_needs", lang), "ask_needs")
         m = _MONEY.search(ans)
         if m:
             mem["budget"] = float(m.group(1) or m.group(2))
@@ -192,7 +211,7 @@ class SalesAgent:
             mem["topics"].add(topic)
             return say(_t(f"obj_{topic}", lang, role_fit=seg_fit), "answer_objection")
 
-        needs_ans = ans
+        needs_ans = ans  # selamlaşma + ihtiyaç cevapları birlikte: müşterinin açtığı her konu yakalanır
         ans = answer(lead["objection"])
         for topic, rx in _TOPICS.items():
             if topic not in mem["topics"] and (rx.search(ans) or (topic != "discount" and rx.search(needs_ans))):
