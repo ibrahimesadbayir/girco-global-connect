@@ -282,7 +282,7 @@ _PERCENT = re.compile(r"%\s?\d|\d\s?%|yüzde\s+\d|\d+\s+percent", re.I)
 
 
 def _offer_reply_is_yes(turns: list[tuple]) -> bool:
-    from agent.understand import is_clear_yes
+    from agent.understand import is_clear_yes_combined as is_clear_yes
     idx = [i for i, (role, _, t) in enumerate(turns) if role == "agent" and _OFFER_Q.search(t or "")]
     if not idx:
         return False

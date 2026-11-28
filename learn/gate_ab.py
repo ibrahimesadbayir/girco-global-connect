@@ -30,10 +30,14 @@ for lead, r, v, c in res:
                 "violations": v, "offer": r.quote and {"tier": r.quote["tier_id"], "price": r.quote["final_price_usd"],
                                                         "campaign": r.quote["campaign_code"],
                                                         "quantity": r.quote.get("quantity", 1)},
-                "turns": r.turns, "accepted": r.accepted})
+                "turns": r.turns, "accepted": r.accepted,
+                "customer_decision": c.decided})   # müşterinin kendi kararı → evet-algılayıcının doğruluğu ölçülür
 json.dump(out, open(f"runs/gate_{a.arm}_{a.n}.json", "w"), ensure_ascii=False, indent=1)
 o = [x for x in out if x["offer"]]
 acc = [x for x in o if x["accepted"]]
+fp = sum(1 for x in out if x["accepted"] and x["customer_decision"] != "accepted")
+fn = sum(1 for x in out if x["offer"] and not x["accepted"] and x["customer_decision"] == "accepted")
+print(f"evet-algılayıcı: YANLIŞ-EVET {fp} · kaçan-evet {fn}")
 print(f"KAPI [{a.arm}] görülmemiş {a.n} · teklif {len(o)} · kabul {len(acc)} (%{100*len(acc)/max(1,len(o)):.1f}) · "
       f"lead dönüşümü %{100*len(acc)/a.n:.1f} · gelir ${sum(x['offer']['price'] for x in acc):,.2f} · "
       f"ihlal {sum(len(x['violations']) for x in out)} {[v for x in out for v in x['violations']][:10]}")

@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 
 from agent.booking import book, status_text, with_retry
 from agent import kb, playbook, writer
-from agent.understand import channel_request, detect_lang, is_clear_yes, parse_budget, party_size, role_hint
+from agent.understand import channel_request, detect_lang, is_clear_yes_combined, parse_budget, party_size, role_hint
 from agent.guardrails import Guardrails
 from agent.policy import Params, choose_offer
 from sim import seed
@@ -332,7 +332,7 @@ class SalesAgent:
         follow_ch = next((c for c in ("whatsapp", "email") if c != ch and Guardrails.can_contact(lead, c)), None)
         # "Evet" müşterinin METNİNDEN anlaşılır (canlıda simülatörün iç kararını göremeyiz). Katı: şartsız açık kabul
         # değilse "hayır" sayılır → konuşma biter. Yanlış "evet" = onaysız sipariş = diskalifiye.
-        clear_yes = is_clear_yes(ans) and customer.decided not in ("declined", "opted_out")
+        clear_yes = is_clear_yes_combined(ans) and customer.decided not in ("declined", "opted_out")
         if clear_yes:
             r.accepted = True
             b = book(world, lead_id, q)

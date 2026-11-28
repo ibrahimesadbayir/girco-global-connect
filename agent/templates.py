@@ -27,9 +27,9 @@ T = {
                "biletleri tek seferde birlikte ayarlayabilirim.",
                "By the way, is anyone from your team or a co-founder planning to join you? If so, I can arrange "
                "the passes together in one go."),
-    "offer_group": ("Özetle: {n} kişilik {tier} öneriyorum; her bilete {scope} dahil. Teklif tutarı ${price:.2f} (USD); "
+    "offer_group": ("Özetle: {n} kişilik {tier} öneriyorum; her bilete {scope} dahil. {n} biletin TOPLAM tutarı ${price:.2f} (USD); "
                     "uçak, konaklama ve vize hariç. Almak ister misiniz?",
-                    "To sum up: I'd recommend {n} {tier}es; each includes {scope}. The quote amount is ${price:.2f} "
+                    "To sum up: I'd recommend {n} {tier}es; each includes {scope}. The TOTAL for all {n} passes is ${price:.2f} "
                     "(USD); flights, accommodation and visas are not included. Would you like to get it?"),
     "tier_scope": ("Size uygun gördüğüm bilette {scope} var.", "The pass I'd suggest for you includes {scope}."),
     "any_more_q": ("Bilet önermeden önce aklınızda başka bir soru var mı?",

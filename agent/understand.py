@@ -446,9 +446,9 @@ _YES = re.compile(
 _NOT_YES = re.compile(
     r"\b(hayır|istemiyorum|almayacağım|almayayım|almam|alamam|pas geçiyorum|vazgeç|şimdilik|sonra|daha sonra|"
     r"düşüneyim|düşüneceğim|düşünmem lazım|emin değilim|bilmiyorum|belki|bakarım|değerlendir|kararsız|"
-    r"ama|fakat|ancak|lakin|yalnız|şartıyla|eğer|önce|bekle|teyit|netleş|"
+    r"ama|fakat|ancak|lakin|yalnız|şartıyla|koşuluyla|varsayarak|eğer|önce|bekle|teyit|netleş|"
     r"no|not|nope|i'?ll pass|i will pass|pass for now|pass on (it|this)|later|maybe|perhaps|not sure|unsure|think about|consider|hold off|wait|"
-    r"but|however|unless|if|only if|before|first|confirm (whether|if)|depends|check)\b|n't\b|\?", re.I)
+    r"but|however|unless|if|only if|before|first|confirm (whether|if)|depends|check|assuming|provided)\b|n't\b|\?", re.I)
 
 
 _LOGISTICS_Q = re.compile(r"ödeme|payment|pay\b|link|bağlantı|fatura|invoice|receipt|makbuz|sipariş|order|onay (e-?posta|mail)|"
@@ -478,3 +478,50 @@ def is_clear_yes(text: str) -> bool:
                 continue
             return False
     return True
+
+
+# ---------------------------------------------------------------- v2: taahhüt cümlesi tabanlı "evet" (is_clear_yes'in yerine)
+# Sorun (1.000 Claude müşterisi): müşteriler önce teşekkür edip SONRA "Founder Pass'i alıyorum" diyor; v1 "evet"in ilk
+# cümlede olmasını şart koştuğu ve zararsız olumsuzlukları ("what isn't included", "garanti olmasa da") ret saydığı için
+# 146 açık "evet"i kaçırdı. v2: satın alma TAAHHÜDÜ içeren yan cümleyi bulur; o yan cümle şartsız olmalı ve konuşmanın
+# geri kalanında kabulü geri alan/erteleyen/şarta bağlayan hiçbir ifade olmamalı. Emin değilse yine "hayır".
+_COMMIT = re.compile(
+    r"(\b\w*(pass|bilet|paket)\w*'?\w*\s+(\S+\s+){0,6}?(alıyorum|alacağım|almak istiyorum|satın alıyorum|satın almak istiyorum)\b"
+    r"|\b(alıyorum|almak istiyorum|satın alıyorum|onaylıyorum|kabul ediyorum)\b"
+    r"|\bi'?ll take\b|\bi will take\b|\bi'?d like to (get|buy|take|purchase)\b|\bi'?ll buy\b|\bi will buy\b|\bi'?ll get\b"
+    r"|\blet'?s do it\b|\bi accept\b|\bi confirm\b|\bcount me in\b|\bsign me up\b|\bgo ahead (and|with)\b|\bplease proceed\b"
+    r"|\bbook (it|me)\b|\bi'?m in\b)", re.I)
+_RETRACT = re.compile(
+    r"(almayacağım|almayayım|almıyorum|alamayacağım|alamam|almam\b|almayacağız|almıyoruz|istemiyorum|vazgeç|pas geç|"
+    r"şimdilik|daha sonra|sonra (karar|düşün|bakar|dönerim)|düşüneyim|düşüneceğim|düşünmem lazım|emin değilim|kararsız|"
+    r"belki|değerlendireceğim|değerlendirip|beklemek istiyorum|bekleyeceğim|"
+    r"won'?t (take|buy)|not (going|ready) to (buy|take|purchase|commit)|i'?ll pass|pass (on|for now)|decline|"
+    r"not right now|maybe|perhaps|i'?ll think|need (more )?time|hold off|later|not sure|unsure|"
+    r"eğer\b|şartıyla|koşuluyla|varsayarak|assuming|provided that|as long as|on condition|only if|\bunless\b|\bif you\b|"
+    r"\bif (the|it|i|we|there)\b|ancak (önce|eğer)|but (first|only)|before i (buy|commit|decide))", re.I)
+_CLAUSE = re.compile(r"[;:]|(?<=[.!?])\s+|,\s+(?:ama|fakat|ancak|but|however)\s+", re.I)
+
+
+def is_clear_yes_v2(text: str) -> bool:
+    if not text or not text.strip():
+        return False
+    low = text.lower()
+    if _RETRACT.search(low):
+        return False
+    sents = re.split(r"(?<=[.!?])\s+", text.strip())
+    # kabulden SONRA "Ama/But/Ancak…" ile başlayan cümle = kabul şarta bağlandı → hayır
+    if any(re.match(r"\s*(ama|fakat|ancak|lakin|yalnız|but|however|though)\b", x, re.I) for x in sents[1:]):
+        return False
+    for snt in sents:
+        if "?" in snt and not _LOGISTICS_Q.search(snt):
+            return False          # satın almayla ilgisiz açık soru → karar verilmemiş
+    clauses = [c for c in _CLAUSE.split(text) if c and c.strip()]
+    for c in clauses:
+        if _COMMIT.search(c) and not re.search(r"\b(ama|fakat|ancak|but|however)\b", c, re.I):
+            return True
+    return False
+
+
+def is_clear_yes_combined(text: str) -> bool:
+    """v1 (ilk cümle şartsız evet) VEYA v2 (taahhüt yan cümlesi). İkisi de kesin-doğru koşularda 0 yanlış-evet."""
+    return is_clear_yes(text) or is_clear_yes_v2(text)
