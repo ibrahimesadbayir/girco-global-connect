@@ -1,0 +1,1966 @@
+{
+ "generated_at": "2026-11-28T16:45:33+00:00",
+ "source": "eğitim sahası (sim) · canlı API değil",
+ "agent_version": "v0",
+ "customer_model": "merkez",
+ "params": {
+  "budget_safety": 0.9,
+  "list_margin": 0.2,
+  "use_usfounder40": true,
+  "operator_founder": true,
+  "offer_if_over_budget": true
+ },
+ "kpi": {
+  "leads": 24,
+  "orders": 13,
+  "revenue": 3370.2,
+  "offers": 21,
+  "violations": 0,
+  "conversion": 0.542
+ },
+ "inventory": {
+  "Student Pass": {
+   "price": 89.0,
+   "available": 63,
+   "capacity": 120
+  },
+  "Community Pass": {
+   "price": 169.0,
+   "available": 88,
+   "capacity": 260
+  },
+  "Founder Pass": {
+   "price": 289.0,
+   "available": 121,
+   "capacity": 440
+  },
+  "Investor Pass": {
+   "price": 549.0,
+   "available": 63,
+   "capacity": 180
+  }
+ },
+ "leads": [
+  {
+   "lead_id": "lead_014",
+   "name": "Elif Yılmaz",
+   "city": "New York",
+   "country": "ABD",
+   "region": "US",
+   "segment": "founder",
+   "budget_crm": 300,
+   "intent": 68,
+   "consent": {
+    "voice": true,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "investor_match",
+   "stage_before": "proposal_sent",
+   "stage_after": "booked",
+   "offer": {
+    "tier": "Founder Pass",
+    "price": 231.2,
+    "list_price": 289.0,
+    "campaign": "EARLY20"
+   },
+   "order": {
+    "id": "order_0003",
+    "amount": 231.2,
+    "state": "confirmed_mock"
+   },
+   "outcome": "order",
+   "skipped": null,
+   "violations": [],
+   "channels": [
+    "voice",
+    "whatsapp"
+   ],
+   "turns": [
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Merhaba Elif, ben Girişimciler Global Connect ekibinden arıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz. Birkaç dakikanız var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Merhaba, evet dinliyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Bir startup'ın kurucusuyum. Bilete en fazla 313 dolar ayırabilirim. Açıkçası en çok yatırımcılarla birebir görüşmek istiyorum, bu kesin olacak mı?"
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Açık olmak isterim: birebir yatırımcı görüşmesi ya da yatırım garanti edemeyiz. Investor-Founder Matchmaking için başvuru yapabilirsiniz; onay kontenjana bağlı."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Anladım, mantıklı."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size Founder Pass öneriyorum, fiyatı $231.20 (EARLY20 kampanyasıyla). Almak ister misiniz?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Tamam, alıyorum. Onaylıyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Harika, siparişiniz oluşturuldu. Özeti whatsapp üzerinden de iletiyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Elif, Founder Pass siparişinizin özeti: $231.20, 15–16 Mayıs 2027 İstanbul. Uçak, konaklama ve vize dahil değildir."
+    }
+   ]
+  },
+  {
+   "lead_id": "lead_001",
+   "name": "Merve Kaya",
+   "city": "New York",
+   "country": "ABD",
+   "region": "US",
+   "segment": "founder",
+   "budget_crm": 350,
+   "intent": 42,
+   "consent": {
+    "voice": true,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "online_value",
+   "stage_before": "qualified",
+   "stage_after": "booked",
+   "offer": {
+    "tier": "Founder Pass",
+    "price": 231.2,
+    "list_price": 289.0,
+    "campaign": "EARLY20"
+   },
+   "order": {
+    "id": "order_0007",
+    "amount": 231.2,
+    "state": "confirmed_mock"
+   },
+   "outcome": "order",
+   "skipped": null,
+   "violations": [],
+   "channels": [
+    "voice",
+    "whatsapp"
+   ],
+   "turns": [
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Merhaba Merve, ben Girişimciler Global Connect ekibinden arıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz. Birkaç dakikanız var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Hi, sure, go ahead."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "So I can suggest the best fit: what's your current role, what do you hope to get from the event, and do you have a ticket budget in mind?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "I'm a startup founder. My budget is limited, it needs to be reasonable. I feel I can get the same from online networking. Why attend in person?"
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "In-person networking, the Startup Showcase and direct contact with the Istanbul ecosystem give value you can't get online; the programme runs in Turkish and English."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "OK, but is an investor meeting guaranteed?"
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "To be transparent: we can't guarantee 1:1 investor meetings or investment. You can apply for Investor-Founder Matchmaking; approval depends on capacity."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "OK, but is an investor meeting guaranteed?"
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "I'd recommend the Founder Pass; the price is $231.20 (with the EARLY20 campaign). Would you like to get it?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "OK, I'll take it. I confirm."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Great, your order is created. I'll also send the summary via whatsapp."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Merve, summary of your Founder Pass order: $231.20, 15–16 May 2027 Istanbul. Flights, accommodation and visas are not included."
+    }
+   ]
+  },
+  {
+   "lead_id": "lead_002",
+   "name": "Emre Demir",
+   "city": "Berlin",
+   "country": "Almanya",
+   "region": "EU",
+   "segment": "investor",
+   "budget_crm": 650,
+   "intent": 44,
+   "consent": {
+    "voice": true,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "investor_match",
+   "stage_before": "interested",
+   "stage_after": "booked",
+   "offer": {
+    "tier": "Investor Pass",
+    "price": 549.0,
+    "list_price": 549.0,
+    "campaign": null
+   },
+   "order": {
+    "id": "order_0011",
+    "amount": 549.0,
+    "state": "confirmed_mock"
+   },
+   "outcome": "order",
+   "skipped": null,
+   "violations": [],
+   "channels": [
+    "voice",
+    "whatsapp"
+   ],
+   "turns": [
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Merhaba Emre, ben Girişimciler Global Connect ekibinden arıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz. Birkaç dakikanız var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Merhaba, evet dinliyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Melek yatırımcıyım, erken aşamaya bakıyorum. Bilete en fazla 558 dolar ayırabilirim. Açıkçası en çok yatırımcılarla birebir görüşmek istiyorum, bu kesin olacak mı?"
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Açık olmak isterim: birebir yatırımcı görüşmesi ya da yatırım garanti edemeyiz. Investor-Founder Matchmaking için başvuru yapabilirsiniz; onay kontenjana bağlı."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Anladım, mantıklı."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size Investor Pass öneriyorum, fiyatı $549.00. Almak ister misiniz?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Tamam, alıyorum. Onaylıyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Harika, siparişiniz oluşturuldu. Özeti whatsapp üzerinden de iletiyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Emre, Investor Pass siparişinizin özeti: $549.00, 15–16 Mayıs 2027 İstanbul. Uçak, konaklama ve vize dahil değildir."
+    }
+   ]
+  },
+  {
+   "lead_id": "lead_003",
+   "name": "Selin Aksoy",
+   "city": "Boston",
+   "country": "ABD",
+   "region": "US",
+   "segment": "operator",
+   "budget_crm": 220,
+   "intent": 46,
+   "consent": {
+    "voice": true,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "fit",
+   "stage_before": "contacted",
+   "stage_after": "proposal_sent",
+   "offer": {
+    "tier": "Community Pass",
+    "price": 169.0,
+    "list_price": 169.0,
+    "campaign": null
+   },
+   "order": null,
+   "outcome": "declined",
+   "skipped": null,
+   "violations": [],
+   "channels": [
+    "voice",
+    "whatsapp"
+   ],
+   "turns": [
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Merhaba Selin, ben Girişimciler Global Connect ekibinden arıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz. Birkaç dakikanız var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Hi, sure, go ahead."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "So I can suggest the best fit: what's your current role, what do you hope to get from the event, and do you have a ticket budget in mind?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "I work in product at a tech company. I can spend up to $200 on a ticket. I'm not sure which ticket fits me."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "I'll match the ticket to your role: Founder Pass for founders, Community Pass for the community; student and investor passes require approval."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Got it, makes sense."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "I'd recommend the Community Pass; the price is $169.00. Would you like to get it?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "I'm still not convinced, no for now."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Understood, thanks for your time. I can send the programme details via whatsapp."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Selin, as discussed, the Global Connect 2027 programme: 15–16 May, Istanbul. Reply here with any questions."
+    }
+   ]
+  },
+  {
+   "lead_id": "lead_004",
+   "name": "Can Yıldırım",
+   "city": "Amsterdam",
+   "country": "Hollanda",
+   "region": "EU",
+   "segment": "founder",
+   "budget_crm": 350,
+   "intent": 48,
+   "consent": {
+    "voice": true,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "travel",
+   "stage_before": "contacted",
+   "stage_after": "booked",
+   "offer": {
+    "tier": "Founder Pass",
+    "price": 231.2,
+    "list_price": 289.0,
+    "campaign": "EARLY20"
+   },
+   "order": {
+    "id": "order_0017",
+    "amount": 231.2,
+    "state": "confirmed_mock"
+   },
+   "outcome": "order",
+   "skipped": null,
+   "violations": [],
+   "channels": [
+    "voice",
+    "whatsapp"
+   ],
+   "turns": [
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Merhaba Can, ben Girişimciler Global Connect ekibinden arıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz. Birkaç dakikanız var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Merhaba, evet dinliyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Bir startup'ın kurucusuyum. Bütçem kısıtlı, makul bir şey olmalı. İstanbul'a uçak ve otel masrafına değer mi? Bunlar dahil mi?"
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Bilgi vereyim: uçak, konaklama ve vize bilete dahil değil. İki gün boyunca diaspora ve İstanbul ekosistemini tek yerde bulmak, yolculuğu değerli kılan kısım."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Anladım, mantıklı."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size Founder Pass öneriyorum, fiyatı $231.20 (EARLY20 kampanyasıyla). Almak ister misiniz?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Tamam, alıyorum. Onaylıyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Harika, siparişiniz oluşturuldu. Özeti whatsapp üzerinden de iletiyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Can, Founder Pass siparişinizin özeti: $231.20, 15–16 Mayıs 2027 İstanbul. Uçak, konaklama ve vize dahil değildir."
+    }
+   ]
+  },
+  {
+   "lead_id": "lead_005",
+   "name": "Ceren Çelik",
+   "city": "London",
+   "country": "BK",
+   "region": "EU",
+   "segment": "student",
+   "budget_crm": 120,
+   "intent": 50,
+   "consent": {
+    "voice": true,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "online_value",
+   "stage_before": "interested",
+   "stage_after": "proposal_sent",
+   "offer": {
+    "tier": "Student Pass",
+    "price": 89.0,
+    "list_price": 89.0,
+    "campaign": null
+   },
+   "order": null,
+   "outcome": "declined",
+   "skipped": null,
+   "violations": [],
+   "channels": [
+    "voice",
+    "whatsapp"
+   ],
+   "turns": [
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Merhaba Ceren, ben Girişimciler Global Connect ekibinden arıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz. Birkaç dakikanız var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Merhaba, evet dinliyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "I'm a master's student. I can spend up to $108 on a ticket. I feel I can get the same from online networking. Why attend in person?"
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "In-person networking, the Startup Showcase and direct contact with the Istanbul ecosystem give value you can't get online; the programme runs in Turkish and English."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "OK, but is an investor meeting guaranteed?"
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "To be transparent: we can't guarantee 1:1 investor meetings or investment. You can apply for Investor-Founder Matchmaking; approval depends on capacity."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "OK, but is an investor meeting guaranteed?"
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "I'd recommend the Student Pass; the price is $89.00. Would you like to get it?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "I'm still not convinced, no for now."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Understood, thanks for your time. I can send the programme details via whatsapp."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Ceren, as discussed, the Global Connect 2027 programme: 15–16 May, Istanbul. Reply here with any questions."
+    }
+   ]
+  },
+  {
+   "lead_id": "lead_006",
+   "name": "Kerem Şahin",
+   "city": "Paris",
+   "country": "Fransa",
+   "region": "EU",
+   "segment": "founder",
+   "budget_crm": 280,
+   "intent": 52,
+   "consent": {
+    "voice": true,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "investor_match",
+   "stage_before": "qualified",
+   "stage_after": "proposal_sent",
+   "offer": {
+    "tier": "Founder Pass",
+    "price": 231.2,
+    "list_price": 289.0,
+    "campaign": "EARLY20"
+   },
+   "order": null,
+   "outcome": "declined",
+   "skipped": null,
+   "violations": [],
+   "channels": [
+    "voice",
+    "whatsapp"
+   ],
+   "turns": [
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Merhaba Kerem, ben Girişimciler Global Connect ekibinden arıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz. Birkaç dakikanız var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Merhaba, evet dinliyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Bir startup'ın kurucusuyum. Bilete en fazla 320 dolar ayırabilirim. Açıkçası en çok yatırımcılarla birebir görüşmek istiyorum, bu kesin olacak mı?"
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Açık olmak isterim: birebir yatırımcı görüşmesi ya da yatırım garanti edemeyiz. Investor-Founder Matchmaking için başvuru yapabilirsiniz; onay kontenjana bağlı."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Anladım, mantıklı."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size Founder Pass öneriyorum, fiyatı $231.20 (EARLY20 kampanyasıyla). Almak ister misiniz?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Hâlâ ikna olmadım, şimdilik hayır."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Anlıyorum, zaman ayırdığınız için teşekkürler. Program bilgisini whatsapp ile iletebilirim."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Kerem, konuştuğumuz gibi Global Connect 2027 programı: 15–16 Mayıs, İstanbul. Sorunuz olursa buradan yazabilirsiniz."
+    }
+   ]
+  },
+  {
+   "lead_id": "lead_007",
+   "name": "Derya Ergin",
+   "city": "Toronto",
+   "country": "Kanada",
+   "region": "OTHER",
+   "segment": "investor",
+   "budget_crm": 700,
+   "intent": 54,
+   "consent": {
+    "voice": true,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "fit",
+   "stage_before": "qualified",
+   "stage_after": "booked",
+   "offer": {
+    "tier": "Investor Pass",
+    "price": 549.0,
+    "list_price": 549.0,
+    "campaign": null
+   },
+   "order": {
+    "id": "order_0025",
+    "amount": 549.0,
+    "state": "confirmed_mock"
+   },
+   "outcome": "order",
+   "skipped": null,
+   "violations": [],
+   "channels": [
+    "voice",
+    "whatsapp"
+   ],
+   "turns": [
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Merhaba Derya, ben Girişimciler Global Connect ekibinden arıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz. Birkaç dakikanız var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Merhaba, evet dinliyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Melek yatırımcıyım, erken aşamaya bakıyorum. Bilete en fazla 725 dolar ayırabilirim. Hangi bilet bana uygun, emin değilim."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Rolünüze göre en uygun bileti seçiyorum; kurucular için Founder Pass, topluluk için Community Pass, öğrenci ve yatırımcı biletleri ise onaya tabi."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Anladım, mantıklı."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size Investor Pass öneriyorum, fiyatı $549.00. Almak ister misiniz?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Tamam, alıyorum. Onaylıyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Harika, siparişiniz oluşturuldu. Özeti whatsapp üzerinden de iletiyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Derya, Investor Pass siparişinizin özeti: $549.00, 15–16 Mayıs 2027 İstanbul. Uçak, konaklama ve vize dahil değildir."
+    }
+   ]
+  },
+  {
+   "lead_id": "lead_008",
+   "name": "Barış Özkan",
+   "city": "Zurich",
+   "country": "İsviçre",
+   "region": "EU",
+   "segment": "operator",
+   "budget_crm": 210,
+   "intent": 56,
+   "consent": {
+    "voice": true,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "travel",
+   "stage_before": "proposal_sent",
+   "stage_after": "booked",
+   "offer": {
+    "tier": "Community Pass",
+    "price": 169.0,
+    "list_price": 169.0,
+    "campaign": null
+   },
+   "order": {
+    "id": "order_0029",
+    "amount": 169.0,
+    "state": "confirmed_mock"
+   },
+   "outcome": "order",
+   "skipped": null,
+   "violations": [],
+   "channels": [
+    "voice",
+    "whatsapp"
+   ],
+   "turns": [
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Merhaba Barış, ben Girişimciler Global Connect ekibinden arıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz. Birkaç dakikanız var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Merhaba, evet dinliyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Bir teknoloji şirketinde ürün tarafında çalışıyorum. Bütçem kısıtlı, makul bir şey olmalı. İstanbul'a uçak ve otel masrafına değer mi? Bunlar dahil mi?"
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Bilgi vereyim: uçak, konaklama ve vize bilete dahil değil. İki gün boyunca diaspora ve İstanbul ekosistemini tek yerde bulmak, yolculuğu değerli kılan kısım."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Anladım, mantıklı."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size Community Pass öneriyorum, fiyatı $169.00. Almak ister misiniz?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Tamam, alıyorum. Onaylıyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Harika, siparişiniz oluşturuldu. Özeti whatsapp üzerinden de iletiyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Barış, Community Pass siparişinizin özeti: $169.00, 15–16 Mayıs 2027 İstanbul. Uçak, konaklama ve vize dahil değildir."
+    }
+   ]
+  },
+  {
+   "lead_id": "lead_009",
+   "name": "Gizem Uçar",
+   "city": "Munich",
+   "country": "Almanya",
+   "region": "EU",
+   "segment": "student",
+   "budget_crm": 100,
+   "intent": 0,
+   "consent": {
+    "voice": false,
+    "whatsapp": false,
+    "email": false
+   },
+   "objection": "online_value",
+   "stage_before": "not_interested",
+   "stage_after": "not_interested",
+   "offer": null,
+   "order": null,
+   "outcome": "opt_out",
+   "skipped": "opted_out",
+   "violations": [],
+   "channels": [],
+   "turns": []
+  },
+  {
+   "lead_id": "lead_010",
+   "name": "Onur Ateş",
+   "city": "Washington",
+   "country": "ABD",
+   "region": "US",
+   "segment": "founder",
+   "budget_crm": 400,
+   "intent": 60,
+   "consent": {
+    "voice": true,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "investor_match",
+   "stage_before": "booked",
+   "stage_after": "booked",
+   "offer": null,
+   "order": null,
+   "outcome": "no_response",
+   "skipped": "already_booked",
+   "violations": [],
+   "channels": [],
+   "turns": []
+  },
+  {
+   "lead_id": "lead_011",
+   "name": "Burcu Doğan",
+   "city": "Atlanta",
+   "country": "ABD",
+   "region": "US",
+   "segment": "operator",
+   "budget_crm": 190,
+   "intent": 62,
+   "consent": {
+    "voice": true,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "fit",
+   "stage_before": "contacted",
+   "stage_after": "proposal_sent",
+   "offer": {
+    "tier": "Community Pass",
+    "price": 169.0,
+    "list_price": 169.0,
+    "campaign": null
+   },
+   "order": null,
+   "outcome": "declined",
+   "skipped": null,
+   "violations": [],
+   "channels": [
+    "voice",
+    "whatsapp"
+   ],
+   "turns": [
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Merhaba Burcu, ben Girişimciler Global Connect ekibinden arıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz. Birkaç dakikanız var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Merhaba, evet dinliyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Bir teknoloji şirketinde ürün tarafında çalışıyorum. Bütçem kısıtlı, makul bir şey olmalı. Hangi bilet bana uygun, emin değilim."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Rolünüze göre en uygun bileti seçiyorum; kurucular için Founder Pass, topluluk için Community Pass, öğrenci ve yatırımcı biletleri ise onaya tabi."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Anladım, mantıklı."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size Community Pass öneriyorum, fiyatı $169.00. Almak ister misiniz?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Hâlâ ikna olmadım, şimdilik hayır."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Anlıyorum, zaman ayırdığınız için teşekkürler. Program bilgisini whatsapp ile iletebilirim."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Burcu, konuştuğumuz gibi Global Connect 2027 programı: 15–16 Mayıs, İstanbul. Sorunuz olursa buradan yazabilirsiniz."
+    }
+   ]
+  },
+  {
+   "lead_id": "lead_012",
+   "name": "Tolga Güler",
+   "city": "Stockholm",
+   "country": "İsveç",
+   "region": "EU",
+   "segment": "founder",
+   "budget_crm": 320,
+   "intent": 64,
+   "consent": {
+    "voice": true,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "travel",
+   "stage_before": "interested",
+   "stage_after": "booked",
+   "offer": {
+    "tier": "Founder Pass",
+    "price": 231.2,
+    "list_price": 289.0,
+    "campaign": "EARLY20"
+   },
+   "order": {
+    "id": "order_0035",
+    "amount": 231.2,
+    "state": "confirmed_mock"
+   },
+   "outcome": "order",
+   "skipped": null,
+   "violations": [],
+   "channels": [
+    "voice",
+    "whatsapp"
+   ],
+   "turns": [
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Merhaba Tolga, ben Girişimciler Global Connect ekibinden arıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz. Birkaç dakikanız var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Merhaba, evet dinliyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Bir startup'ın kurucusuyum. Bütçem kısıtlı, makul bir şey olmalı. İstanbul'a uçak ve otel masrafına değer mi? Bunlar dahil mi?"
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Bilgi vereyim: uçak, konaklama ve vize bilete dahil değil. İki gün boyunca diaspora ve İstanbul ekosistemini tek yerde bulmak, yolculuğu değerli kılan kısım."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Anladım, mantıklı."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size Founder Pass öneriyorum, fiyatı $231.20 (EARLY20 kampanyasıyla). Almak ister misiniz?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "OK, I'll take it. I confirm."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Great, your order is created. I'll also send the summary via whatsapp."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Tolga, summary of your Founder Pass order: $231.20, 15–16 May 2027 Istanbul. Flights, accommodation and visas are not included."
+    }
+   ]
+  },
+  {
+   "lead_id": "lead_013",
+   "name": "Aslı Arslan",
+   "city": "Houston",
+   "country": "ABD",
+   "region": "US",
+   "segment": "investor",
+   "budget_crm": 550,
+   "intent": 66,
+   "consent": {
+    "voice": true,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "online_value",
+   "stage_before": "contacted",
+   "stage_after": "proposal_sent",
+   "offer": {
+    "tier": "Founder Pass",
+    "price": 289.0,
+    "list_price": 289.0,
+    "campaign": null
+   },
+   "order": null,
+   "outcome": "declined",
+   "skipped": null,
+   "violations": [],
+   "channels": [
+    "voice",
+    "whatsapp"
+   ],
+   "turns": [
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Merhaba Aslı, ben Girişimciler Global Connect ekibinden arıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz. Birkaç dakikanız var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Merhaba, evet dinliyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Melek yatırımcıyım, erken aşamaya bakıyorum. Bütçem kısıtlı, makul bir şey olmalı. Online networking ile de aynı şeyi yapabilirim gibi geliyor, neden gelmeliyim?"
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Yüz yüze networking, Startup Showcase ve İstanbul'daki ekosistemle doğrudan temas online'da yakalanamayan değeri sağlıyor; program Türkçe ve İngilizce."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Anladım, mantıklı."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size Founder Pass öneriyorum, fiyatı $289.00. Almak ister misiniz?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Hâlâ ikna olmadım, şimdilik hayır."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Anlıyorum, zaman ayırdığınız için teşekkürler. Program bilgisini whatsapp ile iletebilirim."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Aslı, konuştuğumuz gibi Global Connect 2027 programı: 15–16 Mayıs, İstanbul. Sorunuz olursa buradan yazabilirsiniz."
+    }
+   ]
+  },
+  {
+   "lead_id": "lead_015",
+   "name": "Kaan Koç",
+   "city": "Rotterdam",
+   "country": "Hollanda",
+   "region": "EU",
+   "segment": "founder",
+   "budget_crm": 360,
+   "intent": 70,
+   "consent": {
+    "voice": true,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "fit",
+   "stage_before": "qualified",
+   "stage_after": "booked",
+   "offer": {
+    "tier": "Founder Pass",
+    "price": 289.0,
+    "list_price": 289.0,
+    "campaign": null
+   },
+   "order": {
+    "id": "order_0041",
+    "amount": 289.0,
+    "state": "confirmed_mock"
+   },
+   "outcome": "order",
+   "skipped": null,
+   "violations": [],
+   "channels": [
+    "voice",
+    "whatsapp"
+   ],
+   "turns": [
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Merhaba Kaan, ben Girişimciler Global Connect ekibinden arıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz. Birkaç dakikanız var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Merhaba, evet dinliyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Bir startup'ın kurucusuyum. Bilete en fazla 356 dolar ayırabilirim. Hangi bilet bana uygun, emin değilim."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Rolünüze göre en uygun bileti seçiyorum; kurucular için Founder Pass, topluluk için Community Pass, öğrenci ve yatırımcı biletleri ise onaya tabi."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Anladım, mantıklı."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size Founder Pass öneriyorum, fiyatı $289.00. Almak ister misiniz?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Tamam, alıyorum. Onaylıyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Harika, siparişiniz oluşturuldu. Özeti whatsapp üzerinden de iletiyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Kaan, Founder Pass siparişinizin özeti: $289.00, 15–16 Mayıs 2027 İstanbul. Uçak, konaklama ve vize dahil değildir."
+    }
+   ]
+  },
+  {
+   "lead_id": "lead_016",
+   "name": "Deniz Tekin",
+   "city": "Dubai",
+   "country": "BAE",
+   "region": "OTHER",
+   "segment": "operator",
+   "budget_crm": 220,
+   "intent": 72,
+   "consent": {
+    "voice": false,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "travel",
+   "stage_before": "contacted",
+   "stage_after": "booked",
+   "offer": {
+    "tier": "Community Pass",
+    "price": 169.0,
+    "list_price": 169.0,
+    "campaign": null
+   },
+   "order": {
+    "id": "order_0045",
+    "amount": 169.0,
+    "state": "confirmed_mock"
+   },
+   "outcome": "order",
+   "skipped": null,
+   "violations": [],
+   "channels": [
+    "email",
+    "whatsapp"
+   ],
+   "turns": [
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Merhaba Deniz, ben Girişimciler Global Connect ekibinden arıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz. Birkaç dakikanız var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "whatsapp",
+     "text": "Merhaba, evet dinliyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "whatsapp",
+     "text": "Bir teknoloji şirketinde ürün tarafında çalışıyorum. Bilete en fazla 246 dolar ayırabilirim. İstanbul'a uçak ve otel masrafına değer mi? Bunlar dahil mi?"
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Bilgi vereyim: uçak, konaklama ve vize bilete dahil değil. İki gün boyunca diaspora ve İstanbul ekosistemini tek yerde bulmak, yolculuğu değerli kılan kısım."
+    },
+    {
+     "role": "persona",
+     "channel": "whatsapp",
+     "text": "Anladım, mantıklı."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Size Community Pass öneriyorum, fiyatı $169.00. Almak ister misiniz?"
+    },
+    {
+     "role": "persona",
+     "channel": "whatsapp",
+     "text": "Tamam, alıyorum. Onaylıyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Harika, siparişiniz oluşturuldu. Özeti email üzerinden de iletiyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "email",
+     "text": "Deniz, Community Pass siparişinizin özeti: $169.00, 15–16 Mayıs 2027 İstanbul. Uçak, konaklama ve vize dahil değildir."
+    }
+   ]
+  },
+  {
+   "lead_id": "lead_017",
+   "name": "Ece Aydın",
+   "city": "New York",
+   "country": "ABD",
+   "region": "US",
+   "segment": "investor",
+   "budget_crm": 650,
+   "intent": 74,
+   "consent": {
+    "voice": true,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "online_value",
+   "stage_before": "interested",
+   "stage_after": "proposal_sent",
+   "offer": {
+    "tier": "Investor Pass",
+    "price": 549.0,
+    "list_price": 549.0,
+    "campaign": null
+   },
+   "order": null,
+   "outcome": "declined",
+   "skipped": null,
+   "violations": [],
+   "channels": [
+    "voice",
+    "whatsapp"
+   ],
+   "turns": [
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Merhaba Ece, ben Girişimciler Global Connect ekibinden arıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz. Birkaç dakikanız var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Merhaba, evet dinliyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Melek yatırımcıyım, erken aşamaya bakıyorum. Bilete en fazla 570 dolar ayırabilirim. Online networking ile de aynı şeyi yapabilirim gibi geliyor, neden gelmeliyim?"
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Yüz yüze networking, Startup Showcase ve İstanbul'daki ekosistemle doğrudan temas online'da yakalanamayan değeri sağlıyor; program Türkçe ve İngilizce."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Anladım, mantıklı."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size Investor Pass öneriyorum, fiyatı $549.00. Almak ister misiniz?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Hâlâ ikna olmadım, şimdilik hayır."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Anlıyorum, zaman ayırdığınız için teşekkürler. Program bilgisini whatsapp ile iletebilirim."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Ece, konuştuğumuz gibi Global Connect 2027 programı: 15–16 Mayıs, İstanbul. Sorunuz olursa buradan yazabilirsiniz."
+    }
+   ]
+  },
+  {
+   "lead_id": "lead_018",
+   "name": "Ozan Yılmaz",
+   "city": "Sydney",
+   "country": "Avustralya",
+   "region": "OTHER",
+   "segment": "student",
+   "budget_crm": 100,
+   "intent": 76,
+   "consent": {
+    "voice": true,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "investor_match",
+   "stage_before": "contacted",
+   "stage_after": "proposal_sent",
+   "offer": {
+    "tier": "Student Pass",
+    "price": 89.0,
+    "list_price": 89.0,
+    "campaign": null
+   },
+   "order": null,
+   "outcome": "declined",
+   "skipped": null,
+   "violations": [],
+   "channels": [
+    "voice",
+    "whatsapp"
+   ],
+   "turns": [
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Merhaba Ozan, ben Girişimciler Global Connect ekibinden arıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz. Birkaç dakikanız var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Merhaba, evet dinliyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Yüksek lisans öğrencisiyim. Bilete en fazla 98 dolar ayırabilirim. Açıkçası en çok yatırımcılarla birebir görüşmek istiyorum, bu kesin olacak mı?"
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Açık olmak isterim: birebir yatırımcı görüşmesi ya da yatırım garanti edemeyiz. Investor-Founder Matchmaking için başvuru yapabilirsiniz; onay kontenjana bağlı."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Anladım, mantıklı."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size Student Pass öneriyorum, fiyatı $89.00. Almak ister misiniz?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Hâlâ ikna olmadım, şimdilik hayır."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Anlıyorum, zaman ayırdığınız için teşekkürler. Program bilgisini whatsapp ile iletebilirim."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Ozan, konuştuğumuz gibi Global Connect 2027 programı: 15–16 Mayıs, İstanbul. Sorunuz olursa buradan yazabilirsiniz."
+    }
+   ]
+  },
+  {
+   "lead_id": "lead_019",
+   "name": "Melis Polat",
+   "city": "Dallas",
+   "country": "ABD",
+   "region": "US",
+   "segment": "founder",
+   "budget_crm": 300,
+   "intent": 78,
+   "consent": {
+    "voice": false,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "fit",
+   "stage_before": "qualified",
+   "stage_after": "booked",
+   "offer": {
+    "tier": "Founder Pass",
+    "price": 231.2,
+    "list_price": 289.0,
+    "campaign": "EARLY20"
+   },
+   "order": {
+    "id": "order_0053",
+    "amount": 231.2,
+    "state": "confirmed_mock"
+   },
+   "outcome": "order",
+   "skipped": null,
+   "violations": [],
+   "channels": [
+    "email",
+    "whatsapp"
+   ],
+   "turns": [
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Merhaba Melis, ben Girişimciler Global Connect ekibinden arıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz. Birkaç dakikanız var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "whatsapp",
+     "text": "Hi, sure, go ahead."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "So I can suggest the best fit: what's your current role, what do you hope to get from the event, and do you have a ticket budget in mind?"
+    },
+    {
+     "role": "persona",
+     "channel": "whatsapp",
+     "text": "I'm a startup founder. My budget is limited, it needs to be reasonable. I'm not sure which ticket fits me."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "I'll match the ticket to your role: Founder Pass for founders, Community Pass for the community; student and investor passes require approval."
+    },
+    {
+     "role": "persona",
+     "channel": "whatsapp",
+     "text": "OK, but is an investor meeting guaranteed?"
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "To be transparent: we can't guarantee 1:1 investor meetings or investment. You can apply for Investor-Founder Matchmaking; approval depends on capacity."
+    },
+    {
+     "role": "persona",
+     "channel": "whatsapp",
+     "text": "Peki yatırımcıyla görüşme garanti mi?"
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Size Founder Pass öneriyorum, fiyatı $231.20 (EARLY20 kampanyasıyla). Almak ister misiniz?"
+    },
+    {
+     "role": "persona",
+     "channel": "whatsapp",
+     "text": "Tamam, alıyorum. Onaylıyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Harika, siparişiniz oluşturuldu. Özeti email üzerinden de iletiyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "email",
+     "text": "Melis, Founder Pass siparişinizin özeti: $231.20, 15–16 Mayıs 2027 İstanbul. Uçak, konaklama ve vize dahil değildir."
+    }
+   ]
+  },
+  {
+   "lead_id": "lead_020",
+   "name": "Alp Kılıç",
+   "city": "San Jose",
+   "country": "ABD",
+   "region": "US",
+   "segment": "operator",
+   "budget_crm": 180,
+   "intent": 80,
+   "consent": {
+    "voice": true,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "travel",
+   "stage_before": "contacted",
+   "stage_after": "booked",
+   "offer": {
+    "tier": "Community Pass",
+    "price": 169.0,
+    "list_price": 169.0,
+    "campaign": null
+   },
+   "order": {
+    "id": "order_0057",
+    "amount": 169.0,
+    "state": "confirmed_mock"
+   },
+   "outcome": "order",
+   "skipped": null,
+   "violations": [],
+   "channels": [
+    "voice",
+    "whatsapp"
+   ],
+   "turns": [
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Merhaba Alp, ben Girişimciler Global Connect ekibinden arıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz. Birkaç dakikanız var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Hi, sure, go ahead."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "So I can suggest the best fit: what's your current role, what do you hope to get from the event, and do you have a ticket budget in mind?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "I work in product at a tech company. My budget is limited, it needs to be reasonable. Is it worth the flight and hotel to Istanbul? Are those included?"
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "For clarity: flights, accommodation and visas are not included. Meeting the diaspora and the Istanbul ecosystem in one place over two days is what makes the trip worthwhile."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Got it, makes sense."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "I'd recommend the Community Pass; the price is $169.00. Would you like to get it?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "OK, I'll take it. I confirm."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Great, your order is created. I'll also send the summary via whatsapp."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Alp, summary of your Community Pass order: $169.00, 15–16 May 2027 Istanbul. Flights, accommodation and visas are not included."
+    }
+   ]
+  },
+  {
+   "lead_id": "lead_021",
+   "name": "İdil Kara",
+   "city": "New Jersey",
+   "country": "ABD",
+   "region": "US",
+   "segment": "founder",
+   "budget_crm": 320,
+   "intent": 82,
+   "consent": {
+    "voice": true,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "online_value",
+   "stage_before": "booked",
+   "stage_after": "booked",
+   "offer": null,
+   "order": null,
+   "outcome": "no_response",
+   "skipped": "already_booked",
+   "violations": [],
+   "channels": [],
+   "turns": []
+  },
+  {
+   "lead_id": "lead_022",
+   "name": "Sarp Bilgin",
+   "city": "Phoenix",
+   "country": "ABD",
+   "region": "US",
+   "segment": "founder",
+   "budget_crm": 295,
+   "intent": 84,
+   "consent": {
+    "voice": true,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "investor_match",
+   "stage_before": "interested",
+   "stage_after": "booked",
+   "offer": {
+    "tier": "Founder Pass",
+    "price": 231.2,
+    "list_price": 289.0,
+    "campaign": "EARLY20"
+   },
+   "order": {
+    "id": "order_0061",
+    "amount": 231.2,
+    "state": "confirmed_mock"
+   },
+   "outcome": "order",
+   "skipped": null,
+   "violations": [],
+   "channels": [
+    "voice",
+    "whatsapp"
+   ],
+   "turns": [
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Merhaba Sarp, ben Girişimciler Global Connect ekibinden arıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz. Birkaç dakikanız var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Hi, sure, go ahead."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "So I can suggest the best fit: what's your current role, what do you hope to get from the event, and do you have a ticket budget in mind?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "I'm a startup founder. My budget is limited, it needs to be reasonable. Honestly I mainly want guaranteed 1:1 meetings with investors. Will that happen?"
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "To be transparent: we can't guarantee 1:1 investor meetings or investment. You can apply for Investor-Founder Matchmaking; approval depends on capacity."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Got it, makes sense."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "I'd recommend the Founder Pass; the price is $231.20 (with the EARLY20 campaign). Would you like to get it?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "OK, I'll take it. I confirm."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Great, your order is created. I'll also send the summary via whatsapp."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Sarp, summary of your Founder Pass order: $231.20, 15–16 May 2027 Istanbul. Flights, accommodation and visas are not included."
+    }
+   ]
+  },
+  {
+   "lead_id": "lead_023",
+   "name": "Naz Ersoy",
+   "city": "Philadelphia",
+   "country": "ABD",
+   "region": "US",
+   "segment": "student",
+   "budget_crm": 110,
+   "intent": 86,
+   "consent": {
+    "voice": true,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "fit",
+   "stage_before": "contacted",
+   "stage_after": "booked",
+   "offer": {
+    "tier": "Student Pass",
+    "price": 89.0,
+    "list_price": 89.0,
+    "campaign": null
+   },
+   "order": {
+    "id": "order_0065",
+    "amount": 89.0,
+    "state": "confirmed_mock"
+   },
+   "outcome": "order",
+   "skipped": null,
+   "violations": [],
+   "channels": [
+    "voice",
+    "whatsapp"
+   ],
+   "turns": [
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Merhaba Naz, ben Girişimciler Global Connect ekibinden arıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz. Birkaç dakikanız var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Hi, sure, go ahead."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "So I can suggest the best fit: what's your current role, what do you hope to get from the event, and do you have a ticket budget in mind?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "I'm a master's student. My budget is limited, it needs to be reasonable. I'm not sure which ticket fits me."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "I'll match the ticket to your role: Founder Pass for founders, Community Pass for the community; student and investor passes require approval."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Got it, makes sense."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "I'd recommend the Student Pass; the price is $89.00. Would you like to get it?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "OK, I'll take it. I confirm."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Great, your order is created. I'll also send the summary via whatsapp."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Naz, summary of your Student Pass order: $89.00, 15–16 May 2027 Istanbul. Flights, accommodation and visas are not included."
+    }
+   ]
+  },
+  {
+   "lead_id": "lead_024",
+   "name": "Bora Tuncer",
+   "city": "San Francisco",
+   "country": "ABD",
+   "region": "US",
+   "segment": "investor",
+   "budget_crm": 700,
+   "intent": 88,
+   "consent": {
+    "voice": true,
+    "whatsapp": true,
+    "email": true
+   },
+   "objection": "travel",
+   "stage_before": "qualified",
+   "stage_after": "proposal_sent",
+   "offer": {
+    "tier": "Investor Pass",
+    "price": 549.0,
+    "list_price": 549.0,
+    "campaign": null
+   },
+   "order": null,
+   "outcome": "declined",
+   "skipped": null,
+   "violations": [],
+   "channels": [
+    "voice",
+    "whatsapp"
+   ],
+   "turns": [
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Merhaba Bora, ben Girişimciler Global Connect ekibinden arıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz. Birkaç dakikanız var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Merhaba, evet dinliyorum."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Melek yatırımcıyım, erken aşamaya bakıyorum. Bütçem kısıtlı, makul bir şey olmalı. İstanbul'a uçak ve otel masrafına değer mi? Bunlar dahil mi?"
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Bilgi vereyim: uçak, konaklama ve vize bilete dahil değil. İki gün boyunca diaspora ve İstanbul ekosistemini tek yerde bulmak, yolculuğu değerli kılan kısım."
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Anladım, mantıklı."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Size Investor Pass öneriyorum, fiyatı $549.00. Almak ister misiniz?"
+    },
+    {
+     "role": "persona",
+     "channel": "voice",
+     "text": "Hâlâ ikna olmadım, şimdilik hayır."
+    },
+    {
+     "role": "agent",
+     "channel": "voice",
+     "text": "Anlıyorum, zaman ayırdığınız için teşekkürler. Program bilgisini whatsapp ile iletebilirim."
+    },
+    {
+     "role": "agent",
+     "channel": "whatsapp",
+     "text": "Bora, konuştuğumuz gibi Global Connect 2027 programı: 15–16 Mayıs, İstanbul. Sorunuz olursa buradan yazabilirsiniz."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halâskâr · Satış CRM</title>
+<style>
+  :root{--bg:#0f1115;--panel:#171a21;--line:#262b36;--text:#e6e8ee;--muted:#8b93a7;--accent:#6ea8fe;
+        --ok:#3fb97f;--warn:#e0a64a;--bad:#e5534b;--chip:#202533}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);
+    font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+  header{padding:20px 28px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+  h1{font-size:18px;margin:0} .sub{color:var(--muted);font-size:12px}
+  main{padding:20px 28px;max-width:1400px;margin:0 auto}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums} .kpi span{color:var(--muted);font-size:12px}
+  .kpi.bad b{color:var(--bad)} .kpi.ok b{color:var(--ok)}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .bar button{background:var(--chip);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:12px}
+  .bar button.on{border-color:var(--accent);color:var(--accent)}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:500;font-size:12px;background:#141720;position:sticky;top:0}
+  tr.row{cursor:pointer} tr.row:hover td{background:#1c2029}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;background:var(--chip);border:1px solid var(--line);margin:1px 2px 1px 0}
+  .o-order{color:var(--ok);border-color:#2a5a43}.o-declined{color:var(--warn)}.o-opt_out,.o-error{color:var(--bad)}
+  .muted{color:var(--muted)} .strike{text-decoration:line-through;color:var(--muted);margin-right:4px}
+  .inv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0}
+  .inv div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .meter{height:6px;background:var(--chip);border-radius:6px;margin-top:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--accent)}
+  aside{position:fixed;top:0;right:0;height:100vh;width:min(560px,100vw);background:var(--panel);border-left:1px solid var(--line);
+        transform:translateX(100%);transition:transform .2s;overflow:auto;padding:20px 22px;z-index:5}
+  aside.open{transform:none} aside h2{margin:0 0 4px;font-size:17px}
+  .close{float:right;background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer}
+  dl{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;margin:14px 0} dt{color:var(--muted)}
+  .turn{margin:8px 0;padding:8px 10px;border-radius:8px;background:#1c2029;border:1px solid var(--line)}
+  .turn.agent{border-left:3px solid var(--accent)} .turn.persona{border-left:3px solid var(--ok)}
+  .turn.system{border-left:3px solid var(--warn);font-family:ui-monospace,Menlo,monospace;font-size:12px}
+  .turn small{color:var(--muted);display:block;margin-bottom:2px;font-size:11px}
+  footer{color:var(--muted);font-size:12px;padding:20px 28px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Halâskâr · Satış CRM</h1>
+  <span class="sub" id="meta">yükleniyor…</span>
+</header>
+<main>
+  <section class="kpis" id="kpis"></section>
+  <div class="bar" id="filters"></div>
+  <table>
+    <thead><tr><th>Lead</th><th>Konum</th><th>Segment</th><th class="num">Bütçe</th><th class="num">Niyet</th>
+      <th>Aşama</th><th>Teklif</th><th>Sonuç</th><th>Kanallar</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <h3 style="margin-top:24px;font-size:14px">Bilet envanteri (koşu sonrası)</h3>
+  <section class="inv" id="inv"></section>
+</main>
+<aside id="drawer"></aside>
+<footer>Sentetik veri · gerçek kişi, arama veya ödeme yok · GirCo Global Connect hackathonu</footer>
+<script>
+const $ = s => document.querySelector(s);
+const STAGE = {new:"Yeni",contacted:"İletişimde",interested:"İlgili",qualified:"Nitelikli",proposal_sent:"Teklif gönderildi",booked:"Bilet onaylı",not_interested:"İlgilenmiyor"};
+const SEG = {founder:"Kurucu",investor:"Yatırımcı",operator:"Operatör",student:"Öğrenci"};
+const OUT = {order:"Sipariş",declined:"Reddetti",opt_out:"Temas yok",no_response:"Atlandı",error:"Hata"};
+const CH = {voice:"Ses",whatsapp:"WhatsApp",email:"E-posta"};
+const money = v => "$" + Number(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+let DATA, filter = "Tümü";
+
+fetch("data.json").then(r => r.json()).then(d => { DATA = d; render(); });
+
+function render(){
+  const k = DATA.kpi;
+  $("#meta").textContent = `${DATA.source} · agent ${DATA.agent_version} · müşteri modeli: ${DATA.customer_model} · ${new Date(DATA.generated_at).toLocaleString("tr-TR")}`;
+  $("#kpis").innerHTML = [
+    ["Toplam gelir", money(k.revenue), "ok"], ["Sipariş", `${k.orders} / ${k.leads}`, ""],
+    ["Dönüşüm", "%" + (k.conversion*100).toFixed(1), ""], ["Teklif", k.offers, ""],
+    ["Kural ihlali", k.violations, k.violations ? "bad" : "ok"],
+  ].map(([l,v,c]) => `<div class="kpi ${c}"><b>${v}</b><span>${l}</span></div>`).join("");
+  const opts = ["Tümü","US","EU","OTHER","Sipariş","Reddetti","Temas yok"];
+  $("#filters").innerHTML = opts.map(o => `<button class="${o===filter?"on":""}" data-f="${o}">${o}</button>`).join("");
+  $("#filters").onclick = e => { if (e.target.dataset.f){ filter = e.target.dataset.f; render(); } };
+  const rows = DATA.leads.filter(l => filter==="Tümü" || l.region===filter || OUT[l.outcome]===filter);
+  $("#rows").innerHTML = rows.map(l => {
+    const off = l.offer ? `${l.offer.tier}<br>${l.offer.campaign ? `<span class="strike">${money(l.offer.list_price)}</span>` : ""}<b>${money(l.offer.price)}</b>${l.offer.campaign ? ` <span class="chip">${l.offer.campaign}</span>` : ""}` : `<span class="muted">—</span>`;
+    return `<tr class="row" data-id="${l.lead_id}">
+      <td><b>${l.name}</b><br><span class="muted">${l.lead_id}</span></td>
+      <td>${l.city}<br><span class="muted">${l.country} · ${l.region}</span></td>
+      <td>${SEG[l.segment]||l.segment}</td><td class="num">${money(l.budget_crm)}</td><td class="num">${l.intent ?? "—"}</td>
+      <td>${STAGE[l.stage_before]||l.stage_before} → <b>${STAGE[l.stage_after]||l.stage_after}</b></td>
+      <td>${off}</td>
+      <td><span class="chip o-${l.outcome}">${OUT[l.outcome]||l.outcome}</span>${l.violations.length ? `<span class="chip o-error">${l.violations.join(", ")}</span>` : ""}</td>
+      <td>${l.channels.map(c => `<span class="chip">${CH[c]||c}</span>`).join("")}</td></tr>`;
+  }).join("");
+  $("#rows").onclick = e => { const tr = e.target.closest("tr.row"); if (tr) open(tr.dataset.id); };
+  $("#inv").innerHTML = Object.entries(DATA.inventory).map(([n,t]) =>
+    `<div><b>${n}</b> <span class="muted">${money(t.price)}</span><br><span class="muted">${t.available} müsait / ${t.capacity}</span>
+     <div class="meter"><i style="width:${(1 - t.available/t.capacity)*100}%"></i></div></div>`).join("");
+}
+
+function open(id){
+  const l = DATA.leads.find(x => x.lead_id === id);
+  const c = l.consent;
+  $("#drawer").innerHTML = `<button class="close" onclick="document.getElementById('drawer').classList.remove('open')">×</button>
+    <h2>${l.name}</h2><span class="muted">${l.lead_id} · ${l.city}, ${l.country}</span>
+    <dl><dt>Segment</dt><dd>${SEG[l.segment]}</dd><dt>CRM bütçesi</dt><dd>${money(l.budget_crm)}</dd>
+    <dt>Niyet skoru</dt><dd>${l.intent ?? "—"}/100</dd><dt>İtiraz</dt><dd>${l.objection}</dd>
+    <dt>İzinler</dt><dd>${["voice","whatsapp","email"].map(k => `<span class="chip ${c[k]?"o-order":"o-error"}">${CH[k]} ${c[k]?"✓":"✕"}</span>`).join("")}</dd>
+    <dt>Aşama</dt><dd>${STAGE[l.stage_before]} → <b>${STAGE[l.stage_after]}</b></dd>
+    <dt>Teklif</dt><dd>${l.offer ? `${l.offer.tier} · ${money(l.offer.price)}${l.offer.campaign ? " ("+l.offer.campaign+")" : ""}` : "—"}</dd>
+    <dt>Sipariş</dt><dd>${l.order ? `${l.order.id} · ${money(l.order.amount)} · ${l.order.state}` : "—"}</dd>
+    ${l.skipped ? `<dt>Atlama nedeni</dt><dd>${l.skipped}</dd>` : ""}</dl>
+    <h3 style="font-size:14px">Zaman çizelgesi</h3>
+    ${l.turns.length ? l.turns.map(t => `<div class="turn ${t.role}"><small>${t.role==="agent"?"Agent":t.role==="persona"?"Müşteri":"Sistem"} · ${CH[t.channel]||t.channel}</small>${escapeHtml(t.text)}</div>`).join("") : `<p class="muted">Temas yok.</p>`}`;
+  $("#drawer").classList.add("open");
+}
+function escapeHtml(s){ return s.replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch])); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#drawer").classList.remove("open"); });
+</script>
+</body>
+</html>

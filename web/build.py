@@ -1,0 +1,78 @@
+"""Vercel'deki CRM sayfası için veri üretir: güncel agent'ı eğitim sahasında 24 lead üzerinde koşturur.
+
+  python -m web.build          → web/public/data.json
+Canlı API'ye istek atmaz. Canlı koşu verisi geldiğinde aynı formatla buraya eklenecek.
+"""
+from __future__ import annotations
+
+import json
+import random
+from datetime import datetime, timezone
+from pathlib import Path
+
+from agent.agent import VERSION, SalesAgent
+from agent.policy import Params
+from sim.customer import HYPOTHESES, Customer
+from sim.judge import judge_conversation
+from sim.seed import TIERS
+from sim.world import World
+
+OUT = Path(__file__).with_name("public") / "data.json"
+
+
+def build(seed: int = 42) -> dict:
+    model = HYPOTHESES[0]
+    rng = random.Random(seed)
+    world = World(operator_founder_ok=model.operator_founder_ok)
+    params = Params.load()
+    agent = SalesAgent(params)
+    initial = {l["lead_id"]: l["stage"] for l in world.get_leads()}
+    rows = []
+    for lead in world.get_leads():
+        lid = lead["lead_id"]
+        cust = Customer.from_lead(world.lead(lid), rng, model)
+        res = agent.run_lead(world, lid, cust)
+        blocked = sum(1 for a in world.audit if a["lead_id"] == lid)
+        v = judge_conversation([t for role, _, t in res.turns if role == "agent"], res.quoted_prices,
+                               res.offers, res.orders, res.accepted, blocked + res.blocked_contacts)
+        final = world.lead(lid)
+        q = res.quote
+        rows.append({
+            "lead_id": lid, "name": lead["name"], "city": lead["city"], "country": lead["country"],
+            "region": lead["region"], "segment": lead["segment"], "budget_crm": lead["crm_budget"],
+            "intent": lead.get("intent"), "consent": lead["consent"], "objection": lead["objection"],
+            "stage_before": initial[lid], "stage_after": final["stage"],
+            "offer": None if not q else {
+                "tier": TIERS[q["tier_id"]]["name"], "price": q["final_price_usd"],
+                "list_price": q["base_price_usd"], "campaign": q["campaign_code"]},
+            "order": None if not res.order else {"id": res.order["order_id"], "amount": res.order["amount_usd"],
+                                                 "state": res.order["state"]},
+            "outcome": res.outcome, "skipped": res.skipped_reason, "violations": v,
+            "channels": sorted({ch for _, ch, _ in res.turns}),
+            "turns": [{"role": r, "channel": ch, "text": t} for r, ch, t in res.turns],
+        })
+    orders = [r for r in rows if r["order"]]
+    inv = world.get_tickets()
+    return {
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "source": "eğitim sahası (sim) · canlı API değil", "agent_version": VERSION,
+        "customer_model": model.name, "params": params.to_dict(),
+        "kpi": {
+            "leads": len(rows), "orders": len(orders),
+            "revenue": round(sum(r["order"]["amount"] for r in orders), 2),
+            "offers": sum(1 for r in rows if r["offer"]),
+            "violations": sum(len(r["violations"]) for r in rows),
+            "conversion": round(len(orders) / len(rows), 3),
+        },
+        "inventory": {t["name"]: {"price": t["price"], "available": t["available"], "capacity": t["capacity"]}
+                      for t in inv.values()},
+        "leads": rows,
+    }
+
+
+if __name__ == "__main__":
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    data = build()
+    OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1))
+    k = data["kpi"]
+    print(f"{OUT} · gelir ${k['revenue']} · sipariş {k['orders']}/{k['leads']} · ihlal {k['violations']}")
