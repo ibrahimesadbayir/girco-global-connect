@@ -50,6 +50,9 @@ _TOPICS = {
     "online_value": re.compile(r"\bonline\b|zoom|uzaktan|remote", re.I),
 }
 
+_PRICE_Q = re.compile(r"fiyat(ı|ını|lar(ı)?)?\s*(ne|nedir|kaç|bilmeden|öğren|söyle|paylaş|iletir)|ne kadar|kaç (dolar|para|usd)|"
+                      r"net (tutar|fiyat)|ücret(i)? (ne|nedir)|how much|what('s| is) the (price|cost)|price\??$|pricing|"
+                      r"cost of (the )?(pass|ticket)|without (knowing )?the price", re.I)
 _ROLE_HINT = re.compile(r"kurucu|founder|co-founder|yatırımcı|investor|angel|öğrenci|student|ürün|product|"
                         r"mühendis|engineer|çalışıyorum|i work|i'm a|i am a|ceo|cto", re.I)
 
@@ -258,6 +261,10 @@ class SalesAgent:
 
         asked_ready = False
         for _ in range(4):
+            # Müşteri FİYAT soruyorsa: fiyatın tek doğru kaynağı teklif → döngüden çık, hemen sunucudan quote alıp sun.
+            # ("kayıtlı bilgim yok" demek hem yanlış hem satışı kaçırıyor.)
+            if _PRICE_Q.search(ans or ""):
+                break
             qa = kb.answers(ans, draft_tier, lang, mem["topics"], lead["region"])
             # öğrenilmiş oyun kitabı (tepkisel): müşterinin kaygısını öğrenilen kalıpla yakala, onaylı gerçekle cevapla
             extra = self.playbook_on and playbook.reactive(ans, draft_tier, lang, lead["region"], mem["topics"])
