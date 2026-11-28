@@ -280,9 +280,10 @@ class SalesAgent:
                 # 429/5xx/timeout → Retry-After kadar bekle, AYNI isteği tekrarla (kampanya sessizce düşmez)
                 party = mem.get("party", 1) if choice["tier_id"] in ("pass_founder", "pass_community") else 1
                 # grup: kişi başı bütçe liste fiyatına yetiyorsa N kişilik kampanyasız teklif; yetmiyorsa tek kişilik
-                if party > 1 and (mem["budget"] is None or mem["budget"] >= tickets[choice["tier_id"]]["price"]) \
-                        and tickets[choice["tier_id"]]["available"] >= party:
-                    q = with_retry(lambda: world.create_quote(lead_id, choice["tier_id"], quantity=party))
+                # grup: politikanın KİŞİ BAŞI seçtiği seçenek (gerekirse kampanyalı) × kişi sayısı. Tutarı sunucu hesaplar.
+                if party > 1 and tickets[choice["tier_id"]]["available"] >= party:
+                    q = with_retry(lambda: world.create_quote(lead_id, choice["tier_id"], campaign_code=choice["campaign"],
+                                                              quantity=party))
                 else:
                     q = with_retry(lambda: world.create_quote(lead_id, choice["tier_id"], campaign_code=choice["campaign"]))
                 break

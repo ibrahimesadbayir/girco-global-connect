@@ -404,8 +404,10 @@ def role_hint(text: str) -> str | None:
 # ---------------------------------------------------------------- grup / ekip büyüklüğü
 _NUM_WORDS = {"iki": 2, "two": 2, "üç": 3, "uc": 3, "three": 3, "dört": 4, "dort": 4, "four": 4, "beş": 5, "five": 5,
               "altı": 6, "six": 6}
-_SOLO = re.compile(r"sadece ben|yalnız(ca)? ben|tek başıma|just me|only me|myself only|by myself|hayır\b|\bno\b", re.I)
-_PAIR = re.compile(r"(kurucu ortağım|co-?founder|ortağım|partnerim|eşim)(la|le|ımla|imle| and i| ile)?|\bwe\b|biz\b", re.I)
+_SOLO = re.compile(r"sadece ben|yalnız(ca)? ben|tek başıma|yalnız geleceğim|just me|only me|myself only|by myself|solo|"
+                   r"alone|on my own|hayır\b|\bno\b", re.I)
+_PAIR = re.compile(r"(kurucu ortağım|co-?founder|ortağım|partnerim|ekip arkadaşım)(la|le|ımla|imle| and i| ile| da| de)\b|"
+                   r"\b(my co-?founder|my partner|my teammate) and i\b|\bwith my (co-?founder|partner|teammate)\b", re.I)
 
 
 def party_size(text: str) -> int | None:
@@ -413,6 +415,12 @@ def party_size(text: str) -> int | None:
     if not text:
         return None
     low = text.lower()
+    if _SOLO.search(low) and not re.search(r"\d\s*(kişi|people|of us)|(iki|üç|dört|two|three|four)\s*(kişi|of us)", low):
+        return 1
+    m = re.search(r"\b(\d{1,2}|iki|üç|dört|beş|two|three|four|five)\s+(\w+\s+)?(pass(es)?|bilet|tickets?|seats?)\b", low)
+    if m:
+        v = m.group(1)
+        return max(1, min(10, int(v) if v.isdigit() else _NUM_WORDS.get(v, 1)))
     m = re.search(r"(\d{1,2})\s*(kişi|kisi|people|of us|persons?|seats?|bilet|tickets?)", low)
     if m:
         return max(1, min(10, int(m.group(1))))

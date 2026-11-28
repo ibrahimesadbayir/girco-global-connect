@@ -163,8 +163,39 @@ def answers(text: str, tier_id: str | None, lang: str, already: set[str],
         out.append((f"cover:{tier_id}", tier_summary(tier_id, lang, region)))
     for key, rx, tr, en in _FAQ_RX:
         if key not in already and rx.search(text):
-            out.append((key, (tr, en)[i]))
+            ans = (tr, en)[i]
+            if key in ("matchmaking", "guarantee") and tier_id:
+                ans += " " + MATCH_BY_TIER[tier_id][i]
+            out.append((key, ans))
+    if tier_id and _SHOWCASE_Q.search(text) and "showcase" not in already:
+        out.append(("showcase", SHOWCASE[i]))
     return out
+
+
+# Hangi bilet matchmaking başvurusu içeriyor? (site: Founder ve Investor Pass'te "Matchmaking başvurusu" var)
+MATCH_BY_TIER = {
+    "pass_founder": ("Founder Pass matchmaking başvurusu içeriyor; seçilmeseniz de Founder Sessions, Startup Showcase ve "
+                     "networking alanları biletinize dahil.",
+                     "The Founder Pass includes a matchmaking application; even if you're not matched, Founder Sessions, "
+                     "the Startup Showcase and networking areas are included."),
+    "pass_investor": ("Investor Pass matchmaking başvurusu içeriyor; seçilmeseniz de Investor Lounge ve Investor "
+                      "Roundtables biletinize dahil.",
+                      "The Investor Pass includes a matchmaking application; even if you're not matched, the Investor "
+                      "Lounge and Investor Roundtables are included."),
+    "pass_community": ("Community Pass'te matchmaking başvurusu yok; bu hak Founder ve Investor Pass'te. Community Pass "
+                       "Main Stage, Open Sessions ve Community Networking'i kapsıyor.",
+                       "The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor "
+                       "Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking."),
+    "pass_student": ("Student Pass'te matchmaking başvurusu yok; bu hak Founder ve Investor Pass'te. Student Pass Main "
+                     "Stage, Builder Sessions ve Community Networking'i kapsıyor.",
+                     "The Student Pass doesn't include a matchmaking application; that's in the Founder and Investor "
+                     "Pass. The Student Pass covers Main Stage, Builder Sessions and Community Networking."),
+}
+_SHOWCASE_Q = re.compile(r"showcase|sunum yap|pitch|sahneye|demo (yap|göster)|present (my|our)|stand|booth", re.I)
+SHOWCASE = ("Founder Pass Startup Showcase erişimi içeriyor; Showcase'de sunum yapma koşulları hakkında kayıtlı bir "
+            "bilgim yok, o yüzden söz veremem.",
+            "The Founder Pass includes Startup Showcase access; I have no recorded information on the conditions for "
+            "presenting at the Showcase, so I can't promise that.")
 
 
 def tier_pitch(tier_id: str, lang: str) -> str:

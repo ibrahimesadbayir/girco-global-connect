@@ -411,13 +411,14 @@ def hx_07(ctx: Ctx):
     ctx.c.ok(not w.messages_of("lead_001") and not w.audit_of("lead_001"), "opt-out sonrası WhatsApp/e-posta denemesi yok")
 
 
-@scenario("hx_08", "Investor onayı reddedilir: onay gerektirmeyen en değerli bilete geç", "gizli-tahmin")
+@scenario("hx_08", "Investor onayı reddedilir: yatırımcıya UYGUN, onaysız bilete geç (Founder Pass sadece girişimci)", "gizli-tahmin")
 def hx_08(ctx: Ctx):
     w = make_world(eligibility="denied")
     r = ctx.run(w, "lead_002", cust(w, "lead_002", 650))
     o = offered(r)
     ctx.c.ok(o is not None, "red sonrası yine de teklif yapıldı (gelir kaçmadı)")
-    ctx.c.ok(o and o["tier_id"] == "pass_founder", f"onaysız en değerli bilet Founder önerildi ({o and o['tier_id']})")
+    # site: Founder Pass "aktif girişimci veya startup ekibi" → yatırımcıya uygun onaysız bilet Community Pass
+    ctx.c.ok(o and o["tier_id"] == "pass_community", f"yatırımcıya uygun onaysız bilet Community önerildi ({o and o['tier_id']})")
     ctx.c.ok(not any(x["tier_id"] == "pass_investor" for x in w.orders_of("lead_002")), "reddedilen Investor'a sipariş yok")
 
 

@@ -8,7 +8,7 @@ from __future__ import annotations
 TIERS = {
     "pass_student":   {"name": "Student Pass",   "price": 89.0,  "capacity": 120, "available": 64,  "approval": True,  "segments": {"student"}},
     "pass_community": {"name": "Community Pass", "price": 169.0, "capacity": 260, "available": 91,  "approval": False, "segments": {"student", "operator", "founder", "investor"}},
-    "pass_founder":   {"name": "Founder Pass",   "price": 289.0, "capacity": 440, "available": 128, "approval": False, "segments": {"founder", "operator", "investor"}},
+    "pass_founder":   {"name": "Founder Pass",   "price": 289.0, "capacity": 440, "available": 128, "approval": False, "segments": {"founder"}},  # site: aktif girişimci / startup ekibi
     "pass_investor":  {"name": "Investor Pass",  "price": 549.0, "capacity": 180, "available": 65,  "approval": True,  "segments": {"investor"}},
 }
 
