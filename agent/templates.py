@@ -15,6 +15,7 @@ T = {
               "Hi {name}, I'm {verb} from the Girişimciler Global Connect team. On {dates} we bring Turkish founders "
               "from around the world together in Istanbul, and we'd love to have the diaspora based in {loc} there too. "
               "Do you have a couple of minutes?"),
+    "confirm_written": ("Evet, yazılı olarak teyit ediyorum:", "Yes, I confirm in writing:"),
     "hello": ("Merhaba {name}, ben Girişimciler Global Connect ekibinden arıyorum; {dates}, İstanbul.",
               "Hi {name}, this is the Girişimciler Global Connect team; {dates}, Istanbul."),
     "ask_needs": ("Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? "

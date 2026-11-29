@@ -62,10 +62,14 @@ _NOT_INTERESTED = re.compile(r"ilgilenmiyorum|ilgimi çekmiyor|almayı düşünm
                              r"i won'?t (be )?(attend|com|join)\w*|count me out", re.I)
 _ECONOMY = re.compile(r"ekonomik|uygun fiyat|daha ucuz|en uygun|bütçe(m|miz)? (kısıtlı|sınırlı|dar)|indirimli|kampanyalı|"
                       r"economical|cheaper|affordable|budget|lower[- ]cost|discount|cost-?effective|the cheaper", re.I)
+_REPEAT_Q = re.compile(r"tekrar|hâlâ|hala|kaçırdınız|yanıtsız|cevapsız|again|still|missed my|didn't answer", re.I)
+_WRITTEN_CONFIRM = re.compile(r"yazılı\w*|teyit|in writing|confirm (it|this|that)|written confirmation", re.I)
 _PRICE_Q = re.compile(r"(?=[^.!]*\?)[^.!?]*\b(fiyat\w*|ücret\w*|tutar\w*|price\w*|cost\w*|ne kadar|how much)\b[^.!?]*\?|"
                       r"fiyat\w*\s*(ne|nedir|kaç|bilmeden|öğren|söyle|paylaş|iletir|gönder)|ne kadar|kaç (dolar|para|usd)|"
                       r"net (tutar|fiyat)|how much|without (knowing )?the price|(send|tell|share|give) me (the )?(\w+ ){0,3}(price|cost)|"
-                      r"(price|cost) (in writing|for (the|us|two|both))", re.I)
+                      r"(price|cost) (in writing|for (the|us|two|both))|(teklif\w*|fiyat\w*|rakam\w*)[^.?!]{0,40}(yazarsanız|iletirseniz|gönderirseniz|"
+                      r"paylaşırsanız|yazar mısınız|iletir misiniz|gönderir misiniz)|send (me )?(the|an) offer|offer with (the )?(exact )?price",
+                      re.I)
 _ROLE_HINT = re.compile(r"kurucu|founder|co-founder|yatırımcı|investor|angel|öğrenci|student|ürün|product|"
                         r"mühendis|engineer|çalışıyorum|i work|i'm a|i am a|ceo|cto", re.I)
 
@@ -256,6 +260,14 @@ class SalesAgent:
                 mem["topics"].add(topic)
             extra = self.playbook_on and playbook.reactive(last, ctx.get("tier"), lang, lead["region"], mem["topics"])
             parts = [a for _, a in qa] + ([extra] if extra else [])
+            # zaten cevaplanmış konu tekrar soruluyorsa (ya da yazılı teyit isteniyorsa) "kayıtlı bilgim yok" DEĞİL,
+            # aynı onaylı cevap yeniden verilir (lead_013: "garanti olmadığını yazılı teyit eder misiniz?")
+            if (not parts and kb.is_question(last) and not _PRICE_Q.search(_norm_q(last))
+                    and (_WRITTEN_CONFIRM.search(last) or _REPEAT_Q.search(last))):
+                again = kb.answers(last, ctx.get("tier"), lang, set(), lead["region"])
+                if again:
+                    lead_in = _t("confirm_written", lang) if _WRITTEN_CONFIRM.search(last) else ""
+                    parts = ([lead_in] if lead_in else []) + [again[0][1]]
             nr = _t("no_record", lang)
             if (not parts and kb.is_question(last) and not _PRICE_Q.search(last) and nr not in text
                     and ctx.get("unknown_done") != last and not channel_request(last)):
@@ -265,7 +277,8 @@ class SalesAgent:
 
         def say(text: str, act: str, offer: dict | None = None) -> str:
             nonlocal lang, ch
-            pre_q = pending_answers(text)
+            # teklif turunda müşteri fiyat istediyse önüne uzun bilgi eklenmez (fiyat görünmez oluyordu)
+            pre_q = "" if (act == "offer" and _PRICE_Q.search(_norm_q(ctx.get("last_ans") or ""))) else pending_answers(text)
             if pre_q:
                 hello = ctx.get("hello", "")
                 text = (hello + " " + pre_q + " " + text[len(hello):].lstrip()) if hello and text.startswith(hello) \
