@@ -292,7 +292,7 @@ class LiveCustomer:
                 self.sleep(min(3.0, self.poll_interval * 1.5))
                 hit = page(hit)
             return hit
-        return self._poll(once)
+        return self._poll(once, voice=False)
 
     def _scan_events(self, r: dict, hit: str | None) -> str | None:
         """Bir /events sayfasını işle: event_id tekilleştir, bu lead'in müşteri mesajını bul, cursor'ı ilerlet."""
@@ -330,7 +330,9 @@ class LiveCustomer:
         return typ.startswith("message.") and direction in ("inbound", "customer", "persona", "lead")
 
     # ------------------------------------------------------------ ortak polling
-    def _poll(self, once: Callable[[], str | None]) -> str:
+    def _poll(self, once: Callable[[], str | None], voice: bool = True) -> str:
+        """voice=False (yazılı kanal): sesli oturumun bitmiş olması (self.ended) beklemeyi KESMEZ — müşteri sesli
+        görüşmeyi 'e-postayla gönderin' diye kapatıp e-postadan cevap veriyor (lead_012: 5 mesaj cevap beklenmeden gitti)."""
         deadline = self.clock() + self.timeout
         for i in range(self.max_polls):
             self._next_wait = self.poll_interval
@@ -347,7 +349,7 @@ class LiveCustomer:
                 got = None
             if got is not None:
                 return got
-            if self.ended or i == self.max_polls - 1:
+            if (voice and self.ended) or i == self.max_polls - 1:
                 break
             wait = self._next_wait
             if self.clock() + wait > deadline:
