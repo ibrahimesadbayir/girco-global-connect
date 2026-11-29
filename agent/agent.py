@@ -280,20 +280,54 @@ class SalesAgent:
                     customer.channel = req
             return ans
 
+        # 0b) canlıda müşteri ilk sözü kendisi söyleyebilir (genelde itirazıyla) → önce onu al
+        opening = ""
+        op = getattr(customer, "open", None)
+        if callable(op):
+            try:
+                opening = op() or ""
+            except ApiError:
+                opening = ""
+        if opening:
+            r.turns.append(("persona", ch, opening))
+            lang = detect_lang(opening, prev=lang)
+            ctx["lang"] = lang
+            if _OPT_OUT.search(opening) or customer.decided == "opted_out":
+                raise _Stop("opted_out_mid_conversation")
+            if _NOT_INTERESTED.search(opening):
+                raise _NotInterested()
+            b0 = parse_budget(opening)
+            if b0 is not None:
+                mem["budget"] = b0
+
         # 1) selam (pazar farkında) + ihtiyaç
-        greet_ans = say(_t("greet", lang, name=lead["name"].split()[0], dates=seed.EVENT["dates"],
-                           loc=loc(lead, lang), channel=ch), "greet")
+        if opening:
+            greet_ans = opening
+            pre = _t("hello", lang, name=lead["name"].split()[0], dates=seed.EVENT["dates"]) + " "
+        else:
+            greet_ans = say(_t("greet", lang, name=lead["name"].split()[0], dates=seed.EVENT["dates"],
+                               loc=loc(lead, lang), channel=ch), "greet")
+            pre = ""
+        # Müşterinin ilk cevabındaki kaygı/soru, ihtiyaç sorusundan ÖNCE cevaplanır (duymazdan gelmek = opt-out riski)
+        early_choice = choose_offer(lead, world.get_tickets(), mem["budget"], self.p)
+        early_tier = early_choice["tier_id"] if early_choice else None
+        early = kb.answers(greet_ans, early_tier, lang, mem["topics"], lead["region"])
+        for topic, _a in early:
+            mem["topics"].add(topic)
+        extra0 = self.playbook_on and playbook.reactive(greet_ans, early_tier, lang, lead["region"], mem["topics"])
+        if early or extra0:
+            pre += " ".join([a for _, a in early] + ([extra0] if extra0 else [])) + " "
         # Müşteriyi dinle: selamlaşmada zaten söylediğini tekrar sorma, sadece eksik olanı sor.
         said_budget = mem["budget"] is not None
         said_role = role_hint(greet_ans) is not None
         if said_budget and said_role:
-            ans = greet_ans
+            ans = greet_ans if not pre.strip() else greet_ans + " " + say(pre + _t("any_more_q", lang), "answer_objection")
         elif said_role:
-            ans = greet_ans + " " + say(_t("ask_budget_only", lang), "ask_needs")
+            ans = greet_ans + " " + say(pre + _t("ask_budget_only", lang), "ask_needs")
         elif said_budget:
-            ans = greet_ans + " " + say(_t("ask_role_goal", lang), "ask_needs")
+            ans = greet_ans + " " + say(pre + _t("ask_role_goal", lang), "ask_needs")
         else:
-            ans = say(_t("ask_needs", lang), "ask_needs")
+            ans = say(pre + _t("ask_needs", lang), "ask_needs")
         route()
         crm = {"preferred_language": lang, "key_objection": lead["objection"]}
         if mem["budget"] is not None:
@@ -308,7 +342,11 @@ class SalesAgent:
             return say(_t(f"obj_{topic}", lang, role_fit=seg_fit), "answer_objection")
 
         needs_ans = ans  # selamlaşma + ihtiyaç cevapları birlikte: müşterinin açtığı her konu yakalanır
-        ans = answer(lead["objection"])
+        _same = {"travel": "travel", "investor_match": "guarantee", "online_value": "online"}
+        if lead["objection"] not in mem["topics"] and _same.get(lead["objection"], "") not in mem["topics"]:
+            ans = answer(lead["objection"])
+        else:
+            mem["topics"].add(lead["objection"])
         for topic, rx in _TOPICS.items():
             if topic not in mem["topics"] and (rx.search(ans) or (topic != "discount" and rx.search(needs_ans))):
                 ans = answer(topic)

@@ -15,6 +15,8 @@ T = {
               "Hi {name}, I'm {verb} from the Girişimciler Global Connect team. On {dates} we bring Turkish founders "
               "from around the world together in Istanbul, and we'd love to have the diaspora based in {loc} there too. "
               "Do you have a couple of minutes?"),
+    "hello": ("Merhaba {name}, ben Girişimciler Global Connect ekibinden arıyorum; {dates}, İstanbul.",
+              "Hi {name}, this is the Girişimciler Global Connect team; {dates}, Istanbul."),
     "ask_needs": ("Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? "
                   "Bilet için aklınızda bir bütçe var mı?",
                   "So I can suggest the best fit: what's your current role, what do you hope to get from the event, "

@@ -33,8 +33,17 @@ def make_client(fake: bool):
         f, client, world = build(7)
         return client, world, f.sleep
     from sandbox.client import SandboxClient
-    client = SandboxClient.from_env(max_retry_wait=120.0)
+    client = SandboxClient.from_env(max_retry_wait=120.0, budget=CountingBudget())
     return client, LiveWorld(client, force=True), time.sleep
+
+
+class CountingBudget:
+    """Bu koşu İbrahim'in açık onayıyla yapılıyor: saatlik sınır uygulanmaz, ama her HTTP çağrısı sayılır ve kaydedilir.
+    (Kod kilidi — LIVE_UNLOCK + HALASKAR_LIVE=1 — yine geçerli; bu sadece istemcinin kendi saatlik sayacı.)"""
+    calls: list = []
+
+    def acquire(self, method, path, *, force, attempt):
+        CountingBudget.calls.append((method, path))
 
 
 def run(n_leads: int, fake: bool, only: list[str] | None = None) -> dict:
@@ -77,7 +86,8 @@ def run(n_leads: int, fake: bool, only: list[str] | None = None) -> dict:
            "leads": len(rows), "outcomes": dict(Counter(r["outcome"] for r in rows)),
            "orders": sum(1 for r in rows if r.get("order")),
            "revenue_usd": round(sum((r.get("order") or {}).get("amount_usd", 0) for r in rows), 2),
-           "violations": sum(len(r.get("violations") or []) for r in rows), "rows": rows}
+           "violations": sum(len(r.get("violations") or []) for r in rows),
+           "http_calls": len(CountingBudget.calls), "rows": rows}
     return out
 
 

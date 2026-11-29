@@ -177,6 +177,28 @@ class LiveCustomer:
                 raise
         self.ended = True
 
+    def open(self) -> str:
+        """Canlıda müşteri telefonu açınca İLK sözü o söylüyor (çoğu zaman itirazıyla: "uçak-otel masrafına değer mi?").
+        Agent'ın açılış cümlesinden ÖNCE bu söz alınır ki agent onu duyup cevaplayabilsin (29 Kas ilk canlı koşu:
+        kaygıyı iki kez duymazdan gelen agent'a müşteri opt-out dedi)."""
+        if self.channel != "voice" or self.simulation_id is not None or self.ended:
+            return ""
+        try:
+            r = self.c.simulation_start(self.lead_id, mode="ai_to_ai_voice",
+                                        idempotency_key=f"hlk-simstart-{self.lead_id}-{self._nonce}")
+        except ApiError as e:
+            if e.code == "SIMULATION_NOT_ACTIVE":
+                self.ended = True
+                return ""
+            raise
+        r = r or {}
+        self.simulation_id = r.get("simulation_id")
+        first = self._take_turn(r.get("next")) or ""
+        if first:
+            self.history.append(("customer", first))
+            self._classify(first, "greet")
+        return first
+
     # ------------------------------------------------------------ sesli
     def _voice(self, text: str) -> str:
         if self.ended:
