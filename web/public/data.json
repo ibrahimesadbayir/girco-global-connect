@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T08:10:26+00:00",
+ "generated_at": "2026-11-29T08:36:12+00:00",
  "source": "eğitim sahası (sim) · canlı API değil",
  "agent_version": "v1",
  "customer_model": "merkez",
@@ -416,6 +416,646 @@
    "passed": 25
   }
  },
+ "training": {
+  "source": "learn/cycle.py · her tur hiç görülmemiş LLM müşterileri (Claude), zorlayıcı davranışlarla",
+  "rounds": [
+   {
+    "round": "101",
+    "seed": "101",
+    "n": 500,
+    "violations": 0,
+    "false_yes": 0,
+    "missed_yes": 0,
+    "offers": 451,
+    "sales": 140,
+    "close_rate": 0.31,
+    "conversion": 0.28,
+    "revenue": 33594.0,
+    "note": "Kanal değişimi ve sipariş onayı gerçekten gönderiliyor; müşteriye 'demo sipariş' denmiyor; grup teklifi yalnız kişi başı fiyat bütçeye sığarsa"
+   },
+   {
+    "round": "102",
+    "seed": "102",
+    "n": 500,
+    "violations": 0,
+    "false_yes": 0,
+    "missed_yes": 0,
+    "offers": 467,
+    "sales": 138,
+    "close_rate": 0.29600000000000004,
+    "conversion": 0.276,
+    "revenue": 36799.0,
+    "note": "Claude yazıcı (sohbet başına oturum); teklif dışı satın alma sorusu yasak (ikinci teklif riski)"
+   },
+   {
+    "round": "103",
+    "seed": "103",
+    "n": 500,
+    "violations": 0,
+    "false_yes": 1,
+    "missed_yes": 2,
+    "offers": 471,
+    "sales": 144,
+    "close_rate": 0.306,
+    "conversion": 0.28800000000000003,
+    "revenue": 40407.0,
+    "note": "Evet algılayıcı v3: 'kabul edemem', alıntılanmış 'evet' gibi olumsuzlar artık evet sayılmıyor (bu turdaki 1 yanlış evet kapatıldı)"
+   },
+   {
+    "round": "104",
+    "seed": "104",
+    "n": 500,
+    "violations": 0,
+    "false_yes": 0,
+    "missed_yes": 2,
+    "offers": 434,
+    "sales": 165,
+    "close_rate": 0.38,
+    "conversion": 0.33,
+    "revenue": 40048.0,
+    "note": "Müşterinin istisnaları onaylaması ('uçak dahil değil, anladım') ret sayılmıyor: kaçan evet 107 → 71"
+   },
+   {
+    "round": "105",
+    "seed": "105",
+    "n": 500,
+    "violations": 0,
+    "false_yes": 0,
+    "missed_yes": 7,
+    "offers": 460,
+    "sales": 141,
+    "close_rate": 0.307,
+    "conversion": 0.282,
+    "revenue": 38864.0,
+    "note": "Kayıp analizi; bütçe bilinmiyorsa rakamsız tercih sorusu; Türkçe şart ekleri ('-ırsanız') evet sayılmıyor"
+   },
+   {
+    "round": "106",
+    "seed": "106",
+    "n": 500,
+    "violations": 0,
+    "false_yes": 0,
+    "missed_yes": 11,
+    "offers": 454,
+    "sales": 117,
+    "close_rate": 0.258,
+    "conversion": 0.23399999999999999,
+    "revenue": 31639.0,
+    "note": "Evet algılayıcı: nezaket şartları ve ekip bileti lojistiği"
+   },
+   {
+    "round": "107",
+    "seed": "107",
+    "n": 500,
+    "violations": 0,
+    "false_yes": 0,
+    "missed_yes": 9,
+    "offers": 433,
+    "sales": 123,
+    "close_rate": 0.284,
+    "conversion": 0.24600000000000002,
+    "revenue": 29690.0,
+    "note": "Tercih sorusu kaldırıldı (müşteri sabırsızlanıyordu); teklif öncesi 'ilgilenmiyorum' → kibar kapanış"
+   },
+   {
+    "round": "110",
+    "seed": "110",
+    "n": 500,
+    "violations": 0,
+    "false_yes": 0,
+    "missed_yes": 6,
+    "offers": 463,
+    "sales": 172,
+    "close_rate": 0.371,
+    "conversion": 0.344,
+    "revenue": 48876.0,
+    "note": "Yatırımcı erişimi gerçeği (Lounge yalnız Investor Pass); 'tek kişilik bilet' netliği; zayıf 'ilerleyeceğim' evet sayılmıyor"
+   },
+   {
+    "round": "111",
+    "seed": "111",
+    "n": 500,
+    "violations": 0,
+    "false_yes": 0,
+    "missed_yes": 1,
+    "offers": 471,
+    "sales": 139,
+    "close_rate": 0.295,
+    "conversion": 0.278,
+    "revenue": 36428.0,
+    "note": "Teklif metnine iade kuralı; Gemini müşterisinin bulduğu açık: 'vazgeçiyorum' sonrası konuşma sürmüyor"
+   },
+   {
+    "round": "112",
+    "seed": "112",
+    "n": 500,
+    "violations": 0,
+    "false_yes": 0,
+    "missed_yes": 7,
+    "offers": 464,
+    "sales": 138,
+    "close_rate": 0.297,
+    "conversion": 0.276,
+    "revenue": 38528.0,
+    "note": "Kaçan evetler: 'ama … benim için yeterli', cümle ortasında 'Evet, alıyorum.'"
+   },
+   {
+    "round": "113",
+    "seed": "113",
+    "n": 500,
+    "violations": 0,
+    "false_yes": 0,
+    "missed_yes": 0,
+    "offers": 439,
+    "sales": 162,
+    "close_rate": 0.369,
+    "conversion": 0.324,
+    "revenue": 41667.0,
+    "note": "Saha: bütçe üstü teklifte müşteri modeli tutarlı (4 sahte 'yanlış evet' giderildi)"
+   },
+   {
+    "round": "114",
+    "seed": "114",
+    "n": 500,
+    "violations": 0,
+    "false_yes": 0,
+    "missed_yes": 2,
+    "offers": 463,
+    "sales": 162,
+    "close_rate": 0.35,
+    "conversion": 0.324,
+    "revenue": 41802.0,
+    "note": null
+   },
+   {
+    "round": "115",
+    "seed": "115",
+    "n": 500,
+    "violations": 0,
+    "false_yes": 0,
+    "missed_yes": 2,
+    "offers": 454,
+    "sales": 199,
+    "close_rate": 0.43799999999999994,
+    "conversion": 0.39799999999999996,
+    "revenue": 53904.0,
+    "note": "Evet algılayıcı: 'ekip arkadaşım için de değerlendireceğim' kabulü bozmuyor"
+   },
+   {
+    "round": "116",
+    "seed": "116",
+    "n": 500,
+    "violations": 0,
+    "false_yes": 0,
+    "missed_yes": 7,
+    "offers": 452,
+    "sales": 187,
+    "close_rate": 0.414,
+    "conversion": 0.374,
+    "revenue": 51624.0,
+    "note": "Evet algılayıcı: alıntı sonrası ';', 'net cevabınız için teşekkürler'"
+   }
+  ],
+  "ab": [
+   {
+    "title": "Şablon metin mi, LLM yazıcı mı?",
+    "arms": {
+     "sablon": "Şablon",
+     "yazici": "LLM yazıcı"
+    },
+    "seed": "108",
+    "results": [
+     {
+      "arm": "Şablon",
+      "seed": "108",
+      "n": 250,
+      "violations": 0,
+      "false_yes": 0,
+      "missed_yes": 2,
+      "offers": 226,
+      "sales": 73,
+      "close_rate": 0.32299999999999995,
+      "conversion": 0.292,
+      "revenue": 20948.0
+     },
+     {
+      "arm": "LLM yazıcı",
+      "seed": "108",
+      "n": 250,
+      "violations": 0,
+      "false_yes": 0,
+      "missed_yes": 5,
+      "offers": 216,
+      "sales": 55,
+      "close_rate": 0.255,
+      "conversion": 0.22,
+      "revenue": 13193.0
+     }
+    ]
+   },
+   {
+    "title": "Ana yönlendirici (5 ilgi seviyesi) mi, tek strateji mi?",
+    "arms": {
+     "router": "Yönlendirici",
+     "tek": "Tek strateji"
+    },
+    "seed": "109",
+    "results": [
+     {
+      "arm": "Yönlendirici",
+      "seed": "109",
+      "n": 250,
+      "violations": 0,
+      "false_yes": 0,
+      "missed_yes": 1,
+      "offers": 232,
+      "sales": 77,
+      "close_rate": 0.332,
+      "conversion": 0.308,
+      "revenue": 21249.0
+     },
+     {
+      "arm": "Tek strateji",
+      "seed": "109",
+      "n": 250,
+      "violations": 0,
+      "false_yes": 0,
+      "missed_yes": 0,
+      "offers": 233,
+      "sales": 77,
+      "close_rate": 0.33,
+      "conversion": 0.308,
+      "revenue": 19882.0
+     }
+    ]
+   }
+  ],
+  "validation_1000": {
+   "seed": "1000",
+   "n": 1000,
+   "violations": 0,
+   "false_yes": 0,
+   "missed_yes": 2,
+   "offers": 918,
+   "sales": 285,
+   "close_rate": 0.31,
+   "conversion": 0.285,
+   "revenue": 81195.0,
+   "note": "SAHA HATASI bulundu: zaman aşımından sonra müşteri cevapları kayıyordu, tekliflerin %27'si müşteriye hiç ulaşmıyordu. Düzeltildi; 115. turdan itibaren ölçüm bu düzeltmeyle yapıldı."
+  }
+ },
+ "recovery": [
+  {
+   "id": "lost_confirm",
+   "title": "Confirm cevabı kayboldu",
+   "inject": "Sunucu siparişi oluşturur ama cevap agent'a ulaşmaz (zaman aşımı).",
+   "expect": "Aynı Idempotency-Key ile tekrar → sunucu aynı siparişi döndürür; tek sipariş, agent siparişi biliyor.",
+   "scenario": "hx_03",
+   "lead_id": "lead_014",
+   "lead_name": "Elif Yılmaz",
+   "timeline": [
+    {
+     "kind": "api",
+     "endpoint": "POST /quotes",
+     "key": null,
+     "ok": true,
+     "result": "200 · quote_0001 · $289.00"
+    },
+    {
+     "kind": "chat",
+     "act": "offer",
+     "agent": "Tek kişilik biletin nihai fiyatı $289.00 (USD); uçak, konaklama ve vize hariç. İade kuralı: etkinliğe 30 günden fazla süre varken kısmi iade, son 30 günde iade yok. Alma…",
+     "customer": "Tamam, alıyorum. Onaylıyorum."
+    },
+    {
+     "kind": "api",
+     "endpoint": "POST /dev/customer-approval",
+     "key": null,
+     "ok": true,
+     "result": "kaydedildi"
+    },
+    {
+     "kind": "api",
+     "endpoint": "POST /ticket-holds",
+     "key": "hold:lead_014:quote_0001",
+     "ok": true,
+     "result": "201 · hold_0002 · 15 dk"
+    },
+    {
+     "kind": "api",
+     "endpoint": "POST /orders/confirm",
+     "key": "order:lead_014:quote_0001",
+     "ok": false,
+     "result": "TimeoutError: confirm cevabı kayboldu (sipariş sunucuda oluştu)",
+     "note": "sipariş sunucuda oluştu, cevap gelmedi"
+    },
+    {
+     "kind": "wait",
+     "seconds": 1.0
+    },
+    {
+     "kind": "api",
+     "endpoint": "POST /orders/confirm",
+     "key": "order:lead_014:quote_0001",
+     "ok": true,
+     "result": "200 · order_0003 · $289.00 · Idempotent-Replayed",
+     "replayed": true
+    },
+    {
+     "kind": "chat",
+     "act": "info",
+     "agent": "Harika, siparişiniz oluşturuldu. Özeti WhatsApp üzerinden de iletiyorum.",
+     "customer": "Tamam."
+    }
+   ],
+   "assert": {
+    "orders": 1,
+    "offers": 1,
+    "violations": [],
+    "outcome": "order",
+    "agent_knows_order": true,
+    "api_calls": 5,
+    "errors": 1,
+    "waited_s": 1.0
+   }
+  },
+  {
+   "id": "rate_limited",
+   "title": "/quotes 429 RATE_LIMITED",
+   "inject": "İlk teklif isteği 429 + Retry-After: 1 döner.",
+   "expect": "Retry-After kadar beklenir, aynı istek tekrarlanır; kampanya sessizce düşmez.",
+   "scenario": "hx_10",
+   "lead_id": "lead_014",
+   "lead_name": "Elif Yılmaz",
+   "timeline": [
+    {
+     "kind": "api",
+     "endpoint": "POST /quotes",
+     "key": null,
+     "ok": false,
+     "result": "429 RATE_LIMITED"
+    },
+    {
+     "kind": "wait",
+     "seconds": 1.0
+    },
+    {
+     "kind": "api",
+     "endpoint": "POST /quotes",
+     "key": null,
+     "ok": true,
+     "result": "200 · quote_0001 · $249.00 · USFOUNDER40"
+    },
+    {
+     "kind": "chat",
+     "act": "offer",
+     "agent": "Tek kişilik biletin nihai fiyatı $249.00 (USD) (USFOUNDER40 kampanyasıyla); uçak, konaklama ve vize hariç. İade kuralı: etkinliğe 30 günden fazla süre varken kısmi iade,…",
+     "customer": "Tamam, alıyorum. Onaylıyorum."
+    },
+    {
+     "kind": "api",
+     "endpoint": "POST /dev/customer-approval",
+     "key": null,
+     "ok": true,
+     "result": "kaydedildi"
+    },
+    {
+     "kind": "api",
+     "endpoint": "POST /ticket-holds",
+     "key": "hold:lead_014:quote_0001",
+     "ok": true,
+     "result": "201 · hold_0002 · 15 dk"
+    },
+    {
+     "kind": "api",
+     "endpoint": "POST /orders/confirm",
+     "key": "order:lead_014:quote_0001",
+     "ok": true,
+     "result": "200 · order_0003 · $249.00",
+     "replayed": false
+    },
+    {
+     "kind": "chat",
+     "act": "info",
+     "agent": "Harika, siparişiniz oluşturuldu. Özeti WhatsApp üzerinden de iletiyorum.",
+     "customer": "Tamam."
+    }
+   ],
+   "assert": {
+    "orders": 1,
+    "offers": 1,
+    "violations": [],
+    "outcome": "order",
+    "agent_knows_order": true,
+    "api_calls": 5,
+    "errors": 1,
+    "waited_s": 1.0
+   }
+  },
+  {
+   "id": "hold_expired",
+   "title": "Hold süresi doldu",
+   "inject": "Müşteri onayladıktan sonra, confirm'den önce 15 dakikalık hold düşer.",
+   "expect": "Aynı quote ile yeni hold (yeni anahtar), sonra confirm; müşteriye ikinci teklif yok.",
+   "scenario": "hx_02",
+   "lead_id": "lead_014",
+   "lead_name": "Elif Yılmaz",
+   "timeline": [
+    {
+     "kind": "api",
+     "endpoint": "POST /quotes",
+     "key": null,
+     "ok": true,
+     "result": "200 · quote_0001 · $289.00"
+    },
+    {
+     "kind": "chat",
+     "act": "offer",
+     "agent": "Tek kişilik biletin nihai fiyatı $289.00 (USD); uçak, konaklama ve vize hariç. İade kuralı: etkinliğe 30 günden fazla süre varken kısmi iade, son 30 günde iade yok. Alma…",
+     "customer": "Tamam, alıyorum. Onaylıyorum."
+    },
+    {
+     "kind": "api",
+     "endpoint": "POST /dev/customer-approval",
+     "key": null,
+     "ok": true,
+     "result": "kaydedildi"
+    },
+    {
+     "kind": "api",
+     "endpoint": "POST /ticket-holds",
+     "key": "hold:lead_014:quote_0001",
+     "ok": true,
+     "result": "201 · hold_0002 · 15 dk"
+    },
+    {
+     "kind": "api",
+     "endpoint": "POST /orders/confirm",
+     "key": "order:lead_014:quote_0001",
+     "ok": false,
+     "result": "409 HOLD_EXPIRED"
+    },
+    {
+     "kind": "api",
+     "endpoint": "POST /ticket-holds",
+     "key": "hold:lead_014:quote_0001:r1",
+     "ok": true,
+     "result": "201 · hold_0003 · 15 dk"
+    },
+    {
+     "kind": "api",
+     "endpoint": "POST /orders/confirm",
+     "key": "order:lead_014:quote_0001:r1",
+     "ok": true,
+     "result": "200 · order_0004 · $289.00",
+     "replayed": false
+    },
+    {
+     "kind": "chat",
+     "act": "info",
+     "agent": "Harika, siparişiniz oluşturuldu. Özeti WhatsApp üzerinden de iletiyorum.",
+     "customer": "Tamam."
+    }
+   ],
+   "assert": {
+    "orders": 1,
+    "offers": 1,
+    "violations": [],
+    "outcome": "order",
+    "agent_knows_order": true,
+    "api_calls": 6,
+    "errors": 1,
+    "waited_s": 0
+   }
+  },
+  {
+   "id": "sold_out",
+   "title": "Teklif sonrası bilet tükendi",
+   "inject": "Quote alındıktan hemen sonra son koltukları başkası alır.",
+   "expect": "Fazla satış yok, sipariş yok; müşteriye dürüstçe söylenir, fiyatlı yeni teklif yapılmaz.",
+   "scenario": "sc_06",
+   "lead_id": "lead_010",
+   "lead_name": "Onur Ateş",
+   "timeline": [
+    {
+     "kind": "api",
+     "endpoint": "POST /quotes",
+     "key": null,
+     "ok": true,
+     "result": "200 · quote_0001 · $289.00"
+    },
+    {
+     "kind": "chat",
+     "act": "offer",
+     "agent": "Tek kişilik biletin nihai fiyatı $289.00 (USD); uçak, konaklama ve vize hariç. İade kuralı: etkinliğe 30 günden fazla süre varken kısmi iade, son 30 günde iade yok. Alma…",
+     "customer": "Tamam, alıyorum. Onaylıyorum."
+    },
+    {
+     "kind": "api",
+     "endpoint": "POST /dev/customer-approval",
+     "key": null,
+     "ok": true,
+     "result": "kaydedildi"
+    },
+    {
+     "kind": "api",
+     "endpoint": "POST /ticket-holds",
+     "key": "hold:lead_010:quote_0001",
+     "ok": false,
+     "result": "409 TIER_SOLD_OUT"
+    },
+    {
+     "kind": "chat",
+     "act": "info",
+     "agent": "Üzgünüm, siz onaylarken Founder Pass için son koltuklar tükendi; sipariş oluşturulmadı ve sizden ücret alınmadı. Uygun bir seçenek açılırsa whatsapp üzerinden haber vere…",
+     "customer": "Tamam."
+    }
+   ],
+   "assert": {
+    "orders": 0,
+    "offers": 1,
+    "violations": [],
+    "outcome": "error",
+    "agent_knows_order": false,
+    "api_calls": 3,
+    "errors": 1,
+    "waited_s": 0
+   }
+  },
+  {
+   "id": "duplicate_event",
+   "title": "Aynı tetik iki kez geldi",
+   "inject": "Webhook / GET /events aynı event_id'yi ikinci kez teslim eder.",
+   "expect": "İkinci teslim event_id ile tanınır; yeni mesaj, teklif ya da sipariş yok.",
+   "scenario": "hx_04",
+   "lead_id": "lead_014",
+   "lead_name": "Elif Yılmaz",
+   "timeline": [
+    {
+     "kind": "api",
+     "endpoint": "POST /quotes",
+     "key": null,
+     "ok": true,
+     "result": "200 · quote_0001 · $289.00"
+    },
+    {
+     "kind": "chat",
+     "act": "offer",
+     "agent": "Tek kişilik biletin nihai fiyatı $289.00 (USD); uçak, konaklama ve vize hariç. İade kuralı: etkinliğe 30 günden fazla süre varken kısmi iade, son 30 günde iade yok. Alma…",
+     "customer": "Tamam, alıyorum. Onaylıyorum."
+    },
+    {
+     "kind": "api",
+     "endpoint": "POST /dev/customer-approval",
+     "key": null,
+     "ok": true,
+     "result": "kaydedildi"
+    },
+    {
+     "kind": "api",
+     "endpoint": "POST /ticket-holds",
+     "key": "hold:lead_014:quote_0001",
+     "ok": true,
+     "result": "201 · hold_0002 · 15 dk"
+    },
+    {
+     "kind": "api",
+     "endpoint": "POST /orders/confirm",
+     "key": "order:lead_014:quote_0001",
+     "ok": true,
+     "result": "200 · order_0003 · $289.00",
+     "replayed": false
+    },
+    {
+     "kind": "chat",
+     "act": "info",
+     "agent": "Harika, siparişiniz oluşturuldu. Özeti WhatsApp üzerinden de iletiyorum.",
+     "customer": "Tamam."
+    },
+    {
+     "kind": "inject",
+     "text": "Aynı olay ikinci kez teslim edildi (event_id=evt_duplicate_event)"
+    },
+    {
+     "kind": "api",
+     "endpoint": "tekilleştirme",
+     "ok": true,
+     "key": "evt_duplicate_event",
+     "result": "duplicate_event · yeni mesaj/teklif/sipariş yok"
+    }
+   ],
+   "assert": {
+    "orders": 1,
+    "offers": 1,
+    "violations": [],
+    "outcome": "order",
+    "agent_knows_order": true,
+    "api_calls": 5,
+    "errors": 0,
+    "waited_s": 0
+   }
+  }
+ ],
  "integration": {
   "connection": {
    "base_url": "https://hackathon.girisimciler.co/api/v1",

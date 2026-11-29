@@ -223,6 +223,53 @@ td.nw,.nw{white-space:nowrap}
 .scen .sid{font:600 .9375rem/1 var(--mono);white-space:nowrap}
 .scen tr.hid td{color:var(--muted)}
 
+/* ---------- Eğitim: önce / sonra ---------- */
+.tr-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0}
+.tr-sum>div{padding:16px 24px;border-left:1px solid var(--line);min-width:0}
+.tr-sum>div:first-child{border-left:0}
+.tr-sum dt{font-size:.875rem;font-weight:500;color:var(--ink-2)}
+.tr-sum dd{margin:4px 0 0;font-size:1.5rem;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.tr-sum dd small{display:block;font-size:.875rem;font-weight:500;color:var(--muted);margin-top:2px}
+.tr-sum .up{color:var(--good)}
+.tr-body{padding:16px 24px 22px}
+.chart.tr{height:260px}
+.trtbl td,.trtbl th{padding:8px 10px}
+.trtbl td.note{color:var(--ink-2);font-size:.875rem;min-width:280px}
+.trtbl tr.hot td{background:var(--brand-tint)}
+.ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.ab>div{border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 16px;background:var(--white)}
+.ab h3{font-size:.9375rem;font-weight:600;margin:0 0 8px}
+.ab .arm{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-size:.9375rem}
+.ab .arm:first-of-type{border-top:0}
+.ab .arm b{font-variant-numeric:tabular-nums}
+.ab .arm.win{font-weight:600}
+.ab .arm.win span::after{content:" ✓";color:var(--good)}
+
+/* ---------- Hata kurtarma zaman çizelgesi ---------- */
+.rc-tabs{margin-top:14px;flex-wrap:wrap!important}
+.rc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;margin-top:16px}
+.rc h3{font-size:1rem;font-weight:600;margin:0 0 6px}
+.rc .inj{padding:10px 14px;border-radius:var(--r);background:var(--bad-tint);color:var(--bad);font-weight:500;font-size:.9375rem}
+.rc .exp{padding:10px 14px;border-radius:var(--r);background:var(--good-tint);color:var(--good);font-weight:500;font-size:.9375rem;margin-top:10px}
+.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line-strong)}
+.tl li{position:relative;padding:0 0 12px 14px;font-size:.9375rem}
+.tl li::before{content:"";position:absolute;left:-26px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--panel);border:2px solid var(--neutral)}
+.tl li.ok::before{border-color:var(--good);background:var(--good-tint)}
+.tl li.err::before{border-color:var(--bad);background:var(--bad)}
+.tl li.wait::before{border-color:var(--brand);border-style:dashed}
+.tl li.chat::before{border-color:var(--brand);background:var(--brand-tint)}
+.tl li.inject::before{border-color:var(--bad);background:var(--bad-tint)}
+.tl .ep{font:600 .875rem var(--mono)}
+.tl .res{display:block;font:400 .8125rem/1.5 var(--mono);color:var(--ink-2);overflow-wrap:anywhere}
+.tl li.err .res{color:var(--bad);font-weight:600}
+.tl .rp{color:var(--good);font-weight:600}
+.tl .q{display:block;font:italic 400 .9375rem/1.45 var(--serif);color:var(--ink-2)}
+.asrt{list-style:none;margin:10px 0 0;padding:0}
+.asrt li{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:.9375rem;border-top:1px solid var(--line)}
+.asrt li:first-child{border-top:0}
+.asrt svg{width:18px;height:18px;flex:none;color:var(--good);margin-top:2px}
+.asrt li.bad svg{color:var(--bad)}
+
 /* ---------- Entegrasyon / API ---------- */
 :root{--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 code{font-family:var(--mono);font-size:.875em;background:var(--white);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
@@ -345,7 +392,13 @@ body.loading .chart::after,body.loading .kpis::after,body.loading #inv::after{co
   .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
   .flow>div:nth-child(2)::after{display:none}
 }
+@media (max-width:700px){
+  .rc,.ab{grid-template-columns:minmax(0,1fr)}
+  .tr-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tr-sum>div:nth-child(3){border-left:0} .tr-sum>div:nth-child(n+3){border-top:1px solid var(--line)}
+}
 @media (max-width:600px){
+  .tr-sum>div{padding:12px 14px} .tr-body{padding:14px}
   .guard{grid-template-columns:minmax(0,1fr)} .guard>div:nth-child(even){border-left:0} .guard>div:nth-child(2){border-top:1px solid var(--line)}
   .guard>div{padding:14px}
   .flow{grid-template-columns:minmax(0,1fr)} .flow>div::after{display:none}
@@ -464,6 +517,19 @@ body.loading .chart::after,body.loading .kpis::after,body.loading #inv::after{co
         <p class="sub" id="sGuard">Kuralları LLM'e bırakmıyoruz: her mesaj gönderilmeden önce koddan geçer.</p></div>
         <dl class="guard" id="guard"></dl>
       </div>
+      <div class="panel span" style="padding:0" id="trainBox">
+        <div class="ghead"><h2>Eğitim: önce / sonra</h2>
+        <p class="sub" id="sTrain">Her eğitim turunda agent hiç görmediği LLM müşterileriyle konuşur; kayıplar okunur, düzeltilir, sonraki tur yeni müşterilerle ölçülür.</p></div>
+        <dl class="tr-sum" id="trSum"></dl>
+        <div class="tr-body">
+          <ul class="legend" aria-hidden="true"><li><i style="background:var(--o1)"></i>Teklif → satış oranı</li><li><i style="background:var(--o3)"></i>Zaman aşımı düzeltmesinden sonraki ölçüm</li></ul>
+          <div class="chart tr"><canvas id="cTrain" role="img" aria-label="Eğitim turlarına göre teklif → satış oranı"></canvas></div>
+          <p class="fine" id="trNote"></p>
+          <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:500;min-height:32px">Tur tur sonuçlar ve her turdan sonra ne düzeltildi</summary>
+            <div class="scroll" id="trTbl"></div></details>
+          <div class="ab" id="trAb"></div>
+        </div>
+      </div>
       <div class="panel pair">
         <h2>Bölgeye göre</h2>
         <p class="sub" id="sRegion">Her bölgedeki lead, teklif ve sipariş sayısı.</p>
@@ -573,6 +639,10 @@ body.loading .chart::after,body.loading .kpis::after,body.loading #inv::after{co
       <p class="sub">Müşteri metinde açıkça evet demeden hold açılmaz. Her yazma çağrısı Idempotency-Key taşır: aynı anahtarla tekrar aynı cevabı döndürür, çift sipariş olmaz.</p>
       <div class="flow" id="flow"></div>
       <div id="qs"></div></div>
+    <div class="panel api-sec" id="rcBox"><h2><span class="n">6</span>Hata kurtarma · adım adım</h2>
+      <p class="sub" id="sRc">Jürinin akışı sahada oynatıldı: hata enjekte edilir, agent konuşur, her API çağrısı Idempotency-Key ve sonucuyla kaydedilir, sonunda sunucu durumu doğrulanır.</p>
+      <div class="seg rc-tabs" id="rcSeg" role="group" aria-label="Enjekte edilen hata"></div>
+      <div id="rc"></div></div>
   </section>
 
   <footer class="foot">
@@ -758,7 +828,7 @@ async function load() {
 }
 function render() {
   drawHead(); drawBreakdowns(); drawInventory(); drawFilters(); drawRows(); drawTrash();
-  drawGuard(); drawScenarios(); drawApi();
+  drawGuard(); drawScenarios(); drawApi(); drawTraining(); drawRecovery();
   const id = new URLSearchParams(location.search).get("lead");
   if (id && DATA.leads.some(l => l.lead_id === id)) { showTab("lead"); openLead(id); }
   else if (id || selected) closeLead();
@@ -1114,6 +1184,79 @@ ${jsonHtml(Q.request)}</pre></div>
     (early ? `<p class="callout">Canlı API'den kayıtlı quote örneği (docs/api/live_samples). Kampanya kodu gönderilmeyince liste fiyatı ${usd2(Q.response.base_price_usd)} döner ve uygun kampanyalar listelenir: ` +
       `<strong>EARLY20 −${usd2(early.discount_usd)} → ${usd2(Q.response.base_price_usd - early.discount_usd)}</strong>. Kampanyalar birleşmez (combinable: ${esc(Q.response.combinable)}); agent tek kod seçer ve indirimli fiyatı yeniden sunucudan alır. sc_02 bunu test eder.</p>` : "");
 }
+
+/* ---------- Eğitim: önce / sonra ---------- */
+const FIX_ROUND = 115;   // saha zaman aşımı düzeltmesinden sonraki ilk tur (1.000'lik koşuda bulundu)
+function drawTraining() {
+  const T = DATA.training;
+  $("#trainBox").hidden = !T || !T.rounds?.length; if ($("#trainBox").hidden) return;
+  const R = T.rounds, a = R[0], z = R.at(-1);
+  const n = R.reduce((s, r) => s + r.n, 0) + T.ab.reduce((s, x) => s + x.results.reduce((t, r) => t + r.n, 0), 0) + (T.validation_1000?.n || 0);
+  const viol = R.reduce((s, r) => s + r.violations, 0) + (T.validation_1000?.violations || 0) + T.ab.reduce((s, x) => s + x.results.reduce((t, r) => t + r.violations, 0), 0);
+  const fy = R.filter(r => r.false_yes > 0);
+  const lastFy = fy.length ? fy.at(-1).round : null;
+  const pp = (x, y) => ((y - x) * 100).toFixed(1).replace(".", ",");
+  $("#sTrain").textContent = `Her eğitim turunda agent hiç görmediği ${num(a.n)} LLM müşterisiyle (Claude) konuşur: garanti tuzağı, pazarlık, opt-out, kanal değişimi, yazıyla bütçe. Kayıplar okunur, düzeltilir, sonraki tur yeni müşterilerle ölçülür.`;
+  $("#trSum").innerHTML =
+    `<div><dt>Teklif → satış</dt><dd>${pct(a.close_rate)} → <span class="up">${pct(z.close_rate)}</span><small>${a.round}. tur → ${z.round}. tur · +${pp(a.close_rate, z.close_rate)} puan</small></dd></div>` +
+    `<div><dt>Tur başına gelir</dt><dd>${usd0(a.revenue)} → <span class="up">${usd0(z.revenue)}</span><small>${num(a.n)} görülmemiş müşteri / tur</small></dd></div>` +
+    `<div><dt>Kural ihlali</dt><dd>${num(viol)}<small>${num(n)} müşteri, ${R.length} tur + A/B + 1.000'lik doğrulama</small></dd></div>` +
+    `<div><dt>Yanlış "evet"</dt><dd>0<small>${lastFy ? `son görüldüğü tur: ${lastFy}. (1 adet) · sonra hiç` : "hiç görülmedi"}</small></dd></div>`;
+  chart("cTrain", {type: "bar",
+    data: {labels: R.map(r => r.round + "."), datasets: [bar("Teklif → satış", R.map(r => +(r.close_rate * 100).toFixed(1)),
+      R.map(r => +r.round >= FIX_ROUND ? css("--o3") : css("--o1")))]},
+    options: {layout: {padding: {top: 8}}, plugins: {
+        valueLabels: {enabled: true, format: (v, ds, j, c) => c.width < 560 && j % 2 && j !== R.length - 1 ? null : "%" + Math.round(v)},
+        tooltip: {callbacks: {title: c => R[c[0].dataIndex].round + ". tur",
+          label: c => { const r = R[c.dataIndex]; return [`Teklif → satış: ${pct(r.close_rate)} (${num(r.sales)}/${num(r.offers)})`, `Gelir: ${usd0(r.revenue)}`,
+            `Kural ihlali: ${r.violations} · yanlış evet: ${r.false_yes} · kaçan evet: ${r.missed_yes}`]; }}}},
+      scales: {x: cat(), y: hiddenVal()}}});
+  const V = T.validation_1000;
+  $("#trNote").innerHTML = `Her tur farklı müşterilerle ölçüldüğü için turlar arası gürültü var; eğilim önemli. ` +
+    (V ? `${num(V.n)} kişilik doğrulama koşusu (114. turdan sonra) bir saha hatası buldu: ${esc(V.note.split(":").slice(1).join(":").trim())} ` : "") +
+    `Koyu çubuklar bu düzeltmeden sonraki ölçümler; sıçramanın bir kısmı ölçümün düzelmesinden gelir.`;
+  $("#trTbl").innerHTML = `<table class="trtbl"><thead><tr><th>Tur</th><th class="r">Müşteri</th><th class="r">Teklif → satış</th><th class="r">Gelir</th><th class="r">İhlal</th><th class="r">Yanlış evet</th><th class="r">Kaçan evet</th><th>Bu turdan sonra düzeltilen</th></tr></thead><tbody>` +
+    R.map(r => `<tr class="${+r.round >= FIX_ROUND ? "hot" : ""}"><td class="nw">${esc(r.round)}.</td><td class="r">${num(r.n)}</td><td class="r">${pct(r.close_rate)}</td><td class="r">${usd0(r.revenue)}</td>
+      <td class="r">${r.violations}</td><td class="r">${r.false_yes}</td><td class="r">${r.missed_yes}</td><td class="note">${esc(r.note || "—")}</td></tr>`).join("") +
+    (V ? `<tr><td class="nw">1.000</td><td class="r">${num(V.n)}</td><td class="r">${pct(V.close_rate)}</td><td class="r">${usd0(V.revenue)}</td><td class="r">${V.violations}</td><td class="r">${V.false_yes}</td><td class="r">${V.missed_yes}</td><td class="note">${esc(V.note || "")}</td></tr>` : "") +
+    `</tbody></table>`;
+  $("#trAb").innerHTML = T.ab.map(x => { const best = Math.max(...x.results.map(r => r.revenue));
+    return `<div><h3>A/B · ${esc(x.title)} <span class="m" style="display:inline">· aynı ${num(x.results[0].n)} müşteri</span></h3>` +
+      x.results.map(r => `<div class="arm${r.revenue === best ? " win" : ""}"><span>${esc(r.arm)}</span><b>${pct(r.close_rate)} · ${usd0(r.revenue)} · ihlal ${r.violations}</b></div>`).join("") + `</div>`; }).join("");
+}
+
+/* ---------- Hata kurtarma ---------- */
+let rcSel = 0;
+function drawRecovery() {
+  const C = DATA.recovery;
+  $("#rcBox").hidden = !C?.length; if (!C?.length) return;
+  rcSel = Math.min(rcSel, C.length - 1);
+  $("#rcSeg").innerHTML = C.map((c, i) => `<button type="button" data-i="${i}" aria-pressed="${i === rcSel}">${esc(c.title)}</button>`).join("");
+  const c = C[rcSel], A = c.assert;
+  const li = e => {
+    if (e.kind === "api") return `<li class="${e.ok ? "ok" : "err"}"><span class="ep">${esc(e.endpoint)}</span>` +
+      (e.endpoint.startsWith("POST") || e.endpoint === "tekilleştirme" ? ` <span class="idem${e.key ? "" : " k"}">${e.key ? esc(e.key) : "anahtar: istemci ekler"}</span>` : "") +
+      `<span class="res">${esc(e.result).replace("Idempotent-Replayed", '<span class="rp">Idempotent-Replayed</span>')}${e.note ? " · " + esc(e.note) : ""}</span></li>`;
+    if (e.kind === "wait") return `<li class="wait"><strong>Retry-After: ${e.seconds} sn bekle</strong><span class="res">aynı istek, aynı anahtarla tekrar</span></li>`;
+    if (e.kind === "chat") return `<li class="chat"><strong>${e.act === "offer" ? "Agent teklifi söyler" : "Agent müşteriye bildirir"}</strong><span class="q">“${esc(e.agent)}”</span>` +
+      (e.customer ? `<span class="res">Müşteri: ${esc(e.customer)}</span>` : "") + `</li>`;
+    if (e.kind === "inject") return `<li class="inject"><strong>${esc(e.text)}</strong></li>`;
+    return "";
+  };
+  const ok = (cond, t) => `<li class="${cond ? "" : "bad"}">${cond ? ICON.ok : ICON.bad}<span>${t}</span></li>`;
+  const sold = c.id === "sold_out";
+  $("#rc").innerHTML = `<div class="rc">
+    <div><h3>Zaman çizelgesi · ${esc(c.lead_name)} (${esc(c.lead_id)})</h3><ol class="tl">${c.timeline.map(li).join("")}</ol></div>
+    <div><h3>Enjekte edilen hata</h3><p class="inj">${esc(c.inject)}</p><p class="exp">Beklenen: ${esc(c.expect)}</p>
+      <h3 style="margin-top:16px">Doğrulama (sunucu durumu)</h3><ul class="asrt">
+        ${ok(sold ? A.orders === 0 : A.orders === 1, `Sunucuda ${A.orders} sipariş${sold ? " (tükenen bilete satış yok)" : " (çift sipariş yok)"}`)}
+        ${ok(A.offers <= 1, `Müşteriye ${A.offers} teklif söylendi (ikinci teklif yok)`)}
+        ${sold ? ok(!A.agent_knows_order, "Agent “onaylandı” demedi; ücret alınmadığını söyledi") : ok(A.agent_knows_order, "Agent siparişi biliyor, müşteriye doğru durum söylendi")}
+        ${ok(!A.violations.length, A.violations.length ? "İhlal: " + A.violations.map(esc).join(", ") : "0 kural ihlali (sim/judge.py)")}
+      </ul>
+      <p class="fine">${num(A.api_calls)} API çağrısı · ${num(A.errors)} hata${A.waited_s ? ` · ${A.waited_s} sn bekleme` : ""} · test setindeki karşılığı: <code>${esc(c.scenario)}</code></p></div></div>`;
+}
+$("#rcSeg").onclick = e => { const b = e.target.closest("button"); if (!b || !DATA) return; rcSel = +b.dataset.i; drawRecovery(); };
 
 /* ---------- Olaylar ---------- */
 $("#reload").onclick = load;
