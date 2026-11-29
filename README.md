@@ -11,6 +11,8 @@ Hedef: **hiç kural ihlali olmadan en yüksek gelir.** Kuralları (fiyat yalnız
 |---|---|
 | [docs/TEKNIK.md](docs/TEKNIK.md) | **Tek sayfalık teknik açıklama + bilinen sınırlamalar** |
 | [docs/TRACK-D.md](docs/TRACK-D.md) | Track D kanıtı: önce/sonra deneyi (v1 21 ihlal → v3 0 ihlal, %81 dönüşüm) |
+| [docs/egitim/](docs/egitim/) | Eğitim turu raporları (`cycle_*.md`) ve [segmentasyon](docs/egitim/SEGMENTASYON.md) (segment, bölge, bilet, ilgi seviyesi, kanal) |
+| [docs/live/](docs/live/) | Canlı sandbox verileri: tur özetleri, konuşma dökümü, 1.000 lead |
 | [docs/HACKATHON-BRIEF.md](docs/HACKATHON-BRIEF.md) | Yarışma kuralları, API özeti, puanlama |
 | [docs/EGITIM-VERISI.md](docs/EGITIM-VERISI.md) | Eğitim verisi ve canlıda doğrulanacak açık sorular (U1–U5) |
 | [docs/api/openapi.json](docs/api/openapi.json) | Resmî API sözleşmesi |
