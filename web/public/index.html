@@ -132,6 +132,8 @@ tbody tr:last-child td{border-bottom:0}
 .filters label{display:inline-flex;gap:8px;align-items:center;font-size:.9375rem;color:var(--ink-2)}
 .filters input[type=search]{flex:1 1 280px;max-width:440px}
 .count{font-size:.9375rem;color:var(--ink-2);white-space:nowrap} .count b{color:var(--ink);font-variant-numeric:tabular-nums}
+.fchip{min-height:44px;padding:6px 14px;font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer;margin:0}
+.fchip:hover{border-color:var(--brand-ink)}
 .fend{margin-left:auto;display:flex;align-items:center;gap:12px 16px}
 .xf>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:1px solid var(--line-strong);border-radius:99px;background:var(--white);font-size:.9375rem;font-weight:500;color:var(--ink-2);cursor:pointer}
 .xf>summary::-webkit-details-marker{display:none}
@@ -746,6 +748,7 @@ body.loading .chart::after,body.loading .kpis::after,body.loading #inv::after{co
     </div>
     <div class="filters">
       <input type="search" id="fText" placeholder="İsim, şehir, ülke veya lead ara" aria-label="Lead ara">
+      <button type="button" class="tag camp fchip" id="fCountry" hidden aria-label="Ülke filtresini kaldır"></button>
       <details class="xf" id="xf"><summary>Daha fazla filtre<span id="xfN"></span></summary>
         <div class="xf-in">
           <label>Segment <select id="fSeg"></select></label>
@@ -855,7 +858,7 @@ const ICON = {
 };
 
 let DATA = null, selected = null, charts = {}, opener = null;
-const F = {region: "", outcome: ""};   // hızlı filtreler (birbiriyle VE)
+const F = {region: "", outcome: "", country: ""};   // hızlı filtreler (birbiriyle VE); country: haritadan gelen tam eşleşme
 let sort = {k: null, d: -1};
 
 /* ---------- Chart.js: okunur varsayılanlar ---------- */
@@ -1305,10 +1308,11 @@ function select(country, fly) {
   }
   if (!narrow()) placeTip(null, true);
 }
-function openLeads(country) {
-  F.region = ""; F.outcome = "order"; $("#fDiff").value = $("#fSeg").value = ""; $("#fViol").checked = $("#fGroup").checked = false;
-  $("#fText").value = country;
-  drawFilters(); drawRows(); showTab("lead");
+function openLeads(country) {   // tam ülke eşleşmesi + yalnız siparişler; metin aramasına yazılmaz (alt dize eşleşmesi kırılgandı)
+  if (!country) return;
+  F.region = ""; F.outcome = "order"; F.country = country;
+  $("#fText").value = $("#fDiff").value = $("#fSeg").value = ""; $("#fViol").checked = $("#fGroup").checked = false;
+  drawFilters(); drawRows(); showTab("lead"); window.scrollTo({top: 0});
 }
 let hintT = 0;
 function hint(text) {
@@ -1493,11 +1497,11 @@ function drawFilters() {
     Object.keys(sc).map(s => `<option value="${esc(s)}">${esc(SEG[s] ?? s)} (${sc[s]})</option>`).join("");
   if (keepS in sc) $("#fSeg").value = keepS;
 }
-const anyFilter = () => !!(F.region || F.outcome || $("#fDiff").value || $("#fSeg").value || $("#fViol").checked || $("#fGroup").checked || $("#fText").value.trim());
+const anyFilter = () => !!(F.region || F.outcome || F.country || $("#fDiff").value || $("#fSeg").value || $("#fViol").checked || $("#fGroup").checked || $("#fText").value.trim());
 function filtered() {
   const fd = $("#fDiff").value, fs = $("#fSeg").value, fv = $("#fViol").checked, fg = $("#fGroup").checked;
   const ft = $("#fText").value.trim().toLocaleLowerCase("tr");
-  return DATA.leads.filter(l => (!F.region || l.region === F.region) && (!F.outcome || l.outcome === F.outcome) &&
+  return DATA.leads.filter(l => (!F.region || l.region === F.region) && (!F.country || l.country === F.country) && (!F.outcome || l.outcome === F.outcome) &&
     (!fd || l.difficulty.includes(fd)) && (!fs || l.segment === fs) && (!fv || l.violations.length) && (!fg || (l.quantity || 1) > 1) &&
     (!ft || `${l.name} ${l.lead_id} ${l.city} ${l.country} ${REGION[l.region] ?? ""}`.toLocaleLowerCase("tr").includes(ft)));
 }
@@ -1523,6 +1527,7 @@ function drawRows(keep) {
   if (sort.k) all.sort((a, b) => (SORT_KEY[sort.k](a) - SORT_KEY[sort.k](b)) * sort.d);
   const rows = all.slice(0, shown), rest = all.length - rows.length;
   const more = rest > 0 ? `<tr class="more-row"><td colspan="8" style="padding:0;border:0"><button type="button" class="more-btn" data-more>${Math.min(rest, page())} lead daha göster <span class="m" style="display:inline">(${num(rest)} kaldı)</span></button></td></tr>` : "";
+  const fc = $("#fCountry"); fc.hidden = !F.country; fc.textContent = F.country ? `Ülke: ${F.country} ×` : "";
   $("#leadNote").innerHTML = `<b>${num(all.length)}</b> / ${num(DATA.leads.length)} lead`;
   $("#clearF").hidden = !anyFilter();
   const xn = [$("#fSeg").value, $("#fDiff").value, $("#fGroup").checked, $("#fViol").checked].filter(Boolean).length;
@@ -1539,7 +1544,7 @@ function drawRows(keep) {
     : `<tr><td colspan="8" class="empty"><strong>Eşleşen lead yok.</strong>Seçili filtrelerle ${num(DATA.leads.length)} lead'in hiçbiri uyuşmuyor.<br><button type="button" class="ghost" data-clear>Filtreleri temizle</button></td></tr>`;
 }
 function clearFilters() {
-  F.region = F.outcome = ""; $("#fDiff").value = $("#fSeg").value = $("#fText").value = ""; $("#fViol").checked = $("#fGroup").checked = false;
+  F.region = F.outcome = F.country = ""; $("#fDiff").value = $("#fSeg").value = $("#fText").value = ""; $("#fViol").checked = $("#fGroup").checked = false;
   drawFilters(); drawRows(); $("#fText").focus();
 }
 
@@ -1826,6 +1831,7 @@ const redraw = () => { if (DATA) drawRows(); };
 $("#fDiff").onchange = $("#fSeg").onchange = $("#fViol").onchange = $("#fGroup").onchange = redraw;
 $("#fText").oninput = redraw;
 $("#clearF").onclick = clearFilters;
+$("#fCountry").onclick = () => { F.country = ""; drawRows(); $("#fText").focus(); };
 $("#rows").onclick = e => { if (e.target.closest("[data-clear]")) return clearFilters();
   if (e.target.closest("[data-more]")) { shown += page(); drawRows(true); return; }
   const tr = e.target.closest("tr.lead"); if (tr) openLead(tr.dataset.id); };
