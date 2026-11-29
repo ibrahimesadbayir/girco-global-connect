@@ -147,6 +147,8 @@ def build(seed: int = 42, n: int = 300) -> dict:
     for row, r in zip(rows, again):   # sipariş izi (tekrar gelen olayların yok sayıldığı da burada görünür)
         row["trail"] = _trail(world, row["lead_id"], r.skipped_reason)
     guard = integ.guard_report(rows, res_by, world, list(agent.guard.blocked), len(again), ignored)
+    for row in rows:
+        row["guard"] = integ.guard_by_lead(row, res_by[row["lead_id"]])
     with integ.count_api_errors(err_counts["test"]):
         scen = integ.scenarios()
     # Trashbox: kayıp sohbetler nedenleriyle (sadece metinden — canlıda da aynı şekilde çalışır)
