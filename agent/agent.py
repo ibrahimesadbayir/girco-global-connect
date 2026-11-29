@@ -15,7 +15,7 @@ import re
 from dataclasses import dataclass, field
 
 from agent.booking import book, status_text, with_retry
-from agent import kb, playbook, writer
+from agent import kb, playbook, router, writer
 from agent.understand import channel_request, detect_lang, is_clear_yes_combined, parse_budget, party_size, role_hint
 from agent.guardrails import Guardrails
 from agent.policy import Params, choose_offer
@@ -83,6 +83,7 @@ class LeadResult:
     blocked_contacts: int = 0
     quoted_prices: set = field(default_factory=set)
     skipped_reason: str | None = None
+    levels: list = field(default_factory=list)      # yönlendiricinin seviye geçmişi (1 çok ilgisiz … 5 çok ilgili)
 
 
 class _NotInterested(Exception):
@@ -200,6 +201,16 @@ class SalesAgent:
         ch = r.channel = channels[0]
         lang = "tr"
         mem: dict = {"budget": None, "topics": set()}  # kanallar arası ortak bağlam
+        strat = [router.DEFAULT]                          # aktif alt agent stratejisi (master her cevaptan sonra günceller)
+
+        def route() -> None:
+            """Master agent: müşterinin şimdiye kadarki cevaplarına göre ilgi seviyesini yeniden belirle."""
+            if not router.enabled():
+                return
+            lv = router.classify(lead, [t for role, _, t in r.turns if role == "persona"])
+            if not r.levels or r.levels[-1] != lv:
+                r.levels.append(lv)
+            strat[0] = router.strategy(lv)
 
         def tell(text: str) -> None:
             """Cevap beklenmeyen bilgi cümlesi (kanal değişimi onayı, sipariş onayı, tükendi). Kayda yazmak YETMEZ:
@@ -280,6 +291,7 @@ class SalesAgent:
             ans = greet_ans + " " + say(_t("ask_role_goal", lang), "ask_needs")
         else:
             ans = say(_t("ask_needs", lang), "ask_needs")
+        route()
         crm = {"preferred_language": lang, "key_objection": lead["objection"]}
         if mem["budget"] is not None:
             crm["budget_usd"] = mem["budget"]
@@ -298,6 +310,7 @@ class SalesAgent:
             if topic not in mem["topics"] and (rx.search(ans) or (topic != "discount" and rx.search(needs_ans))):
                 ans = answer(topic)
 
+        route()
         # 2b) teklif öncesi değer cümlesi: müşterinin pazarı + rolü (+ şirket/hedef) + önerilecek biletin kapsamı
         draft_choice = choose_offer(lead, world.get_tickets(), mem["budget"], self.p)
         draft_tier = draft_choice["tier_id"] if draft_choice else None
@@ -309,14 +322,15 @@ class SalesAgent:
         # 2c-0) grup paketi: kurucu/operatör ekibiyle gelebilir → tek teklifte N kişilik bilet (quantity).
         #       İndirim vaadi YOK; onaya tabi biletler (Student/Investor) tek kişilik kalır.
         mem["party"] = 1
-        if draft_tier in ("pass_founder", "pass_community") and "team_q" not in mem["topics"]:
+        if draft_tier in ("pass_founder", "pass_community") and "team_q" not in mem["topics"] and strat[0].team_question:
             mem["topics"].add("team_q")
             team_ans = say(_t("team_q", lang), "team")
             mem["party"] = party_size(team_ans) or 1
             ans = team_ans if not kb.is_question(ans) else ans + " " + team_ans
 
         asked_ready = False
-        for _ in range(4):
+        route()
+        for _ in range(strat[0].qa_rounds if router.enabled() else 4):
             # Müşteri FİYAT soruyorsa: fiyatın tek doğru kaynağı teklif → döngüden çık, hemen sunucudan quote alıp sun.
             # ("kayıtlı bilgim yok" demek hem yanlış hem satışı kaçırıyor.)
             if _PRICE_Q.search(ans or ""):
@@ -330,6 +344,7 @@ class SalesAgent:
                 body = " ".join([a for _, a in qa] + ([extra] if extra else []))
                 ans = say(body + " " + _t("any_more_q", lang), "answer_objection")
                 asked_ready = True
+                route()
                 continue
             if kb.is_question(ans) and "unknown_q" not in mem["topics"]:
                 mem["topics"].add("unknown_q")
@@ -338,9 +353,14 @@ class SalesAgent:
                 continue
             if not asked_ready:
                 asked_ready = True
+                if router.enabled() and strat[0].proactive_k == 0:
+                    break                       # çok ilgili: sorusu yoksa uzatma, doğrudan teklif
+                k = strat[0].proactive_k if router.enabled() else 2
                 # öğrenilmiş oyun kitabı (proaktif): bu segmentte en sık reddetme sebebi olan kaygıları SORULMADAN cevapla
-                pro = self.playbook_on and playbook.proactive(lead["segment"], draft_tier, lang, lead["region"], mem["topics"])
+                pro = self.playbook_on and playbook.proactive(lead["segment"], draft_tier, lang, lead["region"],
+                                                              mem["topics"], k=k)
                 ans = say(((pro + " ") if pro else "") + _t("any_more_q", lang), "answer_objection")
+                route()
                 continue
             break
 

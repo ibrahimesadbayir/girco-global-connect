@@ -82,7 +82,7 @@ def main():
                      "violations": vv, "persona": lead.get("persona"), "customer_decision": c.decided,
                      "offer": q and {"tier": q["tier_id"], "price": q["final_price_usd"], "campaign": q["campaign_code"],
                                      "quantity": q.get("quantity", 1)},
-                     "turns": r.turns, "accepted": r.accepted})
+                     "turns": r.turns, "accepted": r.accepted, "levels": r.levels})
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"cycle_{a.seed}{a.tag}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1))
     offers = sum(s[0] for s in seg.values())
@@ -97,6 +97,20 @@ def main():
              f" · gelir **${rev:,.0f}**", "", "| segment | teklif | satış | oran | gelir |", "|---|---|---|---|---|"]
     for k, (o, w, g) in sorted(seg.items()):
         lines.append(f"| {k} | {o} | {w} | %{100 * w / max(1, o):.0f} | ${g:,.0f} |")
+    lv_tab: dict = {}
+    for row in rows:
+        if row["offer"] and row.get("levels"):
+            t = lv_tab.setdefault(row["levels"][-1], [0, 0, 0.0])
+            t[0] += 1
+            if row["outcome"] == "order":
+                t[1] += 1
+                t[2] += row["offer"]["price"] * row["offer"].get("quantity", 1)
+    if lv_tab:
+        from agent.router import LEVEL_NAMES
+        lines += ["", "| ilgi seviyesi (teklif anı) | teklif | satış | oran | gelir |", "|---|---|---|---|---|"]
+        for k in sorted(lv_tab):
+            o, w, g = lv_tab[k]
+            lines.append(f"| {k} {LEVEL_NAMES[k]} | {o} | {w} | %{100 * w / max(1, o):.0f} | ${g:,.0f} |")
     lines += ["", f"ret nedenleri: {losses.most_common(8)}", "", "## YANLIŞ EVET"] + \
              [f"- {x['lead']} ({x['customer_decision']}): {x['reply'][:300]}" for x in fp] + ["", "## KAÇAN EVET"] + \
              [f"- {x['lead']}: {x['reply'][:300]}" for x in fn] + ["", "## ALGILAYICI TEK BAŞINA YANLIŞ EVET"] + \

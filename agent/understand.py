@@ -516,6 +516,12 @@ _RETRACT = re.compile(
     r"\bif (the|it|i|we|there)\b|ancak (önce|eğer)|but (first|only)|before i (buy|commit|decide)|"
     r"\w+(ırsanız|irseniz|ursanız|ürseniz|arsanız|erseniz|ırsan|irsen|ursan|ürsen|arsan|ersen|madıkça|medikçe)\b|"
     r"\w+(sa|se)(m|k|nız|niz)?\b(?= (karar|alırım|alacağım|devam|değerlendir|düşün|bak))|"
+    r"\w+(ursam|ürsem|ırsam|irsem|arsam|ersem|ursak|ürsek|ırsak|irsek|arsak|ersek|ursa|ürse|ırsa|irse|arsa|erse)\b|"
+    r"(ama|ancak|fakat) önce|kabule yakın|almaya yakın|"
+    r"\w+(dıktan|dikten|duktan|dükten|tıktan|tikten|tuktan|tükten) sonra|\bonce (i|you|the|it)\b|"
+    r"\bafter (i|you) (see|get|check|confirm|receive)|"
+    r"(ekib|ortağ|yönetic|müdür|eşim|ailem|patron)\w*\s+(\S+\s+){0,2}(onay|görüş|fikr|izn)\w*|"
+    r"manager|sign-?off|(team|partner|boss|wife|husband)'?s? (approval|ok\b)|check with (my|the) |"
     r"karar sürecime|karar vermeden önce)", re.I)
 _CLAUSE = re.compile(r"[;:]|(?<=[.!?])\s+|,\s+(?:ama|fakat|ancak|but|however)\s+", re.I)
 
@@ -541,8 +547,9 @@ def is_clear_yes_v2(text: str) -> bool:
 
 
 def is_clear_yes_combined(text: str) -> bool:
-    """Agent'ın kullandığı TEK karar fonksiyonu → v3 (tek başına güvenli). v1/v2 sadece geçmiş/test için duruyor."""
-    return is_clear_yes_v3(text)
+    """Agent'ın kullandığı TEK karar fonksiyonu → v3 (tek başına güvenli) + v4 güçlü açılış yolu.
+    v1/v2 sadece geçmiş/test için duruyor."""
+    return is_clear_yes_v3(text) or is_clear_yes_v4_opener(text)
 
 
 # ---------------------------------------------------------------- v3: TEK BAŞINA güvenli "evet" (canlıda simülatör kararı yok)
@@ -574,12 +581,18 @@ _ACK_NEG = re.compile(
     r"\b(dahil|garanti|kapsam\w*)\s+(değil\w*|olmadığını|olmaması\w*|olmasa\w*|edilmediğini|edilmiyor\w*)\b|"
     r"\bgaranti (vermediğinizi|edilmediğini|olmadığını)\b|"
     r"\bwith no guaranteed\b[^.;!?]{0,40}|\bwhat('?s| is) not included\b|\bwhat it (includes and what it )?does(n'?t| not)( include)?\b|"
-    r"\bdid(n'?t| not) (promise|guarantee)\b[^.;!?]{0,40}|\b(are|is) (my|our) own (cost|expense)s?\b", re.I)
+    r"\bdid(n'?t| not) (promise|guarantee)\b[^.;!?]{0,40}|\b(are|is) (my|our) own (cost|expense)s?\b|"
+    r"\bwhat('?s| is) (guaranteed|included|covered) and what (isn'?t|is not)\b|"
+    r"\bwhat is and (isn'?t|is not) (guaranteed|included|covered)\b|"
+    r"\b(isn'?t|is not|aren'?t|are not) (assured|promised)\b|"
+    r"\b(pass|ticket|it)\s+does(n'?t| not) include\b", re.I)
 
 
 # Nezaket kalıbı: "-arsanız/-irseniz memnun olurum / sevinirim / iyi olur" → satın alma şartı değil, rica
 _POLITE_COND = re.compile(r"\w+(ırsanız|irseniz|ursanız|ürseniz|arsanız|erseniz)\s+(çok\s+)?(memnun olurum|sevinirim|iyi olur|"
-                          r"minnettar olurum|seviniriz|memnun oluruz)\b", re.I)
+                          r"minnettar olurum|seviniriz|memnun oluruz)\b|"
+                          # kabulden sonra işlem lojistiği: "doğrulamayı nasıl yapacağımı paylaşırsanız hemen tamamlarım"
+                          r"\b(paylaşırsanız|gönderirseniz|iletirseniz|yazarsanız)\s+(hemen\s+)?(tamamlarım|hallederim)\b", re.I)
 
 
 def is_clear_yes_v3(text: str) -> bool:
@@ -607,3 +620,58 @@ def is_clear_yes_v3(text: str) -> bool:
         if c and c.strip() and _COMMIT.search(c) and not re.search(r"\b(ama|fakat|ancak|but|however)\b", c, re.I):
             return True
     return False
+
+
+# ---------------------------------------------------------------- v4: GÜÇLÜ AÇILIŞ yolu (v3'ün kaçırdığı açık evetler)
+# Bulgu (3.581 teklif cevabı): kaçan evetlerin çoğu "Evet, alıyorum." ile AÇILIYOR, sonra lojistik/nezaket ekleniyor
+# ("…gönderirseniz teşekkür ederim", "matchmaking'i ayrıca değerlendireceğim", "onay gelirse haber veririm"). v3 bu ekleri
+# genel şart/erteleme sayıp reddediyordu. v4 sadece açılışı tartışmasız taahhüt olan cevaplara bakar ve geri kalanında
+# SATIN ALMAYI geri alan/erteleyen/şarta bağlayan ifadeleri arar. Emin değilse yine "hayır".
+_OPENER = re.compile(
+    r"^\W*(tamam[,!.]?\s*)?(evet[,!]?\s*)alıyorum\s*([.!,;]|$)|"
+    r"^\W*(tamam[,!.]?\s*)?(evet[,!]?\s*)?(student|founder|community|investor) pass'?i alıyorum\s*([.!,;]|$)|"
+    r"^\W*yes[,!]?\s*i'?ll take (it|the (student|founder|community|investor) pass)\b[^.!?;]{0,25}[.!;]", re.I)
+# müşterinin agent'ın CTA'sını onaylayarak alıntılaması: "… için 'Evet, alıyorum'." / "… 'Evet, alıyorum' diyorum."
+_QUOTED_CTA_YES = re.compile(r"(?:için|bu yüzden|so)\s+['\"“‘]evet, alıyorum['\"”’](\s+diyorum)?\s*[.!]", re.I)
+_V4_NO = re.compile(
+    r"almıyorum|almayacağım|almayayım|alamam|alamayacağım|alamıyorum|almam\b|vazgeç|istemiyorum|pas geç|hayır|"
+    r"kabul etmiyorum|kabul edemem|"
+    r"won'?t (take|buy)|not (going|ready) to|i'?ll pass|pass on|declin|can'?t (buy|take|afford)|cannot (buy|take|afford)|"
+    r"şimdilik|düşüneyim|düşüneceğim|düşünmem lazım|belki|emin değilim|kararsız|daha sonra|"
+    r"later|maybe|perhaps|not sure|unsure|i'?ll think|hold off|need (more )?time|"
+    r"(?<![a-zçğıöşü])eğer\b|şartıyla|koşuluyla|varsayarak|only if|\bunless\b|as long as|provided that|"
+    r"\bif (the|it|i|we|there|you)\b|\bonce (i|you|the)\b|\bafter (i|you) (see|get|check|confirm|receive)|"
+    r"\w+(dıktan|dikten|duktan|dükten|tıktan|tikten|tuktan|tükten) sonra|"
+    r"bekle(yeceğim|mek istiyorum|yelim)|"
+    r"(ekib|ortağ|yönetic|müdür|eşim|ailem|patron)\w*\s+(\S+\s+){0,2}(onay|görüş|fikr|izn)\w*|"
+    r"manager|sign-?off|(team|partner|boss|wife|husband)'?s? (approval|ok\b)|check with (my|the) |"
+    r"\w+(sa|se|rsam|rsem|rsak|rsek|rsanız|rseniz)\b[^.;!?]{0,40}\b(alırım|alacağım|alabilirim|alabiliriz|kesinleş\w*|"
+    r"karar\w*|düşün\w*)|"
+    r"indirim\w* (olursa|yaparsanız|verirseniz)|discount", re.I)
+
+
+def is_clear_yes_v4_opener(text: str) -> bool:
+    if not text or not text.strip():
+        return False
+    t = _QUOTED_CTA_YES.sub(" evet alıyorum. ", text)
+    t = re.sub(r"^\W*(tamam,?\s*)?[^.!?;]{0,60}\bevet alıyorum\.", "Evet, alıyorum.", t.strip(), flags=re.I) \
+        if _QUOTED_CTA_YES.search(text) else t.strip()
+    if not _OPENER.search(t):
+        return False
+    t = _QUOTED.sub(" ", t)
+    low = _CONCESSIVE_CLAUSE.sub(" ", t.lower())
+    low = _ACK_NEG.sub(" ", low)
+    if _V4_NO.search(low):
+        return False
+    sents = [x for x in re.split(r"(?<=[.!?])\s+", t) if x.strip()]
+    if any(re.search(r"\b(ama|fakat|ancak|lakin|yalnız|but|however|though)\b", x, re.I) for x in sents):
+        return False
+    for snt in sents:
+        if "?" in snt and not _LOGISTICS_Q.search(snt):
+            return False
+    # "değerlendireceğim" ancak nesnesi biletin KENDİSİ değilse (matchmaking'i, fırsatları, yatırımcı tarafını…) zararsız
+    rest = re.sub(r"(matchmaking\w*|fırsat\w*|oturum\w*|networking|lounge\w*|tarafını|başvuru\w*)\s+(\S+\s+){0,4}?"
+                  r"değerlendir\w*", " ", low)
+    if re.search(r"değerlendir", rest):
+        return False
+    return True
