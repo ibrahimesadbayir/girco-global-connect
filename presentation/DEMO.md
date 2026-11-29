@@ -4,6 +4,8 @@ Demo **eğitim sahasında** (`sim/`, `evals/`) yapılır. **Canlı GirCo API'si 
 
 Aşağıdaki komutların hiçbiri canlı API'ye istek atmaz ve LLM anahtarı gerektirmez.
 
+> **Canlı sonuç sorulursa** (rakamlar README "Sonuçlar" bölümünden, demoda yeniden koşulmaz): bugün canlı GirCo sandbox'ında 4 tur, 95 konuşma, **0 kural ihlali**; turda 12/24, 12/24, 11/24, 10/23 satış ($2.290, $2.290, $2.041, $2.032). Satılamayanlar kural gereği satılamaz (tüm kanallardan opt-out, bileti zaten olan, konuşma ortasında opt-out, bütçesi yetmeyen). Slaytta S5b.
+
 ## Hazırlık (sunumdan 10 dk önce)
 
 Repo kökünde, iki terminal sekmesi açık:
@@ -28,7 +30,7 @@ Dashboard'u önceden başlat (sekme 2) ve tarayıcıda `http://localhost:8000` s
 .venv/bin/python -m sim.train --reps 1 && .venv/bin/python -m evals.run
 ```
 
-Tarayıcıda ayrıca şu sekmeler açık dursun: `presentation/slides.html` (S6'da), CRM paneli `https://halaskar-crm.vercel.app` (statik sayfa, sim verisi; canlı API değil).
+Tarayıcıda ayrıca şu sekmeler açık dursun: `presentation/slides.html` (demo slaytında), CRM paneli `https://halaskar-crm.vercel.app` (statik sayfa, sim verisi; canlı API değil).
 
 Terminal yazı boyutunu büyüt (⌘+ birkaç kez). Ekran paylaşımında terminal + tarayıcı yan yana.
 

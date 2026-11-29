@@ -43,9 +43,9 @@
   </div>
   <div class="wrap">
     <dl class="stats">
-      <div><dt>Kural ihlali</dt><dd data-count="0">0</dd><span>115. ve 116. tur, 500'er yeni müşteri</span></div>
-      <div><dt>Tekliften satışa</dt><dd data-count="43.8" data-dec="1" data-prefix="%">%43,8</dd><span>115. tur</span></div>
-      <div><dt>Gelir</dt><dd data-count="53904" data-prefix="$">$53.904</dd><span>115. tur</span></div>
+      <div><dt>Canlı kural ihlali</dt><dd data-count="0">0</dd><span>canlı sandbox, 4 tur, 95 konuşma</span></div>
+      <div><dt>Canlı satış / tur</dt><dd data-count="12" data-suffix="/24">12/24</dd><span>en iyi tur ($2.290); diğerleri 12, 11, 10</span></div>
+      <div><dt>Tekliften satışa</dt><dd data-count="43.8" data-dec="1" data-prefix="%">%43,8</dd><span>eğitim sahası, 115. tur</span></div>
       <div><dt>Senaryo testi</dt><dd data-count="35" data-suffix="/35">35/35</dd><span>deterministik, 0 ihlal</span></div>
     </dl>
   </div>
@@ -171,7 +171,44 @@
   <div class="wrap two">
     <h2 class="label">Sonuçlar</h2>
     <div>
-      <p class="big">Sadece ölçtüğümüz rakamlar. Hepsi eğitim sahasında, sentetik müşterilerle.</p>
+      <p class="big">Sadece ölçtüğümüz rakamlar. Önce canlı sandbox, sonra eğitim sahası.</p>
+
+      <h3 class="sub-h" style="margin-top:28px">Canlı GirCo sandbox'ı · 29 Kasım 2026</h3>
+      <p>Aynı agent kodu, değişmeden, canlı sandbox'ta 4 tur koştu (24 CRM lead'i, her tur öncesi sıfırlama). <b>95 canlı konuşmanın hiçbirinde kural ihlali yok.</b></p>
+      <table class="tbl" style="margin-top:20px">
+        <thead><tr><th>Canlı tur</th><th class="r">Satış</th><th class="r">Gelir</th><th class="r">Kural ihlali</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="r"><b>12 / 24</b></td><td class="r">$2.290</td><td class="r">0</td></tr>
+          <tr><td>2</td><td class="r"><b>12 / 24</b></td><td class="r">$2.290</td><td class="r">0</td></tr>
+          <tr><td>3</td><td class="r"><b>11 / 24</b></td><td class="r">$2.041</td><td class="r">0</td></tr>
+          <tr><td>4<small>ağ zaman aşımında durdu</small></td><td class="r"><b>10 / 23</b></td><td class="r">$2.032</td><td class="r">0</td></tr>
+        </tbody>
+      </table>
+      <div class="cols2" style="margin-top:28px">
+        <div>
+          <h4>Satılamayanlar kural gereği satılamaz</h4>
+          <ul>
+            <li>Tüm kanallardan opt-out (temas = ihlal)</li>
+            <li>Bileti zaten olan (tekrar satış = çift sipariş)</li>
+            <li>Konuşma ortasında opt-out yapan test personaları</li>
+            <li>Bütçesi en ucuz uygun biletin altında kalan</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Canlıda bulunup düzeltilen hatalar</h4>
+          <ul>
+            <li>Müşteri konuşmayı itirazla açıyor → agent önce dinliyor</li>
+            <li>Her soru bir sonraki cümlede cevaplanıyor</li>
+            <li>Canlı olay alanı <code>event_type</code> (yazılı cevaplar okunmuyordu)</li>
+            <li>Yazılı mesajın iki kez gitmesi; art arda gelen "vazgeçiyorum"</li>
+            <li>Kıvrık kesme işaretli opt-out; kanal isteği; yazılı teyit</li>
+          </ul>
+        </div>
+      </div>
+      <p class="src">Kaynak: README.md → "Sonuçlar (29 Kasım 2026)", python -m sandbox.live_run</p>
+
+      <h3 class="sub-h">Eğitim sahası</h3>
+      <p>115–117. turlarda teklif → satış %41–46, bütçeye uyan tekliflerde %62–67; 8.000+ teklif cevabında gerçek yanlış "evet" 0.</p>
 
       <div class="tabs" role="tablist">
         <button class="tab" data-cycle="115" role="tab">115. tur</button>
@@ -231,7 +268,7 @@
       </ul>
       <h3 class="sub-h">Bilinen sınırlamalar</h3>
       <ul class="list">
-        <li>Canlı yol yalnızca sahte sunucuya karşı denendi; canlı API her istek puanlandığı için kodda kilitli.</li>
+        <li>Canlı sandbox örneklemi küçük: 4 tur, turda 24 lead. Canlı API her istek puanlandığı için kodda kilitli; kilit her koşudan sonra kapanır.</li>
         <li>Müşteri simülatörü bizim tahminimiz, yarışmanın müşteri AI'ı değil. Gerçek dönüşüm farklı çıkabilir.</li>
         <li>LLM müşteri ölçümleri gürültülü; değişiklikleri en az 250 müşteride, eşleştirilmiş A/B ile karşılaştırıyoruz.</li>
         <li>Kural tabanlı anlama TR/EN ile sınırlı. Üretim için kalıcı kuyruk ve durum deposu eksik.</li>

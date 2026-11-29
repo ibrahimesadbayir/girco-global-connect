@@ -6,7 +6,7 @@ Demo adımları: [`DEMO.md`](DEMO.md).
 
 **Toplam süre: ~3 dk 55 sn** (demo dahil). Konuşmacı: anlatım İbrahim, demo Ahmet (isteğe göre değiştirilebilir).
 
-> Kural: bu sunumdaki her rakamın kaynağı slaytın altında yazılı. Uydurma rakam yok. Canlı API sunumda gösterilmiyor; her canlı istek puanlandığı için kodda kilitli (`sandbox/client.py` → `LiveLocked`). Demo eğitim sahasında (`sim/`, `evals/`) yapılır.
+> Kural: bu sunumdaki her rakamın kaynağı slaytın altında yazılı. Uydurma rakam yok. Canlı API sunum sırasında çağrılmıyor; her canlı istek puanlandığı için kodda kilitli (`sandbox/client.py` → `LiveLocked`). Demo eğitim sahasında (`sim/`, `evals/`) yapılır. Bugün canlı GirCo sandbox'ında koşulan 4 turun sonuçları S5b'de (kaynak: README "Sonuçlar").
 
 ## Jüri ölçütü → slayt eşlemesi
 
@@ -14,8 +14,8 @@ Demo adımları: [`DEMO.md`](DEMO.md).
 |---|---|
 | AI Implementation (20) | S2 çözüm, S3 mimari, S4 öğrenme döngüsü |
 | Technical Depth (15) | S3 mimari, S4 Track D, S6 demo (35 senaryo) |
-| Real-World Impact (10) | S1 problem, S5 sonuçlar |
-| Technical Feasibility (10) | S3 (kod kuralları), S7 sınırlamalar |
+| Real-World Impact (10) | S1 problem, S5 sonuçlar, S5b canlı sandbox (95 konuşma, 0 ihlal) |
+| Technical Feasibility (10) | S3 (kod kuralları), S5b canlıda bulunup düzeltilen hatalar, S7 sınırlamalar |
 | Innovation (8) | S4 (LLM müşteri sahası, kontrol edilebilir/dışı ayrımı, oyun kitabı) |
 | Scalability (7) | S7 ölçeklenme |
 | Presentation & Demo (5) | S6 canlı demo |
@@ -82,7 +82,7 @@ World arayüzü: sim/world (eğitim sahası)  |  sandbox/live_world (canlı API,
 
 ---
 
-## S4 · Öğrenme döngüsü (Track D) — 0:35
+## S4 · Öğrenme döngüsü (Track D) — 0:30
 
 **Ekranda:** Döngü: **LLM müşteri sahası → kayıp analizi → oyun kitabı → eşleştirilmiş A/B → kapı (35/35 + 0 ihlal) → tekrar**
 - Her turda **500 görülmemiş müşteri** (yeni seed); zorlayıcı davranışlar: garanti tuzağı, pazarlık, opt-out, kanal değişimi, yazıyla bütçe, şartlı evet.
@@ -97,7 +97,7 @@ World arayüzü: sim/world (eğitim sahası)  |  sandbox/live_world (canlı API,
 
 ---
 
-## S5 · Sonuçlar — 0:35
+## S5 · Sonuçlar (eğitim sahası) — 0:25
 
 **Ekranda:** Dört kart + bir tablo.
 
@@ -119,7 +119,30 @@ Yan bilgi (101–110 turları, hepsi 500 müşteri): her turda **kural ihlali 0*
 
 ---
 
-## S6 · Canlı demo — 0:55
+## S5b · Canlı GirCo sandbox'ı — 0:30
+
+**Ekranda:** Tablo + üç kart.
+
+| Canlı tur | Satış | Gelir | Kural ihlali |
+|---|---|---|---|
+| 1 | 12 / 24 | $2.290 | 0 |
+| 2 | 12 / 24 | $2.290 | 0 |
+| 3 | 11 / 24 | $2.041 | 0 |
+| 4 | 10 / 23 (ağ zaman aşımında durdu) | $2.032 | 0 |
+
+- **95 canlı konuşma, 0 kural ihlali.**
+- **Satılamayanlar kural gereği satılamaz:** tüm kanallardan opt-out (temas = ihlal), bileti zaten olan (tekrar satış = çift sipariş), konuşma ortasında opt-out yapan test personaları, bütçesi en ucuz uygun biletin altında kalan.
+- **Canlıda bulunup düzeltilen hatalar:** müşteri konuşmayı itirazla açıyor → agent önce dinliyor · her soru bir sonraki cümlede cevaplanıyor · canlı olay alanı `event_type` (yazılı cevaplar okunmuyordu) · yazılı mesajın iki kez gitmesi · art arda gelen "vazgeçiyorum" mesajı · kıvrık kesme işaretli opt-out · kanal isteği · yazılı teyit.
+- **Saha, son turlar:** 115–117. turlarda teklif→satış %41–46 (bütçeye uyan tekliflerde %62–67); 8.000+ teklif cevabında gerçek yanlış "evet" 0.
+
+**Konuşmacı notu:**
+> Bugün aynı agent kodunu, değiştirmeden, GirCo'nun canlı sandbox'ında dört tur koşturduk. 95 canlı konuşma, sıfır kural ihlali. Her turda 24 lead'in 10 ila 12'sine sattık, tur başına yaklaşık 2 bin dolar. Satamadıklarımızın çoğu kural gereği satılamaz: tüm kanallardan opt-out olan, bileti zaten olan, konuşma ortasında opt-out yapan test personaları ve bütçesi yetmeyen. Canlıda sahada görmediğimiz hatalar da çıktı, örneğin müşterinin konuşmayı itirazla açması ya da yazılı cevapların geldiği olay alanı; bulup düzelttik. Sahada da en son turlarda teklif verdiğimiz her 100 kişiden 41 ila 46'sı aldı.
+
+**Kaynak:** `README.md` → "Sonuçlar (29 Kasım 2026)"; `python -m sandbox.live_run`; düzeltmeler `git log`'da.
+
+---
+
+## S6 · Canlı demo — 0:45
 
 **Ekranda:** "Canlı demo — eğitim sahası" + komut listesi. Ayrıntı: [`DEMO.md`](DEMO.md).
 1. `python -m evals.run` → 35/35 senaryo, ihlal 0 (~4 sn)
@@ -135,11 +158,11 @@ Yan bilgi (101–110 turları, hepsi 500 müşteri): her turda **kural ihlali 0*
 ## S7 · Sınırlamalar ve ölçeklenme — 0:20
 
 **Ekranda:** İki sütun.
-- **Dürüst sınırlamalar:** canlı yol sahte sunucuya karşı denendi (API kilitli) · müşteri simülatörü GirCo'nun müşteri AI'ı değil · katı evet algılayıcı bilerek temkinli (110. turda 6 gerçek evet kaçtı) · onay mekanizması (U4) sözleşmede belirsiz · kural tabanlı anlama TR/EN ile sınırlı.
+- **Dürüst sınırlamalar:** canlı sandbox örneklemi küçük (4 tur, turda 24 lead) · müşteri simülatörü GirCo'nun müşteri AI'ı değil · katı evet algılayıcı bilerek temkinli (110. turda 6 gerçek evet kaçtı) · onay mekanizması (U4) sözleşmede belirsiz · kural tabanlı anlama TR/EN ile sınırlı.
 - **Ölçeklenme:** lead başına durumsuz, paralel (eğitim turları 40 paralel işçiyle koşuyor) · event_id tekilleştirme, Idempotency-Key, Retry-After, hold yenileme · canlı istemcide saatlik istek bütçesi kilidi · üretim için eksik: kalıcı kuyruk + durum deposu.
 
 **Konuşmacı notu:**
-> Neyi bilmediğimizi de söyleyelim. Müşteri simülatörümüz bizim tahminimiz, gerçek dönüşüm farklı çıkabilir. Evet algılayıcı bilerek temkinli; birkaç gerçek "evet"i kaçırmayı yanlış bir siparişe tercih ettik. Ölçeklenme tarafında agent durumsuz ve paralel; güvenilirliği tekilleştirme, idempotency ve Retry-After sağlıyor. Üretime giderken eklenecek parça kalıcı bir kuyruk. Teşekkürler.
+> Neyi bilmediğimizi de söyleyelim. Canlı sandbox'ta 4 tur koştuk, ama örneklem küçük. Müşteri simülatörümüz bizim tahminimiz, gerçek dönüşüm farklı çıkabilir. Evet algılayıcı bilerek temkinli; birkaç gerçek "evet"i kaçırmayı yanlış bir siparişe tercih ettik. Ölçeklenme tarafında agent durumsuz ve paralel; güvenilirliği tekilleştirme, idempotency ve Retry-After sağlıyor. Üretime giderken eklenecek parça kalıcı bir kuyruk. Teşekkürler.
 
 **Kaynak:** `docs/TEKNIK.md` → "Bilinen sınırlamalar", "Ölçeklenebilirlik"; `runs/cycles/cycle_110.md` (kaçan evet 6); `learn/cycle.py` (`--workers` varsayılanı 40).
 
@@ -153,16 +176,20 @@ Yan bilgi (101–110 turları, hepsi 500 müşteri): her turda **kural ihlali 0*
 | S1 Problem | 0:25 | 0:30 |
 | S2 Çözüm | 0:25 | 0:55 |
 | S3 Mimari | 0:35 | 1:30 |
-| S4 Öğrenme döngüsü | 0:35 | 2:05 |
-| S5 Sonuçlar | 0:35 | 2:40 |
-| S6 Canlı demo | 0:55 | 3:35 |
-| S7 Sınırlamalar + ölçeklenme | 0:20 | 3:55 |
+| S4 Öğrenme döngüsü | 0:30 | 2:00 |
+| S5 Sonuçlar (saha) | 0:25 | 2:25 |
+| S5b Canlı sandbox | 0:30 | 2:55 |
+| S6 Canlı demo | 0:45 | 3:40 |
+| S7 Sınırlamalar + ölçeklenme | 0:20 | 4:00 |
 
-Süre aşılırsa: S2'yi S3'e kat (-0:20), demoda dashboard adımını atla (-0:15) → ~3:20.
+Süre aşılırsa: S2'yi S3'e kat (-0:20), demoda dashboard adımını atla (-0:15) → ~3:25.
+
+Not: `slides.html` içindeki sayaç slaytları sırayla numaralar (S5b ekranda "S6", demo "S7" görünür).
 
 ## Olası jüri soruları (hazır cevaplar)
 
 - **"Neden LLM'e satış yaptırmıyorsunuz?"** → Ölçtük: Claude yazıcı aynı 250 müşteride %25,5, şablon %32,3 (seed 108). Kural riski de cabası.
 - **"Gerçek müşteriyle farkı?"** → Bilmiyoruz; simülatör bizim tahminimiz (TEKNIK.md sınırlamalar). Bu yüzden kuralları modelden bağımsız kodda tuttuk: müşteri değişse de ihlal riski değişmez.
-- **"Canlı API'de çalışıyor mu?"** → Aynı kod `sandbox/live_world` ile bağlanıyor; sahte GirCo sunucusuna karşı uçtan uca prova edildi (24 lead, 3 kanal, ihlal 0 — commit `79b91c8`). Canlı istekler puanlandığı için kilitli.
+- **"Canlı API'de çalışıyor mu?"** → Evet. Aynı kod `sandbox/live_world` ile bağlanıyor; bugün canlı GirCo sandbox'ında 4 tur, 95 konuşma, **0 kural ihlali**, turda 12/24, 12/24, 11/24, 10/23 satış ($2.290, $2.290, $2.041, $2.032). Kilit (`LiveLocked`) her koşudan sonra yeniden kapanıyor.
+- **"Neden yarısı satılmadı?"** → Çoğu kural gereği satılamaz: tüm kanallardan opt-out, bileti zaten olan, konuşma ortasında opt-out yapan test personaları, bütçesi yetmeyen.
 - **"Yanlış evet riski?"** → 4.509 teklif cevabında gerçek yanlış evet 0 (commit `398f020`); emin değilse "hayır".
