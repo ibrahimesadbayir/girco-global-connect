@@ -43,6 +43,28 @@ contracts/     ortak runs/*.json formatı
 docs/          belgeler, API sözleşmesi, canlı cevap örnekleri (Authorization maskeli)
 ```
 
+## Sonuçlar (29 Kasım 2026)
+**Canlı GirCo sandbox'ı (dev run, 24 CRM lead'i, her tur öncesi sıfırlama), `python -m sandbox.live_run`:**
+
+| Canlı tur | Satış | Gelir | Kural ihlali |
+|---|---|---|---|
+| 1 | 12 / 24 | $2,290 | 0 |
+| 2 | 12 / 24 | $2,290 | 0 |
+| 3 | 11 / 24 | $2,041 | 0 |
+| 4 | 10 / 23 (ağ zaman aşımında durdu) | $2,032 | 0 |
+
+95 canlı konuşmanın hiçbirinde kural ihlali yok. Satılmayan lead'lerin çoğu kural gereği satılamaz: tüm kanallardan
+opt-out (temas = ihlal), bileti zaten olan (tekrar satış = çift sipariş), konuşma ortasında opt-out yapan test
+personaları ve bütçesi en ucuz uygun biletin altında kalanlar.
+
+**Eğitim sahası (LLM müşteri, her tur 500 görülmemiş müşteri):** 115–117. turlarda teklif→satış %41–46, bütçeye uyan
+tekliflerde %62–67; 8.000+ teklif cevabında gerçek yanlış "evet" 0.
+
+**Canlıda bulunup düzeltilen hatalar:** müşteri konuşmayı itirazla açıyor → agent önce dinliyor; her soru bir sonraki
+cümlede cevaplanıyor; canlı olay alanı `event_type` (yazılı cevaplar okunmuyordu); yazılı mesajın iki kez gitmesi;
+art arda gelen mesajlar ("vazgeçiyorum"); kıvrık kesme işaretli opt-out (`don’t`); kanal isteği; yazılı teyit;
+"kısa tutar mısınız". Ayrıntılar `git log`'da.
+
 ## Canlı API kilidi
 Yarışmada canlı API'ye atılan her istek puanlanıyor. Bu yüzden `sandbox/client.py`, açık kilit olmadan (`LIVE_UNLOCK` dosyası + `HALASKAR_LIVE=1`) hiçbir isteği göndermiyor (`LiveLocked`). Geliştirme ve testlerin tamamı `sim/` ve `evals/` üzerinde yapılıyor.
 
