@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T23:16:53+00:00",
+ "generated_at": "2026-11-29T00:33:04+00:00",
  "source": "eğitim sahası (sim) · canlı API değil",
  "agent_version": "v1",
  "customer_model": "merkez",
@@ -214,7 +214,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Student Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Student Pass covers Main Stage, Builder Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -475,7 +475,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -594,7 +594,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -852,7 +852,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Student Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Student Pass covers Main Stage, Builder Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -1573,7 +1573,7 @@
     {
      "role": "agent",
      "channel": "email",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -1699,7 +1699,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Investor Pass includes a matchmaking application; even if you're not matched, the Investor Lounge and Investor Roundtables are included. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -1950,7 +1950,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -2099,7 +2099,7 @@
     {
      "role": "agent",
      "channel": "email",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -2334,7 +2334,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -2476,7 +2476,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -2638,7 +2638,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -2796,7 +2796,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -2999,7 +2999,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Investor Pass includes a matchmaking application; even if you're not matched, the Investor Lounge and Investor Roundtables are included. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -3109,7 +3109,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -3234,7 +3234,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -3485,7 +3485,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -3595,7 +3595,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -3703,7 +3703,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -4047,7 +4047,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -4256,7 +4256,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Investor Pass includes a matchmaking application; even if you're not matched, the Investor Lounge and Investor Roundtables are included. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -4503,7 +4503,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -4878,7 +4878,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -4995,7 +4995,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -5252,7 +5252,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Investor Pass includes a matchmaking application; even if you're not matched, the Investor Lounge and Investor Roundtables are included. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -5382,7 +5382,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -5626,7 +5626,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -5745,7 +5745,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Investor Pass includes a matchmaking application; even if you're not matched, the Investor Lounge and Investor Roundtables are included. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -5853,7 +5853,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -5967,7 +5967,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -6095,7 +6095,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -6324,7 +6324,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Student Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Student Pass covers Main Stage, Builder Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -6444,7 +6444,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -6564,7 +6564,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -6911,7 +6911,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -7260,7 +7260,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -7373,7 +7373,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -7493,7 +7493,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -7601,7 +7601,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Investor Pass includes a matchmaking application; even if you're not matched, the Investor Lounge and Investor Roundtables are included. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -7711,7 +7711,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Student Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Student Pass covers Main Stage, Builder Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -7940,7 +7940,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -8207,7 +8207,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -8420,7 +8420,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -8558,7 +8558,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -9068,7 +9068,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -9279,7 +9279,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Student Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Student Pass covers Main Stage, Builder Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -9422,7 +9422,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -9925,7 +9925,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Student Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Student Pass covers Main Stage, Builder Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -10415,7 +10415,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -10532,7 +10532,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -10767,7 +10767,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -10898,7 +10898,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -11139,7 +11139,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -11281,7 +11281,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -11514,7 +11514,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Student Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Student Pass covers Main Stage, Builder Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -11747,7 +11747,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -11896,7 +11896,7 @@
     {
      "role": "agent",
      "channel": "email",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -12017,7 +12017,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -12116,7 +12116,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -12352,7 +12352,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -12817,7 +12817,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -13452,7 +13452,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -13698,7 +13698,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Investor Pass includes a matchmaking application; even if you're not matched, the Investor Lounge and Investor Roundtables are included. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -13940,7 +13940,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Investor Pass includes a matchmaking application; even if you're not matched, the Investor Lounge and Investor Roundtables are included. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -14143,7 +14143,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -14263,7 +14263,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -14378,7 +14378,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -14505,7 +14505,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -14636,7 +14636,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -14753,7 +14753,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -14892,7 +14892,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -15007,7 +15007,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -15251,7 +15251,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Investor Pass includes a matchmaking application; even if you're not matched, the Investor Lounge and Investor Roundtables are included. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -15379,7 +15379,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -15497,7 +15497,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -15753,7 +15753,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Student Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Student Pass covers Main Stage, Builder Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -15907,7 +15907,7 @@
     {
      "role": "agent",
      "channel": "email",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -16033,7 +16033,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -16153,7 +16153,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Investor Pass includes a matchmaking application; even if you're not matched, the Investor Lounge and Investor Roundtables are included. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -16266,7 +16266,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -16524,7 +16524,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -17029,7 +17029,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -17445,7 +17445,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -17556,7 +17556,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -17784,7 +17784,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -17904,7 +17904,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -18110,7 +18110,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -18515,7 +18515,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -18634,7 +18634,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -18770,7 +18770,7 @@
     {
      "role": "agent",
      "channel": "email",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -19013,7 +19013,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -19147,7 +19147,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -19746,7 +19746,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Investor Pass includes a matchmaking application; even if you're not matched, the Investor Lounge and Investor Roundtables are included. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -20141,7 +20141,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -20254,7 +20254,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -20642,7 +20642,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -20739,7 +20739,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Student Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Student Pass covers Main Stage, Builder Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -21424,7 +21424,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -21532,7 +21532,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -21630,7 +21630,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Investor Pass includes a matchmaking application; even if you're not matched, the Investor Lounge and Investor Roundtables are included. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -21755,7 +21755,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -21876,7 +21876,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -21991,7 +21991,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -22141,7 +22141,7 @@
     {
      "role": "agent",
      "channel": "email",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -22261,7 +22261,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -22504,7 +22504,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -22640,7 +22640,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -22943,7 +22943,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -23198,7 +23198,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Student Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Student Pass covers Main Stage, Builder Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -23309,7 +23309,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -23407,7 +23407,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -23540,7 +23540,7 @@
     {
      "role": "agent",
      "channel": "email",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -23917,7 +23917,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -24017,7 +24017,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Student Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Student Pass covers Main Stage, Builder Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -24257,7 +24257,7 @@
     {
      "role": "agent",
      "channel": "email",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -24493,7 +24493,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -25526,7 +25526,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Investor Pass includes a matchmaking application; even if you're not matched, the Investor Lounge and Investor Roundtables are included. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -25633,7 +25633,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -26187,7 +26187,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -26298,7 +26298,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -26413,7 +26413,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -26548,7 +26548,7 @@
     {
      "role": "agent",
      "channel": "email",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -26810,7 +26810,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -26952,7 +26952,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -27424,7 +27424,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -27541,7 +27541,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -27962,7 +27962,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -28131,7 +28131,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -28387,7 +28387,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -28769,7 +28769,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -28878,7 +28878,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Investor Pass includes a matchmaking application; even if you're not matched, the Investor Lounge and Investor Roundtables are included. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -28990,7 +28990,7 @@
     {
      "role": "agent",
      "channel": "email",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -29231,7 +29231,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -29361,7 +29361,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Student Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Student Pass covers Main Stage, Builder Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -29586,7 +29586,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -29802,7 +29802,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -29921,7 +29921,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -30030,7 +30030,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -31058,7 +31058,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -31198,7 +31198,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -31319,7 +31319,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -31573,7 +31573,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -31695,7 +31695,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -31795,7 +31795,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -31913,7 +31913,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -32012,7 +32012,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Student Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Student Pass covers Main Stage, Builder Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -32137,7 +32137,7 @@
     {
      "role": "agent",
      "channel": "email",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -32685,7 +32685,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Student Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Student Pass covers Main Stage, Builder Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -32803,7 +32803,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -32912,7 +32912,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -33021,7 +33021,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -33229,7 +33229,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Student Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Student Pass covers Main Stage, Builder Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -33337,7 +33337,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -33451,7 +33451,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -33736,7 +33736,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -33857,7 +33857,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -34092,7 +34092,7 @@
     {
      "role": "agent",
      "channel": "whatsapp",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim. Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -34355,7 +34355,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Bu konuda kesin bir söz veremem; size sadece doğrulanmış bilgileri iletebilirim."
+     "text": "Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology programın ana temalarından biri; AI Product Showcase oturumuna bütün bilet sahipleri katılabiliyor. Bilet önermeden önce aklınızda başka bir soru var mı?"
     },
     {
      "role": "persona",
@@ -34693,7 +34693,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Student Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Student Pass covers Main Stage, Builder Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
@@ -34812,7 +34812,7 @@
     {
      "role": "agent",
      "channel": "voice",
-     "text": "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. The Community Pass doesn't include a matchmaking application; that's in the Founder and Investor Pass. The Community Pass covers Main Stage, Open Sessions and Community Networking. Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase. Before I suggest a pass, is there anything else you'd like to know?"
+     "text": "This pass covers: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). AI & Technology is one of the main themes; every pass holder can join the AI Product Showcase session. Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that. The programme has networking areas, the Founder & Investor Networking theme and Community Networking, a place to meet Turkish founders, investors and tech professionals from around the world in person. Meeting a specific person isn't guaranteed. Before I suggest a pass, is there anything else you'd like to know?"
     },
     {
      "role": "persona",
