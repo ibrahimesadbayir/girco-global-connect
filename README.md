@@ -70,3 +70,6 @@ Yarışmada canlı API'ye atılan her istek puanlanıyor. Bu yüzden `sandbox/cl
 
 ## Ekip
 Takım **Halâskâr**: İbrahim ve Ahmet.
+
+## Lisans
+MIT — bkz. [LICENSE](LICENSE).
