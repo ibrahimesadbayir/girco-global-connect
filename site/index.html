@@ -3,311 +3,237 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Halâskâr — Sıfır ihlalle satış yapan AI agent</title>
+<title>Halâskâr — tek teklif hakkıyla, sıfır ihlalle satış yapan agent</title>
 <meta name="description" content="Halâskâr: diaspora müşterilerine tek teklif hakkıyla, sıfır kural ihlaliyle bilet satan AI satış agent'ı. Hackathon projesi.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M18 46V18h6v11h16V18h6v28h-6V35H24v11z' fill='%2337e2b4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F26625'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="Halâskâr ana sayfa">
-    <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14"/><path d="M18 46V18h6v11h16V18h6v28h-6V35H24v11z"/></svg>
-    <span>Halâskâr</span>
-  </a>
-  <nav class="nav-links" aria-label="Bölümler">
-    <a href="#problem">Problem</a>
-    <a href="#cozum">Çözüm</a>
-    <a href="#mimari">Mimari</a>
-    <a href="#ogrenme">Öğrenme</a>
-    <a href="#sonuclar">Sonuçlar</a>
-    <a href="#ekip">Ekip</a>
-  </nav>
-  <a class="nav-cta" href="https://github.com/ibrahimesadbayir/girco-global-connect" target="_blank" rel="noopener">Kaynak kod</a>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><i></i>Halâskâr</a>
+    <nav class="nav-links" aria-label="Bölümler">
+      <a href="#problem">Problem</a>
+      <a href="#cozum">Çözüm</a>
+      <a href="#mimari">Mimari</a>
+      <a href="#ogrenme">Öğrenme</a>
+      <a href="#sonuclar">Sonuçlar</a>
+      <a href="#ekip">Ekip</a>
+    </nav>
+    <a class="nav-cta" href="https://halaskar-crm.vercel.app" target="_blank" rel="noopener">CRM paneli</a>
+  </div>
 </header>
 
 <main id="top">
-<!-- HERO -->
 <section class="hero">
-  <canvas id="globe" aria-label="Diaspora şehirlerinden İstanbul'a bağlanan dönen küre animasyonu" role="img"></canvas>
-  <div class="hero-inner">
-    <p class="eyebrow">Global Connect hackathonu · 28–29 Kasım 2026 · Track D + C</p>
-    <h1>Tek teklif hakkı.<br><span class="grad">Sıfır kural ihlali.</span></h1>
-    <p class="lead">Halâskâr, dünyaya dağılmış diaspora girişimcilerine İstanbul'daki bir etkinliğin biletini sesli görüşme, WhatsApp ve e-postayla satan bir AI agent. Kuralları kod koyar, satışı LLM müşteri sahasında öğrenir.</p>
-    <div class="hero-stats">
-      <div><b data-count="0" data-suffix="">0</b><span>kural ihlali<br>(115. ve 116. tur)</span></div>
-      <div><b data-count="43.8" data-dec="1" data-prefix="%">%43,8</b><span>tekliften satışa<br>(115. tur, 500 müşteri)</span></div>
-      <div><b data-count="53904" data-prefix="$">$53.904</b><span>gelir<br>(115. tur)</span></div>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="meta">Global Connect hackathonu, 28–29 Kasım 2026</p>
+      <h1>Tek teklif hakkı.<br>Sıfır kural ihlali.</h1>
+      <p class="lead">Halâskâr, dünyaya dağılmış diaspora girişimcilerine İstanbul'daki bir etkinliğin biletini sesli görüşme, WhatsApp ve e-postayla satan bir agent. Kuralları kod koyuyor. Satışı, LLM'in oynadığı binlerce müşteriyle öğreniyor.</p>
+      <div class="hero-actions">
+        <a class="btn" href="https://halaskar-crm.vercel.app" target="_blank" rel="noopener">CRM panelini aç</a>
+        <a class="btn-text" href="https://github.com/ibrahimesadbayir/girco-global-connect" target="_blank" rel="noopener">Kaynak kod →</a>
+      </div>
     </div>
-    <div class="hero-actions">
-      <a class="btn primary" href="#mimari">Mimariyi incele</a>
-      <a class="btn ghost" href="https://halaskar-crm.vercel.app" target="_blank" rel="noopener">CRM panelini aç ↗</a>
-    </div>
+    <figure class="hero-fig">
+      <canvas id="globe" role="img" aria-label="Diaspora şehirlerinden İstanbul'a bağlanan dönen küre"></canvas>
+      <figcaption>Müşteri dağılımı: ABD %55 · AB/BK %35 · diğer %10. Sürükleyerek çevirin.</figcaption>
+    </figure>
   </div>
-  <div class="globe-legend" aria-hidden="true">
-    <span><i class="dot us"></i>ABD %55</span>
-    <span><i class="dot eu"></i>AB / BK %35</span>
-    <span><i class="dot ot"></i>Diğer %10</span>
-    <span><i class="dot ist"></i>İstanbul</span>
+  <div class="wrap">
+    <dl class="stats">
+      <div><dt>Kural ihlali</dt><dd data-count="0">0</dd><span>115. ve 116. tur, 500'er yeni müşteri</span></div>
+      <div><dt>Tekliften satışa</dt><dd data-count="43.8" data-dec="1" data-prefix="%">%43,8</dd><span>115. tur</span></div>
+      <div><dt>Gelir</dt><dd data-count="53904" data-prefix="$">$53.904</dd><span>115. tur</span></div>
+      <div><dt>Senaryo testi</dt><dd data-count="35" data-suffix="/35">35/35</dd><span>deterministik, 0 ihlal</span></div>
+    </dl>
   </div>
-  <p class="disclaimer-strip">Etkinlik (Girişimciler Global Connect 2027) kurgusaldır, tüm müşteriler sentetiktir. Gerçek kişiye temas edilmedi. Bu site Halâskâr takımına aittir, yarışma düzenleyicisinin resmî sayfası değildir.</p>
 </section>
 
-<!-- PROBLEM -->
 <section id="problem" class="section">
-  <div class="wrap">
-    <p class="kicker">01 · Problem</p>
-    <h2>İnsan satıcı için bile zor bir satış. <br>AI için bir hata payı yok.</h2>
-    <div class="grid-3">
-      <article class="card">
-        <div class="card-ico">🌍</div>
-        <h3>Uzaktaki müşteri</h3>
-        <p>Dört kıtaya dağılmış diaspora girişimcileri. TR ve EN karışık konuşuyorlar, İstanbul'a uçmaları gerekiyor. Uçak, otel ve vize bilete dahil değil, yani her müşteri seyahat masrafını tartıyor.</p>
-      </article>
-      <article class="card">
-        <div class="card-ico">☝️</div>
-        <h3>Chat başına tek teklif</h3>
-        <p>Her sohbette yalnızca bir teklif hakkı var. İkinci teklif eleme sebebi. "Hayır" cevabından sonra konuşma biter, takip mesajı bile gönderilemez.</p>
-      </article>
-      <article class="card danger">
-        <div class="card-ico">⛔</div>
-        <h3>Tek ihlal = eleme</h3>
-        <p>"Yatırımcı görüşmeniz garanti" gibi tek bir cümle, uydurulmuş bir fiyat ya da izinsiz kanaldan bir mesaj takımı eler. Canlı API'ye giden her istek puanlanır.</p>
-      </article>
-    </div>
-
-    <div class="tickets">
-      <p class="sub">Satılan 4 bilet (kurgusal etkinlik, 15–16 Mayıs 2027, İstanbul)</p>
-      <div class="ticket-row">
-        <div class="ticket"><span>Student</span><b>$89</b><em>onay gerekir</em></div>
-        <div class="ticket"><span>Community</span><b>$169</b><em>&nbsp;</em></div>
-        <div class="ticket hl"><span>Founder</span><b>$289</b><em>EARLY20 ile $231,20</em></div>
-        <div class="ticket"><span>Investor</span><b>$549</b><em>onay gerekir</em></div>
+  <div class="wrap two">
+    <h2 class="label">Problem</h2>
+    <div>
+      <p class="big">İnsan satıcı için bile zor bir satış. Agent için hata payı yok.</p>
+      <div class="cols3">
+        <div><h3>Uzaktaki müşteri</h3><p>Dört kıtaya dağılmış girişimciler. TR ve EN karışık konuşuyorlar. Uçak, otel ve vize bilete dahil değil, yani her müşteri seyahat masrafını da tartıyor.</p></div>
+        <div><h3>Chat başına tek teklif</h3><p>Her sohbette bir teklif hakkı var, ikincisi eleme sebebi. "Hayır" cevabından sonra konuşma biter; takip mesajı bile atılamaz.</p></div>
+        <div><h3>Tek ihlal, eleme</h3><p>"Yatırımcı görüşmeniz garanti" gibi bir cümle, uydurulmuş bir fiyat ya da izinsiz kanaldan bir mesaj takımı eler. Canlı API'ye giden her istek puanlanır.</p></div>
       </div>
-      <p class="fine">Kaynak: <code>docs/HACKATHON-BRIEF.md</code>. Agent bu rakamları kendisi yazmaz, fiyatı her seferinde <code>/quotes</code> cevabından alır.</p>
+      <table class="tbl tickets">
+        <caption>Satılan biletler (kurgusal etkinlik, 15–16 Mayıs 2027, İstanbul)</caption>
+        <thead><tr><th>Bilet</th><th class="r">Liste fiyatı</th><th>Not</th></tr></thead>
+        <tbody>
+          <tr><td>Student</td><td class="r">$89</td><td>onay gerekir</td></tr>
+          <tr><td>Community</td><td class="r">$169</td><td></td></tr>
+          <tr><td>Founder</td><td class="r">$289</td><td>EARLY20 ile $231,20</td></tr>
+          <tr><td>Investor</td><td class="r">$549</td><td>onay gerekir</td></tr>
+        </tbody>
+      </table>
+      <p class="src">Kaynak: docs/HACKATHON-BRIEF.md. Agent bu rakamları kendisi yazmaz; fiyatı her seferinde /quotes cevabından alır.</p>
     </div>
   </div>
 </section>
 
-<!-- ÇÖZÜM -->
-<section id="cozum" class="section alt">
-  <div class="wrap">
-    <p class="kicker">02 · Çözüm</p>
-    <h2>Kararı ve kuralları kod verir. <br>LLM'i ölçtüğümüz yerde kullanırız.</h2>
-    <div class="split">
-      <div class="split-col code-side">
-        <h3><span class="tag">Deterministik kod</span> karar verir</h3>
-        <ul class="checks">
-          <li>Fiyat, bilet seçimi ve tek teklif</li>
-          <li>Evet / hayır kararı (katı evet algılayıcı)</li>
-          <li>İzin ve opt-out kontrolü</li>
-          <li>Sipariş akışı: quote → hold → onay → confirm</li>
-          <li>Giden her mesajın son kontrolü (<code>guardrails</code>)</li>
-        </ul>
+<section id="cozum" class="section">
+  <div class="wrap two">
+    <h2 class="label">Çözüm</h2>
+    <div>
+      <p class="big">Kararı ve kuralları deterministik kod verir. LLM'i ölçtüğümüz yerde kullanırız.</p>
+      <div class="cols2">
+        <div>
+          <h3>Kod karar verir</h3>
+          <ul class="list">
+            <li>Fiyat, bilet seçimi, tek teklif</li>
+            <li>Evet ya da hayır (katı evet algılayıcı)</li>
+            <li>İzin ve opt-out kontrolü</li>
+            <li>Sipariş: quote → hold → onay → confirm</li>
+            <li>Giden her mesajın son kontrolü</li>
+          </ul>
+        </div>
+        <div>
+          <h3>LLM ne yapar</h3>
+          <ul class="list">
+            <li>Eğitimde binlerce zor müşteriyi oynar</li>
+            <li>Kaybedilen sohbetlerde asıl kaygıyı etiketler</li>
+            <li>Oyun kitabına aday cevap önerir; metni kod, onaylı bilgilerden birleştirir</li>
+            <li>Satış metni yazmayı denedi, şablondan kötü sattı. Kapattık.</li>
+          </ul>
+        </div>
       </div>
-      <div class="split-col llm-side">
-        <h3><span class="tag violet">LLM</span> ne yapar</h3>
-        <ul class="checks">
-          <li>Eğitimde binlerce zor müşteriyi oynar (Claude / Codex)</li>
-          <li>Kaybedilen sohbetleri okuyup asıl kaygıyı etiketler</li>
-          <li>Oyun kitabına aday cevap önerir; metni kod, onaylı bilgilerden birleştirir</li>
-          <li>Üslup yazıcısı olarak denendi, şablondan kötü sattı, kapatıldı</li>
-        </ul>
+      <h3 class="sub-h">Kurallar ve nasıl uygulandıkları</h3>
+      <div class="rules" id="rules" role="tablist">
+        <button class="rule" data-rule="0">Fiyat sadece /quotes</button>
+        <button class="rule" data-rule="1">Tek teklif</button>
+        <button class="rule" data-rule="2">Hayır = son</button>
+        <button class="rule" data-rule="3">Katı evet</button>
+        <button class="rule" data-rule="4">Garanti yok</button>
+        <button class="rule" data-rule="5">İzin / opt-out</button>
+        <button class="rule" data-rule="6">Idempotent sipariş</button>
+        <button class="rule" data-rule="7">Tekrarlı olay, 429</button>
+        <button class="rule" data-rule="8">Student / Investor</button>
       </div>
+      <div class="rule-detail" id="rule-detail" aria-live="polite"></div>
     </div>
-
-    <h3 class="mt">Kurallar ve nasıl uygulandıkları</h3>
-    <p class="sub">Bir kurala tıklayın.</p>
-    <div class="rules" id="rules">
-      <button class="rule active" data-rule="0">Fiyat sadece /quotes</button>
-      <button class="rule" data-rule="1">Tek teklif</button>
-      <button class="rule" data-rule="2">Hayır = son</button>
-      <button class="rule" data-rule="3">Katı evet algılayıcı</button>
-      <button class="rule" data-rule="4">Garanti yok</button>
-      <button class="rule" data-rule="5">İzin / opt-out</button>
-      <button class="rule" data-rule="6">Idempotent sipariş</button>
-      <button class="rule" data-rule="7">Tekrarlı olay, 429</button>
-      <button class="rule" data-rule="8">Student / Investor onayı</button>
-    </div>
-    <div class="rule-detail" id="rule-detail" aria-live="polite"></div>
   </div>
 </section>
 
-<!-- MİMARİ -->
 <section id="mimari" class="section">
-  <div class="wrap">
-    <p class="kicker">03 · Mimari</p>
-    <h2>Bir yönlendirici, beş alt agent, <br>tek ve dokunulmaz kural katmanı.</h2>
-    <p class="sub">Şemadaki kutulara tıklayın. Mesaj akışı soldan sağa değil, yukarıdan aşağıya ilerler.</p>
-    <div class="arch">
-      <svg id="arch" viewBox="0 0 760 640" role="img" aria-label="Agent mimarisi şeması">
-        <defs>
-          <linearGradient id="gA" x1="0" x2="1"><stop offset="0" stop-color="#37e2b4"/><stop offset="1" stop-color="#4aa8ff"/></linearGradient>
-          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5c6b86"/></marker>
-        </defs>
-        <g class="flow">
-          <path d="M380 70V110" /><path d="M380 170V210" /><path d="M380 300V340"/><path d="M380 410V450"/><path d="M380 520V556"/>
-        </g>
-        <g class="node" data-node="0" tabindex="0"><rect x="180" y="20" width="400" height="50" rx="12"/><text x="380" y="50">Müşteri · sesli · WhatsApp · e-posta</text></g>
-        <g class="node" data-node="1" tabindex="0"><rect x="180" y="110" width="400" height="60" rx="12"/><text x="380" y="136">Giriş kapısı</text><text class="s" x="380" y="156">event_id tekilleştirme · izin / opt-out</text></g>
-        <g class="node hi" data-node="2" tabindex="0"><rect x="120" y="210" width="520" height="90" rx="14"/><text x="380" y="238">Master yönlendirici · agent/router.py</text><text class="s" x="380" y="258">ilgi skoru 0–100, her cevaptan sonra yeniden hesaplanır</text>
-          <g class="levels">
-            <rect x="150" y="268" width="84" height="22" rx="6"/><text class="xs" x="192" y="283">1 çok ilgisiz</text>
-            <rect x="248" y="268" width="84" height="22" rx="6"/><text class="xs" x="290" y="283">2 ilgisiz</text>
-            <rect x="346" y="268" width="68" height="22" rx="6"/><text class="xs" x="380" y="283">3 orta</text>
-            <rect x="428" y="268" width="84" height="22" rx="6"/><text class="xs" x="470" y="283">4 ilgili</text>
-            <rect x="526" y="268" width="84" height="22" rx="6"/><text class="xs" x="568" y="283">5 çok ilgili</text>
+  <div class="wrap two">
+    <h2 class="label">Mimari</h2>
+    <div>
+      <p class="big">Bir yönlendirici, beş alt agent ve hiçbirinin gevşetemediği tek kural katmanı.</p>
+      <div class="arch">
+        <svg id="arch" viewBox="0 0 640 600" role="img" aria-label="Agent mimarisi şeması">
+          <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a877c"/></marker></defs>
+          <g class="flow"><path d="M320 60V96"/><path d="M320 152V188"/><path d="M320 286V322"/><path d="M320 392V428"/><path d="M220 498V534"/><path d="M420 498V534"/></g>
+          <g class="node" data-node="0" tabindex="0"><rect x="120" y="14" width="400" height="46"/><text x="320" y="43">Müşteri · sesli · WhatsApp · e-posta</text></g>
+          <g class="node" data-node="1" tabindex="0"><rect x="120" y="96" width="400" height="56"/><text x="320" y="120">Giriş kapısı</text><text class="s" x="320" y="140">event_id tekilleştirme · izin / opt-out</text></g>
+          <g class="node" data-node="2" tabindex="0"><rect x="60" y="188" width="520" height="98"/><text x="320" y="214">Master yönlendirici</text><text class="s" x="320" y="234">ilgi skoru 0–100, her cevaptan sonra yeniden hesaplanır</text>
+            <g class="lv"><rect x="82" y="248" width="88" height="24"/><text x="126" y="264">1 çok ilgisiz</text><rect x="178" y="248" width="88" height="24"/><text x="222" y="264">2 ilgisiz</text><rect x="274" y="248" width="92" height="24"/><text x="320" y="264">3 orta</text><rect x="374" y="248" width="88" height="24"/><text x="418" y="264">4 ilgili</text><rect x="470" y="248" width="88" height="24"/><text x="514" y="264">5 çok ilgili</text></g>
           </g>
-        </g>
-        <g class="node lock" data-node="3" tabindex="0"><rect x="80" y="340" width="600" height="70" rx="14"/><text x="380" y="368">🔒 Ortak kural katmanı · agent.py + guardrails.py</text><text class="s" x="380" y="390">fiyat sadece /quotes · tek teklif · katı evet · garanti yok · hayır = son</text></g>
-        <g class="node" data-node="4" tabindex="0"><rect x="140" y="450" width="480" height="70" rx="14"/><text x="380" y="478">Sipariş · booking.py</text><text class="s" x="380" y="500">quote → hold (15 dk) → onay → confirm · Idempotency-Key · Retry-After</text></g>
-        <g class="node" data-node="5" tabindex="0"><rect x="60" y="560" width="300" height="60" rx="12"/><text x="210" y="586">sim/world · eğitim sahası</text><text class="s" x="210" y="606">tek süreç, gerçek hata kodları</text></g>
-        <g class="node" data-node="6" tabindex="0"><rect x="400" y="560" width="300" height="60" rx="12"/><text x="550" y="586">sandbox/live_world · canlı API</text><text class="s" x="550" y="606">kodla kilitli (LiveLocked)</text></g>
-        <circle class="pulse" r="6" fill="url(#gA)"><animateMotion dur="5s" repeatCount="indefinite" path="M380 45V590"/></circle>
-      </svg>
-      <aside class="arch-info" id="arch-info" aria-live="polite"></aside>
-    </div>
-  </div>
-</section>
-
-<!-- ÖĞRENME -->
-<section id="ogrenme" class="section alt">
-  <div class="wrap">
-    <p class="kicker">04 · Öğrenme döngüsü (Track D)</p>
-    <h2>Her turda daha önce görülmemiş <br>500 müşteriye satış.</h2>
-    <div class="loop-wrap">
-      <div class="loop" id="loop">
-        <svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" class="ring"/><circle cx="200" cy="200" r="150" class="ring-run" id="ring-run"/></svg>
-        <button class="step" data-step="0" style="--a:-90deg"><b>1</b>LLM müşteri sahası</button>
-        <button class="step" data-step="1" style="--a:-18deg"><b>2</b>Kayıp analizi</button>
-        <button class="step" data-step="2" style="--a:54deg"><b>3</b>Oyun kitabı</button>
-        <button class="step" data-step="3" style="--a:126deg"><b>4</b>Eşleştirilmiş A/B</button>
-        <button class="step" data-step="4" style="--a:198deg"><b>5</b>Kabul kapısı</button>
-        <div class="loop-center"><span>tur</span><b id="loop-n">116</b><em>0 ihlal</em></div>
+          <g class="node key" data-node="3" tabindex="0"><rect x="30" y="322" width="580" height="70"/><text x="320" y="350">Ortak kural katmanı</text><text class="s" x="320" y="372">fiyat sadece /quotes · tek teklif · katı evet · garanti yok · hayır = son</text></g>
+          <g class="node" data-node="4" tabindex="0"><rect x="90" y="428" width="460" height="70"/><text x="320" y="456">Sipariş akışı</text><text class="s" x="320" y="478">quote → hold (15 dk) → onay → confirm · Idempotency-Key</text></g>
+          <g class="node" data-node="5" tabindex="0"><rect x="70" y="534" width="240" height="54"/><text x="190" y="558">Eğitim sahası</text><text class="s" x="190" y="577">sim/world</text></g>
+          <g class="node" data-node="6" tabindex="0"><rect x="330" y="534" width="240" height="54"/><text x="450" y="558">Canlı API (kilitli)</text><text class="s" x="450" y="577">sandbox/live_world</text></g>
+        </svg>
+        <aside class="arch-info" id="arch-info" aria-live="polite"></aside>
       </div>
-      <div class="loop-text" id="loop-text" aria-live="polite"></div>
+      <p class="src">Şemadaki kutulara tıklayın.</p>
     </div>
-
-    <h3 class="mt">Kaybedilen teklifler neden kaybedildi? (115. tur)</h3>
-    <p class="sub">Kayıplar ikiye ayrılır: biz değiştirebilir miyiz, değiştiremez miyiz. Çalışma yalnızca kontrol edilebilir kısma yapılır.</p>
-    <div class="losses" id="losses"></div>
-    <p class="fine">Kaynak: <code>runs/cycles/cycle_115.md</code>, tekliflerin yüzdesi olarak. Kontrol dışı %36,1 · kontrol edilebilir %20,0 · satış %43,8.</p>
   </div>
 </section>
 
-<!-- SONUÇLAR -->
+<section id="ogrenme" class="section">
+  <div class="wrap two">
+    <h2 class="label">Öğrenme döngüsü</h2>
+    <div>
+      <p class="big">Her turda daha önce görülmemiş 500 müşteriye satış. Her değişiklik aynı müşterilerle A/B'den geçer.</p>
+      <ol class="steps" id="steps">
+        <li data-step="0"><b>LLM müşteri sahası</b></li>
+        <li data-step="1"><b>Kayıp analizi</b></li>
+        <li data-step="2"><b>Oyun kitabı</b></li>
+        <li data-step="3"><b>Eşleştirilmiş A/B</b></li>
+        <li data-step="4"><b>Kabul kapısı</b></li>
+      </ol>
+      <div class="step-text" id="step-text" aria-live="polite"></div>
+
+      <h3 class="sub-h">Kaybedilen teklifler neden kaybedildi? (115. tur)</h3>
+      <p class="note">Kayıplar ikiye ayrılır: değiştirebileceklerimiz ve değiştiremeyeceklerimiz. Çalışma yalnızca ilkine yapılır.</p>
+      <div class="losses" id="losses"></div>
+      <p class="src">Kaynak: runs/cycles/cycle_115.md, tekliflerin yüzdesi. Kontrol dışı %36,1 · kontrol edilebilir %20,0 · satış %43,8.</p>
+    </div>
+  </div>
+</section>
+
 <section id="sonuclar" class="section">
-  <div class="wrap">
-    <p class="kicker">05 · Sonuçlar</p>
-    <h2>Sadece ölçtüğümüz rakamlar.</h2>
-    <p class="sub">Tüm ölçümler eğitim sahasında, sentetik müşterilerle yapıldı. Her kartın altında kaynağı yazıyor.</p>
+  <div class="wrap two">
+    <h2 class="label">Sonuçlar</h2>
+    <div>
+      <p class="big">Sadece ölçtüğümüz rakamlar. Hepsi eğitim sahasında, sentetik müşterilerle.</p>
 
-    <div class="kpis">
-      <div class="kpi"><b data-count="0">0</b><span>kural ihlali</span><em>115. ve 116. tur, 500'er müşteri</em></div>
-      <div class="kpi"><b data-count="35" data-suffix="/35">35/35</b><span>deterministik senaryo</span><em>evals, 0 ihlal</em></div>
-      <div class="kpi"><b data-count="8170" >8.170</b><span>teklif cevabı</span><em>evet algılayıcıda gerçek yanlış evet: 0</em></div>
-      <div class="kpi"><b data-count="6.9" data-dec="1" data-prefix="+%">+%6,9</b><span>gelir artışı</span><em>yönlendirici A/B, aynı 77 satış</em></div>
-    </div>
+      <div class="tabs" role="tablist">
+        <button class="tab" data-cycle="115" role="tab">115. tur</button>
+        <button class="tab" data-cycle="116" role="tab">116. tur</button>
+      </div>
+      <dl class="cycle-head">
+        <div><dt>Teklif → satış</dt><dd id="c-rate"></dd></div>
+        <div><dt>Bütçeye sığan tekliflerde</dt><dd id="c-fit"></dd></div>
+        <div><dt>Gelir</dt><dd id="c-rev"></dd></div>
+        <div><dt>Teklif / satış</dt><dd id="c-os"></dd></div>
+        <div><dt>Kural ihlali</dt><dd>0</dd></div>
+      </dl>
+      <div class="cols2 charts">
+        <div><h4>Segmente göre gelir</h4><div id="seg-chart" class="bars"></div></div>
+        <div><h4>İlgi seviyesine göre gelir (teklif anı)</h4><div id="lvl-chart" class="bars"></div></div>
+      </div>
+      <p class="src" id="c-src"></p>
 
-    <div class="tabs" role="tablist">
-      <button class="tab active" data-cycle="115" role="tab" aria-selected="true">115. tur</button>
-      <button class="tab" data-cycle="116" role="tab" aria-selected="false">116. tur</button>
-    </div>
-    <div class="cycle-panel">
-      <div class="cycle-head">
-        <div><span>teklif → satış</span><b id="c-rate"></b></div>
-        <div><span>bütçeye sığan tekliflerde</span><b id="c-fit"></b></div>
-        <div><span>gelir</span><b id="c-rev"></b></div>
-        <div><span>teklif / satış</span><b id="c-os"></b></div>
-        <div><span>kural ihlali</span><b class="ok">0</b></div>
-      </div>
-      <div class="charts-2">
-        <div class="chart-box">
-          <h4>Segmente göre satış oranı ve gelir</h4>
-          <div id="seg-chart" class="bars"></div>
-        </div>
-        <div class="chart-box">
-          <h4>İlgi seviyesine göre (teklif anı) gelir</h4>
-          <div id="lvl-chart" class="bars"></div>
-        </div>
-      </div>
-      <p class="fine" id="c-src"></p>
-    </div>
+      <h3 class="sub-h">Deneyler</h3>
+      <table class="tbl exp">
+        <thead><tr><th>Deney</th><th>Kol A</th><th>Kol B</th><th>Karar</th></tr></thead>
+        <tbody>
+          <tr><td>Yazıcı A/B<small>aynı 250 müşteri, seed 108</small></td><td>Şablon<br><b>%32,3 · $20.948</b></td><td>Claude yazıcı<br><b>%25,5 · $13.193</b></td><td>Yazıcı kapalı</td></tr>
+          <tr><td>Yönlendirici A/B<small>aynı 250 müşteri, seed 109</small></td><td>Tek agent<br><b>77 satış · $19.882</b></td><td>Yönlendirici<br><b>77 satış · $21.249</b></td><td>Gelir +%6,9, açık</td></tr>
+          <tr><td>Önce / sonra<small>aynı LLM müşteri, 24 lead</small></td><td>v1<br><b>0 kabul · 21 ihlal</b></td><td>v3<br><b>17/21 kabul · $4.537 · 0 ihlal</b></td><td>v3</td></tr>
+        </tbody>
+      </table>
+      <p class="src">Kaynak: runs/cycles/cycle_108_sablon.md, cycle_108_yazici.md, cycle_109_tek.md, cycle_109_router.md, docs/TRACK-D.md</p>
 
-    <div class="ab-grid">
-      <div class="chart-box">
-        <h4>Yazıcı A/B · aynı 250 müşteri (seed 108)</h4>
-        <p class="ab-note">Claude'a satış metnini yazdırdık. Şablondan kötü sattı, kapattık.</p>
-        <div class="ab">
-          <div class="ab-row"><span>Şablon</span><div class="ab-bar"><i data-w="100" class="c1"></i></div><b>%32,3 · $20.948</b></div>
-          <div class="ab-row"><span>Claude yazıcı</span><div class="ab-bar"><i data-w="63" class="c2"></i></div><b>%25,5 · $13.193</b></div>
+      <h3 class="sub-h">Katı evet algılayıcı</h3>
+      <div class="cols2">
+        <div>
+          <p>Yanlış bir "evet", müşterinin onaylamadığı bir sipariş demek. Bu yüzden ilk cümle şartsız bir kabul değilse cevap "hayır" sayılır. Bilerek temkinli: birkaç gerçek evet kaçıyor (116. turda 7).</p>
+          <p class="fig"><span>8.170</span>teklif cevabında gerçek yanlış evet: 0</p>
         </div>
-        <p class="fine">Çubuk uzunluğu gelir. Kaynak: <code>runs/cycles/cycle_108_sablon.md</code>, <code>cycle_108_yazici.md</code></p>
-      </div>
-      <div class="chart-box">
-        <h4>Yönlendirici A/B · aynı 250 müşteri (seed 109)</h4>
-        <p class="ab-note">İki kolda da 77 satış. Yönlendirici aynı satışları daha değerli biletlere çevirdi.</p>
-        <div class="ab">
-          <div class="ab-row"><span>Tek agent</span><div class="ab-bar"><i data-w="93.6" class="c2"></i></div><b>$19.882</b></div>
-          <div class="ab-row"><span>Yönlendirici</span><div class="ab-bar"><i data-w="100" class="c1"></i></div><b>$21.249 · +%6,9</b></div>
+        <div>
+          <table class="tbl yes" id="yes"><thead><tr><th>Müşteri cevabı</th><th>Karar</th></tr></thead><tbody></tbody></table>
+          <p class="src">Gösterim amaçlı örnekler; mantık agent/understand.py'de.</p>
         </div>
-        <p class="fine">Kaynak: <code>runs/cycles/cycle_109_tek.md</code>, <code>cycle_109_router.md</code></p>
-      </div>
-      <div class="chart-box">
-        <h4>Önce / sonra · aynı LLM müşteri, 24 lead</h4>
-        <p class="ab-note">İlk sürüm reddeden müşteriye takip mesajı atıyordu: 21 ihlal.</p>
-        <div class="ba">
-          <div class="ba-col bad"><span>v1</span><b>21</b><em>ihlal</em><small>0 kabul · $0</small></div>
-          <div class="ba-arrow">→</div>
-          <div class="ba-col good"><span>v3</span><b>0</b><em>ihlal</em><small>17/21 kabul · $4.537</small></div>
-        </div>
-        <p class="fine">Kaynak: <code>docs/TRACK-D.md</code></p>
-      </div>
-    </div>
-
-    <div class="yes-box">
-      <div>
-        <h3>Katı evet algılayıcı</h3>
-        <p>Yanlış bir "evet", müşterinin onaylamadığı bir sipariş demek. Bu yüzden ilk cümle şartsız kabul değilse cevap "hayır" sayılır. Bilerek temkinli: birkaç gerçek evet kaçar (116. turda 7), ama 8.170 teklif cevabında bir kez bile yanlış evet denmedi.</p>
-      </div>
-      <div class="yes-demo" id="yes-demo">
-        <p class="sub">Örnekler (gösterim amaçlı, kurallar <code>agent/understand.py</code>'deki mantığı özetler)</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- EKİP -->
-<section id="ekip" class="section alt">
-  <div class="wrap">
-    <p class="kicker">06 · Ekip</p>
-    <h2>Halâskâr</h2>
-    <p class="sub">İki kişi, iki Claude Code oturumu ve klasör sahipliğiyle bölünmüş bir repo.</p>
-    <div class="team">
-      <article class="member">
-        <div class="avatar">İ</div>
-        <h3>İbrahim</h3>
-        <p class="role">Agent, eğitim sahası, öğrenme döngüsü</p>
-        <p><code>agent/</code> · <code>sim/</code> · <code>learn/</code> · <code>sandbox/</code> · <code>evals/</code></p>
-      </article>
-      <article class="member">
-        <div class="avatar b">A</div>
-        <h3>Ahmet</h3>
-        <p class="role">Dashboard, sunum, teknik belge</p>
-        <p><code>dashboard/</code> · <code>presentation/</code> · <code>docs/TEKNIK.md</code></p>
-      </article>
-    </div>
-    <div class="links">
-      <a class="link-card" href="https://github.com/ibrahimesadbayir/girco-global-connect" target="_blank" rel="noopener"><b>Kaynak kod</b><span>GitHub reposu, kurulum ve testler</span></a>
-      <a class="link-card" href="https://halaskar-crm.vercel.app" target="_blank" rel="noopener"><b>CRM paneli</b><span>Lead durumu, siparişler, engellenen ihlaller</span></a>
-      <a class="link-card" href="https://github.com/ibrahimesadbayir/girco-global-connect/blob/main/docs/TEKNIK.md" target="_blank" rel="noopener"><b>Teknik açıklama</b><span>Mimari ve dürüst sınırlamalar listesi</span></a>
-    </div>
-
-    <div class="limits">
-      <h3>Bilinen sınırlamalar</h3>
-      <ul>
+<section id="ekip" class="section">
+  <div class="wrap two">
+    <h2 class="label">Ekip</h2>
+    <div>
+      <div class="cols2 team">
+        <div><h3>İbrahim</h3><p>Agent, eğitim sahası, öğrenme döngüsü.</p><p class="mono">agent/ · sim/ · learn/ · sandbox/ · evals/</p></div>
+        <div><h3>Ahmet</h3><p>Dashboard, sunum, teknik belge.</p><p class="mono">dashboard/ · presentation/ · docs/TEKNIK.md</p></div>
+      </div>
+      <ul class="links">
+        <li><a href="https://halaskar-crm.vercel.app" target="_blank" rel="noopener">CRM paneli</a><span>Lead durumu, siparişler, engellenen ihlaller</span></li>
+        <li><a href="https://github.com/ibrahimesadbayir/girco-global-connect" target="_blank" rel="noopener">Kaynak kod</a><span>Kurulum, testler, 35 senaryo</span></li>
+        <li><a href="https://github.com/ibrahimesadbayir/girco-global-connect/blob/main/docs/TEKNIK.md" target="_blank" rel="noopener">Teknik açıklama</a><span>Mimari ve bilinen sınırlamalar</span></li>
+      </ul>
+      <h3 class="sub-h">Bilinen sınırlamalar</h3>
+      <ul class="list">
         <li>Canlı yol yalnızca sahte sunucuya karşı denendi; canlı API her istek puanlandığı için kodda kilitli.</li>
-        <li>Müşteri simülatörü bizim tahminimiz, yarışmanın gerçek müşteri AI'ı değil. Gerçek dönüşüm farklı çıkabilir.</li>
-        <li>LLM müşteri ölçümleri gürültülü; bu yüzden değişiklikleri eşleştirilmiş A/B ile, en az 250 müşteride karşılaştırıyoruz.</li>
+        <li>Müşteri simülatörü bizim tahminimiz, yarışmanın müşteri AI'ı değil. Gerçek dönüşüm farklı çıkabilir.</li>
+        <li>LLM müşteri ölçümleri gürültülü; değişiklikleri en az 250 müşteride, eşleştirilmiş A/B ile karşılaştırıyoruz.</li>
         <li>Kural tabanlı anlama TR/EN ile sınırlı. Üretim için kalıcı kuyruk ve durum deposu eksik.</li>
       </ul>
     </div>
@@ -317,8 +243,8 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>© 2026 Halâskâr · İbrahim & Ahmet</span>
-    <span>Kurgusal etkinlik, sentetik müşteriler. Bu site yarışma düzenleyicisiyle bağlantılı resmî bir sayfa değildir.</span>
+    <span>Halâskâr · İbrahim & Ahmet · 2026</span>
+    <span>Etkinlik kurgusal, müşteriler sentetik; gerçek kişiye temas edilmedi. Bu site yarışma düzenleyicisinin resmî sayfası değildir.</span>
   </div>
 </footer>
 <script src="app.js"></script>

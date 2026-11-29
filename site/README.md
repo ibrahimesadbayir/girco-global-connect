@@ -1,6 +1,6 @@
 # Halâskâr — tanıtım sitesi
 
-Statik, bağımlılıksız tek sayfa (HTML + CSS + canvas/SVG). Dış kütüphane ya da ağ isteği yok; canlı GirCo API'sine hiçbir istek atmaz.
+Statik, bağımlılıksız tek sayfa (HTML + CSS + canvas/SVG). Sade editoryal düzen: krem zemin, siyah metin, tek vurgu rengi turuncu. Dış kütüphane ya da ağ isteği yok; canlı GirCo API'sine hiçbir istek atmaz.
 
 ```bash
 python3 -m http.server 8765 --directory site   # http://localhost:8765
