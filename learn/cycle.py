@@ -32,6 +32,7 @@ def main():
     ap.add_argument("--n", type=int, default=500)
     ap.add_argument("--workers", type=int, default=40)
     ap.add_argument("--customer", default="claude_stream")
+    ap.add_argument("--tag", default="", help="aynı tohumla A/B kolları için dosya eki (örn. _yazici)")
     a = ap.parse_args()
     assert a.n >= 250, "kural: en az 250 kişi"
     os.environ["CUSTOMER_LLM"] = a.customer
@@ -83,7 +84,7 @@ def main():
                                      "quantity": q.get("quantity", 1)},
                      "turns": r.turns, "accepted": r.accepted})
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"cycle_{a.seed}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1))
+    (OUT / f"cycle_{a.seed}{a.tag}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1))
     offers = sum(s[0] for s in seg.values())
     sales = sum(s[1] for s in seg.values())
     rev = sum(s[2] for s in seg.values())
@@ -101,8 +102,8 @@ def main():
              [f"- {x['lead']}: {x['reply'][:300]}" for x in fn] + ["", "## ALGILAYICI TEK BAŞINA YANLIŞ EVET"] + \
              [f"- {x['lead']}: {x['reply'][:300]}" for x in fp_alone]
     from learn.loss_report import report as _loss
-    lines += ["", _loss([str(OUT / f"cycle_{a.seed}.json")])]
-    (OUT / f"cycle_{a.seed}.md").write_text("\n".join(lines) + "\n")
+    lines += ["", _loss([str(OUT / f"cycle_{a.seed}{a.tag}.json")])]
+    (OUT / f"cycle_{a.seed}{a.tag}.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines[:8]))
 
 

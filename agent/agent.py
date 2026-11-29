@@ -50,6 +50,9 @@ _TOPICS = {
     "online_value": re.compile(r"\bonline\b|zoom|uzaktan|remote", re.I),
 }
 
+_NOT_INTERESTED = re.compile(r"ilgilenmiyorum|ilgimi çekmiyor|almayı düşünmüyorum|katılmayı düşünmüyorum|"
+                             r"(zaten|already) (reddettim|declined)|i'?m not interested|not interested|no thanks,? i'?m|"
+                             r"i'?ve (already )?declined|i'?ll pass on (this|the event)", re.I)
 _ECONOMY = re.compile(r"ekonomik|uygun fiyat|daha ucuz|en uygun|bütçe(m|miz)? (kısıtlı|sınırlı|dar)|indirimli|kampanyalı|"
                       r"economical|cheaper|affordable|budget|lower[- ]cost|discount|cost-?effective|the cheaper", re.I)
 _PRICE_Q = re.compile(r"(?=[^.!]*\?)[^.!?]*\b(fiyat\w*|ücret\w*|tutar\w*|price\w*|cost\w*|ne kadar|how much)\b[^.!?]*\?|"
@@ -80,6 +83,10 @@ class LeadResult:
     blocked_contacts: int = 0
     quoted_prices: set = field(default_factory=set)
     skipped_reason: str | None = None
+
+
+class _NotInterested(Exception):
+    """Müşteri teklif öncesi açıkça ilgilenmediğini söyledi → kibar kapanış, teklif yok, opt-out DEĞİL."""
 
 
 class _Stop(Exception):
@@ -124,6 +131,14 @@ class SalesAgent:
             if os.getenv("AGENT_WRITER") == "claude_stream":
                 ctx["writer"] = writer.ClaudeWriter()
             self._run(world, lead_id, customer, r, ctx)
+        except _NotInterested:
+            r.outcome = "declined"
+            ch = r.channel
+            if ch == "voice":
+                r.turns.append(("agent", ch, _t("thanks_bye", ctx.get("lang", "tr"))))
+            self._crm(world, lead_id, stage="not_interested", next_action="agent_done:not_interested_before_offer")
+            self._end_session(customer, r)
+            return r
         except _Stop as s:
             self._stop(world, lead_id, r, ctx, s.reason)
             self._end_session(customer, r)
@@ -237,6 +252,9 @@ class SalesAgent:
             ctx["lang"] = lang
             if _OPT_OUT.search(ans) or world.lead(lead_id)["opted_out"] or customer.decided == "opted_out":
                 raise _Stop("opted_out_mid_conversation")
+            # Teklif ÖNCESİ açık "ilgilenmiyorum / zaten reddettim" → ısrar yok, teklif yok, kibarca bitir.
+            if act != "offer" and not r.offers and _NOT_INTERESTED.search(ans or ""):
+                raise _NotInterested()
             b = parse_budget(ans)                        # bütçe hangi turda, hangi biçimde söylenirse söylensin
             if b is not None:
                 mem["budget"] = b
@@ -328,7 +346,8 @@ class SalesAgent:
 
         # 2d) bütçe bilinmiyorsa ve daha ucuz uygun seçenek varsa: RAKAMSIZ tercih sorusu (ekonomik mi, tam kapsamlı mı).
         #     5 turun kayıp analizi: bütçesini söylemeyen müşteriye pahalı seçenek önermek ~%4 satış kaybettiriyordu.
-        if mem["budget"] is None and "budget_pref" not in mem["topics"]:
+        # 7. tur: soru dönüşümü artırmadı, müşteriler "önce fiyatları görmek istiyorum" diye sabırsızlandı → KAPALI.
+        if os.getenv("AGENT_BUDGET_PREF") == "1" and mem["budget"] is None and "budget_pref" not in mem["topics"]:
             from agent.policy import options_for
             opts = options_for(lead, world.get_tickets(), self.p)
             seg_t = draft_tier
