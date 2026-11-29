@@ -55,7 +55,7 @@ def _norm_q(t: str) -> str:
 
 
 _NOT_INTERESTED = re.compile(r"ilgilenmiyorum|ilgimi çekmiyor|almayı düşünmüyorum|katılmayı düşünmüyorum|"
-                             r"katılmaktan vazgeç\w*|(etkinliğe |bilete )?katılmayacağım|almaktan vazgeç\w*|"
+                             r"\bvazgeçiyorum\b|\bvazgeçtim\b|katılmaktan vazgeç\w*|(etkinliğe |bilete )?katılmayacağım|almaktan vazgeç\w*|"
                              r"(bu etkinlikten|bundan) vazgeç\w*|bu şartlarda (katılmayı|almayı) düşünmüyorum|"
                              r"(zaten|already) (reddettim|declined)|i'?m not interested|not interested|no thanks,? i'?m|"
                              r"i'?ve (already )?declined|i'?ll pass\b|\bi decline\b|not worth it for me|"
@@ -297,6 +297,8 @@ class SalesAgent:
             # Teklif ÖNCESİ açık "ilgilenmiyorum / zaten reddettim" → ısrar yok, teklif yok, kibarca bitir.
             if act != "offer" and not r.offers and _NOT_INTERESTED.search(_norm_q(ans)):
                 raise _NotInterested()
+            if act != "offer" and not r.offers and _PRICE_Q.search(_norm_q(ans)):
+                ctx["price_now"] = True                  # müşteri fiyat istedi: bekletme (canlı personalar sabırsız)
             b = parse_budget(ans)                        # bütçe hangi turda, hangi biçimde söylenirse söylensin
             if b is not None:
                 mem["budget"] = b
@@ -382,11 +384,15 @@ class SalesAgent:
 
         needs_ans = ans  # selamlaşma + ihtiyaç cevapları birlikte: müşterinin açtığı her konu yakalanır
         _same = {"travel": "travel", "investor_match": "guarantee", "online_value": "online"}
-        if lead["objection"] not in mem["topics"] and _same.get(lead["objection"], "") not in mem["topics"]:
+        if ctx.get("price_now"):
+            mem["topics"].add(lead["objection"])
+        elif lead["objection"] not in mem["topics"] and _same.get(lead["objection"], "") not in mem["topics"]:
             ans = answer(lead["objection"])
         else:
             mem["topics"].add(lead["objection"])
         for topic, rx in _TOPICS.items():
+            if ctx.get("price_now"):
+                break
             if topic not in mem["topics"] and (rx.search(ans) or (topic != "discount" and rx.search(needs_ans))):
                 ans = answer(topic)
 
@@ -395,15 +401,17 @@ class SalesAgent:
         draft_choice = choose_offer(lead, world.get_tickets(), mem["budget"], self.p)
         draft_tier = draft_choice["tier_id"] if draft_choice else None
         ctx["tier"] = draft_tier or ctx.get("tier")
-        ans = say(value_line(lead, lang) + ((" " + kb.tier_summary(draft_tier, lang, lead["region"]))
-                                            if draft_tier else ""), "value")
+        if not ctx.get("price_now"):
+            ans = say(value_line(lead, lang) + ((" " + kb.tier_summary(draft_tier, lang, lead["region"]))
+                                                if draft_tier else ""), "value")
 
         # 2c) soru-cevap: teklif TEK hak ve "hayır" sonrası konuşma biter → müşterinin bütün soruları ÖNCE cevaplanır.
         #     Cevaplar sadece bilgi bankasından (agent/kb.py); kayıtta olmayan bilgi uydurulmaz.
         # 2c-0) grup paketi: kurucu/operatör ekibiyle gelebilir → tek teklifte N kişilik bilet (quantity).
         #       İndirim vaadi YOK; onaya tabi biletler (Student/Investor) tek kişilik kalır.
         mem["party"] = 1
-        if draft_tier in ("pass_founder", "pass_community") and "team_q" not in mem["topics"] and strat[0].team_question:
+        if draft_tier in ("pass_founder", "pass_community") and "team_q" not in mem["topics"] and strat[0].team_question \
+                and not ctx.get("price_now"):
             mem["topics"].add("team_q")
             team_ans = say(_t("team_q", lang), "team")
             mem["party"] = party_size(team_ans) or 1
@@ -414,7 +422,7 @@ class SalesAgent:
         for _ in range(strat[0].qa_rounds if router.enabled() else 4):
             # Müşteri FİYAT soruyorsa: fiyatın tek doğru kaynağı teklif → döngüden çık, hemen sunucudan quote alıp sun.
             # ("kayıtlı bilgim yok" demek hem yanlış hem satışı kaçırıyor.)
-            if _PRICE_Q.search(ans or ""):
+            if _PRICE_Q.search(ans or "") or ctx.get("price_now"):
                 break
             qa = kb.answers(ans, draft_tier, lang, mem["topics"], lead["region"])
             # öğrenilmiş oyun kitabı (tepkisel): müşterinin kaygısını öğrenilen kalıpla yakala, onaylı gerçekle cevapla

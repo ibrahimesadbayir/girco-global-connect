@@ -274,8 +274,7 @@ class LiveCustomer:
                 self.thread_ids[ch] = m["thread_id"]
             self.last_message_id = m.get("message_id") or self.last_message_id
 
-        def once() -> str | None:
-            hit: str | None = None
+        def page(hit):
             # has_more varken sayfaları beklemeden tüket (cursor=None ile başlayan müşteri eski olayları tek
             # poll'da geçer; yoksa her sayfa bir poll_interval + bir max_polls hakkı yer).
             for _ in range(20):
@@ -283,6 +282,15 @@ class LiveCustomer:
                 hit = self._scan_events(r, hit)
                 if not (r.get("has_more") and r.get("next_cursor")):
                     break
+            return hit
+
+        def once() -> str | None:
+            hit = page(None)
+            if hit is not None:
+                # müşteri bazen iki mesajı art arda atıyor ("sorum yanıtsız" + "vazgeçiyorum"): kısa bir bekleyişle
+                # arkadan geleni de topla, yoksa agent ikinci mesajı (ret) görmeden konuşmayı sürdürür
+                self.sleep(min(3.0, self.poll_interval * 1.5))
+                hit = page(hit)
             return hit
         return self._poll(once)
 
@@ -298,8 +306,9 @@ class LiveCustomer:
             if p.get("lead_id") not in (None, self.lead_id):
                 continue
             self.events.append(ev)
-            if hit is None and self._is_customer_message(ev, p):
-                hit = _text_of(p)
+            if self._is_customer_message(ev, p):
+                t = _text_of(p)                    # art arda gelen mesajların HEPSİ (yalnız ilki değil)
+                hit = t if hit is None else (hit + " " + t).strip()
         if r.get("next_cursor"):
             self.cursor = r["next_cursor"]
         pam = r.get("poll_after_ms")

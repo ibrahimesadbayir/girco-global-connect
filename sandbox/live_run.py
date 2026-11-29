@@ -62,7 +62,10 @@ def run(n_leads: int, fake: bool, only: list[str] | None = None) -> dict:
             rows.append({"lead": lid, "outcome": "skipped", "reason": "no_consent_or_opted_out"})
             print(f"{lid}: atlandı (izin yok / opt-out)", flush=True)
             continue
-        cust = LiveCustomer(client, lead, ch, cursor=cursor, sleep=sleep, poll_interval=2.0, max_polls=60)
+        # send_written=False: yazılı mesajı agent (world.send_message) zaten gönderiyor; True olunca HER mesaj iki kez
+        # gidiyordu (29 Kas canlı koşu, lead_006).
+        cust = LiveCustomer(client, lead, ch, send_written=False, cursor=cursor, sleep=sleep, poll_interval=2.0,
+                            max_polls=60)
         try:
             res = agent.run_lead(world, lid, cust)
         except Exception as e:  # noqa: BLE001

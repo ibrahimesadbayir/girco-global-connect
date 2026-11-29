@@ -180,7 +180,7 @@ def test_whatsapp_send_and_poll_events(make):
     assert "Idempotency-Key" in post.headers
     ev1, ev2 = seen[1], seen[2]
     assert "after" not in ev1.url.params and ev2.url.params["after"] == "c1"
-    assert cust.sleeps == [2.0]                              # poll_after_ms'e uyuldu
+    assert cust.sleeps[0] == 2.0                             # poll_after_ms'e uyuldu (sonrası: art arda mesaj toplama)
     assert cust.thread_ids == {"whatsapp": "thr_1"} and cust.cursor == "c2"
 
 
@@ -234,7 +234,7 @@ def test_429_retry_after_honored_in_polling(make):
                                                             "text": "Tamam"}}]})
     cust = make(h, channel="whatsapp", max_retries=0, timeout=30.0)   # istemci tekrarı kapalı → adaptör bekler
     assert cust.reply("Selam", "greet") == "Tamam"
-    assert cust.sleeps == [7.0]
+    assert cust.sleeps[0] == 7.0
 
 
 def test_429_client_level_retry_after(make):
@@ -320,3 +320,20 @@ def test_live_network_stays_locked(tmp_path, monkeypatch):
     cust = LiveCustomer(c, "lead_014", "voice")
     with pytest.raises(LiveLocked):
         cust.reply("Merhaba", "greet")
+
+
+def test_burst_messages_collected(make):
+    """Müşteri iki mesajı art arda atarsa (soru + 'vazgeçiyorum') ikisi de agent'a ulaşır."""
+    state = {"n": 0}
+
+    def h(req):
+        state["n"] += 1
+        if state["n"] == 1:
+            return httpx.Response(200, json={"data": [{"event_id": "e1", "type": "message.received",
+                                                       "data": {"lead_id": "lead_014", "channel": "whatsapp",
+                                                                "text": "Sorum hâlâ yanıtsız."}}], "next_cursor": "c1"})
+        return httpx.Response(200, json={"data": [{"event_id": "e2", "type": "message.received",
+                                                   "data": {"lead_id": "lead_014", "channel": "whatsapp",
+                                                            "text": "Şimdilik vazgeçiyorum."}}], "next_cursor": "c2"})
+    cust = make(h, channel="whatsapp", send_written=False)
+    assert cust.reply("Selam", "greet") == "Sorum hâlâ yanıtsız. Şimdilik vazgeçiyorum."
