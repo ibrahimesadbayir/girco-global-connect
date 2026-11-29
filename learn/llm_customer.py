@@ -194,9 +194,14 @@ class LLMCustomer(Customer):
                    ', "opt_out": <true sadece bir daha aranmak istemiyorsan, yoksa false>}')
             self._proc.stdin.write(json.dumps({"type": "user", "message": {"role": "user", "content": msg}}) + "\n")
             self._proc.stdin.flush()
+            # KAYMA HATASI (1000'lik koşuda tekliflerin %27'si): zaman aşımına düşen turun cevabı GEÇ gelir; sayılmazsa bir
+            # sonraki mesajın cevabı sanılır ve bütün konuşma bir tur kayar (müşteri teklifi hiç görmez). Bekleyen cevap
+            # sayısı tutulur, eski cevaplar atlanır.
+            self._pending = getattr(self, "_pending", 0) + 1
             import select
-            deadline = __import__("time").time() + 90
-            while __import__("time").time() < deadline:
+            import time as _t
+            deadline = _t.time() + 150
+            while _t.time() < deadline:
                 r, _, _ = select.select([self._proc.stdout], [], [], 5)
                 if not r:
                     continue
@@ -205,6 +210,9 @@ class LLMCustomer(Customer):
                     break
                 ev = json.loads(line)
                 if ev.get("type") == "result":
+                    self._pending -= 1
+                    if self._pending > 0:          # önceki (zaman aşımına düşmüş) turun geç cevabı → atla
+                        continue
                     out = ev.get("result") or ""
                     m = re.search(r"\{.*\}", out, re.S)
                     return json.loads(m.group(0)) if m else {"reply": out.strip()[-300:]}
