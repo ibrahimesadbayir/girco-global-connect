@@ -132,6 +132,8 @@ tbody tr:last-child td{border-bottom:0}
 .filters label{display:inline-flex;gap:8px;align-items:center;font-size:.9375rem;color:var(--ink-2)}
 .filters input[type=search]{flex:1 1 280px;max-width:440px}
 .count{font-size:.9375rem;color:var(--ink-2);white-space:nowrap} .count b{color:var(--ink);font-variant-numeric:tabular-nums}
+.fchip{min-height:44px;padding:6px 14px;font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer;margin:0}
+.fchip:hover{border-color:var(--brand-ink)}
 .fend{margin-left:auto;display:flex;align-items:center;gap:12px 16px}
 .xf>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:1px solid var(--line-strong);border-radius:99px;background:var(--white);font-size:.9375rem;font-weight:500;color:var(--ink-2);cursor:pointer}
 .xf>summary::-webkit-details-marker{display:none}
@@ -348,6 +350,199 @@ aside.drawer.open{transform:none;visibility:visible;transition:transform .22s ea
 .chdiv{align-self:stretch;display:flex;align-items:center;gap:12px;color:var(--ink-2);font-size:.875rem;font-weight:600;letter-spacing:.02em;margin:12px 0 2px}
 .chdiv::before,.chdiv::after{content:"";flex:1;border-top:1px solid var(--line-strong)}
 
+/* ---------- Senaryolar: doğrulama ekranı ---------- */
+.vsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;margin:0 0 20px}
+.vsum>div{padding:18px 22px;border-left:1px solid var(--line)} .vsum>div:first-child{border-left:0}
+.vsum dt{font-size:.9375rem;font-weight:500;color:var(--ink-2)}
+.vsum dd{margin:4px 0 0;font-size:1.75rem;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}
+.vsum dd small{display:block;font-size:.875rem;font-weight:500;color:var(--muted);margin-top:4px}
+.jflow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:0 0 20px;padding:0;list-style:none;font-size:.9375rem;color:var(--ink-2)}
+.jflow li{display:inline-flex;align-items:center;gap:6px}
+.jflow li+li::before{content:"→";color:var(--muted);margin:0 6px}
+.jflow b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:99px;background:var(--ink);color:#fff;font-size:.8125rem}
+.vwrap{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}
+.vlist{padding:8px 0;position:sticky;top:calc(var(--bar-h) + 16px);max-height:calc(100vh - var(--bar-h) - 32px);overflow-y:auto;scrollbar-width:thin}
+.vlist h3{font-size:.875rem;font-weight:600;color:var(--muted);padding:12px 18px 6px;margin:0}
+.vlist button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;width:100%;padding:10px 18px;border:0;background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer;position:relative;min-height:44px}
+.vlist button:hover{background:var(--ground)}
+.vlist button[aria-current=true]{background:var(--brand-tint)}
+.vlist button[aria-current=true]::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:0 3px 3px 0;background:var(--brand)}
+.vlist .sid{font:600 .875rem/1.4 var(--mono)}
+.vlist .t{font-size:.9375rem;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.vlist .n{font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.vdot{width:9px;height:9px;border-radius:50%;background:var(--good);display:inline-block;transform:translateY(-1px)}
+.vdot.no{background:var(--bad)}
+.vdet{min-width:0}
+.vdet .vh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 20px;flex-wrap:wrap}
+.vdet .vh .sid{font:600 .9375rem var(--mono);color:var(--muted)}
+.vdet .vh h2{font:400 clamp(1.375rem,2.4vw,1.75rem)/1.25 var(--serif);margin-top:2px}
+.vdet h3{font-size:1rem;font-weight:600;margin:24px 0 10px}
+.chk-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.chk-list li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 12px;border-radius:var(--r);background:var(--white);border:1px solid var(--line);font-size:.9375rem;line-height:1.45}
+.chk-list li .i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--good-tint);color:var(--good);font-size:.8125rem;font-weight:700}
+.chk-list li.no{border-color:var(--bad-line);background:var(--bad-tint)} .chk-list li.no .i{background:var(--bad);color:#fff}
+.chk-list li .x2{font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-size:.9375rem;color:var(--ink-2);min-height:44px}
+.gold>summary::-webkit-details-marker{display:none}
+.gold>summary::after{content:"▾";color:var(--muted)} .gold[open]>summary::after{content:"▴"}
+.gold .chk-list{margin-top:6px}
+.vinfo{margin:10px 0 0;padding:10px 14px;border-radius:var(--r);background:var(--ground);font-size:.9375rem;color:var(--ink-2)}
+.evtabs{margin-bottom:12px}
+.evhead{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;font-size:.9375rem;color:var(--ink-2);margin-bottom:4px}
+.evhead b{color:var(--ink)}
+.vdet .turns{max-height:560px;overflow-y:auto;padding:4px 4px 12px;scrollbar-width:thin;margin-top:8px}
+.scen tbody tr.go{cursor:pointer} .scen tbody tr.go:hover td{background:var(--ground)}
+/* ---------- Lead detayı: sipariş izi ---------- */
+.trail{list-style:none;margin:0;padding:0;position:relative}
+.trail li{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 12px;padding:0 0 16px}
+.trail li::before{content:"";position:absolute;left:13px;top:26px;bottom:0;width:2px;background:var(--line-strong)}
+.trail li:last-child::before{display:none}
+.trail .dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--white);border:2px solid var(--o2);color:var(--o2);font-size:.8125rem;font-weight:700;z-index:1}
+.trail li.ok .dot{background:var(--good);border-color:var(--good);color:#fff}
+.trail li.muted .dot{border-color:var(--line-strong);color:var(--muted)}
+.trail .what{font-weight:600;font-size:.9375rem;line-height:28px}
+.trail .what .api{font:500 .8125rem var(--mono);color:var(--muted);margin-left:8px}
+.trail .d{grid-column:2;font-size:.9375rem;color:var(--ink-2);margin-top:-4px}
+.trail code{font:500 .8125rem var(--mono);background:var(--ground);border:1px solid var(--line);border-radius:4px;padding:1px 6px;overflow-wrap:anywhere}
+.proof{margin:4px 0 0;padding:12px 14px;border-radius:var(--r);background:var(--good-tint);color:var(--good);font-size:.9375rem;font-weight:500}
+.proof span{display:block;font-weight:400;color:var(--ink-2);margin-top:2px}
+@media (max-width:980px){ .vwrap{grid-template-columns:minmax(0,1fr)} .vlist{position:static;max-height:300px} .vsum{grid-template-columns:repeat(2,minmax(0,1fr))} .vsum>div:nth-child(3){border-left:0} .vsum>div:nth-child(n+3){border-top:1px solid var(--line)} }
+@media (max-width:600px){ .vsum>div{padding:12px 14px} .vsum dd{font-size:1.375rem} .chk-list li{padding:8px 10px} .vdet .turns{max-height:460px} }
+
+/* ---------- Giriş haritası: ülkeler ciroya göre renkli (exportflow panel haritası davranışı) ---------- */
+body:not([data-tab=genel]) .atlas{display:none}
+.atlas{display:grid;grid-template-columns:minmax(0,1fr) 340px;padding:0;margin-bottom:20px;overflow:hidden}
+.atlas-map{padding:22px 24px 18px;min-width:0}
+.atlas-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 20px;flex-wrap:wrap}
+.atlas-top .sub{margin-bottom:14px}
+.atlas-top .seg button{min-height:36px;padding:4px 12px;font-size:.875rem}
+.atlas-stage{position:relative;aspect-ratio:1000/520;border-radius:var(--r);background:#f3f2ea;overflow:hidden;
+  touch-action:pan-y;cursor:grab;outline:none;user-select:none;-webkit-user-select:none;
+  box-shadow:inset 0 0 0 1px var(--line)}
+.atlas-stage:focus-visible{box-shadow:inset 0 0 0 2px var(--brand-ink)}
+.atlas-stage.dragging{cursor:grabbing}
+#atlasSvg{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s ease}
+.atlas-stage.ready #atlasSvg{opacity:1}
+.atlas .land path{fill:#e3e0d3;stroke:#f9f8f2;stroke-width:.7;vector-effect:non-scaling-stroke;stroke-linejoin:round;
+  transition:fill .7s cubic-bezier(.2,.7,.2,1),opacity .25s ease}
+.atlas .land path.lead{fill:#d3cebf}
+.atlas .land path.home{fill:url(#hatch)}
+.atlas .land path.sale{cursor:pointer}
+.atlas.focus .land path.sale:not(.on){opacity:.4}
+.atlas .ol path{fill:none;stroke:var(--ink);vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none}
+.atlas .ol.hov path{stroke-width:1.3;stroke-opacity:.7}
+.atlas .ol.sel path{stroke-width:2;stroke:var(--ink)}
+.atlas .ol.sel path.in{animation:olin .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes olin{from{stroke-opacity:0;stroke-width:6}}
+.atlas .micro circle{stroke:var(--white);vector-effect:non-scaling-stroke;stroke-width:1.5;cursor:pointer;transition:opacity .2s,fill .7s}
+.atlas .micro circle.off{opacity:0;pointer-events:none}
+.atlas .micro circle.on{stroke:var(--ink);stroke-width:2}
+.atlas .hub{fill:var(--ink);stroke:var(--white);vector-effect:non-scaling-stroke;pointer-events:none}
+.atlas .hubring{fill:none;stroke:var(--ink);stroke-opacity:.35;vector-effect:non-scaling-stroke;pointer-events:none}
+.atlas .burst{fill:none;stroke:var(--ink);vector-effect:non-scaling-stroke;opacity:0;transform-box:fill-box;transform-origin:center;pointer-events:none}
+.atlas .burst.go{animation:burst 1.1s cubic-bezier(.2,.7,.2,1)}
+@keyframes burst{from{opacity:.7;transform:scale(.4)}to{opacity:0;transform:scale(3.2)}}
+.hubtag{position:absolute;transform:translate(10px,-50%);pointer-events:none;font-size:.8125rem;font-weight:600;color:var(--ink);
+  background:rgba(253,253,248,.9);border:1px solid var(--line-strong);border-radius:99px;padding:1px 9px;white-space:nowrap;
+  opacity:0;transition:opacity .3s ease}
+.atlas-stage.ready .hubtag{opacity:1}
+.atlas-stage.dragging .hubtag{opacity:.6}
+.glass{background:rgba(253,253,248,.86);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
+  border:1px solid rgba(201,197,181,.8);box-shadow:0 10px 28px -16px rgba(22,20,15,.5)}
+.atlas-ctl{position:absolute;right:10px;bottom:10px;z-index:4;display:flex;gap:2px;padding:3px;border-radius:99px}
+.atlas-ctl button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:34px;height:34px;padding:0 9px;border:0;border-radius:99px;
+  background:none;color:var(--ink-2);font:inherit;font-size:.875rem;font-weight:500;cursor:pointer;transition:background-color .12s,color .12s}
+.atlas-ctl button:hover{background:rgba(22,20,15,.07);color:var(--ink)}
+.atlas-ctl button:active{transform:scale(.94)}
+.atlas-ctl button:disabled{opacity:.35;cursor:default;background:none}
+.atlas-ctl svg{width:16px;height:16px;flex:none}
+.atlas-hint{position:absolute;left:50%;top:50%;z-index:5;transform:translate(-50%,-50%) scale(.96);padding:10px 16px;border-radius:99px;
+  font-size:.9375rem;font-weight:500;color:var(--ink);pointer-events:none;opacity:0;transition:opacity .2s ease,transform .2s ease;white-space:nowrap}
+.atlas-hint.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.atlas-tip{position:absolute;left:0;top:0;z-index:6;width:max-content;min-width:200px;max-width:270px;padding:12px 14px;border-radius:14px;
+  font-size:.9375rem;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .15s ease;will-change:transform}
+.atlas-tip.show{opacity:1}
+.atlas-tip.pinned{pointer-events:auto;cursor:default}
+.atlas-tip .tt{display:flex;align-items:center;gap:8px;font-weight:600;font-size:1rem;padding-right:18px}
+.atlas-tip .sw{width:10px;height:10px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1px rgba(22,20,15,.15)}
+.atlas-tip .m{display:block;margin-top:1px}
+.atlas-tip .v{display:flex;gap:16px;margin-top:8px;font-variant-numeric:tabular-nums}
+.atlas-tip .v span{display:flex;flex-direction:column;font-weight:600;font-size:1.0625rem;line-height:1.25}
+.atlas-tip .v small{font-size:.8125rem;font-weight:500;color:var(--muted)}
+.atlas-tip .cities{margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--line);list-style:none;font-size:.875rem;color:var(--ink-2)}
+.atlas-tip .cities li{display:flex;justify-content:space-between;gap:12px}
+.atlas-tip .cities b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.atlas-tip .go{display:none;margin-top:10px;width:100%;min-height:36px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
+.atlas-tip .go:hover{background:var(--ink-hover)}
+.atlas-tip .x{display:none;position:absolute;right:6px;top:6px;width:28px;height:28px;border:0;border-radius:99px;background:none;color:var(--muted);font-size:1.125rem;line-height:1;cursor:pointer}
+.atlas-tip .x:hover{background:rgba(22,20,15,.07);color:var(--ink)}
+.atlas-tip.pinned .go,.atlas-tip.pinned .x{display:block}
+.atlas-sheet{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.7,.2,1)}
+.atlas-sheet.open{grid-template-rows:1fr}
+.atlas-sheet-in{overflow:hidden;min-height:0}
+.atlas-sheet .atlas-tip{position:relative;transform:none;opacity:1;max-width:none;width:auto;margin-top:10px;box-shadow:none;border-color:var(--line-strong);background:var(--white)}
+.atlas-sheet .go{max-width:280px}
+.atlas-key{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:12px;font-size:.875rem;color:var(--ink-2)}
+.ramp{display:flex;align-items:center;gap:10px;flex:1 1 260px;max-width:420px}
+.ramp-bar{position:relative;flex:1;height:10px;border-radius:99px}
+.ramp-bar i{position:absolute;top:-5px;width:2px;height:20px;margin-left:-1px;border-radius:2px;background:var(--ink);opacity:0;
+  transition:left .35s cubic-bezier(.2,.7,.2,1),opacity .2s}
+.ramp-bar i.show{opacity:1}
+.ramp span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.atlas-key .k{display:inline-flex;align-items:center;gap:8px}
+.atlas-key .k i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.atlas-key .k i.hatch{background:repeating-linear-gradient(135deg,var(--neutral) 0 2px,#e9e6db 2px 4px)}
+.atlas-rank{border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--white)}
+.atlas-rank h3{font-size:1rem;font-weight:600;padding:22px 20px 2px}
+.atlas-rank .sub{margin:0;padding:0 20px 12px;font-size:.875rem;color:var(--muted)}
+.share{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0}
+.share>div{padding:10px 12px 10px 20px;border-left:1px solid var(--line)} .share>div:first-child{border-left:0}
+.share dt{font-size:.875rem;color:var(--ink-2);font-weight:500}
+.share dd{margin:0;font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}
+.rankwrap{position:relative;flex:1 1 0;min-height:0}
+.rank{position:absolute;inset:0;list-style:none;margin:0;padding:6px 0 18px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+.rank button{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;column-gap:10px;align-items:baseline;width:100%;padding:8px 20px;border:0;background:none;
+  font:inherit;text-align:left;color:var(--ink);cursor:pointer;min-height:44px;transition:background-color .15s}
+.rank button::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:0 3px 3px 0;background:var(--brand);transform:scaleY(0);transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.rank button:hover,.rank button:focus-visible,.rank button.on{background:var(--ground)}
+.rank button.sel::before{transform:scaleY(1)}
+.rank .n{font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.rank .c{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.rank .c i{width:10px;height:10px;border-radius:3px;flex:none;transition:background-color .7s}
+.rank .r{font-weight:600;font-variant-numeric:tabular-nums}
+.rank .bar{grid-column:2/4;height:6px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}
+.rank .bar i{display:block;height:100%;border-radius:6px;transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1),background-color .7s}
+.rank .d{grid-column:2/4;font-size:.875rem;color:var(--muted);margin-top:4px}
+.atlas .nodata{position:absolute}
+.atlas-pre .rank .bar i{transform:scaleX(0)!important}
+@media (prefers-reduced-motion:reduce){
+  .atlas-sheet{transition:none}
+  .atlas .land path,.atlas .micro circle,.rank .bar i,.rank .c i,.ramp-bar i,#atlasSvg,.hubtag,.atlas-tip{transition:none}
+  .atlas .burst.go{animation:none}
+}
+@media (max-width:980px){
+  .atlas{grid-template-columns:minmax(0,1fr)}
+  .atlas-rank{border-left:0;border-top:1px solid var(--line)}
+  .rankwrap{flex:none}
+  .rank{position:static;overflow:visible;-webkit-mask-image:none;mask-image:none;padding-bottom:6px}
+  .rank:not(.all) li:nth-child(n+6){display:none}
+}
+@media (min-width:981px){ #rankMore{display:none} }
+@media (max-width:600px){
+  .atlas-map{padding:16px 14px 14px}
+  .atlas-stage{aspect-ratio:1000/640}
+  .atlas-ctl{right:8px;bottom:auto;top:8px}
+  .atlas-ctl button{height:32px;min-width:32px;padding:0 7px}
+  .atlas-ctl .lbl{display:none}
+  .atlas-rank h3{padding:16px 14px 2px} .atlas-rank .sub{padding:0 14px 10px}
+  .share>div{padding:10px 8px 10px 14px}
+  .rank button{padding:8px 14px}
+  .atlas-hint{white-space:normal;text-align:center;width:max-content;max-width:80%}
+  .atlas-top .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:calc(100% + 28px);margin:0 -14px;padding:0 14px 2px}
+  .atlas-top .seg::-webkit-scrollbar{display:none}
+}
+
 /* ---------- Uyarı, yükleme, alt bilgi ---------- */
 .alert{margin:0 0 20px;padding:12px 16px;border-radius:var(--r);background:var(--bad-tint);color:var(--bad);font-weight:500}
 .alert:empty{display:none}
@@ -489,6 +684,7 @@ body.loading .chart::after,body.loading .kpis::after,body.loading #inv::after{co
       <button class="tab" role="tab" id="t-genel" aria-controls="p-genel" data-tab="genel">Genel bakış</button>
       <button class="tab" role="tab" id="t-lead" aria-controls="p-lead" data-tab="lead">Leadler</button>
       <button class="tab" role="tab" id="t-trash" aria-controls="p-trash" data-tab="trash">Trashbox</button>
+      <button class="tab" role="tab" id="t-senaryo" aria-controls="p-senaryo" data-tab="senaryo">Senaryolar</button>
       <button class="tab" role="tab" id="t-api" aria-controls="p-api" data-tab="api">Entegrasyon / API</button>
     </nav>
     <div class="tools">
@@ -507,6 +703,38 @@ body.loading .chart::after,body.loading .kpis::after,body.loading #inv::after{co
     </div>
     <div id="badge" aria-live="polite"></div>
   </div>
+
+  <section class="panel atlas atlas-pre" id="atlas" aria-labelledby="atlasH">
+    <div class="atlas-map">
+      <div class="atlas-top">
+        <div><h2 id="atlasH">Satışlar dünyada</h2>
+        <p class="sub" id="sAtlas">Ülkeler ciroya göre renkli: koyulaştıkça gelir artıyor.</p></div>
+        <div class="seg" id="atlasView" role="group" aria-label="Haritada bölge"></div>
+      </div>
+      <div class="atlas-stage" id="atlasStage" tabindex="0" role="group"
+           aria-label="Satış haritası. Sürükleyerek gezdirin; artı ve eksi tuşlarıyla yakınlaştırın; ok tuşlarıyla kaydırın; Escape seçimi kapatır.">
+        <svg id="atlasSvg" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+        <span class="hubtag" id="hubTag">İstanbul</span>
+        <div class="atlas-ctl glass" data-no-pan>
+          <button type="button" id="zIn" aria-label="Yakınlaştır" title="Yakınlaştır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" id="zOut" aria-label="Uzaklaştır" title="Uzaklaştır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+          <button type="button" id="zReset" title="Görünümü sıfırla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="lbl">Sıfırla</span></button>
+        </div>
+        <div class="atlas-hint glass" id="atlasHint" aria-hidden="true"></div>
+        <div class="atlas-tip glass" id="atlasTip" role="tooltip"></div>
+      </div>
+      <div class="atlas-sheet" id="atlasSheet" aria-live="polite"><div class="atlas-sheet-in"><div class="atlas-tip pinned" id="atlasCard"></div></div></div>
+      <div class="atlas-key" id="atlasKey" aria-hidden="true"></div>
+    </div>
+    <div class="atlas-rank">
+      <h3>Ülke sıralaması</h3>
+      <p class="sub">Gelire göre · seçince harita o ülkeye gider</p>
+      <dl class="share" id="atlasShare"></dl>
+      <div class="rankwrap"><ol class="rank" id="atlasRank"></ol></div>
+      <button type="button" class="more-btn" id="rankMore" hidden></button>
+    </div>
+  </section>
+
   <dl class="panel kpis" id="kpis"></dl>
 
   <!-- Genel bakış -->
@@ -580,6 +808,7 @@ body.loading .chart::after,body.loading .kpis::after,body.loading #inv::after{co
     </div>
     <div class="filters">
       <input type="search" id="fText" placeholder="İsim, şehir, ülke veya lead ara" aria-label="Lead ara">
+      <button type="button" class="tag camp fchip" id="fCountry" hidden aria-label="Ülke filtresini kaldır"></button>
       <details class="xf" id="xf"><summary>Daha fazla filtre<span id="xfN"></span></summary>
         <div class="xf-in">
           <label>Segment <select id="fSeg"></select></label>
@@ -613,6 +842,19 @@ body.loading .chart::after,body.loading .kpis::after,body.loading #inv::after{co
       <p class="sub">Kaçan gelir: bu sohbetlere sunulan tekliflerin toplamı; çubuk, toplam kaçan gelirdeki payı gösterir. Kampanyalı: o nedendeki kayıplardan kampanya fiyatı teklif edilenlerin oranı.</p>
       <div class="scroll" id="trash"></div>
       <p class="fine" id="trashNote"></p>
+    </div>
+  </section>
+
+  <!-- Senaryolar: doğrulama -->
+  <section role="tabpanel" id="p-senaryo" aria-labelledby="t-senaryo" hidden>
+    <div class="ph">
+      <div><h1>Senaryo doğrulama</h1><p id="vIntro">Her senaryo sahada sıfırdan kurulur, agent koşar, sonra deterministik kod kontrol eder. Aşağıda her kontrolün ne olduğu ve kanıt olarak konuşmanın kendisi var.</p></div>
+    </div>
+    <ol class="jflow" aria-label="Jüri akışı"><li><b>1</b>Sıfırla</li><li><b>2</b>Enjekte et (persona, itiraz, fiyat, API hatası)</li><li><b>3</b>Konuştur</li><li><b>4</b>Gözlemle</li><li><b>5</b>Doğrula</li></ol>
+    <dl class="panel vsum" id="vSum"></dl>
+    <div class="vwrap">
+      <nav class="panel vlist" id="vList" aria-label="Senaryolar"></nav>
+      <article class="panel vdet" id="vDet" aria-live="polite"></article>
     </div>
   </section>
 
@@ -689,7 +931,7 @@ const ICON = {
 };
 
 let DATA = null, selected = null, charts = {}, opener = null;
-const F = {region: "", outcome: ""};   // hızlı filtreler (birbiriyle VE)
+const F = {region: "", outcome: "", country: ""};   // hızlı filtreler (birbiriyle VE); country: haritadan gelen tam eşleşme
 let sort = {k: null, d: -1};
 
 /* ---------- Chart.js: okunur varsayılanlar ---------- */
@@ -773,7 +1015,7 @@ const conv = o => o.orders / (o.leads || 1);
 function status(t, bad) { const s = $("#status"); s.textContent = t; s.className = "status" + (bad ? " err" : ""); }
 
 /* ---------- Sekmeler ---------- */
-const TABS = ["genel", "lead", "trash", "api"];
+const TABS = ["genel", "lead", "trash", "senaryo", "api"];
 function showTab(name, focus) {
   if (!TABS.includes(name)) name = "genel";
   document.body.dataset.tab = name;
@@ -827,8 +1069,8 @@ async function load() {
   }
 }
 function render() {
-  drawHead(); drawBreakdowns(); drawInventory(); drawFilters(); drawRows(); drawTrash();
-  drawGuard(); drawScenarios(); drawApi(); drawTraining(); drawRecovery();
+  drawHead(); drawAtlas(); drawBreakdowns(); drawInventory(); drawFilters(); drawRows(); drawTrash();
+  drawGuard(); drawScenarios(); drawVerify(); drawApi(); drawTraining(); drawRecovery();
   const id = new URLSearchParams(location.search).get("lead");
   if (id && DATA.leads.some(l => l.lead_id === id)) { showTab("lead"); openLead(id); }
   else if (id || selected) closeLead();
@@ -855,6 +1097,399 @@ function drawHead() {
     cell("İletişimden çıktı", num(optouts), `tekrar temas yok`);
 }
 
+/* ---------- Giriş haritası ----------
+   Şekiller: world-110m.json (açılışta) ve world-50m.json (yakınlaşınca) — web/make_world.py; world-atlas ISC · Natural Earth kamu malı.
+   Tek Mercator izdüşümü; görünüm SVG viewBox'tır [x, y, w, h] (harita birimi). Renk = ülkenin cirosu (log ölçek), yalnız data.json siparişlerinden.
+   Davranış exportflow panel haritasından: sürükle, imlece doğru yakınlaş (sayfa kaydığı için ⌘/Ctrl + tekerlek ya da iki parmak),
+   çift tık, + / − / Sıfırla, ok ve +/− tuşları; seçim ve bölge değişimi 600 ms kayarak uçar. Durgunken hiçbir şey kıpırdamaz. */
+const COUNTRY = {   // data.json'daki ülke adı → ISO 3166 sayısal kod, uzun ad
+  "ABD": ["840", "Amerika Birleşik Devletleri"], "BK": ["826", "Birleşik Krallık"], "Almanya": ["276"], "Hollanda": ["528"],
+  "İsveç": ["752"], "Avustralya": ["036"], "Fransa": ["250"], "Belçika": ["056"], "Avusturya": ["040"], "İsviçre": ["756"],
+  "BAE": ["784", "Birleşik Arap Emirlikleri"], "Katar": ["634"], "Singapur": ["702"], "Kanada": ["124"], "Türkiye": ["792"],
+  "İrlanda": ["372"], "İspanya": ["724"], "İtalya": ["380"], "Danimarka": ["208"], "Norveç": ["578"], "Finlandiya": ["246"],
+  "Polonya": ["616"], "Suudi Arabistan": ["682"], "Japonya": ["392"], "Azerbaycan": ["031"], "Kuveyt": ["414"]};
+const CITY = {   // [enlem, boylam] — haritada şekli olmayan küçük ülkelerin (Singapur) yer imi için
+  "İstanbul": [41.01, 28.98], "Singapore": [1.35, 103.82], "Doha": [25.29, 51.53], "Dubai": [25.20, 55.27], "Abu Dhabi": [24.45, 54.38]};
+const AREAS = [["world", "Dünya", [-128, 64, 158, -44]], ["na", "Kuzey Amerika", [-126, 54, -62, 22]],
+  ["eu", "Avrupa", [-11, 61, 31, 36]], ["me", "Körfez", [35, 32, 60, 21]], ["ap", "Asya-Pasifik", [96, 12, 156, -42]]];
+const RAMP = ["#f6d2b6", "#f0b48f", "#e8894e", "#c9501a", "#7f2a06"];   // brand-line → o1 → o2 → o3 (doğrulanmış turuncu skala)
+const M = {world: null, lo: null, hi: null, hiP: null, vb: null, area: "world", sel: null, hov: null, revealed: false, agg: null,
+  color: {}, t: {}, glide: 0, raf: 0, pend: null, g: null, dragged: false, tip: {x: 0, y: 0, tx: 0, ty: 0, raf: 0}};
+let worldP = null;
+const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const MAPW = 1000, MAPH = () => M.world.projection.height, MINW = MAPW / 12;
+const longName = c => (COUNTRY[c] || [])[1] || c;
+const isoOf = c => (COUNTRY[c] || [])[0];
+function mercXY(lat, lon) {
+  const p = (M.world || M.lo).projection, m = a => Math.log(Math.tan(Math.PI / 4 + Math.max(-85, Math.min(85, a)) * Math.PI / 360));
+  return [(lon + 180) / 360 * p.width, (m(p.lat_top) - m(lat)) * p.width / (2 * Math.PI)];
+}
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+function ramp(t) {
+  t = Math.max(0, Math.min(1, t)) * (RAMP.length - 1);
+  const i = Math.min(RAMP.length - 2, Math.floor(t)), f = t - i, a = hex(RAMP[i]), b = hex(RAMP[i + 1]);
+  return "#" + a.map((v, k) => Math.round(v + (b[k] - v) * f).toString(16).padStart(2, "0")).join("");
+}
+const stageEl = () => $("#atlasStage");
+const ssize = () => { const s = stageEl(); return {w: s.clientWidth || 1, h: s.clientHeight || 1}; };
+
+/* --- görünüm --- */
+function clampVB([x, y, w]) {
+  const {w: sw, h: sh} = ssize(), asp = sw / sh;
+  w = Math.min(MAPW, Math.max(MINW, w)); const h = w / asp;
+  x = Math.min(MAPW - w, Math.max(0, x));
+  y = h >= MAPH() ? (MAPH() - h) / 2 : Math.min(MAPH() - h, Math.max(0, y));
+  return [x, y, w, h];
+}
+function fitBox([x0, y0, x1, y1], fill = .88) {
+  const {w: sw, h: sh} = ssize(), asp = sw / sh;
+  const w = Math.max((x1 - x0) / fill, (y1 - y0) * asp / fill, MAPW / 9);
+  return clampVB([(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - w / asp / 2, w]);
+}
+function fitArea(id) {
+  const [, , [w, n, e, s]] = AREAS.find(a => a[0] === id) || AREAS[0];
+  const [x0, y0] = mercXY(n, w), [x1, y1] = mercXY(s, e);
+  return fitBox([x0, y0, x1, y1], .94);
+}
+function zoomAt(vb, k, px, py) {   // px, py: sahnedeki nokta (CSS px) yerinde kalır
+  const {w: sw, h: sh} = ssize(), cx = vb[0] + px / sw * vb[2], cy = vb[1] + py / sh * vb[3], w = vb[2] / k;
+  return clampVB([cx - px / sw * w, cy - py / sh * (w * sh / sw), w]);
+}
+function requestVB(vb) { clearTimeout(M.introT); M.pend = vb; if (!M.raf) M.raf = requestAnimationFrame(() => { M.raf = 0; if (M.pend) setVB(M.pend); }); }
+function setVB(vb) {
+  M.vb = vb;
+  const svg = $("#atlasSvg"), {w: sw} = ssize(), k = sw / vb[2];   // k: ekran px / harita birimi
+  svg.setAttribute("viewBox", vb.map(v => v.toFixed(2)).join(" "));
+  for (const c of svg.querySelectorAll("[data-r]")) c.setAttribute("r", (+c.dataset.r / k).toFixed(3));
+  const pat = svg.querySelector("#hatch");
+  if (pat) { const s = 5 / k; pat.setAttribute("width", s); pat.setAttribute("height", s);
+    pat.firstElementChild.setAttribute("width", s / 2); pat.firstElementChild.setAttribute("height", s); }
+  const [hx, hy] = mercXY(...CITY["İstanbul"]), tag = $("#hubTag");
+  tag.style.left = ((hx - vb[0]) / vb[2] * 100) + "%"; tag.style.top = ((hy - vb[1]) / vb[3] * 100) + "%";
+  for (const c of svg.querySelectorAll(".micro circle")) {   // küçük ülke ekranda 10 px'ten küçükse yer imi görünür
+    const f = M.byId?.[c.dataset.id]; c.classList.toggle("off", !!f && Math.max(f.b[2] - f.b[0], f.b[3] - f.b[1]) * k >= 10);
+  }
+  $("#zIn").disabled = vb[2] <= MINW + .01; $("#zOut").disabled = vb[2] >= MAPW - .01;
+  if (k > 2.6 && !M.hiP) loadHi();
+  if (M.sel && !narrow()) placeTip(null, true);
+}
+function glide(to, dur = 600, done) {
+  clearTimeout(M.introT); cancelAnimationFrame(M.glide);   // kullanıcı hareketi açılış süzülmesini keser
+  const from = M.vb;
+  if (!from || reduced()) { setVB(to); done?.(); return; }
+  const {w: sw, h: sh} = ssize(), asp = sw / sh;
+  const c0 = [from[0] + from[2] / 2, from[1] + from[3] / 2], c1 = [to[0] + to[2] / 2, to[1] + to[3] / 2];
+  const t0 = performance.now(), ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+  const step = now => {
+    const t = Math.min(1, (now - t0) / dur), e = ease(t), w = from[2] * (to[2] / from[2]) ** e;
+    const cx = c0[0] + (c1[0] - c0[0]) * e, cy = c0[1] + (c1[1] - c0[1]) * e;
+    setVB([cx - w / 2, cy - w / asp / 2, w, w / asp]);
+    if (t < 1) M.glide = requestAnimationFrame(step); else { setVB(to); done?.(); }
+  };
+  M.glide = requestAnimationFrame(step);
+}
+function loadHi() {
+  M.hiP = fetch("world-50m.json").then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(w => { M.hi = w; M.world = w; drawLand(); setVB(M.vb); }).catch(() => {});
+}
+
+/* --- veri ve renk --- */
+function aggregateSales() {
+  const by = {}, reg = {};
+  for (const l of DATA.leads) {
+    const c = by[l.country] ??= {country: l.country, leads: 0, orders: 0, revenue: 0, region: l.region, cities: {}};
+    c.leads++;
+    if (!l.order) continue;
+    c.orders++; c.revenue += l.order.amount || 0; reg[l.region] = (reg[l.region] || 0) + (l.order.amount || 0);
+    c.cities[l.city] = (c.cities[l.city] || 0) + 1;
+  }
+  const ranked = Object.values(by).filter(c => c.orders).sort((a, b) => b.revenue - a.revenue || b.orders - a.orders);
+  return {by, ranked, reg, total: ranked.reduce((s, c) => s + c.revenue, 0), orders: ranked.reduce((s, c) => s + c.orders, 0)};
+}
+function countUp(el, to, fmt, delay = 0) {
+  if (M.revealed || reduced()) { el.textContent = fmt(to); return; }   // sayaç yalnız ilk açılışta
+  el.textContent = fmt(0);
+  const t0 = performance.now() + delay, D = 900;
+  const step = now => { const t = Math.max(0, Math.min(1, (now - t0) / D)), e = 1 - (1 - t) ** 3;
+    el.textContent = fmt(to * e); if (t < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function drawAtlas() {
+  const A = M.agg = aggregateSales(), first = !M.revealed;
+  const lo = Math.log(A.ranked.at(-1)?.revenue || 1), hi = Math.log(A.ranked[0]?.revenue || 1);
+  M.color = {}; M.t = {};
+  for (const c of A.ranked) { M.t[c.country] = hi > lo ? (Math.log(c.revenue) - lo) / (hi - lo) : 1; M.color[c.country] = ramp(M.t[c.country]); }
+  $("#sAtlas").textContent = A.orders
+    ? `${num(A.orders)} satış · ${num(A.ranked.length)} ülke · ${usd0(A.total)}. Renk koyulaştıkça o ülkeden gelen ciro artıyor.`
+    : "Bu veride henüz satış yok.";
+  const stops = Array.from({length: 9}, (_, i) => `${ramp(i / 8)} ${i * 12.5}%`).join(",");
+  $("#atlasKey").innerHTML = A.ranked.length ? `<div class="ramp"><span>${usd0(A.ranked.at(-1).revenue)}</span>
+      <div class="ramp-bar" style="background:linear-gradient(90deg,${stops})"><i id="rampMark"></i></div><span>${usd0(A.ranked[0].revenue)}</span></div>
+    <span class="k"><i style="background:#d3cebf"></i>Lead var, satış yok</span><span class="k"><i class="hatch"></i>Türkiye · etkinlik İstanbul'da</span>` : "";
+  $("#atlasShare").innerHTML = ["US", "EU", "OTHER"].map(r => `<div><dt>${REGION[r]}</dt><dd data-v="${A.total ? (A.reg[r] || 0) / A.total : 0}">—</dd></div>`).join("");
+  const max = A.ranked[0]?.revenue || 1;
+  $("#atlasRank").innerHTML = A.ranked.length ? A.ranked.map((c, i) =>
+    `<li><button type="button" data-c="${esc(c.country)}" aria-label="${esc(longName(c.country))}: ${c.orders} satış, ${usd0(c.revenue)} — haritada göster">
+      <span class="n">${i + 1}</span><span class="c"><i style="background:${M.color[c.country]}"></i>${esc(c.country)}</span><span class="r" data-v="${c.revenue}">${usd0(c.revenue)}</span>
+      <span class="bar"><i style="transform:scaleX(${Math.max(.02, c.revenue / max).toFixed(3)});background:${M.color[c.country]};transition-delay:${first ? 250 + i * 70 : 0}ms"></i></span>
+      <span class="d">${num(c.orders)} satış · ${num(c.leads)} lead · dönüşüm ${pct0(c.orders / c.leads)}</span></button></li>`).join("")
+    : `<li class="empty" style="padding:16px 20px">Henüz satış yok.</li>`;
+  $("#atlasRank").classList.remove("all");
+  $("#rankMore").hidden = A.ranked.length <= 5;
+  $("#rankMore").textContent = `Tüm ülkeleri göster (${A.ranked.length})`;
+  for (const dd of $("#atlasShare").querySelectorAll("dd")) countUp(dd, +dd.dataset.v, pct0, 200);
+  $("#atlasRank").querySelectorAll(".r").forEach((el, i) => countUp(el, +el.dataset.v, usd0, 250 + i * 70));
+  if (M.sel && !A.by[M.sel]?.orders) M.sel = null;
+  (worldP ??= fetch("world-110m.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }))
+    .then(w => { M.lo ??= w; M.world ??= w; drawAreas(); drawLand(); intro(); })
+    .catch(() => { if (!$("#atlasStage .nodata")) $("#atlasStage").insertAdjacentHTML("beforeend", `<p class="nodata">Harita dosyası yüklenemedi (world-110m.json).</p>`); });
+}
+function anchorLL(country) {   // [enlem, boylam]: ülkenin ana parçasının merkezi; şekli yoksa bilinen şehir
+  const f = (M.world || M.lo)?.countries.find(x => x.id === isoOf(country));
+  if (f) { const p = (M.world || M.lo).projection, W = p.width, x = f.c[0], y = f.c[1];
+    const m = Math.log(Math.tan(Math.PI / 4 + p.lat_top * Math.PI / 360)) - y * 2 * Math.PI / W;
+    return [(2 * Math.atan(Math.exp(m)) - Math.PI / 2) * 180 / Math.PI, x / W * 360 - 180]; }
+  const city = Object.keys(M.agg?.by[country]?.cities || {}).find(c => CITY[c]);
+  return city ? CITY[city] : null;
+}
+function drawAreas() {   // yalnız satış olan bölgelerin düğmesi (ülke merkezleri harita dosyasından)
+  const A = M.agg, areas = AREAS.filter(([id, , [w, n, e, s]]) => id === "world" ||
+    A.ranked.some(c => { const a = anchorLL(c.country); return a && a[1] >= w && a[1] <= e && a[0] <= n && a[0] >= s; }));
+  if (!areas.some(a => a[0] === M.area)) M.area = "world";
+  $("#atlasView").innerHTML = areas.map(([id, t]) => `<button type="button" data-v="${id}" aria-pressed="${id === M.area}">${t}</button>`).join("");
+}
+function drawLand() {
+  const A = M.agg, svg = $("#atlasSvg"), W = M.world, home = isoOf("Türkiye"), byIso = {};
+  if (!A || !W) return;
+  for (const c of Object.values(A.by)) { const id = isoOf(c.country); if (id) byIso[id] = c; }
+  M.byId = {}; for (const f of W.countries) M.byId[f.id] = f;
+  const land = W.countries.map(f => {
+    const c = byIso[f.id], sale = c?.orders, cls = f.id === home ? "home" : sale ? "sale" : c ? "lead" : "";
+    const fill = sale && M.revealed ? ` style="fill:${M.color[c.country]}"` : "";
+    return `<path id="c-${f.id}" d="${f.d}"${cls ? ` class="${cls}"` : ""}${c ? ` data-c="${esc(c.country)}"` : ""}${fill}/>`;
+  }).join("");
+  const micro = A.ranked.map(c => {
+    const id = isoOf(c.country), f = M.byId[id], ll = f ? null : anchorLL(c.country);
+    const [x, y] = f ? f.c : ll ? mercXY(...ll) : [];
+    return x == null ? "" : `<circle cx="${x}" cy="${y}" data-r="5" data-id="${id || ""}" data-c="${esc(c.country)}" style="fill:${M.revealed ? M.color[c.country] : "#e3e0d3"}"/>`;
+  }).join("");
+  const [hx, hy] = mercXY(...CITY["İstanbul"]);
+  svg.innerHTML = `<defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(45)">` +
+    `<rect width="2" height="4" fill="#bdb8aa"/></pattern></defs>` +
+    `<rect x="-2000" y="-2000" width="5000" height="5000" fill="transparent"/>` +
+    `<g class="land">${land}</g><g class="ol hov"><path/></g><g class="ol sel"><path/></g><g class="micro">${micro}</g>` +
+    `<circle class="burst" cx="${hx}" cy="${hy}" data-r="9" stroke-width="1.5"/><circle class="hubring" cx="${hx}" cy="${hy}" data-r="10" stroke-width="1.5"/>` +
+    `<circle class="hub" cx="${hx}" cy="${hy}" data-r="5" stroke-width="2"/>`;
+  setOutline("hov", M.hov); setOutline("sel", M.sel);
+  if (M.vb) setVB(M.vb);
+}
+function setOutline(kind, country) {
+  const u = $(`#atlasSvg .ol.${kind} path`); if (!u) return;
+  const src = country && document.getElementById("c-" + isoOf(country)), d = src ? src.getAttribute("d") : "";
+  if ((u.getAttribute("d") || "") !== d) { if (d) u.setAttribute("d", d); else u.removeAttribute("d");
+    if (kind === "sel" && d && !reduced()) { u.classList.remove("in"); void u.getBBox(); u.classList.add("in"); } }
+  for (const c of document.querySelectorAll(`#atlasSvg .micro circle`)) c.classList.toggle("on", c.dataset.c === M.sel);
+}
+function intro() {   // açılış: dünya → satış görünümü süzülür, ülkeler ciro sırasıyla renklenir, sonra İstanbul'da bir halka
+  const st = stageEl();
+  if (M.revealed) { if (!M.vb) setVB(fitArea(M.area)); return; }
+  setVB(clampVB([0, 0, MAPW]));
+  requestAnimationFrame(() => {
+    st.classList.add("ready"); $("#atlas").classList.remove("atlas-pre");
+    const rm = reduced(), order = M.agg.ranked;
+    order.forEach((c, i) => setTimeout(() => {
+      const p = document.getElementById("c-" + isoOf(c.country)); if (p) p.style.fill = M.color[c.country];
+      const m = document.querySelector(`#atlasSvg .micro circle[data-c="${CSS.escape(c.country)}"]`); if (m) m.style.fill = M.color[c.country];
+    }, rm ? 0 : 250 + i * 70));
+    M.revealed = true;
+    M.introT = setTimeout(() => glide(fitArea(M.area), 1100, () => { const b = $("#atlasSvg .burst"); b?.classList.remove("go"); void b?.getBBox(); b?.classList.add("go"); }), rm ? 0 : 200);
+  });
+}
+
+/* --- tooltip ve seçim --- */
+function tipHTML(country) {
+  const c = M.agg.by[country]; if (!c) return "";
+  const cities = Object.entries(c.cities).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const sw = M.color[country] ? `<i class="sw" style="background:${M.color[country]}"></i>` : "";
+  if (!c.orders) return `<div class="tt">${esc(longName(country))}</div><span class="m">${num(c.leads)} lead · henüz satış yok</span>`;
+  return `<button type="button" class="x" aria-label="Kapat">×</button><div class="tt">${sw}${esc(longName(country))}</div>
+    <span class="m">${esc(REGION[c.region] ?? c.region)} · gelirin ${pctEk(c.revenue / (M.agg.total || 1))}</span>
+    <div class="v"><span>${usd0(c.revenue)}<small>ciro</small></span><span>${num(c.orders)}<small>satış</small></span><span>${pct0(c.orders / c.leads)}<small>dönüşüm</small></span></div>
+    ${cities.length ? `<ul class="cities">${cities.map(([n, k]) => `<li>${esc(n)}<b>${k}</b></li>`).join("")}</ul>` : ""}
+    <button type="button" class="go">Leadlerini aç →</button>`;
+}
+function moveTip(x, y, instant) {
+  const T = M.tip; T.tx = x; T.ty = y;
+  const el = $("#atlasTip");
+  if (instant || reduced() || !el.classList.contains("show")) { T.x = x; T.y = y; el.style.transform = `translate(${x}px,${y}px)`; return; }
+  if (T.raf) return;
+  const step = () => { T.x += (T.tx - T.x) * .32; T.y += (T.ty - T.y) * .32;
+    el.style.transform = `translate(${T.x.toFixed(1)}px,${T.y.toFixed(1)}px)`;
+    T.raf = Math.abs(T.tx - T.x) + Math.abs(T.ty - T.y) > .5 ? requestAnimationFrame(step) : 0; };
+  T.raf = requestAnimationFrame(step);
+}
+function placeTip(e, pinned) {
+  const el = $("#atlasTip"), {w: sw, h: sh} = ssize(), tw = el.offsetWidth, th = el.offsetHeight;
+  const sx = ux => (ux - M.vb[0]) / M.vb[2] * sw, sy = uy => (uy - M.vb[1]) / M.vb[3] * sh;
+  let x, y;
+  if (pinned) {   // kart, ülkenin ekrandaki kutusunun boş kalan yanına oturur (sağ, sonra sol, sonra üst/alt)
+    const f = M.byId[isoOf(M.sel)], ll = anchorLL(M.sel); if (!ll) return;
+    const [px, py] = mercXY(...ll), b = f ? [sx(f.b[0]), sy(f.b[1]), sx(f.b[2]), sy(f.b[3])] : [sx(px) - 6, sy(py) - 6, sx(px) + 6, sy(py) + 6];
+    const g = 14, cy = Math.max(8, Math.min(sh - th - 8, (b[1] + b[3]) / 2 - th / 2));
+    if (b[2] + g + tw <= sw - 8) { x = b[2] + g; y = cy; }
+    else if (b[0] - g - tw >= 8) { x = b[0] - g - tw; y = cy; }
+    else { x = (b[0] + b[2]) / 2 - tw / 2; y = b[1] - g - th >= 8 ? b[1] - g - th : b[3] + g; }
+  } else {
+    const r = stageEl().getBoundingClientRect(), ax = e.clientX - r.left, ay = e.clientY - r.top;
+    x = ax + 16 + tw > sw - 8 ? ax - 16 - tw : ax + 16; y = ay + 16 + th > sh - 8 ? ay - 16 - th : ay + 16;
+  }
+  moveTip(Math.max(8, Math.min(sw - tw - 8, x)), Math.max(8, Math.min(sh - th - 8, y)), pinned);
+}
+function markRamp(country) {
+  const m = $("#rampMark"); if (!m) return;
+  const t = country != null ? M.t[country] : null;
+  m.classList.toggle("show", t != null); if (t != null) m.style.left = (t * 100) + "%";
+}
+function hover(country, e) {
+  if (M.hov !== country) { M.hov = country; setOutline("hov", country !== M.sel ? country : null); markRamp(country ?? M.sel);
+    for (const b of $("#atlasRank").querySelectorAll("button")) b.classList.toggle("on", b.dataset.c === country); }
+  if (M.sel) return;
+  const el = $("#atlasTip");
+  if (!country) { el.classList.remove("show"); return; }
+  if (el.dataset.c !== country) { el.innerHTML = tipHTML(country); el.dataset.c = country; }
+  const was = el.classList.contains("show");
+  if (!was) { placeTip(e); el.classList.add("show"); } else placeTip(e);
+}
+const narrow = () => ssize().w < 520;   // dar ekranda seçili ülke kartı haritanın altına açılır (haritayı kapatmasın)
+function select(country, fly) {
+  const el = $("#atlasTip"), sheet = $("#atlasSheet");
+  M.sel = country || null;
+  setOutline("sel", M.sel); setOutline("hov", null); markRamp(M.sel);
+  for (const b of $("#atlasRank").querySelectorAll("button")) b.classList.toggle("sel", b.dataset.c === M.sel);
+  if (!M.sel || narrow()) { el.classList.remove("show", "pinned"); el.dataset.c = ""; }
+  sheet.classList.toggle("open", !!M.sel && narrow());
+  if (!M.sel) return;
+  if (narrow()) $("#atlasCard").innerHTML = tipHTML(M.sel);
+  else { el.innerHTML = tipHTML(M.sel); el.dataset.c = M.sel; el.classList.add("pinned", "show"); }
+  $(`#atlasRank button[data-c="${CSS.escape(M.sel)}"]`)?.scrollIntoView({block: "nearest", behavior: reduced() ? "auto" : "smooth"});
+  if (fly) {
+    const f = M.byId[isoOf(M.sel)], ll = anchorLL(M.sel);
+    const box = f ? f.b : ll ? (([x, y]) => [x - 8, y - 8, x + 8, y + 8])(mercXY(...ll)) : null;
+    if (box) { const {w: sw} = ssize(), to = fitBox(box, sw < 500 ? .5 : .4);
+      if (sw >= 500) to.splice(0, 4, ...clampVB([to[0] + to[2] * .12, to[1], to[2]]));   // ülke sola, kart sağa otursun
+      glide(to, 650); }
+  }
+  if (!narrow()) placeTip(null, true);
+}
+function openLeads(country) {   // tam ülke eşleşmesi + yalnız siparişler; metin aramasına yazılmaz (alt dize eşleşmesi kırılgandı)
+  if (!country) return;
+  F.region = ""; F.outcome = "order"; F.country = country;
+  $("#fText").value = $("#fDiff").value = $("#fSeg").value = ""; $("#fViol").checked = $("#fGroup").checked = false;
+  drawFilters(); drawRows(); showTab("lead"); window.scrollTo({top: 0});
+}
+let hintT = 0;
+function hint(text) {
+  const h = $("#atlasHint"); h.textContent = text; h.classList.add("show");
+  clearTimeout(hintT); hintT = setTimeout(() => h.classList.remove("show"), 1300);
+}
+
+/* --- jestler --- */
+(() => {
+  const st = stageEl(), pts = new Map();
+  const local = e => { const r = st.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const start = () => {
+    const ps = [...pts.values()], mx = ps.reduce((a, p) => a + p[0], 0) / ps.length, my = ps.reduce((a, p) => a + p[1], 0) / ps.length;
+    M.g = {vb: M.vb, mx, my, d: ps.length > 1 ? Math.hypot(ps[0][0] - ps[1][0], ps[0][1] - ps[1][1]) : 0, n: ps.length, moved: false};
+  };
+  st.addEventListener("pointerdown", e => {
+    M.dragged = false;
+    if (!M.vb || e.target.closest("[data-no-pan], .atlas-tip.pinned")) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    pts.set(e.pointerId, local(e)); start();
+  });
+  st.addEventListener("pointermove", e => {
+    if (!M.vb) return;
+    if (!pts.has(e.pointerId)) {   // fare gezintisi
+      if (e.pointerType === "mouse" && !M.g) { const t = e.target.closest("[data-c]"); hover(t ? t.dataset.c : null, e); }
+      return;
+    }
+    pts.set(e.pointerId, local(e));
+    const g = M.g, ps = [...pts.values()], {w: sw, h: sh} = ssize();
+    const mx = ps.reduce((a, p) => a + p[0], 0) / ps.length, my = ps.reduce((a, p) => a + p[1], 0) / ps.length;
+    if (e.pointerType === "touch" && ps.length < 2) {   // tek parmak sayfayı kaydırır; yatay itişte ipucu ver
+      if (Math.abs(mx - g.mx) > 28 && Math.abs(mx - g.mx) > Math.abs(my - g.my) * 1.5 && !g.hinted) { g.hinted = true; hint("Haritayı iki parmakla gezdirin"); }
+      return;
+    }
+    if (!g.moved && Math.hypot(mx - g.mx, my - g.my) < 4 && ps.length < 2) return;
+    if (!g.moved) { g.moved = true; M.dragged = true; cancelAnimationFrame(M.glide); st.classList.add("dragging");
+      try { st.setPointerCapture(e.pointerId); } catch {}
+      if (!M.sel) $("#atlasTip").classList.remove("show"); hover(null); }
+    let w = g.vb[2];
+    if (ps.length > 1 && g.d) w = g.vb[2] * g.d / Math.max(1, Math.hypot(ps[0][0] - ps[1][0], ps[0][1] - ps[1][1]));
+    const cx = g.vb[0] + g.mx / sw * g.vb[2], cy = g.vb[1] + g.my / sh * g.vb[3];
+    requestVB(clampVB([cx - mx / sw * w, cy - my / sh * (w * sh / sw), w]));
+  });
+  const end = e => {
+    if (!pts.delete(e.pointerId)) return;
+    if (pts.size) return start();
+    M.g = null; st.classList.remove("dragging");
+  };
+  st.addEventListener("pointerup", end); st.addEventListener("pointercancel", end);
+  st.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !M.g) hover(null); });
+  st.addEventListener("click", e => {
+    if (M.dragged) { M.dragged = false; return; }
+    if (e.target.closest("[data-no-pan]")) return;
+    const tip = e.target.closest(".atlas-tip");
+    if (tip) { if (e.target.closest(".x")) select(null); else if (e.target.closest(".go")) openLeads(M.sel); return; }
+    const t = e.target.closest("[data-c]"), c = t?.dataset.c;
+    if (c && M.agg.by[c]?.orders) select(c === M.sel ? null : c, false);
+    else if (c && e.pointerType !== "mouse" && !narrow()) { select(null); hover(c, e); }
+    else { select(null); hover(null); }
+  });
+  st.addEventListener("dblclick", e => {
+    if (e.target.closest("[data-no-pan], .atlas-tip") || !M.vb) return;
+    const [x, y] = local(e); glide(zoomAt(M.vb, 2, x, y), 350);
+  });
+  st.addEventListener("wheel", e => {
+    if (!M.vb) return;
+    if (!(e.ctrlKey || e.metaKey)) { if (Math.abs(e.deltaY) > 2) hint(/Mac|iPhone|iPad/.test(navigator.platform) ? "Yakınlaştırmak için ⌘ + kaydırın" : "Yakınlaştırmak için Ctrl + kaydırın"); return; }
+    e.preventDefault(); cancelAnimationFrame(M.glide);
+    const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY, [x, y] = local(e);
+    if (!M.sel) $("#atlasTip").classList.remove("show");
+    requestVB(zoomAt(M.pend && M.raf ? M.pend : M.vb, Math.exp(-dy * .004), x, y));
+  }, {passive: false});
+  st.addEventListener("keydown", e => {
+    if (e.target !== st || !M.vb) return;
+    const {w: sw} = ssize(), u = 90 / sw * M.vb[2];
+    const pan = {ArrowLeft: [-u, 0], ArrowRight: [u, 0], ArrowUp: [0, -u], ArrowDown: [0, u]}[e.key];
+    if (pan) { e.preventDefault(); glide(clampVB([M.vb[0] + pan[0], M.vb[1] + pan[1], M.vb[2]]), 220); }
+    else if (e.key === "+" || e.key === "=") { e.preventDefault(); $("#zIn").click(); }
+    else if (e.key === "-" || e.key === "_") { e.preventDefault(); $("#zOut").click(); }
+    else if (e.key === "0") { e.preventDefault(); $("#zReset").click(); }
+    else if (e.key === "Escape") select(null);
+  });
+  const centerZoom = k => { const {w, h} = ssize(); glide(zoomAt(M.vb, k, w / 2, h / 2), 380); };
+  $("#zIn").onclick = () => M.vb && centerZoom(1.7);
+  $("#zOut").onclick = () => M.vb && centerZoom(1 / 1.7);
+  $("#zReset").onclick = () => { if (!M.vb) return; select(null); glide(fitArea(M.area)); };
+  $("#atlasView").onclick = e => { const b = e.target.closest("button[data-v]"); if (!b || !M.vb) return;
+    M.area = b.dataset.v; for (const x of $("#atlasView").children) x.setAttribute("aria-pressed", x === b);
+    select(null); glide(fitArea(M.area)); };
+  const rk = $("#atlasRank"), focus = c => { $("#atlas").classList.toggle("focus", !!c);
+    for (const p of document.querySelectorAll("#atlasSvg .land path.sale")) p.classList.toggle("on", p.dataset.c === c); };
+  rk.addEventListener("pointerover", e => { const b = e.target.closest("button[data-c]"); focus(b?.dataset.c); if (b) { setOutline("hov", b.dataset.c !== M.sel ? b.dataset.c : null); markRamp(b.dataset.c); } });
+  rk.addEventListener("pointerleave", () => { focus(null); setOutline("hov", null); markRamp(M.sel); });
+  rk.addEventListener("focusin", e => { const b = e.target.closest("button[data-c]"); if (b) { focus(b.dataset.c); markRamp(b.dataset.c); } });
+  rk.addEventListener("focusout", () => { focus(null); markRamp(M.sel); });
+  rk.onclick = e => { const b = e.target.closest("button[data-c]"); if (!b || !M.vb) return;
+    if (b.dataset.c === M.sel) { select(null); glide(fitArea(M.area)); } else select(b.dataset.c, true); };
+  $("#atlasSheet").onclick = e => { if (e.target.closest(".x")) select(null); else if (e.target.closest(".go")) openLeads(M.sel); };
+  $("#rankMore").onclick = () => { rk.classList.add("all"); $("#rankMore").hidden = true; };
+  let lastW = 0;
+  new ResizeObserver(() => { const {w} = ssize(); if (!M.vb || Math.abs(w - lastW) < 1) return; lastW = w;
+    const c = [M.vb[0] + M.vb[2] / 2, M.vb[1] + M.vb[3] / 2], asp = w / ssize().h;
+    setVB(clampVB([c[0] - M.vb[2] / 2, c[1] - M.vb[2] / asp / 2, M.vb[2]])); }).observe(stageEl());
+})();
 /* ---------- Genel bakış ---------- */
 function drawBreakdowns() {
   const L = DATA.leads, reg = {}, ch = {}, tick = {}, out = {}, seg = {};
@@ -935,11 +1570,11 @@ function drawFilters() {
     Object.keys(sc).map(s => `<option value="${esc(s)}">${esc(SEG[s] ?? s)} (${sc[s]})</option>`).join("");
   if (keepS in sc) $("#fSeg").value = keepS;
 }
-const anyFilter = () => !!(F.region || F.outcome || $("#fDiff").value || $("#fSeg").value || $("#fViol").checked || $("#fGroup").checked || $("#fText").value.trim());
+const anyFilter = () => !!(F.region || F.outcome || F.country || $("#fDiff").value || $("#fSeg").value || $("#fViol").checked || $("#fGroup").checked || $("#fText").value.trim());
 function filtered() {
   const fd = $("#fDiff").value, fs = $("#fSeg").value, fv = $("#fViol").checked, fg = $("#fGroup").checked;
   const ft = $("#fText").value.trim().toLocaleLowerCase("tr");
-  return DATA.leads.filter(l => (!F.region || l.region === F.region) && (!F.outcome || l.outcome === F.outcome) &&
+  return DATA.leads.filter(l => (!F.region || l.region === F.region) && (!F.country || l.country === F.country) && (!F.outcome || l.outcome === F.outcome) &&
     (!fd || l.difficulty.includes(fd)) && (!fs || l.segment === fs) && (!fv || l.violations.length) && (!fg || (l.quantity || 1) > 1) &&
     (!ft || `${l.name} ${l.lead_id} ${l.city} ${l.country} ${REGION[l.region] ?? ""}`.toLocaleLowerCase("tr").includes(ft)));
 }
@@ -965,6 +1600,7 @@ function drawRows(keep) {
   if (sort.k) all.sort((a, b) => (SORT_KEY[sort.k](a) - SORT_KEY[sort.k](b)) * sort.d);
   const rows = all.slice(0, shown), rest = all.length - rows.length;
   const more = rest > 0 ? `<tr class="more-row"><td colspan="8" style="padding:0;border:0"><button type="button" class="more-btn" data-more>${Math.min(rest, page())} lead daha göster <span class="m" style="display:inline">(${num(rest)} kaldı)</span></button></td></tr>` : "";
+  const fc = $("#fCountry"); fc.hidden = !F.country; fc.textContent = F.country ? `Ülke: ${F.country} ×` : "";
   $("#leadNote").innerHTML = `<b>${num(all.length)}</b> / ${num(DATA.leads.length)} lead`;
   $("#clearF").hidden = !anyFilter();
   const xn = [$("#fSeg").value, $("#fDiff").value, $("#fGroup").checked, $("#fViol").checked].filter(Boolean).length;
@@ -981,7 +1617,7 @@ function drawRows(keep) {
     : `<tr><td colspan="8" class="empty"><strong>Eşleşen lead yok.</strong>Seçili filtrelerle ${num(DATA.leads.length)} lead'in hiçbiri uyuşmuyor.<br><button type="button" class="ghost" data-clear>Filtreleri temizle</button></td></tr>`;
 }
 function clearFilters() {
-  F.region = F.outcome = ""; $("#fDiff").value = $("#fSeg").value = $("#fText").value = ""; $("#fViol").checked = $("#fGroup").checked = false;
+  F.region = F.outcome = F.country = ""; $("#fDiff").value = $("#fSeg").value = $("#fText").value = ""; $("#fViol").checked = $("#fGroup").checked = false;
   drawFilters(); drawRows(); $("#fText").focus();
 }
 
@@ -1026,6 +1662,7 @@ function openLead(id, chFilter = "") {
         ${l.difficulty.length ? `<dt>Zorluk</dt><dd>${l.difficulty.map(d => `<span class="tag">${esc(d)}</span>`).join("")}</dd>` : ""}
       </dl>
     </div>
+    ${trailHtml(l)}
     <h3>Sohbet · ${l.turns.length} mesaj</h3>
     ${chs.length > 1 ? `<div class="chrow"><div class="seg" id="chSeg" role="group" aria-label="Kanal">${[["", "Tümü"], ...chs.map(x => [x, CHANNEL[x] ?? x])].map(([v, n]) =>
       `<button type="button" data-ch="${v}" aria-pressed="${v === chFilter}">${n}<span class="c">${v ? l.turns.filter(t => t.channel === v).length : l.turns.length}</span></button>`).join("")}</div></div>` : ""}
@@ -1048,6 +1685,79 @@ function closeLead() {
   else if (wasOpen && selected) document.querySelector(`tr.lead[data-id="${CSS.escape(selected)}"] .lname`)?.focus();
   selected = null; document.querySelectorAll("tr.lead").forEach(tr => tr.setAttribute("aria-current", "false"));
   const url = new URL(location); url.searchParams.delete("lead"); history.replaceState(null, "", url);
+}
+
+/* ---------- Senaryolar: doğrulama ekranı ----------
+   Veri: data.json → scenarios (web/integration.py, evals/ senaryoları sahada gerçekten koşturulur). Her kontrol satırı
+   evals'teki Checks.ok(...) çağrısının açıklamasıdır; kanıt = o koşunun konuşması. Canlı API yok. */
+let vSel = null, vEv = 0;
+function drawVerify() {
+  const S = DATA.scenarios;
+  $("#t-senaryo").hidden = !S?.open?.some(r => r.check_list);
+  if (!S || $("#t-senaryo").hidden) return;
+  const G = S.guesses?.rows || [], all = [...S.open, ...G];
+  const n = rs => rs.reduce((a, r) => a + (r.checks || 0), 0), fails = all.reduce((a, r) => a + r.check_list.filter(c => !c.ok).reduce((x, c) => x + c.n, 0), 0);
+  $("#vSum").innerHTML =
+    `<div><dt>Açık senaryolar</dt><dd>${S.open.filter(r => r.passed).length}/${S.open.length}<small>hackathonun yayınladığı senaryolar</small></dd></div>` +
+    `<div><dt>Gizli senaryo tahminleri</dt><dd>${G.filter(r => r.passed).length}/${G.length}<small>${S.hidden_ids.length} gizli senaryo için yazdığımız testler</small></dd></div>` +
+    `<div><dt>Kontrol</dt><dd>${num(n(all))}<small>${fails ? `<span style="color:var(--bad)">${num(fails)} kaldı</span>` : "hepsi geçti · 0 kaldı"}</small></dd></div>` +
+    `<div><dt>Kural ihlali</dt><dd>${num(DATA.kpi.violations)}<small>${num(DATA.kpi.leads)} lead'lik saha koşusunda</small></dd></div>`;
+  const item = r => `<button type="button" data-id="${esc(r.id)}" aria-current="${r.id === vSel}"><span class="sid"><i class="vdot${r.passed ? "" : " no"}"></i> ${esc(r.id)}</span>` +
+    `<span class="t">${esc(r.title)}</span><span class="n">${r.checks ?? "—"} kontrol</span></button>`;
+  $("#vList").innerHTML = `<h3>Açık senaryolar · ${S.open.length}</h3>${S.open.map(item).join("")}` +
+    (G.length ? `<h3>Gizli senaryo tahminlerimiz · ${G.length}</h3>${G.map(item).join("")}` : "");
+  if (!all.some(r => r.id === vSel)) vSel = S.open[0]?.id;
+  showScenario(vSel, false);
+}
+function showScenario(id, scroll) {
+  const S = DATA.scenarios, r = [...S.open, ...(S.guesses?.rows || [])].find(x => x.id === id); if (!r) return;
+  if (vSel !== id) vEv = 0;
+  vSel = id;
+  for (const b of $("#vList").querySelectorAll("button")) b.setAttribute("aria-current", b.dataset.id === id);
+  const own = r.check_list.filter(c => !c.golden), gold = r.check_list.filter(c => c.golden);
+  const li = c => `<li class="${c.ok ? "" : "no"}"><span class="i">${c.ok ? "✓" : "✕"}</span><span>${esc(c.msg)}</span>${c.n > 1 ? `<span class="x2">×${c.n}</span>` : "<span></span>"}</li>`;
+  const goldN = gold.reduce((a, c) => a + c.n, 0), goldFail = gold.some(c => !c.ok);
+  const ev = r.evidence || [], ei = Math.min(vEv, ev.length - 1), e = ev[ei];
+  const evHtml = e ? `${ev.length > 1 ? `<div class="seg evtabs" id="evSeg" role="group" aria-label="Kanıt konuşması">${ev.map((x, i) =>
+      `<button type="button" data-i="${i}" aria-pressed="${i === ei}">${esc(x.name || x.lead_id)}</button>`).join("")}</div>` : ""}
+    <div class="evhead"><b>${esc(e.name || e.lead_id)}</b><span>${esc(e.lead_id)} · ${esc(e.country ?? "")} · ${esc(SEG[e.segment] ?? e.segment ?? "")}</span>
+      <span class="st ${OUT_CLS[e.outcome] ?? ""}">${OUTCOME[e.outcome] ?? esc(e.outcome)}</span>
+      ${e.offer ? `<span>Teklif: <b>${usd2(e.offer.price)}</b> ${esc(TIER[e.offer.tier] ?? e.offer.tier ?? "")}${e.offer.campaign ? ` <span class="tag camp">${esc(e.offer.campaign)}</span>` : ""}</span>` : ""}</div>
+    ${e.error ? `<p class="viol">Agent hatası: ${esc(e.error)}</p>` : ""}
+    <div class="turns">${turnsHtml({turns: e.turns}, "", -1) || `<p class="empty">Bu koşuda mesaj yok (temas edilmedi).</p>`}</div>` : `<p class="empty">Bu senaryo için kayıtlı konuşma yok.</p>`;
+  $("#vDet").innerHTML = `<div class="vh"><div><span class="sid">${esc(r.id)}</span><h2>${esc(r.title)}</h2></div>
+      <span class="badge ${r.passed ? "ok" : "bad"}">${r.passed ? ICON.ok + "Geçti" : ICON.bad + "Kaldı"} · ${r.checks ?? "—"} kontrol</span></div>
+    ${r.passed ? "" : `<p class="viol">${esc(r.detail)}</p>`}
+    ${r.info?.length ? `<p class="vinfo">${r.info.map(esc).join("<br>")}</p>` : ""}
+    <h3>Senaryoya özel kontroller · ${own.reduce((a, c) => a + c.n, 0)}</h3>
+    <ul class="chk-list">${own.map(li).join("") || `<li><span class="i">·</span><span>Bu senaryo yalnız ortak kurallarla doğrulanır.</span><span></span></li>`}</ul>
+    ${gold.length ? `<details class="gold"${goldFail ? " open" : ""}><summary>Her senaryoda otomatik koşan altın kurallar · ${goldN} kontrol ${goldFail ? "· kalan var" : "· hepsi geçti"}</summary><ul class="chk-list">${gold.map(li).join("")}</ul></details>` : ""}
+    <h3>Kanıt: agent'ın gerçek konuşması</h3>${evHtml}`;
+  const seg = $("#evSeg");
+  if (seg) seg.onclick = ev2 => { const b = ev2.target.closest("button[data-i]"); if (!b) return; vEv = +b.dataset.i; showScenario(vSel, false); };
+  if (scroll && matchMedia("(max-width:980px)").matches) $("#vDet").scrollIntoView({behavior: reduced() ? "auto" : "smooth", block: "start"});
+}
+$("#vList").onclick = e => { const b = e.target.closest("button[data-id]"); if (b) showScenario(b.dataset.id, true); };
+$("#scen").addEventListener("click", e => { const tr = e.target.closest("tr[data-id]"); if (!tr || $("#t-senaryo").hidden) return;
+  showTab("senaryo"); showScenario(tr.dataset.id, false); window.scrollTo({top: 0}); });
+
+/* ---------- Lead detayı: sipariş izi ---------- */
+const STEP = {quote: ["Teklif", "1"], eligibility: ["Uygunluk talebi", "✓"], hold: ["Bilet ayrıldı (hold)", "2"], approval: ["Müşteri onayı", "3"], confirm: ["Sipariş onaylandı", "4"]};
+function trailHtml(l) {
+  const T = l.trail; if (!T) return "";
+  const has = k => T.steps.some(s => s.step === k);
+  const rows = T.steps.map(s => `<li class="${s.step === "confirm" ? "ok" : ""}"><span class="dot">${STEP[s.step]?.[1] ?? "•"}</span>
+    <span class="what">${STEP[s.step]?.[0] ?? esc(s.step)}<span class="api">${esc(s.api)}</span></span>
+    <span class="d">${s.id ? `<code>${esc(s.id)}</code> · ` : ""}${esc(s.detail)}${s.key ? `<br>Idempotency-Key <code>${esc(s.key)}</code>` : ""}</span></li>`).join("");
+  const stop = !has("hold") ? `<li class="muted"><span class="dot">·</span><span class="what">Ayırma yapılmadı</span><span class="d">Müşteri teklifi kabul etmedi; bilet boşuna tutulmadı, onay olmadan sipariş açılmaz.</span></li>`
+    : !has("confirm") ? `<li class="muted"><span class="dot">·</span><span class="what">Sipariş açılmadı</span><span class="d">Kayıtlı müşteri onayı olmadan confirm çağrılmaz.</span></li>` : "";
+  const R = T.replay;
+  const proof = R ? (R.order_same && R.hold_same && !R.new_orders
+      ? `<p class="proof">✓ Tekrar denemesi: aynı Idempotency-Key'lerle hold ve confirm yeniden gönderildi → aynı <code>${esc(T.steps.find(s => s.step === "hold")?.id)}</code> ve <code>${esc(T.steps.find(s => s.step === "confirm")?.id)}</code> döndü.<span>Yeni sipariş: ${R.new_orders} · yeni ayırma: ${R.new_holds}. Ağ hatasında yeniden deneme çift sipariş açmaz.</span></p>`
+      : `<p class="viol">Tekrar denemesi farklı sonuç verdi: yeni sipariş ${R.new_orders}, yeni ayırma ${R.new_holds}.</p>`) : "";
+  return `<h3>Sipariş izi</h3>
+    <ol class="trail"><li class="ok"><span class="dot">✓</span><span class="what">Tetik olayı işlendi</span>
+      <span class="d"><code>${esc(T.event.id)}</code>${T.event.redelivered_ignored ? " · aynı olay ikinci kez geldi → event_id ile tanındı, yok sayıldı (mesaj, teklif, sipariş tekrarlanmadı)" : ""}</span></li>${rows}${stop}</ol>${proof}`;
 }
 
 /* ---------- Trashbox ---------- */
@@ -1102,7 +1812,7 @@ function drawScenarios() {
     `<span class="${l.outcome === "order" ? "okc" : ""}">${esc(OUTCOME[l.outcome] ?? l.outcome)}${l.price && l.outcome === "order" ? " " + usd0(l.price) : ""}</span></span>`;
   $("#scen").innerHTML = `<table class="scen"><thead><tr><th>Senaryo</th><th>Ne test ediliyor</th><th>Sonuç</th><th class="r">Kontrol</th><th>İlgili lead'ler</th></tr></thead><tbody>${rows.map(r => r.hid
     ? `<tr class="hid"><td colspan="5"><span class="sid">${esc(r.id)}</span> · gizli senaryolar; takımlara açık değil, jüri değerlendirmesinde koşturulur</td></tr>`
-    : `<tr><td class="sid">${esc(r.id)}</td><td>${esc(r.title)}${r.info?.length ? `<span class="m">${r.info.map(esc).join(" · ")}</span>` : ""}</td>
+    : `<tr class="go" data-id="${esc(r.id)}" title="Kontrolleri ve kanıt konuşmasını gör"><td class="sid">${esc(r.id)}</td><td>${esc(r.title)}${r.info?.length ? `<span class="m">${r.info.map(esc).join(" · ")}</span>` : ""}</td>
       <td><span class="st ${r.passed ? "ok" : "no"}">${r.passed ? "Geçti" : "Kaldı"}</span>${r.passed ? "" : `<span class="m">${esc(r.detail)}</span>`}</td>
       <td class="r">${r.checks ?? "—"}</td><td>${r.leads.map(leadTag).join("")}</td></tr>`).join("")}</tbody></table>`;
 }
@@ -1268,6 +1978,7 @@ const redraw = () => { if (DATA) drawRows(); };
 $("#fDiff").onchange = $("#fSeg").onchange = $("#fViol").onchange = $("#fGroup").onchange = redraw;
 $("#fText").oninput = redraw;
 $("#clearF").onclick = clearFilters;
+$("#fCountry").onclick = () => { F.country = ""; drawRows(); $("#fText").focus(); };
 $("#rows").onclick = e => { if (e.target.closest("[data-clear]")) return clearFilters();
   if (e.target.closest("[data-more]")) { shown += page(); drawRows(true); return; }
   const tr = e.target.closest("tr.lead"); if (tr) openLead(tr.dataset.id); };
