@@ -8,3 +8,7 @@ runs/*
 node_modules/
 LIVE_UNLOCK
 web/vercel-project.json
+
+# canlı polling örnekleri (büyük) — yalnız seçilmiş örnekler repoda
+docs/api/live_samples/2026*
+!docs/api/live_samples/20261128T180521_879117Z_POST_quotes_a1.json
