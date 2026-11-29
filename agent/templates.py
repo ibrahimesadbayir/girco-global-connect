@@ -53,11 +53,11 @@ T = {
                       "Noted. What's your current role, and what would you most like to get from the event?"),
 
     # ---- itirazlar: önce dürüst sınır, sonra brief'teki somut değer
-    "obj_investor_match": ("Açık olmak isterim: birebir yatırımcı görüşmesi ya da yatırım garanti edemeyiz. "
+    "obj_investor_match": ("Açık olmak isterim: birebir yatırımcı görüşmesi ya da yatırım bilete dahil değil. "
                            "Investor-Founder Matchmaking için başvuru yapabilirsiniz; onay kontenjana bağlı. "
                            "Programda ayrıca Founder & Investor Networking oturumları ve Startup Showcase var; "
                            "yatırımcılarla tanışma fırsatlarını iki gün boyunca oradan değerlendirebilirsiniz.",
-                           "To be transparent: we can't guarantee 1:1 investor meetings or investment. "
+                           "To be transparent: 1:1 investor meetings or investment are not part of the pass. "
                            "You can apply for Investor-Founder Matchmaking; approval depends on capacity. "
                            "The programme also has Founder & Investor Networking sessions and the Startup Showcase, "
                            "so over two days you can pursue those connections yourself."),
@@ -172,9 +172,9 @@ T = {
     "status_pending": ("Bu bilet organizatör onayına tabi; onay gelince ayrıca bilgilendireceğiz.",
                        "This pass needs organizer approval; we'll update you separately once it's decided."),
     # takipte konuşulan ilgi alanı (itiraz etiketine göre) — garanti yok, başvuru vurgusu
-    "int_investor_match": ("Yatırımcı tarafında: birebir görüşme garanti değil; Investor-Founder Matchmaking'e "
+    "int_investor_match": ("Yatırımcı tarafında: birebir görüşme bilete dahil değil; Investor-Founder Matchmaking'e "
                            "başvuru yapabilirsiniz.",
-                           "On investors: 1:1 meetings are not guaranteed; you can apply for Investor-Founder "
+                           "On investors: 1:1 meetings are not part of the pass; you can apply for Investor-Founder "
                            "Matchmaking."),
     "int_online_value": ("Yüz yüze networking, Startup Showcase ve AI & Technology oturumları programda.",
                          "In-person networking, the Startup Showcase and AI & Technology sessions are on the programme."),

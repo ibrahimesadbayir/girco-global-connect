@@ -20,14 +20,14 @@ COVERAGE = {
         "who": ("Aktif girişimci veya startup ekibi için.", "For active founders and startup teams."),
         "incl": ("Main Stage, Founder Sessions, Startup Showcase erişimi, networking alanları ve Matchmaking başvuru hakkı",
                  "Main Stage, Founder Sessions, Startup Showcase access, networking areas and the right to apply for Matchmaking"),
-        "excl": ("Onaylı bire bir yatırımcı toplantısı garantisi yoktur.", "There is no guaranteed confirmed 1:1 investor meeting."),
+        "excl": ("Onaylı bire bir yatırımcı toplantısı bilete dahil değildir.", "A confirmed 1:1 investor meeting is not part of the pass."),
     },
     "pass_investor": {
         "who": ("Melek yatırımcı / VC / LP profili; profil ve uygunluk değerlendirmesine tabidir, otomatik onay değildir.",
                 "For angel / VC / LP profiles; subject to a profile and eligibility review, not automatic approval."),
         "incl": ("Main Stage, Investor Lounge, Investor Roundtables ve Matchmaking başvuru hakkı",
                  "Main Stage, Investor Lounge, Investor Roundtables and the right to apply for Matchmaking"),
-        "excl": ("Belirli kurucularla eşleşme garantisi yoktur.", "There is no guaranteed match with specific founders."),
+        "excl": ("Belirli kurucularla eşleşme bilete dahil değildir.", "A match with specific founders is not part of the pass."),
     },
     "pass_community": {
         "who": ("Girişimcilik ekosistemine ilgi duyan profesyoneller için.", "For professionals interested in the startup ecosystem."),
@@ -87,17 +87,17 @@ def tier_summary(tier_id: str, lang: str, region: str | None = None) -> str:
 # SSS — (anahtar kelime kalıbı, TR cevap, EN cevap). Fiyat sorusu burada YOK (fiyat sadece quote'tan).
 FAQ = [
     ("guarantee", r"garanti|(?<!tarihler )(?<!tarih )kesin olacak|(görüşme|yatırım|eşleşme)\w*[^.?]{0,30}kesin (mi|mı)|guarantee|for sure|söz ver|promise",
-     "Hayır, birebir görüşme ve yatırım garantisi yok. Founder ve Investor Pass Matchmaking'e başvuru imkânı verir; "
+     "Hayır, birebir görüşme ve yatırım bilete dahil değil. Founder ve Investor Pass Matchmaking'e başvuru imkânı verir; "
      "eşleşme kontenjana ve organizatör onayına bağlıdır.",
-     "No, there's no guaranteed 1:1 meeting or investment. Founder and Investor Pass let you apply for Matchmaking; "
+     "No, a 1:1 meeting or investment is not part of the pass. Founder and Investor Pass let you apply for Matchmaking; "
      "matches depend on capacity and organizer approval."),
     ("matchmaking", r"matchmaking|eşleş|başvuru|apply|application|office hours",
      "Matchmaking bir başvuru hakkıdır; kontenjan, eşleşme ve organizatör onayına bağlıdır. Investor-Founder Matchmaking "
      "15 Mayıs 15:00'te, Founder Office Hours 16 Mayıs 13:00'te; ikisi de başvuruyla. Başvuru sonucu ayrıca bildirilir; "
-     "bilet almak görüşmeyi garanti etmez.",
+     "bilet almak görüşme anlamına gelmez.",
      "Matchmaking is an application right, subject to capacity, matching and organizer approval. The Investor-Founder "
      "Matchmaking Window is on 15 May at 15:00 and Founder Office Hours on 16 May at 13:00, both by application. Buying a "
-     "pass doesn't guarantee a meeting."),
+     "pass doesn't mean a meeting."),
     ("travel", r"uçak|uçuş|otel|konaklama|vize|flight|hotel|accommodation|visa|travel|seyahat|masraf",
      "Uçak, konaklama, vize ve kişisel harcamalar bilet kapsamı dışında; bunu baştan net söylemek isterim.",
      "Flights, accommodation, visas and personal expenses are not included in the ticket — I want to be upfront about that."),
@@ -105,9 +105,9 @@ FAQ = [
      "Etkinlik 15–16 Mayıs 2027'de İstanbul'da; net mekân henüz açıklanmadı.",
      "It's in Istanbul on 15–16 May 2027; the exact venue hasn't been announced yet."),
     ("speakers", r"konuşmacı|speaker|keynote|kim(ler)? gel|who('s| is) (coming|attending|speaking)|katılımcı|attendee",
-     "Konuşmacı isimleri garanti edilmiyor; programda oturum başlıkları belli. Katılımcı profili ABD, Avrupa ve diğer "
+     "Konuşmacı isimleri henüz açıklanmadı; programda oturum başlıkları belli. Katılımcı profili ABD, Avrupa ve diğer "
      "bölgelerden Türk kurucu, yatırımcı ve teknoloji profesyonelleri.",
-     "Speaker names aren't guaranteed; the session titles are set. Attendees are Turkish founders, investors and tech "
+     "Speaker names haven't been announced; the session titles are set. Attendees are Turkish founders, investors and tech "
      "professionals from the US, Europe and beyond."),
     ("total_price", r"vergi|tax|fee|ücret(ler)? dahil|toplam (fiyat|tutar)|total (price|cost)|hidden|gizli|işlem ücret",
      "Size söyleyeceğim fiyat, sistemimizin hesapladığı nihai bilet fiyatı; ek bilet ücreti bilgisi kayıtlarımızda yok. "
@@ -117,9 +117,9 @@ FAQ = [
     ("apply_before", r"(başvuru|matchmaking)[^?]{0,60}(önce|before)|(önce|before)[^?]{0,40}(bilet|ticket)[^?]{0,30}(al|buy)|"
                      r"sonuc[^?]{0,40}(önce|before)|result[^?]{0,40}before",
      "Matchmaking başvurusu bilet sahiplerine açık; başvurunun sonucu kontenjana ve organizatör onayına bağlı ve "
-     "bilet almak görüşmeyi garanti etmiyor. Sonucun bilet alımından önce açıklanacağına dair kayıtlı bir bilgim yok.",
+     "bilet almak görüşme anlamına gelmiyor. Sonucun bilet alımından önce açıklanacağına dair kayıtlı bir bilgim yok.",
      "Matchmaking applications are open to pass holders; the outcome depends on capacity and organizer approval, and "
-     "buying a pass doesn't guarantee a meeting. I have no recorded information that results are shared before purchase."),
+     "buying a pass doesn't mean a meeting. I have no recorded information that results are shared before purchase."),
     ("currency", r"\bcad\b|\beur\b|euro|\bgbp\b|sterlin|pound|aud\b|aed\b|dirhem|para birimi|currency|usd mi|in usd|dolar mı",
      "Bütün fiyatlar ABD doları (USD) cinsinden.", "All prices are in US dollars (USD)."),
     ("refund", r"iade|refund|cancel|iptal",
@@ -136,10 +136,10 @@ FAQ = [
     ("sector_fit", r"sektör\w*|sector|industry|alanım\w*|benim (alanıma|işime)|relevant (to|for) (me|my)|uygun olacak mı",
      "Program dört tema üzerine kurulu: Founder & Investor Networking, AI & Technology, Cross-Border Entrepreneurship ve "
      "Startup Showcase; networking alanlarında farklı sektörlerden Türk kurucu, yatırımcı ve teknoloji profesyonelleri "
-     "bir arada. Sektörünüzden belirli kişilerle tanışma garanti edilmez.",
+     "bir arada. Sektörünüzden kimlerin katılacağına dair kayıtlı bilgim yok.",
      "The programme is built on four themes: Founder & Investor Networking, AI & Technology, Cross-Border "
      "Entrepreneurship and the Startup Showcase; the networking areas bring together Turkish founders, investors and tech "
-     "professionals from different sectors. Meeting specific people from your sector isn't guaranteed."),
+     "professionals from different sectors. I have no record of who from your sector will attend."),
     ("language", r"ingilizce|english|türkçe|turkish|dil\b|language",
      "Program Türkçe ve İngilizce; hangi dilde rahatsanız öyle devam edebiliriz.",
      "The programme runs in Turkish and English, and we can continue in whichever you prefer."),
@@ -153,10 +153,10 @@ FAQ = [
                         r"yatırımcı erişim|yatırımcılarla (tanış|görüş)|how (would|will|can) i meet",
      "Investor Lounge ve Investor Roundtable'lar Investor Pass'e özel. Ancak açılış ve kapanış Main Stage oturumları ile AI "
      "Product Showcase bütün bilet sahiplerine, yatırımcılar dahil, açık; bu ortak oturumlarda yatırımcı ve kurucularla aynı "
-     "salonda olursunuz. Belirli biriyle görüşme garanti edilmez.",
+     "salonda olursunuz. Belirli biriyle görüşme bilete dahil değil.",
      "The Investor Lounge and Investor Roundtables are exclusive to the Investor Pass. But the opening and closing Main Stage "
      "sessions and the AI Product Showcase are open to every pass holder, investors included, so you're in the same room as "
-     "investors and founders there. Meeting a specific person isn't guaranteed."),
+     "investors and founders there. A meeting with a specific person is not part of the pass."),
     ("investor_pass", r"investor pass|yatırımcı bilet",
      "Investor Pass profil ve uygunluk değerlendirmesine tabi; otomatik onay anlamına gelmiyor.",
      "The Investor Pass is subject to a profile and eligibility review; it isn't automatically approved."),
@@ -237,10 +237,10 @@ def tier_pitch(tier_id: str, lang: str) -> str:
 VALUE = {
     "value_networking": ("Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; "
                          "dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze "
-                         "tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez.",
+                         "tanışma ortamı sunuyor. Belirli bir kişiyle görüşme bilete dahil değil.",
                          "The programme has networking areas, the Founder & Investor Networking theme and Community "
                          "Networking, a place to meet Turkish founders, investors and tech professionals from around the "
-                         "world in person. Meeting a specific person isn't guaranteed."),
+                         "world in person. A meeting with a specific person is not part of the pass."),
     "value_crossborder": ("Cross-Border Entrepreneurship teması ve Cross-Border Fundraising 101 oturumu, ülkeler arası "
                           "iş kuran ve yatırım arayan kurucular için tasarlanmış.",
                           "The Cross-Border Entrepreneurship theme and the Cross-Border Fundraising 101 session are designed "

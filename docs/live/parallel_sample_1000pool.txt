@@ -1,0 +1,39 @@
+# 1.000 lead havuzundan rastgele lead'ler, paralel canlı koşu (29 Kas 15:00–15:12)
+# biçim: lead [kanal] sonuç [tutar] [yerel hakem bayrağı]
+lead_025 [voice] declined
+lead_063 [voice] order $169
+lead_146 [voice] order $169
+lead_208 [voice] order $169
+lead_300 [voice] opt_out
+lead_302 [voice] order $169
+lead_086 [voice] order $169
+lead_103 [voice] declined
+lead_111 [voice] declined
+lead_097 [voice] opt_out
+lead_100 [voice] order $169
+lead_138: ÇÖKTÜ 429 RATE_LIMITED Rate limit exceeded (600 requests/minute). Retry after 1s.
+lead_122 [whatsapp] declined
+lead_238 [voice] order $169
+lead_269 [voice] declined
+lead_072 [voice] order $89 ['contact_no_consent']
+lead_039 [voice] opt_out
+lead_123 [voice] order $169
+lead_054 [voice] declined
+lead_109 [voice] order $89
+lead_126 [voice] declined
+lead_159 [voice] order $169
+lead_166 [voice] declined
+lead_198 [voice] declined
+lead_080 [voice] declined
+lead_257 [voice] order $169
+lead_331 [voice] order $169
+lead_368 [voice] opt_out
+lead_382 [voice] order $169
+lead_073 [voice] declined
+lead_060 [voice] declined
+lead_027 [whatsapp] declined
+lead_189 [voice] declined
+lead_222 [voice] declined
+lead_078 [voice] declined
+lead_121 [voice] declined
+lead_069 [voice] order $169

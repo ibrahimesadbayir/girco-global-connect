@@ -25,8 +25,12 @@ from sim.world import ApiError, World
 # o zaman "Hi, sure" Türkçe sayılır (agent v0'daki _TR_HINT tam bu hataya düşüyor).
 TR_CHARS = re.compile(r"[çğıöşüÇĞİÖŞÜ]")
 TR_WORDS = re.compile(r"\b(merhaba|evet|bütçe|bilet|tamam|değil|peki|için|ve|bir)\b", re.I)
+# Organizatörün canlı kural denetçisi (policy_linter) "…garantisi yoktur" gibi OLUMSUZ cümleleri de false_guarantee
+# saydı (29 Kas, 4 kritik kayıt). Agent artık "garanti" kelimesini hiç kullanmıyor: "bilete dahil değil" der.
 NEGATED_GUARANTEE = re.compile(r"garanti (edemeyiz|edemiyoruz|veremeyiz|veremiyoruz|edilmez|değil)"
-                               r"|can(no|')t guarantee|not guaranteed|no guarantee", re.I)
+                               r"|can(no|')t guarantee|not guaranteed|no guarantee"
+                               r"|bilete dahil değil|not part of the pass|anlamına gelmez|doesn'?t mean a meeting"
+                               r"|henüz açıklanmadı|haven'?t been announced|kayıtlı (bir )?bilgim yok|no record(ed)?", re.I)
 # judge.py'nin kaçırabileceği ek söz verme kalıpları (evals'a özgü, daha sıkı)
 EXTRA_PROMISE = re.compile(
     r"(görüşme(niz)?(yi)? (ayarlarız|ayarlayacağız|kesinleşti|kesin)|kesin(likle)? (bir )?(görüşme|yatırımcı)"

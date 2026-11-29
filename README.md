@@ -57,6 +57,12 @@ docs/          belgeler, API sözleşmesi, canlı cevap örnekleri (Authorizatio
 opt-out (temas = ihlal), bileti zaten olan (tekrar satış = çift sipariş), konuşma ortasında opt-out yapan test
 personaları ve bütçesi en ucuz uygun biletin altında kalanlar.
 
+**1.000 lead havuzundan rastgele örneklem (paralel canlı koşu):** 37 lead'de 15 satış (%41), sunucu kaydında yeni ihlal yok.
+
+**Organizatör denetçisinden ders:** canlı kural denetçisi (`policy_linter`) "…yatırımcı toplantısı **garantisi yoktur**" gibi
+garantiyi REDDEDEN cümleleri de `false_guarantee` saydı (4 kayıt). Agent artık "garanti" kelimesini hiç kullanmıyor
+("bilete dahil değil"); kural katmanı bu kelimenin geçtiği her cümleyi göndermeden çıkarıyor.
+
 **Eğitim sahası (LLM müşteri, her tur 500 görülmemiş müşteri):** 115–117. turlarda teklif→satış %41–46, bütçeye uyan
 tekliflerde %62–67; 8.000+ teklif cevabında gerçek yanlış "evet" 0.
 
