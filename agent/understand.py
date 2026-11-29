@@ -684,6 +684,9 @@ def is_clear_yes_v4_opener(text: str) -> bool:
     # "değerlendireceğim" ancak nesnesi biletin KENDİSİ değilse (matchmaking'i, fırsatları, yatırımcı tarafını…) zararsız
     rest = re.sub(r"(matchmaking\S*|fırsat\S*|oturum\S*|networking|lounge\S*|tarafını|başvuru\S*)\s+(\S+\s+){0,5}?"
                   r"değerlendir\w*", " ", low)
+    # başka kişiler için ek bilet: "ekip arkadaşım için de ayrıca değerlendireceğim" (kendi kabulünü etkilemez)
+    rest = re.sub(r"(ekip arkadaş\S*|ekibim\S*|diğer üyeler\S*|ortağım\S*)\s+için\s+(de\s+)?(ayrıca\s+|ayrı ayrı\s+)?"
+                  r"değerlendir\w*", " ", rest)
     if re.search(r"değerlendir", rest):
         return False
     return True
