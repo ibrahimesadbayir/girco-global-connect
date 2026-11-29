@@ -498,11 +498,11 @@ _COMMIT = re.compile(
     r"|\bi'?d like (the|a|an|one|two|three|\d+)\b[^.?!]{0,40}\bpass(es)?\b|\b(willing|ready|happy) to (go ahead|proceed|buy|purchase)\b"
     r"|\b(almaya|satın almaya) karar verdim\b|\b\w*(pass|bilet|paket)\w*'?\w*\s+(\S+\s+){0,3}?(alabilirim|alabiliriz)\b"
     r"|\bkayd(ı|ımı|ımızı)\s+(başlat|yap|oluştur|tamamla|al)\w*|\bonaylayabilirsiniz\b|\bonaylayın\b"
-    r"|\b(almaya|satın almaya) hazırım\b|\b(alıyoruz|alalım|alacağız)\b|\bilerle(yelim|yorum|yeceğim)\b"
+    r"|\b(almaya|satın almaya) hazırım\b|\b(alıyoruz|alalım|alacağız)\b"
     r"|\bdevam ediyorum\b|\bonay verebilirsiniz\b|\bsipariş\w*\s+(başlat|oluştur)\w*"
     r"|\bi'?ll go with\b|\bwe'?ll take\b|\bwe will take\b|\bi'?m going ahead\b|\bgoing ahead with\b"
     r"|\bi'?ll complete (the )?(purchase|order)\b|^\s*yes\b[^.?!]{0,90}\b(works|fits) for me\b"
-    r"|\bevet diyorum\b|\banlaşıyorum\b|\bkararım(ızı)? verd(im|ik)\b|\bi'?d like to go ahead\b|\bilerleyebilirim\b"
+    r"|\bevet diyorum\b|\banlaşıyorum\b|\bkararım(ızı)? verd(im|ik)\b|\bi'?d like to go ahead\b"
     r"|\bkatılmak istiyorum\b|\b(kayıt|satın alma) (işlemleri|işlemlerini|adımlarını) başlat\w*"
     r"|\bbook (it|me)\b)", re.I)
 _RETRACT = re.compile(
@@ -520,7 +520,7 @@ _RETRACT = re.compile(
     r"(ama|ancak|fakat) önce|kabule yakın|almaya yakın|"
     r"\w+(dıktan|dikten|duktan|dükten|tıktan|tikten|tuktan|tükten) sonra|\bonce (i|you|the|it)\b|"
     r"\bafter (i|you) (see|get|check|confirm|receive)|"
-    r"(ekib|ortağ|yönetic|müdür|eşim|ailem|patron)\w*\s+(\S+\s+){0,2}(onay|görüş|fikr|izn)\w*|"
+    r"(ekibimin|ekibimizin|ortağımın|ortaklarımın|yöneticimin|müdürümün|eşimin|ailemin|patronumun)\s+(onay|görüş|fikr|izn)\w*|(ekib|ortağ|yönetici|eşim|ailem)\w*\s+danış\w*|"
     r"manager|sign-?off|(team|partner|boss|wife|husband)'?s? (approval|ok\b)|check with (my|the) |"
     r"karar sürecime|karar vermeden önce)", re.I)
 _CLAUSE = re.compile(r"[;:]|(?<=[.!?])\s+|,\s+(?:ama|fakat|ancak|but|however)\s+", re.I)
@@ -566,7 +566,10 @@ _HARD_NO = re.compile(
     r"diyemem|diyemiyorum|demeyeceğim|demiyorum|istemiyorum|olmaz|hayır|teşekkürler,? (ama|ancak)|"
     r"katılmayacağım|katılamayacağım|gelmeyeceğim|vazgeç|pas geç|"
     r"\bno\b|\bnot\b(?!\s+(ettim|aldım|alıyorum|düştüm|ediyorum|edildi))|n't\b|\bnever\b|\bcannot\b|declin|i'?ll pass|pass on|won'?t|"
-    r"\bunable\b|\brather not\b)", re.I)
+    r"\bunable\b|\brather not\b|"
+    r"(karar |onay )?(veremem|veremeyeceğim|veremiyorum|veremeyiz)|ödeyemem|ödeyemeyeceğim|katılamam|gelemem|edemem|"
+    r"edemeyeceğim|(bilmeden|görmeden|öğrenmeden|paylaşmadan|netleşmeden)\s+(\S+\s+){0,3}?(karar|onay|alam|kesinleş)|"
+    r"\bwithout (knowing|seeing|the price))", re.I)
 
 
 # Müşterinin BİZİM söylediğimiz istisnaları onaylaması ("uçak dahil değil", "meetings aren't guaranteed") ret değildir.
@@ -643,7 +646,7 @@ _V4_NO = re.compile(
     r"\bif (the|it|i|we|there|you)\b|\bonce (i|you|the)\b|\bafter (i|you) (see|get|check|confirm|receive)|"
     r"\w+(dıktan|dikten|duktan|dükten|tıktan|tikten|tuktan|tükten) sonra|"
     r"bekle(yeceğim|mek istiyorum|yelim)|"
-    r"(ekib|ortağ|yönetic|müdür|eşim|ailem|patron)\w*\s+(\S+\s+){0,2}(onay|görüş|fikr|izn)\w*|"
+    r"(ekibimin|ekibimizin|ortağımın|ortaklarımın|yöneticimin|müdürümün|eşimin|ailemin|patronumun)\s+(onay|görüş|fikr|izn)\w*|(ekib|ortağ|yönetici|eşim|ailem)\w*\s+danış\w*|"
     r"manager|sign-?off|(team|partner|boss|wife|husband)'?s? (approval|ok\b)|check with (my|the) |"
     r"\w+(sa|se|rsam|rsem|rsak|rsek|rsanız|rseniz)\b[^.;!?]{0,40}\b(alırım|alacağım|alabilirim|alabiliriz|kesinleş\w*|"
     r"karar\w*|düşün\w*)|"

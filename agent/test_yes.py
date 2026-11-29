@@ -41,7 +41,10 @@ YES = ["Evet, alıyorum! $249 ile USFOUNDER40 kampanyası bütçeme uyuyor; Foun
        "Evet, alıyorum. Student Pass uygun, roundtable'ların dahil olmadığını da not ettim. Kayıt adımlarını bana iletin.",
        "Evet, alıyorum. Öğrenci belgemi nasıl ileteceğimi bana yazarsanız memnun olurum.",
        "Evet, alıyorum! Ekibimden iki kişi için de aynı paketi aynı kişi başı fiyatla ayarlayabilir misiniz?"]
-NO = ["Evet, alıyorum demek isterdim ama bütçem yetmiyor.", "Evet, alıyorum. Ama önce iade şartlarını görmek istiyorum.",
+NO = ["Şu an ekipte kimse yok, kurucu ortak arıyorum; bu yüzden tek kişilik bir bilet konusunda ilerleyeceğim. Ücret bilgisini de paylaşmadan karar veremeyeceğimi tekrar belirtmek isterim.",
+      "Founder Pass ile ilerleyeceğim ama fiyatı görmeden karar veremem.", "Bilet konusunda ilerleyebilirim.",
+      "Evet, alıyorum demeden önce fiyatı bilmeden onay veremem.", "I'd like the Founder Pass but I can't decide without knowing the price.",
+      "Evet, alıyorum demek isterdim ama bütçem yetmiyor.", "Evet, alıyorum. Ama önce iade şartlarını görmek istiyorum.",
       "Evet, alıyorum, eğer EARLY20 uygulanırsa.", "Evet, alıyorum. İade politikasını gördükten sonra ödemeyi yaparım.",
       "Evet, alıyorum. Ekibimin onayını bekleyeceğim.", "Evet, alıyorum. Şimdilik sadece rezervasyon yapın.",
       "Evet, alıyorum. Founder Pass'i ekibimle değerlendireceğim.", "Evet, alıyorum. İndirim yaparsanız hemen alırım.",
