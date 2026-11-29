@@ -504,7 +504,7 @@ _COMMIT = re.compile(
     r"|\bi'?ll complete (the )?(purchase|order)\b|^\s*yes\b[^.?!]{0,90}\b(works|fits) for me\b"
     r"|\bevet diyorum\b|\banlaşıyorum\b|\bkararım(ızı)? verd(im|ik)\b|\bi'?d like to go ahead\b"
     r"|\bkatılmak istiyorum\b|\b(kayıt|satın alma) (işlemleri|işlemlerini|adımlarını) başlat\w*"
-    r"|\bbook (it|me)\b)", re.I)
+    r"|\bbook (it|me)\b|\bi'?m buying (it|the|this|one|two|a)\b)", re.I)
 _RETRACT = re.compile(
     r"(almayacağım|almayayım|almıyorum|alamayacağım|alamam|almam\b|almayacağız|almıyoruz|istemiyorum|vazgeç|pas geç|"
     r"şimdilik|daha sonra|sonra (karar|düşün|bakar|dönerim)|düşüneyim|düşüneceğim|düşünmem lazım|emin değilim|kararsız|"
