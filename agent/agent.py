@@ -51,8 +51,11 @@ _TOPICS = {
 }
 
 _NOT_INTERESTED = re.compile(r"ilgilenmiyorum|ilgimi çekmiyor|almayı düşünmüyorum|katılmayı düşünmüyorum|"
+                             r"katılmaktan vazgeç\w*|(etkinliğe |bilete )?katılmayacağım|almaktan vazgeç\w*|"
+                             r"(bu etkinlikten|bundan) vazgeç\w*|bu şartlarda (katılmayı|almayı) düşünmüyorum|"
                              r"(zaten|already) (reddettim|declined)|i'?m not interested|not interested|no thanks,? i'?m|"
-                             r"i'?ve (already )?declined|i'?ll pass on (this|the event)", re.I)
+                             r"i'?ve (already )?declined|i'?ll pass\b|\bi decline\b|not worth it for me|"
+                             r"i won'?t (be )?(attend|com|join)\w*|count me out", re.I)
 _ECONOMY = re.compile(r"ekonomik|uygun fiyat|daha ucuz|en uygun|bütçe(m|miz)? (kısıtlı|sınırlı|dar)|indirimli|kampanyalı|"
                       r"economical|cheaper|affordable|budget|lower[- ]cost|discount|cost-?effective|the cheaper", re.I)
 _PRICE_Q = re.compile(r"(?=[^.!]*\?)[^.!?]*\b(fiyat\w*|ücret\w*|tutar\w*|price\w*|cost\w*|ne kadar|how much)\b[^.!?]*\?|"

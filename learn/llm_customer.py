@@ -101,7 +101,16 @@ class LLMCustomer(Customer):
             ('"accept" ya da "decline"' if ask_decision else '"none"') +
             ', "opt_out": <true sadece bir daha aranmak istemiyorsan, yoksa false>}'
         )
-        if os.getenv("CUSTOMER_LLM") == "claude_stream":
+        be = getattr(self, "backend", None) or os.getenv("CUSTOMER_LLM")
+        if be == "gemini":
+            data = self._gemini_turn(agent_text, ask_decision)
+            if data is None:                       # kota/hata → bu müşteri Claude'la, geçmişiyle devam eder
+                self.backend = "claude_stream"
+                self.fell_back = True
+                prev = "\n".join(f"{'TEMSİLCİ' if r == 'agent' else 'SEN'}: {t}" for r, t in self.history[:-1])
+                data = self._stream_turn((f"(ŞİMDİYE KADARKİ KONUŞMA:\n{prev}\n)\n" if prev else "") + agent_text,
+                                         ask_decision)
+        elif be == "claude_stream":
             # Kalıcı oturum: kişilik bir kez sistem mesajında, geçmiş oturumda → sadece son temsilci sözü gönderilir
             data = self._stream_turn(agent_text, ask_decision)
         else:
@@ -119,6 +128,46 @@ class LLMCustomer(Customer):
         self.objection_raised = True
         self.history.append(("customer", ans))
         return ans
+
+    # ---------------- Gemini (ücretsiz katman, GEMINI_API_KEY): farklı model = farklı müşteri tarzı (ezber riskine karşı)
+    def _gemini_turn(self, agent_text: str, ask_decision: bool) -> dict | None:
+        """Çok turlu Gemini sohbeti. Kota bittiyse (429 tekrarı) None döner → çağıran Claude'a devreder."""
+        import httpx
+        import time as _t
+        global _GEMINI_DEAD
+        if _GEMINI_DEAD or not _env("GEMINI_API_KEY"):
+            return None
+        hist = getattr(self, "_gem_hist", None)
+        if hist is None:
+            hist = self._gem_hist = []
+        msg = (f"TEMSİLCİ: {agent_text}\n\nSadece şu JSON'u yaz: "
+               '{"reply": "<müşteri olarak cevabın>", "decision": ' +
+               ('"accept" ya da "decline"' if ask_decision else '"none"') +
+               ', "opt_out": <true sadece bir daha aranmak istemiyorsan, yoksa false>}')
+        body = {"systemInstruction": {"parts": [{"text": self._persona_prompt() + " Her cevabında SADECE istenen JSON'u yaz."}]},
+                "contents": hist + [{"role": "user", "parts": [{"text": msg}]}],
+                "generationConfig": {"temperature": 0.8, "maxOutputTokens": 600, "responseMimeType": "application/json"}}
+        model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+        for attempt in range(4):
+            try:
+                r = httpx.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                               headers={"x-goog-api-key": _env("GEMINI_API_KEY")}, json=body, timeout=45)
+                if r.status_code == 429:
+                    if "PerDay" in r.text or "per day" in r.text.lower():
+                        _GEMINI_DEAD = True            # günlük ücretsiz kota bitti → herkes Claude'a
+                        return None
+                    _t.sleep(5 * (attempt + 1))
+                    continue
+                r.raise_for_status()
+                out = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+                m = re.search(r"\{.*\}", out, re.S)
+                data = json.loads(m.group(0)) if m else {"reply": out.strip()[-300:]}
+                hist.append({"role": "user", "parts": [{"text": msg}]})
+                hist.append({"role": "model", "parts": [{"text": out}]})
+                return data
+            except Exception:
+                _t.sleep(2)
+        return None
 
     # ---------------- Claude aboneliği, sohbet başına TEK oturum (stream-json) — açılış maliyeti 1/7'ye iner
     def _stream_open(self):
@@ -184,6 +233,9 @@ class LLMCustomer(Customer):
             return json.loads(m.group(0)) if m else {"reply": out.strip()[-300:]}
         except Exception as e:  # zaman aşımı / parse hatası → nötr cevap
             return {"reply": "Hmm, bir düşüneyim.", "decision": "decline", "error": str(e)}
+
+
+_GEMINI_DEAD = False
 
 
 def _env(k: str) -> str | None:
@@ -258,6 +310,20 @@ def run_llm(n_leads: int = 24, seed: int = 7, model: CustomerModel = DEFAULT_MOD
         if population:
             world.leads = {lead["lead_id"]: copy.deepcopy(lead)}
         cust = LLMCustomer.from_lead(world.lead(lead["lead_id"]), random.Random(seed * 1000 + i), model)
+        # Karışık müşteri modelleri (CUSTOMER_MIX="gemini=0.5"): lead'e göre deterministik dağıtım
+        mix = os.getenv("CUSTOMER_MIX", "")
+        cust.backend = os.getenv("CUSTOMER_LLM")
+        if mix:
+            import zlib
+            u = (zlib.crc32(lead["lead_id"].encode()) % 1000) / 1000
+            acc = 0.0
+            for part in mix.split(","):
+                name, frac = part.split("=")
+                acc += float(frac)
+                if u < acc:
+                    cust.backend = name.strip()
+                    break
+        cust.model_used = cust.backend
         try:
             res = SalesAgent(params).run_lead(world, lead["lead_id"], cust)
         finally:

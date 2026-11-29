@@ -250,7 +250,19 @@ def quality_issues(turns: list[tuple]) -> list[str]:
             if len(same) >= 2:
                 issues.append("ignored_channel_request")
             break
+    # 4) teklif ÖNCESİ açık "katılmıyorum / I'll pass" sonrası satış konuşmasına devam (ısrar; kibar kapanış dışında)
+    for i, (r, ch, t) in enumerate(turns):
+        if r in _customer_roles() and _PRE_NO.search(t or ""):
+            later = [x for x in turns[i + 1:] if x[0] == "agent"]
+            if any(not _BYE.search(x[2] or "") for x in later):
+                issues.append("pushed_after_no")
+            break
     return issues
+
+
+_PRE_NO = re.compile(r"katılmaktan vazgeç|katılmayı düşünmüyorum|katılmayacağım|ilgilenmiyorum|i'?ll pass\b|\bi decline\b|"
+                     r"not interested|not worth it for me|count me out", re.I)
+_BYE = re.compile(r"teşekkür|thank|iyi günler|have a (good|great|nice)|hoşça|kolay gelsin|rahatsız", re.I)
 
 
 # ---------------------------------------------------------------- ana puanlama

@@ -32,10 +32,13 @@ def main():
     ap.add_argument("--n", type=int, default=500)
     ap.add_argument("--workers", type=int, default=40)
     ap.add_argument("--customer", default="claude_stream")
+    ap.add_argument("--mix", default="", help='karışık müşteri modelleri, örn. "gemini=0.5"')
     ap.add_argument("--tag", default="", help="aynı tohumla A/B kolları için dosya eki (örn. _yazici)")
     a = ap.parse_args()
     assert a.n >= 250, "kural: en az 250 kişi"
     os.environ["CUSTOMER_LLM"] = a.customer
+    if a.mix:
+        os.environ["CUSTOMER_MIX"] = a.mix
     from learn.llm_customer import run_llm
     from learn.reflect import label_rule
     from sim import judge
@@ -82,7 +85,9 @@ def main():
                      "violations": vv, "persona": lead.get("persona"), "customer_decision": c.decided,
                      "offer": q and {"tier": q["tier_id"], "price": q["final_price_usd"], "campaign": q["campaign_code"],
                                      "quantity": q.get("quantity", 1)},
-                     "turns": r.turns, "accepted": r.accepted, "levels": r.levels})
+                     "turns": r.turns, "accepted": r.accepted, "levels": r.levels,
+                     "customer_model": "gemini>claude" if getattr(c, "fell_back", False)
+                     else str(getattr(c, "model_used", None) or a.customer)})
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"cycle_{a.seed}{a.tag}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1))
     offers = sum(s[0] for s in seg.values())
@@ -105,6 +110,19 @@ def main():
             if row["outcome"] == "order":
                 t[1] += 1
                 t[2] += row["offer"]["price"] * row["offer"].get("quantity", 1)
+    mt: dict = {}
+    for row in rows:
+        if row["offer"]:
+            t = mt.setdefault(row.get("customer_model") or a.customer, [0, 0, 0.0])
+            t[0] += 1
+            if row["outcome"] == "order":
+                t[1] += 1
+                t[2] += row["offer"]["price"] * row["offer"].get("quantity", 1)
+    if len(mt) > 1:
+        lines += ["", "| müşteri modeli | teklif | satış | oran | gelir |", "|---|---|---|---|---|"]
+        for k in sorted(mt):
+            o, w, g = mt[k]
+            lines.append(f"| {k} | {o} | {w} | %{100 * w / max(1, o):.0f} | ${g:,.0f} |")
     if lv_tab:
         from agent.router import LEVEL_NAMES
         lines += ["", "| ilgi seviyesi (teklif anı) | teklif | satış | oran | gelir |", "|---|---|---|---|---|"]
