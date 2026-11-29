@@ -317,7 +317,8 @@ class LiveCustomer:
         return hit
 
     def _is_customer_message(self, ev: dict, p: dict) -> bool:
-        typ = str(ev.get("type") or p.get("type") or "")
+        # canlı olay şekli (29 Kas): {"event_type": "message.received", "lead_id", "payload": {text, channel, direction}}
+        typ = str(ev.get("type") or ev.get("event_type") or p.get("type") or p.get("event_type") or "")
         if p.get("lead_id") != self.lead_id:
             return False
         if p.get("channel") not in (None, self.channel):
