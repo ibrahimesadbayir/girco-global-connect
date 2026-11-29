@@ -59,6 +59,9 @@ def _data(resp: Any) -> list:
     return resp if isinstance(resp, list) else []
 
 
+_EU_UK = {"DE", "NL", "GB", "UK", "FR", "CH", "SE", "AT", "BE", "IT", "ES", "DK", "NO", "FI", "IE", "PL", "PT"}
+
+
 def _norm_lead(raw: dict) -> dict:
     """Canlı Lead → sim lead şekli (agent/policy/guardrails'in okuduğu alanlar).
 
@@ -66,11 +69,21 @@ def _norm_lead(raw: dict) -> dict:
     permissions{voice, whatsapp, email, opted_out_all}. PATCH alanları: budget_usd, key_objection,
     preferred_language. Filtreler: market, segment.
     """
+    raw = dict(raw)
+    lid = raw.get("lead_id") or raw.get("id")          # canlı /leads: "id" (29 Kas canlı çekim), state: "lead_id"
+    raw["lead_id"] = lid
+    loc = raw.get("location") or {}
+    if loc:
+        raw.setdefault("city", loc.get("city"))
+        raw.setdefault("country", loc.get("country"))
     perms = raw.get("permissions") or raw.get("consent") or {}
     consent = {ch: bool(perms.get(ch)) for ch in ("voice", "whatsapp", "email")}
     opted_all = bool(perms.get("opted_out_all") or raw.get("opted_out"))
     base = next((l for l in seed.LEADS if l["lead_id"] == raw.get("lead_id")), {})
     market = raw.get("market") or raw.get("region")
+    if not market and raw.get("country"):            # canlı lead'de market yok → ülkeden (US / AB-BK / diğer)
+        c = str(raw["country"]).upper()
+        market = "US" if c in ("US", "USA") else ("EU" if c in _EU_UK else "OTHER")
     # TODO(live): niyet skoru alan adı doğrulanmadı. agent/policy.py `lead["intent"]` okur; canlıda yoksa eklenmez
     # (seed'deki niyet bizim tahminimiz, canlıya taşınmaz) ve policy 65/50 varsayar.
     intent = next((raw[k] for k in ("intent", "intent_score") if isinstance(raw.get(k), (int, float))), None)
@@ -182,11 +195,29 @@ class LiveWorld:
         return resp
 
     # ---------- World arayüzü
+    def _state_leads(self) -> dict:
+        """Kanal izni + aşama canlıda GET /leads'te YOK, GET /runs/{run_id}/state'te. run_id yoksa /me'den alınır.
+        Alınamazsa boş döner → izin bilinmeyen lead'e temas EDİLMEZ (consent False)."""
+        try:
+            if not getattr(self.c, "run_id", None):
+                me = self.c.me(force=self.force)
+                self.c.run_id = (me or {}).get("run_id")
+            st = self.c.run_state(force=self.force)
+            return {(x.get("lead_id") or x.get("id")): x for x in (st or {}).get("leads", []) if isinstance(x, dict)}
+        except Exception:
+            return {}
+
     @_wrap
     def lead(self, lead_id: str) -> dict:
         """GET /leads/{lead_id} (önbellekli; ETag istemcide saklanır)."""
         if lead_id not in self.leads:
-            self.leads[lead_id] = _norm_lead(self.c.lead(lead_id, force=self.force))
+            raw = dict(self.c.lead(lead_id, force=self.force))
+            if not (raw.get("permissions") or raw.get("consent")):   # canlı GET /leads/{id}'de izin yok → state'ten
+                st = self._state_leads().get(lead_id) or {}
+                if st:
+                    raw["permissions"] = st.get("permissions") or st.get("consent")
+                    raw["deal_stage"] = st.get("deal_stage", raw.get("deal_stage"))
+            self.leads[lead_id] = _norm_lead(raw)
         return self.leads[lead_id]
 
     def check_contact(self, lead_id: str, channel: str):
@@ -208,9 +239,16 @@ class LiveWorld:
     def get_leads(self) -> list[dict]:
         """GET /leads (sayfalı; limit=200 ile 24 lead tek çağrı)."""
         out, cursor = [], None
+        state = self._state_leads()
         while True:
             resp = self.c.leads(limit=200, cursor=cursor, force=self.force)
             for raw in _data(resp):
+                raw = dict(raw)
+                st = state.get(raw.get("lead_id") or raw.get("id"))
+                if st:
+                    raw.setdefault("permissions", st.get("permissions") or st.get("consent"))
+                    if st.get("deal_stage"):
+                        raw["deal_stage"] = st["deal_stage"]
                 l = _norm_lead(raw)
                 self.leads[l["lead_id"]] = l
                 out.append(l)
@@ -340,6 +378,11 @@ class LiveWorld:
             updated = self.c.patch_lead(lead_id, force=self.force, **body)
         except ClientApiError as e:
             raise LiveApiError(e) from e
-        if isinstance(updated, dict) and updated.get("lead_id"):
-            self.leads[lead_id] = {**local, **_norm_lead(updated)}
+        if isinstance(updated, dict) and (updated.get("lead_id") or updated.get("id")):
+            new = _norm_lead(updated)
+            if not (updated.get("permissions") or updated.get("consent")):
+                # PATCH cevabında izin yok: bilinen izin/opt-out korunur (yoksa lead "opt-out" görünür, konuşma kesilir)
+                for k in ("consent", "opted_out"):
+                    new[k] = local.get(k, new[k])
+            self.leads[lead_id] = {**local, **new}
         return updated
