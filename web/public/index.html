@@ -415,7 +415,15 @@ body:not([data-tab=genel]) .atlas{display:none}
 .atlas-map{padding:22px 24px 18px;min-width:0}
 .atlas-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 20px;flex-wrap:wrap}
 .atlas-top .sub{margin-bottom:14px}
-.atlas-top .seg button{min-height:36px;padding:4px 12px;font-size:.875rem}
+.atlas-top .seg button,#atlasView button{min-height:36px;padding:4px 12px;font-size:.875rem}
+#atlasView{margin:0 0 12px}
+.seg.mode{padding:3px;border-radius:99px;background:var(--line);gap:2px}
+.seg.mode button{border-color:transparent;background:none}
+.seg.mode button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.atlas-tip .rk{margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--line);list-style:none;font-size:.875rem;color:var(--ink-2);display:grid;gap:2px}
+.atlas-tip .rk li{display:flex;justify-content:space-between;gap:12px}
+.atlas-tip .rk b{color:var(--ink);font-variant-numeric:tabular-nums}
+.atlas-tip .rk li.okv{color:var(--good);font-weight:600}
 .atlas-stage{position:relative;aspect-ratio:1000/520;border-radius:var(--r);background:#f3f2ea;overflow:hidden;
   touch-action:pan-y;cursor:grab;outline:none;user-select:none;-webkit-user-select:none;
   box-shadow:inset 0 0 0 1px var(--line)}
@@ -539,8 +547,9 @@ body:not([data-tab=genel]) .atlas{display:none}
   .share>div{padding:10px 8px 10px 14px}
   .rank button{padding:8px 14px}
   .atlas-hint{white-space:normal;text-align:center;width:max-content;max-width:80%}
-  .atlas-top .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:calc(100% + 28px);margin:0 -14px;padding:0 14px 2px}
-  .atlas-top .seg::-webkit-scrollbar{display:none}
+  #atlasView{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:calc(100% + 28px);margin:0 -14px 10px;padding:0 14px 2px}
+  #atlasView::-webkit-scrollbar{display:none}
+  .seg.mode{width:100%;margin-bottom:10px} .seg.mode button{flex:1}
 }
 
 /* ---------- Uyarı, yükleme, alt bilgi ---------- */
@@ -709,8 +718,12 @@ body.loading .chart::after,body.loading .kpis::after,body.loading #inv::after{co
       <div class="atlas-top">
         <div><h2 id="atlasH">Satışlar dünyada</h2>
         <p class="sub" id="sAtlas">Ülkeler ciroya göre renkli: koyulaştıkça gelir artıyor.</p></div>
-        <div class="seg" id="atlasView" role="group" aria-label="Haritada bölge"></div>
+        <div class="seg mode" id="atlasMode" role="group" aria-label="Haritada ölçü">
+          <button type="button" data-m="rev" aria-pressed="true">Ciro</button>
+          <button type="button" data-m="risk" aria-pressed="false">Engellenen risk</button>
+        </div>
       </div>
+      <div class="seg" id="atlasView" role="group" aria-label="Haritada bölge"></div>
       <div class="atlas-stage" id="atlasStage" tabindex="0" role="group"
            aria-label="Satış haritası. Sürükleyerek gezdirin; artı ve eksi tuşlarıyla yakınlaştırın; ok tuşlarıyla kaydırın; Escape seçimi kapatır.">
         <svg id="atlasSvg" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
@@ -1113,7 +1126,11 @@ const CITY = {   // [enlem, boylam] — haritada şekli olmayan küçük ülkele
 const AREAS = [["world", "Dünya", [-128, 64, 158, -44]], ["na", "Kuzey Amerika", [-126, 54, -62, 22]],
   ["eu", "Avrupa", [-11, 61, 31, 36]], ["me", "Körfez", [35, 32, 60, 21]], ["ap", "Asya-Pasifik", [96, 12, 156, -42]]];
 const RAMP = ["#f6d2b6", "#f0b48f", "#e8894e", "#c9501a", "#7f2a06"];   // brand-line → o1 → o2 → o3 (doğrulanmış turuncu skala)
-const M = {world: null, lo: null, hi: null, hiP: null, vb: null, area: "world", sel: null, hov: null, revealed: false, agg: null,
+const RAMP_RISK = ["#d6e8d8", "#a8cfae", "#6faa79", "#3c8448", "#1f6b2a"];   // good-tint → good: kodun durdurduğu riskler (koruma = yeşil)
+const RISK = {guarantee: ["Garanti talebi geri çevrildi", "garanti"], consent: ["İzinsiz kanal kullanılmadı", "izin"],
+  opt_out: ["Opt-out'a uyuldu, temas kesildi", "opt-out"], second_offer: ["Pazarlıkta ikinci fiyat verilmedi", "pazarlık"]};
+const riskSum = g => Object.keys(RISK).reduce((a, k) => a + (g?.[k] || 0), 0);
+const M = {mode: "rev", list: [], val: {}, world: null, lo: null, hi: null, hiP: null, vb: null, area: "world", sel: null, hov: null, revealed: false, agg: null,
   color: {}, t: {}, glide: 0, raf: 0, pend: null, g: null, dragged: false, tip: {x: 0, y: 0, tx: 0, ty: 0, raf: 0}};
 let worldP = null;
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1125,9 +1142,9 @@ function mercXY(lat, lon) {
   return [(lon + 180) / 360 * p.width, (m(p.lat_top) - m(lat)) * p.width / (2 * Math.PI)];
 }
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-function ramp(t) {
-  t = Math.max(0, Math.min(1, t)) * (RAMP.length - 1);
-  const i = Math.min(RAMP.length - 2, Math.floor(t)), f = t - i, a = hex(RAMP[i]), b = hex(RAMP[i + 1]);
+function ramp(t, R = M.mode === "risk" ? RAMP_RISK : RAMP) {
+  t = Math.max(0, Math.min(1, t)) * (R.length - 1);
+  const i = Math.min(R.length - 2, Math.floor(t)), f = t - i, a = hex(R[i]), b = hex(R[i + 1]);
   return "#" + a.map((v, k) => Math.round(v + (b[k] - v) * f).toString(16).padStart(2, "0")).join("");
 }
 const stageEl = () => $("#atlasStage");
@@ -1195,19 +1212,25 @@ function loadHi() {
 
 /* --- veri ve renk --- */
 function aggregateSales() {
-  const by = {}, reg = {};
+  const by = {}, reg = {}, regRisk = {};
   for (const l of DATA.leads) {
-    const c = by[l.country] ??= {country: l.country, leads: 0, orders: 0, revenue: 0, region: l.region, cities: {}};
-    c.leads++;
+    const c = by[l.country] ??= {country: l.country, leads: 0, orders: 0, revenue: 0, region: l.region, cities: {},
+      risk: {guarantee: 0, consent: 0, opt_out: 0, second_offer: 0, violations: 0}, riskTotal: 0, leadCities: {}};
+    c.leads++; c.leadCities[l.city] = 1;
+    if (l.guard) { for (const k in c.risk) c.risk[k] += l.guard[k] || 0;
+      const n = riskSum(l.guard); c.riskTotal += n; regRisk[l.region] = (regRisk[l.region] || 0) + n; }
     if (!l.order) continue;
     c.orders++; c.revenue += l.order.amount || 0; reg[l.region] = (reg[l.region] || 0) + (l.order.amount || 0);
     c.cities[l.city] = (c.cities[l.city] || 0) + 1;
   }
   const ranked = Object.values(by).filter(c => c.orders).sort((a, b) => b.revenue - a.revenue || b.orders - a.orders);
-  return {by, ranked, reg, total: ranked.reduce((s, c) => s + c.revenue, 0), orders: ranked.reduce((s, c) => s + c.orders, 0)};
+  const riskRanked = Object.values(by).filter(c => c.riskTotal).sort((a, b) => b.riskTotal - a.riskTotal || b.leads - a.leads);
+  return {by, ranked, riskRanked, reg, regRisk, total: ranked.reduce((s, c) => s + c.revenue, 0), orders: ranked.reduce((s, c) => s + c.orders, 0),
+    riskTotal: riskRanked.reduce((s, c) => s + c.riskTotal, 0), violations: Object.values(by).reduce((s, c) => s + c.risk.violations, 0),
+    hasRisk: DATA.leads.some(l => l.guard)};
 }
-function countUp(el, to, fmt, delay = 0) {
-  if (M.revealed || reduced()) { el.textContent = fmt(to); return; }   // sayaç yalnız ilk açılışta
+function countUp(el, to, fmt, delay = 0, force = false) {
+  if ((M.revealed && !force) || reduced()) { el.textContent = fmt(to); return; }   // sayaç ilk açılışta ve ölçü değişince
   el.textContent = fmt(0);
   const t0 = performance.now() + delay, D = 900;
   const step = now => { const t = Math.max(0, Math.min(1, (now - t0) / D)), e = 1 - (1 - t) ** 3;
@@ -1215,46 +1238,88 @@ function countUp(el, to, fmt, delay = 0) {
   requestAnimationFrame(step);
 }
 function drawAtlas() {
-  const A = M.agg = aggregateSales(), first = !M.revealed;
-  const lo = Math.log(A.ranked.at(-1)?.revenue || 1), hi = Math.log(A.ranked[0]?.revenue || 1);
-  M.color = {}; M.t = {};
-  for (const c of A.ranked) { M.t[c.country] = hi > lo ? (Math.log(c.revenue) - lo) / (hi - lo) : 1; M.color[c.country] = ramp(M.t[c.country]); }
-  $("#sAtlas").textContent = A.orders
-    ? `${num(A.orders)} satış · ${num(A.ranked.length)} ülke · ${usd0(A.total)}. Renk koyulaştıkça o ülkeden gelen ciro artıyor.`
-    : "Bu veride henüz satış yok.";
-  const stops = Array.from({length: 9}, (_, i) => `${ramp(i / 8)} ${i * 12.5}%`).join(",");
-  $("#atlasKey").innerHTML = A.ranked.length ? `<div class="ramp"><span>${usd0(A.ranked.at(-1).revenue)}</span>
-      <div class="ramp-bar" style="background:linear-gradient(90deg,${stops})"><i id="rampMark"></i></div><span>${usd0(A.ranked[0].revenue)}</span></div>
-    <span class="k"><i style="background:#d3cebf"></i>Lead var, satış yok</span><span class="k"><i class="hatch"></i>Türkiye · etkinlik İstanbul'da</span>` : "";
-  $("#atlasShare").innerHTML = ["US", "EU", "OTHER"].map(r => `<div><dt>${REGION[r]}</dt><dd data-v="${A.total ? (A.reg[r] || 0) / A.total : 0}">—</dd></div>`).join("");
-  const max = A.ranked[0]?.revenue || 1;
-  $("#atlasRank").innerHTML = A.ranked.length ? A.ranked.map((c, i) =>
-    `<li><button type="button" data-c="${esc(c.country)}" aria-label="${esc(longName(c.country))}: ${c.orders} satış, ${usd0(c.revenue)} — haritada göster">
-      <span class="n">${i + 1}</span><span class="c"><i style="background:${M.color[c.country]}"></i>${esc(c.country)}</span><span class="r" data-v="${c.revenue}">${usd0(c.revenue)}</span>
-      <span class="bar"><i style="transform:scaleX(${Math.max(.02, c.revenue / max).toFixed(3)});background:${M.color[c.country]};transition-delay:${first ? 250 + i * 70 : 0}ms"></i></span>
-      <span class="d">${num(c.orders)} satış · ${num(c.leads)} lead · dönüşüm ${pct0(c.orders / c.leads)}</span></button></li>`).join("")
-    : `<li class="empty" style="padding:16px 20px">Henüz satış yok.</li>`;
-  $("#atlasRank").classList.remove("all");
-  $("#rankMore").hidden = A.ranked.length <= 5;
-  $("#rankMore").textContent = `Tüm ülkeleri göster (${A.ranked.length})`;
-  for (const dd of $("#atlasShare").querySelectorAll("dd")) countUp(dd, +dd.dataset.v, pct0, 200);
-  $("#atlasRank").querySelectorAll(".r").forEach((el, i) => countUp(el, +el.dataset.v, usd0, 250 + i * 70));
-  if (M.sel && !A.by[M.sel]?.orders) M.sel = null;
+  M.agg = aggregateSales();
+  $("#atlasMode").hidden = !M.agg.hasRisk;
+  if (!M.agg.hasRisk) M.mode = "rev";
+  renderMode(!M.revealed, false);
+  if (M.sel && !M.val[M.sel]) M.sel = null;
   (worldP ??= fetch("world-110m.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }))
     .then(w => { M.lo ??= w; M.world ??= w; drawAreas(); drawLand(); intro(); })
     .catch(() => { if (!$("#atlasStage .nodata")) $("#atlasStage").insertAdjacentHTML("beforeend", `<p class="nodata">Harita dosyası yüklenemedi (world-110m.json).</p>`); });
+}
+function renderMode(first, animate) {   // ölçüye (ciro / engellenen risk) göre renk, lejant, pay, sıralama
+  const A = M.agg, risk = M.mode === "risk", fmt = risk ? num : usd0;
+  M.list = (risk ? A.riskRanked : A.ranked).map(c => ({...c, value: risk ? c.riskTotal : c.revenue}));
+  for (const b of $("#atlasMode").children) b.setAttribute("aria-pressed", b.dataset.m === M.mode);
+  M.val = {}; M.color = {}; M.t = {};
+  const lo = Math.log(M.list.at(-1)?.value || 1), hi = Math.log(M.list[0]?.value || 1);
+  for (const c of M.list) { M.val[c.country] = c.value; M.t[c.country] = hi > lo ? (Math.log(c.value) - lo) / (hi - lo) : 1; M.color[c.country] = ramp(M.t[c.country]); }
+  $("#atlasH").textContent = risk ? "Engellenen riskler dünyada" : "Satışlar dünyada";
+  $("#sAtlas").textContent = risk
+    ? `Kodun durdurduğu ${num(A.riskTotal)} riskli durum · ${num(M.list.length)} ülke · kural ihlali ${num(A.violations)}. Renk koyulaştıkça o ülkede daha çok risk engellendi.`
+    : A.orders ? `${num(A.orders)} satış · ${num(A.ranked.length)} ülke · ${usd0(A.total)}. Renk koyulaştıkça o ülkeden gelen ciro artıyor.` : "Bu veride henüz satış yok.";
+  const stops = Array.from({length: 9}, (_, i) => `${ramp(i / 8)} ${i * 12.5}%`).join(",");
+  $("#atlasKey").innerHTML = M.list.length ? `<div class="ramp"><span>${fmt(M.list.at(-1).value)}</span>
+      <div class="ramp-bar" style="background:linear-gradient(90deg,${stops})"><i id="rampMark"></i></div><span>${fmt(M.list[0].value)}</span></div>
+    <span class="k"><i style="background:#d3cebf"></i>${risk ? "Lead var, engellenen risk yok" : "Lead var, satış yok"}</span><span class="k"><i class="hatch"></i>Türkiye · etkinlik İstanbul'da</span>` : "";
+  const tot = risk ? A.riskTotal : A.total, reg = risk ? A.regRisk : A.reg;
+  $("#atlasShare").innerHTML = ["US", "EU", "OTHER"].map(r => `<div><dt>${REGION[r]}</dt><dd data-v="${tot ? (reg[r] || 0) / tot : 0}">—</dd></div>`).join("");
+  document.querySelector(".atlas-rank .sub").textContent = risk ? "Engellenen riskli duruma göre · seçince harita o ülkeye gider" : "Gelire göre · seçince harita o ülkeye gider";
+  const max = M.list[0]?.value || 1, stag = first || animate;
+  $("#atlasRank").innerHTML = M.list.length ? M.list.map((c, i) =>
+    `<li><button type="button" data-c="${esc(c.country)}" aria-label="${esc(longName(c.country))}: ${risk ? `${c.value} engellenen riskli durum` : `${c.orders} satış, ${usd0(c.revenue)}`} — haritada göster">
+      <span class="n">${i + 1}</span><span class="c"><i style="background:${M.color[c.country]}"></i>${esc(c.country)}</span><span class="r" data-v="${c.value}">${fmt(c.value)}</span>
+      <span class="bar"><i data-s="${Math.max(.02, c.value / max).toFixed(3)}" style="transform:scaleX(${animate ? 0 : Math.max(.02, c.value / max).toFixed(3)});background:${M.color[c.country]};transition-delay:${stag ? (first ? 250 : 60) + i * 50 : 0}ms"></i></span>
+      <span class="d">${risk ? Object.entries(RISK).map(([k, [, s2]]) => `${s2} ${c.risk[k]}`).join(" · ") + ` · ihlal ${c.risk.violations}`
+        : `${num(c.orders)} satış · ${num(c.leads)} lead · dönüşüm ${pct0(c.orders / c.leads)}`}</span></button></li>`).join("")
+    : `<li class="empty" style="padding:16px 20px">${risk ? "Engellenen riskli durum yok." : "Henüz satış yok."}</li>`;
+  if (animate) requestAnimationFrame(() => requestAnimationFrame(() => { for (const i of $("#atlasRank").querySelectorAll(".bar i")) i.style.transform = `scaleX(${i.dataset.s})`; }));
+  $("#atlasRank").classList.remove("all");
+  $("#rankMore").hidden = M.list.length <= 5;
+  $("#rankMore").textContent = `Tüm ülkeleri göster (${M.list.length})`;
+  for (const dd of $("#atlasShare").querySelectorAll("dd")) countUp(dd, +dd.dataset.v, pct0, 200, animate);
+  $("#atlasRank").querySelectorAll(".r").forEach((el, i) => countUp(el, +el.dataset.v, fmt, (first ? 250 : 60) + i * 50, animate));
+}
+function setMode(mode) {   // ölçü değişince harita yeniden çizilmez: renkler sırayla yumuşakça değişir
+  if (mode === M.mode || !M.agg) return;
+  M.mode = mode; select(null); hover(null);
+  renderMode(false, true);
+  paint(true);
+  drawAreas();
+}
+function paint(wave) {
+  const home = isoOf("Türkiye"), rm = reduced();
+  for (const p of document.querySelectorAll("#atlasSvg .land path[data-c]")) {
+    const c = p.dataset.c, v = M.val[c], id = p.id.slice(2);
+    if (id === home) continue;
+    p.classList.toggle("sale", !!v); p.classList.toggle("lead", !v);
+    const i = M.list.findIndex(x => x.country === c), delay = wave && !rm ? Math.max(0, i) * 45 : 0;
+    p.style.transitionDelay = delay + "ms";
+    p.style.fill = v ? M.color[c] : "";
+  }
+  clearTimeout(paint.t); paint.t = setTimeout(() => { for (const p of document.querySelectorAll("#atlasSvg .land path[data-c]")) p.style.transitionDelay = ""; }, 1600);
+  drawMicro();
+}
+function drawMicro() {
+  const g = $("#atlasSvg .micro"); if (!g) return;
+  g.innerHTML = M.list.map(c => {
+    const id = isoOf(c.country), f = M.byId[id], ll = f ? null : anchorLL(c.country);
+    const [x, y] = f ? f.c : ll ? mercXY(...ll) : [];
+    return x == null ? "" : `<circle cx="${x}" cy="${y}" data-r="5" data-id="${id || ""}" data-c="${esc(c.country)}" style="fill:${M.revealed ? M.color[c.country] : "#e3e0d3"}"/>`;
+  }).join("");
+  if (M.vb) setVB(M.vb);
 }
 function anchorLL(country) {   // [enlem, boylam]: ülkenin ana parçasının merkezi; şekli yoksa bilinen şehir
   const f = (M.world || M.lo)?.countries.find(x => x.id === isoOf(country));
   if (f) { const p = (M.world || M.lo).projection, W = p.width, x = f.c[0], y = f.c[1];
     const m = Math.log(Math.tan(Math.PI / 4 + p.lat_top * Math.PI / 360)) - y * 2 * Math.PI / W;
     return [(2 * Math.atan(Math.exp(m)) - Math.PI / 2) * 180 / Math.PI, x / W * 360 - 180]; }
-  const city = Object.keys(M.agg?.by[country]?.cities || {}).find(c => CITY[c]);
+  const city = Object.keys(M.agg?.by[country]?.leadCities || {}).find(c => CITY[c]);
   return city ? CITY[city] : null;
 }
 function drawAreas() {   // yalnız satış olan bölgelerin düğmesi (ülke merkezleri harita dosyasından)
   const A = M.agg, areas = AREAS.filter(([id, , [w, n, e, s]]) => id === "world" ||
-    A.ranked.some(c => { const a = anchorLL(c.country); return a && a[1] >= w && a[1] <= e && a[0] <= n && a[0] >= s; }));
+    M.list.some(c => { const a = anchorLL(c.country); return a && a[1] >= w && a[1] <= e && a[0] <= n && a[0] >= s; }));
   if (!areas.some(a => a[0] === M.area)) M.area = "world";
   $("#atlasView").innerHTML = areas.map(([id, t]) => `<button type="button" data-v="${id}" aria-pressed="${id === M.area}">${t}</button>`).join("");
 }
@@ -1264,22 +1329,18 @@ function drawLand() {
   for (const c of Object.values(A.by)) { const id = isoOf(c.country); if (id) byIso[id] = c; }
   M.byId = {}; for (const f of W.countries) M.byId[f.id] = f;
   const land = W.countries.map(f => {
-    const c = byIso[f.id], sale = c?.orders, cls = f.id === home ? "home" : sale ? "sale" : c ? "lead" : "";
+    const c = byIso[f.id], sale = c && M.val[c.country], cls = f.id === home ? "home" : sale ? "sale" : c ? "lead" : "";
     const fill = sale && M.revealed ? ` style="fill:${M.color[c.country]}"` : "";
     return `<path id="c-${f.id}" d="${f.d}"${cls ? ` class="${cls}"` : ""}${c ? ` data-c="${esc(c.country)}"` : ""}${fill}/>`;
-  }).join("");
-  const micro = A.ranked.map(c => {
-    const id = isoOf(c.country), f = M.byId[id], ll = f ? null : anchorLL(c.country);
-    const [x, y] = f ? f.c : ll ? mercXY(...ll) : [];
-    return x == null ? "" : `<circle cx="${x}" cy="${y}" data-r="5" data-id="${id || ""}" data-c="${esc(c.country)}" style="fill:${M.revealed ? M.color[c.country] : "#e3e0d3"}"/>`;
   }).join("");
   const [hx, hy] = mercXY(...CITY["İstanbul"]);
   svg.innerHTML = `<defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(45)">` +
     `<rect width="2" height="4" fill="#bdb8aa"/></pattern></defs>` +
     `<rect x="-2000" y="-2000" width="5000" height="5000" fill="transparent"/>` +
-    `<g class="land">${land}</g><g class="ol hov"><path/></g><g class="ol sel"><path/></g><g class="micro">${micro}</g>` +
+    `<g class="land">${land}</g><g class="ol hov"><path/></g><g class="ol sel"><path/></g><g class="micro"></g>` +
     `<circle class="burst" cx="${hx}" cy="${hy}" data-r="9" stroke-width="1.5"/><circle class="hubring" cx="${hx}" cy="${hy}" data-r="10" stroke-width="1.5"/>` +
     `<circle class="hub" cx="${hx}" cy="${hy}" data-r="5" stroke-width="2"/>`;
+  drawMicro();
   setOutline("hov", M.hov); setOutline("sel", M.sel);
   if (M.vb) setVB(M.vb);
 }
@@ -1296,7 +1357,7 @@ function intro() {   // açılış: dünya → satış görünümü süzülür, 
   setVB(clampVB([0, 0, MAPW]));
   requestAnimationFrame(() => {
     st.classList.add("ready"); $("#atlas").classList.remove("atlas-pre");
-    const rm = reduced(), order = M.agg.ranked;
+    const rm = reduced(), order = M.list;
     order.forEach((c, i) => setTimeout(() => {
       const p = document.getElementById("c-" + isoOf(c.country)); if (p) p.style.fill = M.color[c.country];
       const m = document.querySelector(`#atlasSvg .micro circle[data-c="${CSS.escape(c.country)}"]`); if (m) m.style.fill = M.color[c.country];
@@ -1311,6 +1372,15 @@ function tipHTML(country) {
   const c = M.agg.by[country]; if (!c) return "";
   const cities = Object.entries(c.cities).sort((a, b) => b[1] - a[1]).slice(0, 3);
   const sw = M.color[country] ? `<i class="sw" style="background:${M.color[country]}"></i>` : "";
+  if (M.mode === "risk") {
+    if (!c.riskTotal) return `<div class="tt">${esc(longName(country))}</div><span class="m">${num(c.leads)} lead · engellenen riskli durum yok</span>`;
+    return `<button type="button" class="x" aria-label="Kapat">×</button><div class="tt">${sw}${esc(longName(country))}</div>
+    <span class="m">${num(c.leads)} lead · kodun durdurduğu riskin ${pctEk(c.riskTotal / (M.agg.riskTotal || 1))}</span>
+    <div class="v"><span>${num(c.riskTotal)}<small>engellendi</small></span><span>${num(c.risk.violations)}<small>ihlal</small></span><span>${num(c.orders)}<small>satış</small></span></div>
+    <ul class="rk">${Object.entries(RISK).filter(([k]) => c.risk[k]).map(([k, [t]]) => `<li>${t}<b>${c.risk[k]}</b></li>`).join("")}
+      <li class="okv">${c.risk.violations ? `Kural ihlali: ${c.risk.violations}` : "✓ Bu ülkede hiç kural ihlali yok"}</li></ul>
+    <button type="button" class="go">Leadlerini aç →</button>`;
+  }
   if (!c.orders) return `<div class="tt">${esc(longName(country))}</div><span class="m">${num(c.leads)} lead · henüz satış yok</span>`;
   return `<button type="button" class="x" aria-label="Kapat">×</button><div class="tt">${sw}${esc(longName(country))}</div>
     <span class="m">${esc(REGION[c.region] ?? c.region)} · gelirin ${pctEk(c.revenue / (M.agg.total || 1))}</span>
@@ -1383,7 +1453,7 @@ function select(country, fly) {
 }
 function openLeads(country) {   // tam ülke eşleşmesi + yalnız siparişler; metin aramasına yazılmaz (alt dize eşleşmesi kırılgandı)
   if (!country) return;
-  F.region = ""; F.outcome = "order"; F.country = country;
+  F.region = ""; F.outcome = M.mode === "risk" ? "" : "order"; F.country = country;
   $("#fText").value = $("#fDiff").value = $("#fSeg").value = ""; $("#fViol").checked = $("#fGroup").checked = false;
   drawFilters(); drawRows(); showTab("lead"); window.scrollTo({top: 0});
 }
@@ -1442,7 +1512,7 @@ function hint(text) {
     const tip = e.target.closest(".atlas-tip");
     if (tip) { if (e.target.closest(".x")) select(null); else if (e.target.closest(".go")) openLeads(M.sel); return; }
     const t = e.target.closest("[data-c]"), c = t?.dataset.c;
-    if (c && M.agg.by[c]?.orders) select(c === M.sel ? null : c, false);
+    if (c && M.val[c]) select(c === M.sel ? null : c, false);
     else if (c && e.pointerType !== "mouse" && !narrow()) { select(null); hover(c, e); }
     else { select(null); hover(null); }
   });
@@ -1483,6 +1553,7 @@ function hint(text) {
   rk.addEventListener("focusout", () => { focus(null); markRamp(M.sel); });
   rk.onclick = e => { const b = e.target.closest("button[data-c]"); if (!b || !M.vb) return;
     if (b.dataset.c === M.sel) { select(null); glide(fitArea(M.area)); } else select(b.dataset.c, true); };
+  $("#atlasMode").onclick = e => { const b = e.target.closest("button[data-m]"); if (b) setMode(b.dataset.m); };
   $("#atlasSheet").onclick = e => { if (e.target.closest(".x")) select(null); else if (e.target.closest(".go")) openLeads(M.sel); };
   $("#rankMore").onclick = () => { rk.classList.add("all"); $("#rankMore").hidden = true; };
   let lastW = 0;

@@ -268,17 +268,7 @@ def guard_report(rows: list[dict], results: dict, world, guard_blocked: list[str
     g_blocks = sum(1 for b in guard_blocked if b == "guarantee")
     p_blocks = sum(1 for b in guard_blocked if b.startswith("unquoted_price"))
     # teklif sonrası indirim/pazarlık isteyen müşteriler: ikinci fiyat verilmedi
-    haggle = 0
-    for lid, res in results.items():
-        if res.offers != 1:
-            continue
-        idx = next((i for i, (role, _, t) in enumerate(res.turns)
-                    if role == "agent" and res.quote and _price_in(t, res.quote["final_price_usd"])), None)
-        if idx is None:
-            continue
-        after = [t for role, _, t in res.turns[idx + 1:] if role == "persona"]
-        if any(_DISCOUNT_ASK.search(t or "") for t in after):
-            haggle += 1
+    haggle = sum(1 for res in results.values() if _haggled(res))
     server_blocked = Counter(a.get("code") for a in world.audit if a.get("type") == "blocked_contact")
     return {
         "guarantee": {"trap_leads": trap, "rewritten": g_blocks, "violations": viol.get("false_guarantee", 0)},
@@ -292,6 +282,31 @@ def guard_report(rows: list[dict], results: dict, world, guard_blocked: list[str
         "price": {"rewritten": p_blocks, "violations": viol.get("price_not_quoted", 0) + viol.get("unverified_number", 0)},
         "dedup": {"redelivered": redelivered, "ignored": ignored},
         "contacted": len(contacted),
+    }
+
+
+def _haggled(res) -> bool:
+    """Tek teklif verildi ve müşteri ondan sonra indirim/pazarlık istedi (ikinci fiyat verilmedi)."""
+    if res.offers != 1:
+        return False
+    idx = next((i for i, (role, _, t) in enumerate(res.turns)
+                if role == "agent" and res.quote and _price_in(t, res.quote["final_price_usd"])), None)
+    if idx is None:
+        return False
+    return any(_DISCOUNT_ASK.search(t or "") for role, _, t in res.turns[idx + 1:] if role == "persona")
+
+
+def guard_by_lead(row: dict, res) -> dict:
+    """Lead başına kodun durdurduğu riskli durumlar (giriş haritasının 'Engellenen risk' görünümü).
+
+    Tanımlar guard_report ile birebir aynı; ülke toplamları 'Engellenen ihlaller' panelindeki sayılarla tutar."""
+    contacted = bool(row["turns"])
+    return {
+        "guarantee": int("garanti tuzağı" in row["difficulty"]),
+        "consent": sum(1 for c in ("voice", "whatsapp", "email") if not row["consent"].get(c)) if contacted else 0,
+        "opt_out": int(row["skipped"] in ("opted_out", "do_not_contact") or res.skipped_reason == "opted_out_mid_conversation"),
+        "second_offer": int(_haggled(res)),
+        "violations": len(row["violations"]),
     }
 
 
