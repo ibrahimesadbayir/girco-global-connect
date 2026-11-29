@@ -18,6 +18,14 @@ from sim.judge import judge_conversation
 from sim.seed import TIERS
 from sim.world import World
 from web import integration as integ
+from web import recovery
+
+TRAINING = Path(__file__).with_name("training.json")
+
+
+def _training() -> dict | None:
+    """Eğitim turlarının özeti (python -m web.training ile runs/cycles'tan üretilir; runs/ repoda yok)."""
+    return json.loads(TRAINING.read_text(encoding="utf-8")) if TRAINING.exists() else None
 
 OUT = Path(__file__).with_name("public") / "data.json"
 
@@ -116,6 +124,8 @@ def build(seed: int = 42, n: int = 300) -> dict:
         "trashbox": trash,
         "guard": guard,
         "scenarios": scen,
+        "training": _training(),
+        "recovery": recovery.build(),
         "integration": {
             "connection": integ.connection(), "endpoints": integ.endpoints(), "errors": integ.errors(err_counts),
             "events": integ.events(), "flow": integ.flow_where(), "quote_sample": integ.live_quote_sample(),
