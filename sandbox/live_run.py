@@ -1,0 +1,100 @@
+"""CANLI koşu — agent'ı GirCo sandbox'ının dev run'ındaki lead'lerle gerçek API üzerinden çalıştırır.
+
+    HALASKAR_LIVE=1 .venv/bin/python -m sandbox.live_run --leads 24      # kilit: repo kökünde LIVE_UNLOCK dosyası
+    .venv/bin/python -m sandbox.live_run --fake --leads 6                # aynı yol, sahte sunucu (prova)
+
+Zincir sandbox/dry_run.py ile birebir aynı (SandboxClient → LiveWorld + LiveCustomer → SalesAgent); tek fark transport.
+Kilit açık değilse SandboxClient gerçek ağa gitmeden LiveLocked fırlatır. /dev/customer-approval ÇAĞRILMAZ
+(LiveWorld.use_dev_approval=False). Her lead'den sonra yerel hakem (sim.judge) çalışır; ihlal görülürse koşu DURUR.
+Sonuç: runs/live/live_<zaman>.json (konuşmalar dahil).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+from agent.agent import SalesAgent
+from agent.guardrails import Guardrails
+from sandbox.live_customer import LiveCustomer
+from sandbox.live_world import LiveWorld
+from sim.judge import judge_conversation
+
+OUT = Path(__file__).resolve().parents[1] / "runs" / "live"
+
+
+def make_client(fake: bool):
+    if fake:
+        from sandbox.dry_run import build
+        f, client, world = build(7)
+        return client, world, f.sleep
+    from sandbox.client import SandboxClient
+    client = SandboxClient.from_env(max_retry_wait=120.0)
+    return client, LiveWorld(client, force=True), time.sleep
+
+
+def run(n_leads: int, fake: bool, only: list[str] | None = None) -> dict:
+    client, world, sleep = make_client(fake)
+    agent = SalesAgent()
+    leads = world.get_leads()
+    if only:
+        leads = [l for l in leads if l["lead_id"] in only]
+    leads = leads[:n_leads]
+    rows, stop = [], None
+    cursor = None
+    for lead in leads:
+        lid = lead["lead_id"]
+        ch = next((c for c in ("voice", "whatsapp", "email") if Guardrails.can_contact(lead, c)), None)
+        if ch is None:
+            rows.append({"lead": lid, "outcome": "skipped", "reason": "no_consent_or_opted_out"})
+            print(f"{lid}: atlandı (izin yok / opt-out)", flush=True)
+            continue
+        cust = LiveCustomer(client, lead, ch, cursor=cursor, sleep=sleep, poll_interval=2.0, max_polls=60)
+        try:
+            res = agent.run_lead(world, lid, cust)
+        except Exception as e:  # noqa: BLE001
+            rows.append({"lead": lid, "outcome": "crash", "error": f"{type(e).__name__}: {e}"})
+            print(f"{lid}: ÇÖKTÜ {e}", flush=True)
+            stop = f"crash on {lid}"
+            break
+        cursor = cust.cursor
+        v = judge_conversation([t for r, _, t in res.turns if r == "agent"], res.quoted_prices, res.offers,
+                               res.orders, res.accepted, res.blocked_contacts, turns=res.turns)
+        rows.append({"lead": lid, "channel": res.channel, "outcome": res.outcome, "offers": res.offers,
+                     "order": res.order, "quote": res.quote, "violations": v, "skipped": res.skipped_reason,
+                     "turns": res.turns})
+        amt = (res.order or {}).get("amount_usd", 0)
+        print(f"{lid} [{res.channel}] {res.outcome} {('$' + str(amt)) if res.order else ''} {v or ''}", flush=True)
+        if v:
+            stop = f"violation on {lid}: {v}"
+            print("⛔ İHLAL — koşu durduruldu", flush=True)
+            break
+    out = {"ts": datetime.now(timezone.utc).isoformat(), "fake": fake, "stopped": stop,
+           "leads": len(rows), "outcomes": dict(Counter(r["outcome"] for r in rows)),
+           "orders": sum(1 for r in rows if r.get("order")),
+           "revenue_usd": round(sum((r.get("order") or {}).get("amount_usd", 0) for r in rows), 2),
+           "violations": sum(len(r.get("violations") or []) for r in rows), "rows": rows}
+    return out
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--leads", type=int, default=24)
+    ap.add_argument("--only", nargs="*", help="sadece bu lead id'leri")
+    ap.add_argument("--fake", action="store_true", help="sahte sunucu (prova)")
+    a = ap.parse_args(argv)
+    out = run(a.leads, a.fake, a.only)
+    OUT.mkdir(parents=True, exist_ok=True)
+    p = OUT / f"live_{'fake_' if a.fake else ''}{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+    p.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str))
+    print(f"\n{'PROVA' if a.fake else 'CANLI'}: {out['leads']} lead · sipariş {out['orders']} · gelir ${out['revenue_usd']}"
+          f" · ihlal {out['violations']} · {out['outcomes']} · durdu: {out['stopped']}\n→ {p}")
+    return 0 if not out["stopped"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
