@@ -66,7 +66,7 @@ def is_strict_yes(text: str | None) -> bool:
 
 
 def is_opt_out(text: str | None) -> bool:
-    return bool(_OPT_OUT.search(text or ""))
+    return bool(_OPT_OUT.search((text or "").replace("’", "'").replace("‘", "'")))
 
 
 # ---------------------------------------------------------------- olay şekli (toleranslı)

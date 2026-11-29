@@ -125,6 +125,16 @@ FAQ = [
     ("refund", r"iade|refund|cancel|iptal",
      "İade kuralı: etkinliğe 30 günden fazla süre varken kısmi iade yapılıyor; son 30 günde iade yok.",
      "Refund rule: a partial refund applies more than 30 days before the event; no refund within the last 30 days."),
+    ("dates", r"tarih\w*\s*(kesin|belli|net|değiş)|kesin mi|dates?\s*(confirmed|final|fixed)|when is (it|the event)|hangi tarih",
+     "Etkinlik 15–16 Mayıs 2027'de İstanbul'da, iki gün olarak planlandı.",
+     "The event is planned for 15–16 May 2027 in Istanbul, over two days."),
+    ("sector_fit", r"sektör\w*|sector|industry|alanım\w*|benim (alanıma|işime)|relevant (to|for) (me|my)|uygun olacak mı",
+     "Program dört tema üzerine kurulu: Founder & Investor Networking, AI & Technology, Cross-Border Entrepreneurship ve "
+     "Startup Showcase; networking alanlarında farklı sektörlerden Türk kurucu, yatırımcı ve teknoloji profesyonelleri "
+     "bir arada. Sektörünüzden belirli kişilerle tanışma garanti edilmez.",
+     "The programme is built on four themes: Founder & Investor Networking, AI & Technology, Cross-Border "
+     "Entrepreneurship and the Startup Showcase; the networking areas bring together Turkish founders, investors and tech "
+     "professionals from different sectors. Meeting specific people from your sector isn't guaranteed."),
     ("language", r"ingilizce|english|türkçe|turkish|dil\b|language",
      "Program Türkçe ve İngilizce; hangi dilde rahatsanız öyle devam edebiliriz.",
      "The programme runs in Turkish and English, and we can continue in whichever you prefer."),

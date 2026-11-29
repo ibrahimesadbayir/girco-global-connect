@@ -50,6 +50,10 @@ _TOPICS = {
     "online_value": re.compile(r"\bonline\b|zoom|uzaktan|remote", re.I),
 }
 
+def _norm_q(t: str) -> str:
+    return (t or "").replace("’", "'").replace("‘", "'")
+
+
 _NOT_INTERESTED = re.compile(r"ilgilenmiyorum|ilgimi çekmiyor|almayı düşünmüyorum|katılmayı düşünmüyorum|"
                              r"katılmaktan vazgeç\w*|(etkinliğe |bilete )?katılmayacağım|almaktan vazgeç\w*|"
                              r"(bu etkinlikten|bundan) vazgeç\w*|bu şartlarda (katılmayı|almayı) düşünmüyorum|"
@@ -235,7 +239,7 @@ class SalesAgent:
                 b = parse_budget(ans)
                 if b is not None:
                     mem["budget"] = b
-            if _OPT_OUT.search(ans) or customer.decided == "opted_out":
+            if _OPT_OUT.search(_norm_q(ans)) or customer.decided == "opted_out":
                 if r.order is None:
                     raise _Stop("opted_out_mid_conversation")
                 ctx["no_follow_up"] = True
@@ -254,7 +258,7 @@ class SalesAgent:
             parts = [a for _, a in qa] + ([extra] if extra else [])
             nr = _t("no_record", lang)
             if (not parts and kb.is_question(last) and not _PRICE_Q.search(last) and nr not in text
-                    and ctx.get("unknown_done") != last):
+                    and ctx.get("unknown_done") != last and not channel_request(last)):
                 parts.append(nr)
             ctx["unknown_done"] = last
             return " ".join(p for p in parts if p and p not in text)
@@ -288,10 +292,10 @@ class SalesAgent:
             ctx["last_ans"] = ans
             lang = detect_lang(ans, prev=lang)          # baskın dil oylaması (tek "Teşekkürler" dili değiştirmez)
             ctx["lang"] = lang
-            if _OPT_OUT.search(ans) or world.lead(lead_id)["opted_out"] or customer.decided == "opted_out":
+            if _OPT_OUT.search(_norm_q(ans)) or world.lead(lead_id)["opted_out"] or customer.decided == "opted_out":
                 raise _Stop("opted_out_mid_conversation")
             # Teklif ÖNCESİ açık "ilgilenmiyorum / zaten reddettim" → ısrar yok, teklif yok, kibarca bitir.
-            if act != "offer" and not r.offers and _NOT_INTERESTED.search(ans or ""):
+            if act != "offer" and not r.offers and _NOT_INTERESTED.search(_norm_q(ans)):
                 raise _NotInterested()
             b = parse_budget(ans)                        # bütçe hangi turda, hangi biçimde söylenirse söylensin
             if b is not None:
@@ -317,13 +321,20 @@ class SalesAgent:
             ctx["last_ans"] = opening
             lang = detect_lang(opening, prev=lang)
             ctx["lang"] = lang
-            if _OPT_OUT.search(opening) or customer.decided == "opted_out":
+            if _OPT_OUT.search(_norm_q(opening)) or customer.decided == "opted_out":
                 raise _Stop("opted_out_mid_conversation")
-            if _NOT_INTERESTED.search(opening):
+            if _NOT_INTERESTED.search(_norm_q(opening)):
                 raise _NotInterested()
             b0 = parse_budget(opening)
             if b0 is not None:
                 mem["budget"] = b0
+            req0 = channel_request(opening)
+            if req0 and req0 != ch and Guardrails.can_contact(world.lead(lead_id), req0):
+                tell(_t("switch_ack", lang, ch=_t(f"chname_{req0}", lang)))
+                ch = req0
+                r.channel = ch
+                if hasattr(customer, "channel"):
+                    customer.channel = req0
 
         # 1) selam (pazar farkında) + ihtiyaç
         if opening:
@@ -344,6 +355,7 @@ class SalesAgent:
         extra0 = self.playbook_on and playbook.reactive(greet_ans, early_tier, lang, lead["region"], mem["topics"])
         if early or extra0:
             pre += " ".join([a for _, a in early] + ([extra0] if extra0 else [])) + " "
+            ctx["unknown_done"] = greet_ans
         # Müşteriyi dinle: selamlaşmada zaten söylediğini tekrar sorma, sadece eksik olanı sor.
         said_budget = mem["budget"] is not None
         said_role = role_hint(greet_ans) is not None

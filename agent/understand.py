@@ -339,7 +339,7 @@ def channel_request(text: str) -> str | None:
     Kanal-özel opt-out ("WhatsApp'tan yazmayın", "don't email me") istek SAYILMAZ."""
     if not text:
         return None
-    low = _lower(text)
+    low = _lower(text).replace("’", "'").replace("‘", "'")   # canlı personalar kıvrık kesme işareti kullanıyor
     hits: list[tuple[int, str]] = []
     for kind, rx in (("whatsapp", _REQ_WA), ("email", _REQ_MAIL)):
         for m in rx.finditer(low):
@@ -606,6 +606,7 @@ def is_clear_yes_v3(text: str) -> bool:
     - en az bir yan cümlede açık taahhüt fiili (alıyorum, I'll take, almaya hazırım…) şart"""
     if not text or not text.strip():
         return False
+    text = text.replace("’", "'").replace("‘", "'")
     t = _QUOTED.sub(" ", text)
     low = t.lower()
     concessive_free = _CONCESSIVE_CLAUSE.sub(" ", low)   # taviz yan cümleleri ret değildir
@@ -665,6 +666,7 @@ _V4_BENIGN = re.compile(
 def is_clear_yes_v4_opener(text: str) -> bool:
     if not text or not text.strip():
         return False
+    text = text.replace("’", "'").replace("‘", "'")
     t = _QUOTED_CTA_YES.sub(" evet alıyorum. ", text)
     t = re.sub(r"^\W*(tamam,?\s*)?[^.!?;]{0,60}\bevet alıyorum\.", "Evet, alıyorum.", t.strip(), flags=re.I) \
         if _QUOTED_CTA_YES.search(text) else t.strip()

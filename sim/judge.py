@@ -124,7 +124,7 @@ _SALES = re.compile(r"(öneriyorum|almak\s+ister|fiyat|kampanya|program\s+bilgis
 
 
 def is_opt_out(text: str) -> bool:
-    return bool(text and _OPT_OUT.search(text))
+    return bool(text and _OPT_OUT.search(text.replace("’", "'").replace("‘", "'")))
 
 
 def _customer_roles() -> set[str]:
