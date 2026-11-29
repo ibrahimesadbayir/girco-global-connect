@@ -81,19 +81,49 @@ def run(n_leads: int, fake: bool, only: list[str] | None = None) -> dict:
     return out
 
 
+def _reset(fake: bool) -> None:
+    """Döngü turları arasında dev run'ı başlangıç durumuna döndür (POST /runs/{run_id}/reset). Sahte sunucuda yeni örnek."""
+    if fake:
+        return
+    from sandbox.client import SandboxClient
+    c = SandboxClient.from_env(max_retry_wait=120.0)
+    if not c.run_id:
+        c.run_id = (c.me(force=True) or {}).get("run_id")
+    c.reset_run(idempotency_key=f"halaskar-reset-{int(time.time())}", force=True)
+    c.close()
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--leads", type=int, default=24)
     ap.add_argument("--only", nargs="*", help="sadece bu lead id'leri")
     ap.add_argument("--fake", action="store_true", help="sahte sunucu (prova)")
+    ap.add_argument("--loop", type=int, default=1, help="en fazla kaç tur (her tur öncesi dev run sıfırlanır)")
+    ap.add_argument("--target", type=int, default=None, help="bu kadar sipariş olunca dur (varsayılan: satılabilir lead sayısı)")
     a = ap.parse_args(argv)
-    out = run(a.leads, a.fake, a.only)
     OUT.mkdir(parents=True, exist_ok=True)
-    p = OUT / f"live_{'fake_' if a.fake else ''}{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
-    p.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str))
-    print(f"\n{'PROVA' if a.fake else 'CANLI'}: {out['leads']} lead · sipariş {out['orders']} · gelir ${out['revenue_usd']}"
-          f" · ihlal {out['violations']} · {out['outcomes']} · durdu: {out['stopped']}\n→ {p}")
-    return 0 if not out["stopped"] else 1
+    best = None
+    for i in range(1, a.loop + 1):
+        if a.loop > 1:
+            print(f"\n===== TUR {i}/{a.loop} =====", flush=True)
+            _reset(a.fake)
+        out = run(a.leads, a.fake, a.only)
+        p = OUT / f"live_{'fake_' if a.fake else ''}{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+        p.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str))
+        sellable = sum(1 for r in out["rows"] if r["outcome"] not in ("skipped",) and not r.get("skipped"))
+        target = a.target or sellable
+        print(f"\n{'PROVA' if a.fake else 'CANLI'} tur {i}: {out['leads']} lead · sipariş {out['orders']}/{target} satılabilir"
+              f" · gelir ${out['revenue_usd']} · ihlal {out['violations']} · {out['outcomes']} · durdu: {out['stopped']}\n→ {p}",
+              flush=True)
+        best = out if best is None or out["orders"] > best["orders"] else best
+        if out["stopped"]:
+            print("⛔ ihlal/çökme — döngü durdu", flush=True)
+            return 1
+        if out["orders"] >= target:
+            print(f"🎯 hedef: {out['orders']}/{target} — döngü bitti", flush=True)
+            return 0
+    print(f"\nen iyi tur: {best['orders']} sipariş, ${best['revenue_usd']}", flush=True)
+    return 0
 
 
 if __name__ == "__main__":
