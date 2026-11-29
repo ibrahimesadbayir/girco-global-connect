@@ -120,9 +120,9 @@ T = {
                       "person are a strong start for your career. Does that sound relevant?"),
     "value_detail": ("{company} için hedefiniz {goal}; ", "With {company} in mind, "),
 
-    "offer": ("Özetle: size {tier} öneriyorum; {scope} dahil. Nihai fiyatı ${price:.2f} (USD){camp}; uçak, konaklama ve vize "
+    "offer": ("Özetle: size {tier} öneriyorum; {scope} dahil. Tek kişilik biletin nihai fiyatı ${price:.2f} (USD){camp}; uçak, konaklama ve vize "
               "hariç. Almak ister misiniz? Onaylıyorsanız \"Evet, alıyorum\" demeniz yeterli.",
-              "To sum up: I'd recommend the {tier}; it includes {scope}. The final price is ${price:.2f} (USD){camp}; flights, "
+              "To sum up: I'd recommend the {tier}; it includes {scope}. The final price for one pass is ${price:.2f} (USD){camp}; flights, "
               "accommodation and visas are not included. Would you like to get it? If so, just say \"Yes, I'll take it\"."),
     "camp": (" ({code} kampanyasıyla)", " (with the {code} campaign)"),
     "confirmed": ("Harika, siparişiniz oluşturuldu. Özeti {ch} üzerinden de iletiyorum.",

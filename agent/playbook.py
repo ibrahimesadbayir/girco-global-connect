@@ -17,7 +17,7 @@ _CACHE: dict = {}
 
 # oyun kitabı gerçek kimliği → kb.answers'ın konu anahtarı (aynı şeyi iki kez söylememek için)
 _TOPIC = {"faq:travel": "travel", "faq:guarantee": "guarantee", "faq:apply_before": "apply_before",
-          "faq:total_price": "total_price", "faq:currency": "currency", "faq:refund": "refund",
+          "faq:total_price": "total_price", "faq:currency": "currency", "faq:refund": "refund", "faq:investor_access": "investor_access",
           "faq:who_attends": "who_attends", "match:<bilet>": "matchmaking", "showcase": "showcase"}
 
 

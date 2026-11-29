@@ -54,7 +54,7 @@ RULES = {
                            r"kimler(in)? gel|who (will|is) (attend|com)|hangi yatırımcı|which investors|early-stage|"
                            r"co-?investor|deal|iş birliği|collaborat", ["value_networking", "faq:who_attends"]),
     "session_access": (r"oturum|session|program|agenda|ai &|ai ve|ai oturum|roundtable|lounge|networking etkinlik",
-                       ["sessions:<bilet>", "value_ai"]),
+                       ["sessions:<bilet>", "faq:investor_access", "value_ai"]),
     "tier_fit": (r"uygun mu|uygunluğ|eligib|fit for|which pass|hangi bilet|fark|differen|founder pass.?(in|e)? ",
                  ["cover:<bilet>"]),
     "total_price_fees": (r"vergi|tax|fee|ücret(ler)? dahil|toplam (fiyat|tutar)|total|\busd\b|\bcad\b|para birim|currency",

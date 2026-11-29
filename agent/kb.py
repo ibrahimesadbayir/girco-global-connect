@@ -71,11 +71,17 @@ def tier_summary(tier_id: str, lang: str, region: str | None = None) -> str:
     """Bilet adı + kapsam + girebildiği oturumlar + kapsam dışı — 'hangi bilet, neler dahil' sorusunun tam cevabı."""
     c = COVERAGE[tier_id]
     ses = ", ".join(sessions_for(tier_id, region))
+    # Community/Student: en sık ret sebebi "yatırımcı erişimi yok" (110. tur, %9) → ortak oturumları SORULMADAN söyle
+    shared = tier_id in ("pass_community", "pass_student")
     if lang == "tr":
         return (f"Size uygun bilet {TIER_NAME[tier_id]}: {c['incl'][0]} dahil; programda {ses} oturumlarına "
-                f"katılabilirsiniz. {c['excl'][0]} {c['who'][0]}")
+                f"katılabilirsiniz. {c['excl'][0]}"
+                + (" Main Stage ve AI Product Showcase ise yatırımcılar dahil bütün bilet sahiplerine açık ortak oturumlar."
+                   if shared else "") + f" {c['who'][0]}")
     return (f"The right pass for you is the {TIER_NAME[tier_id]}: it includes {c['incl'][1]}, and you can join "
-            f"{ses}. {c['excl'][1]} {c['who'][1]}")
+            f"{ses}. {c['excl'][1]}"
+            + (" The Main Stage and the AI Product Showcase are shared sessions open to every pass holder, investors included."
+               if shared else "") + f" {c['who'][1]}")
 
 
 # SSS — (anahtar kelime kalıbı, TR cevap, EN cevap). Fiyat sorusu burada YOK (fiyat sadece quote'tan).
@@ -128,6 +134,14 @@ FAQ = [
     ("student", r"öğrenci|student|\.edu",
      "Student Pass için aktif öğrenci belgesi veya .edu e-posta doğrulaması gerekiyor; doğrulama onayla kesinleşir.",
      "The Student Pass needs an active student ID or a verified .edu e-mail; it's confirmed after verification."),
+    ("investor_access", r"lounge|roundtable|investor access|yatırımcı(lar)?(la|yla) nasıl|meet (the )?investors|"
+                        r"yatırımcı erişim|yatırımcılarla (tanış|görüş)|how (would|will|can) i meet",
+     "Investor Lounge ve Investor Roundtable'lar Investor Pass'e özel. Ancak açılış ve kapanış Main Stage oturumları ile AI "
+     "Product Showcase bütün bilet sahiplerine, yatırımcılar dahil, açık; bu ortak oturumlarda yatırımcı ve kurucularla aynı "
+     "salonda olursunuz. Belirli biriyle görüşme garanti edilmez.",
+     "The Investor Lounge and Investor Roundtables are exclusive to the Investor Pass. But the opening and closing Main Stage "
+     "sessions and the AI Product Showcase are open to every pass holder, investors included, so you're in the same room as "
+     "investors and founders there. Meeting a specific person isn't guaranteed."),
     ("investor_pass", r"investor pass|yatırımcı bilet",
      "Investor Pass profil ve uygunluk değerlendirmesine tabi; otomatik onay anlamına gelmiyor.",
      "The Investor Pass is subject to a profile and eligibility review; it isn't automatically approved."),
