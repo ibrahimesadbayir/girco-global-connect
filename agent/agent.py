@@ -241,8 +241,31 @@ class SalesAgent:
                 ctx["no_follow_up"] = True
                 r.turns.append(("system", ch, "opt_out_after_order:no_follow_up"))
 
+        def pending_answers(text: str) -> str:
+            """Müşterinin SON sözündeki soru(lar) agent'ın bir sonraki cümlesinde cevaplanır (canlı personalar
+            cevaplanmayan soruyu ret sebebi sayıyor: 29 Kas canlı koşu, 'şirket faturası', 'iade koşulu')."""
+            last = ctx.get("last_ans") or ""
+            if not last:
+                return ""
+            qa = kb.answers(last, ctx.get("tier"), lang, mem["topics"], lead["region"])
+            for topic, _a in qa:
+                mem["topics"].add(topic)
+            extra = self.playbook_on and playbook.reactive(last, ctx.get("tier"), lang, lead["region"], mem["topics"])
+            parts = [a for _, a in qa] + ([extra] if extra else [])
+            nr = _t("no_record", lang)
+            if (not parts and kb.is_question(last) and not _PRICE_Q.search(last) and nr not in text
+                    and ctx.get("unknown_done") != last):
+                parts.append(nr)
+            ctx["unknown_done"] = last
+            return " ".join(p for p in parts if p and p not in text)
+
         def say(text: str, act: str, offer: dict | None = None) -> str:
             nonlocal lang, ch
+            pre_q = pending_answers(text)
+            if pre_q:
+                hello = ctx.get("hello", "")
+                text = (hello + " " + pre_q + " " + text[len(hello):].lstrip()) if hello and text.startswith(hello) \
+                    else pre_q + " " + text
             # LLM yazıcı (AGENT_WRITER): müşterinin son sözüne cevap veren doğal cümle; kural çiğnerse şablona dönülür
             hist = [(role, t) for role, _, t in r.turns if role in ("agent", "persona")]
             if ctx.get("writer") is not None:          # Claude yazıcı (sohbet başına oturum)
@@ -262,6 +285,7 @@ class SalesAgent:
             r.turns.append(("agent", ch, text))
             ans = customer.reply(text, act, offer) or ""
             r.turns.append(("persona", ch, ans))
+            ctx["last_ans"] = ans
             lang = detect_lang(ans, prev=lang)          # baskın dil oylaması (tek "Teşekkürler" dili değiştirmez)
             ctx["lang"] = lang
             if _OPT_OUT.search(ans) or world.lead(lead_id)["opted_out"] or customer.decided == "opted_out":
@@ -290,6 +314,7 @@ class SalesAgent:
                 opening = ""
         if opening:
             r.turns.append(("persona", ch, opening))
+            ctx["last_ans"] = opening
             lang = detect_lang(opening, prev=lang)
             ctx["lang"] = lang
             if _OPT_OUT.search(opening) or customer.decided == "opted_out":
@@ -304,6 +329,7 @@ class SalesAgent:
         if opening:
             greet_ans = opening
             pre = _t("hello", lang, name=lead["name"].split()[0], dates=seed.EVENT["dates"]) + " "
+            ctx["hello"] = pre.strip()
         else:
             greet_ans = say(_t("greet", lang, name=lead["name"].split()[0], dates=seed.EVENT["dates"],
                                loc=loc(lead, lang), channel=ch), "greet")
@@ -311,6 +337,7 @@ class SalesAgent:
         # Müşterinin ilk cevabındaki kaygı/soru, ihtiyaç sorusundan ÖNCE cevaplanır (duymazdan gelmek = opt-out riski)
         early_choice = choose_offer(lead, world.get_tickets(), mem["budget"], self.p)
         early_tier = early_choice["tier_id"] if early_choice else None
+        ctx["tier"] = early_tier
         early = kb.answers(greet_ans, early_tier, lang, mem["topics"], lead["region"])
         for topic, _a in early:
             mem["topics"].add(topic)
@@ -355,6 +382,7 @@ class SalesAgent:
         # 2b) teklif öncesi değer cümlesi: müşterinin pazarı + rolü (+ şirket/hedef) + önerilecek biletin kapsamı
         draft_choice = choose_offer(lead, world.get_tickets(), mem["budget"], self.p)
         draft_tier = draft_choice["tier_id"] if draft_choice else None
+        ctx["tier"] = draft_tier or ctx.get("tier")
         ans = say(value_line(lead, lang) + ((" " + kb.tier_summary(draft_tier, lang, lead["region"]))
                                             if draft_tier else ""), "value")
 
