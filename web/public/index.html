@@ -348,6 +348,76 @@ aside.drawer.open{transform:none;visibility:visible;transition:transform .22s ea
 .chdiv{align-self:stretch;display:flex;align-items:center;gap:12px;color:var(--ink-2);font-size:.875rem;font-weight:600;letter-spacing:.02em;margin:12px 0 2px}
 .chdiv::before,.chdiv::after{content:"";flex:1;border-top:1px solid var(--line-strong)}
 
+/* ---------- Giriş haritası (satış yapılan ülkeler → İstanbul) ---------- */
+body:not([data-tab=genel]) .atlas{display:none}
+.atlas{display:grid;grid-template-columns:minmax(0,1fr) 340px;padding:0;margin-bottom:20px;overflow:hidden}
+.atlas-map{padding:22px 24px 18px;min-width:0}
+.atlas-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 20px;flex-wrap:wrap}
+.atlas-top .sub{margin-bottom:12px}
+.atlas-stage{position:relative;aspect-ratio:1000/520;border-radius:var(--r);background:#f7f6ef;overflow:hidden;touch-action:pan-y}
+.atlas-stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.atlas .land path{fill:#e4e1d5;stroke:var(--panel);stroke-width:.6;vector-effect:non-scaling-stroke;transition:fill .15s,opacity .15s}
+.atlas .land path.lead{fill:#d2cdbd}
+.atlas .land path.home{fill:var(--neutral)}
+.atlas .land path[data-b="1"]{fill:var(--brand-line)} .atlas .land path[data-b="2"]{fill:var(--o1)}
+.atlas .land path[data-b="3"]{fill:var(--o2)} .atlas .land path[data-b="4"]{fill:var(--o3)}
+.atlas .land path[data-b]{cursor:pointer}
+.atlas .land path.hl{stroke:var(--ink);stroke-width:1.4}
+.atlas .arcs path{fill:none;stroke:var(--brand-ink);stroke-opacity:.55;stroke-linecap:round;vector-effect:non-scaling-stroke;transition:stroke-opacity .15s}
+.atlas .dots circle{fill:var(--o3);stroke:var(--white);vector-effect:non-scaling-stroke;cursor:pointer;transition:opacity .15s}
+.atlas .hub{fill:var(--ink);stroke:var(--white);vector-effect:non-scaling-stroke}
+.atlas .hubring{fill:none;stroke:var(--ink);stroke-opacity:.35;vector-effect:non-scaling-stroke}
+.atlas.focus .land path[data-b]:not(.hl){opacity:.35}
+.atlas.focus .arcs path:not(.hl){stroke-opacity:.08}
+.atlas.focus .dots circle:not(.hl){opacity:.2}
+.atlas .arcs path.hl{stroke-opacity:.95}
+.atlas-anim .arcs path{stroke-dasharray:1;stroke-dashoffset:1;animation:arc 1.1s cubic-bezier(.45,0,.2,1) forwards}
+.atlas-anim .dots circle{opacity:0;animation:fadein .3s ease-out forwards}
+@keyframes arc{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+.hubtag{position:absolute;transform:translate(10px,-50%);pointer-events:none;font-size:.875rem;font-weight:600;color:var(--ink);background:rgba(253,253,248,.88);border:1px solid var(--line-strong);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.atlas-tip{position:absolute;z-index:3;pointer-events:none;min-width:190px;max-width:260px;padding:10px 14px;border-radius:var(--r-lg);background:rgba(253,253,248,.96);border:1px solid var(--line-strong);box-shadow:0 10px 24px -14px rgba(22,20,15,.45);font-size:.9375rem;line-height:1.4}
+.atlas-tip b{display:block;font-size:1rem}
+.atlas-tip .m{margin-top:2px}
+.atlas-tip .v{display:flex;gap:16px;margin-top:8px;font-variant-numeric:tabular-nums}
+.atlas-tip .v span{display:flex;flex-direction:column;font-weight:600;font-size:1.0625rem}
+.atlas-tip .v small{font-size:.8125rem;font-weight:500;color:var(--muted)}
+.atlas .legend{margin:12px 0 0}
+.atlas .legend i.ring{border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--white),0 0 0 3px var(--line-strong);width:10px;height:10px}
+.atlas-rank{border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0;background:var(--white)}
+.atlas-rank h3{font-size:1rem;font-weight:600;padding:22px 20px 4px}
+.atlas-rank .sub{margin:0;padding:0 20px 12px;font-size:.875rem;color:var(--muted)}
+.share{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0}
+.share>div{padding:10px 12px 10px 20px;border-left:1px solid var(--line)} .share>div:first-child{border-left:0}
+.share dt{font-size:.875rem;color:var(--ink-2);font-weight:500}
+.share dd{margin:0;font-size:1.25rem;font-weight:600;font-variant-numeric:tabular-nums}
+.rank{list-style:none;margin:0;padding:6px 0;overflow-y:auto;flex:1 1 0;min-height:0;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+.rank button{display:grid;grid-template-columns:22px minmax(0,1fr) auto;column-gap:10px;align-items:baseline;width:100%;padding:8px 20px;border:0;background:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer;min-height:44px}
+.rank button:hover,.rank button:focus-visible,.rank button.hl{background:var(--ground)}
+.rank .n{font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.rank .c{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .r{font-weight:600;font-variant-numeric:tabular-nums}
+.rank .bar{grid-column:2/4;height:6px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}
+.rank .bar i{display:block;height:100%;border-radius:6px;background:var(--o2)}
+.rank .d{grid-column:2/4;font-size:.875rem;color:var(--muted);margin-top:4px}
+.atlas .nodata{position:absolute}
+@media (prefers-reduced-motion:reduce){ .atlas-anim .arcs path,.atlas-anim .dots circle{animation:none;stroke-dashoffset:0;opacity:1} }
+@media (max-width:980px){
+  .atlas{grid-template-columns:minmax(0,1fr)}
+  .atlas-rank{border-left:0;border-top:1px solid var(--line)}
+  .rank{max-height:none;flex:none;overflow:visible}
+  .rank:not(.all) li:nth-child(n+6){display:none}
+}
+@media (min-width:981px){ #rankMore{display:none} }
+@media (max-width:600px){
+  .atlas-map{padding:16px 14px 14px}
+  .atlas-stage{aspect-ratio:1000/600}
+  .atlas-rank h3{padding:16px 14px 4px} .atlas-rank .sub{padding:0 14px 10px}
+  .share>div{padding:10px 8px 10px 14px}
+  .rank button{padding:8px 14px}
+  .hubtag{font-size:.8125rem;padding:1px 8px}
+}
+
 /* ---------- Uyarı, yükleme, alt bilgi ---------- */
 .alert{margin:0 0 20px;padding:12px 16px;border-radius:var(--r);background:var(--bad-tint);color:var(--bad);font-weight:500}
 .alert:empty{display:none}
@@ -507,6 +577,33 @@ body.loading .chart::after,body.loading .kpis::after,body.loading #inv::after{co
     </div>
     <div id="badge" aria-live="polite"></div>
   </div>
+
+  <section class="panel atlas" id="atlas" aria-labelledby="atlasH">
+    <div class="atlas-map">
+      <div class="atlas-top">
+        <div><h2 id="atlasH">Satışlar dünyada</h2>
+        <p class="sub" id="sAtlas">Satış yapılan her şehirden etkinliğin yapılacağı İstanbul'a bir yay.</p></div>
+        <div class="seg" id="atlasView" role="group" aria-label="Harita görünümü">
+          <button type="button" data-v="world" aria-pressed="true">Dünya</button>
+          <button type="button" data-v="eu" aria-pressed="false">Avrupa · Körfez</button>
+        </div>
+      </div>
+      <div class="atlas-stage" id="atlasStage">
+        <svg id="atlasSvg" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="atlasH sAtlas"></svg>
+        <span class="hubtag" id="hubTag" hidden>İstanbul</span>
+        <div class="atlas-tip" id="atlasTip" hidden></div>
+      </div>
+      <ul class="legend" id="atlasLegend" aria-hidden="true"></ul>
+    </div>
+    <div class="atlas-rank">
+      <h3>Ülke sıralaması</h3>
+      <p class="sub">Gelire göre · satırı seçince o ülkenin leadleri açılır</p>
+      <dl class="share" id="atlasShare"></dl>
+      <ol class="rank" id="atlasRank"></ol>
+      <button type="button" class="more-btn" id="rankMore" hidden></button>
+    </div>
+  </section>
+
   <dl class="panel kpis" id="kpis"></dl>
 
   <!-- Genel bakış -->
@@ -827,7 +924,7 @@ async function load() {
   }
 }
 function render() {
-  drawHead(); drawBreakdowns(); drawInventory(); drawFilters(); drawRows(); drawTrash();
+  drawHead(); drawAtlas(); drawBreakdowns(); drawInventory(); drawFilters(); drawRows(); drawTrash();
   drawGuard(); drawScenarios(); drawApi(); drawTraining(); drawRecovery();
   const id = new URLSearchParams(location.search).get("lead");
   if (id && DATA.leads.some(l => l.lead_id === id)) { showTab("lead"); openLead(id); }
@@ -854,6 +951,176 @@ function drawHead() {
     cell("Teklif", num(k.offers), `sohbet başına en fazla 1`) +
     cell("İletişimden çıktı", num(optouts), `tekrar temas yok`);
 }
+
+/* ---------- Giriş haritası ----------
+   Şekiller: world-110m.json (web/make_world.py; world-atlas ISC · Natural Earth kamu malı), Mercator, önceden izdüşürülmüş.
+   Satış verisi yalnızca data.json'daki siparişlerden; şehir koordinatları sabit (bilinmeyen şehir → ülke merkezi). */
+const COUNTRY = {   // data.json'daki ülke adı → ISO 3166 sayısal kod, uzun ad
+  "ABD": ["840", "Amerika Birleşik Devletleri"], "BK": ["826", "Birleşik Krallık"], "Almanya": ["276"], "Hollanda": ["528"],
+  "İsveç": ["752"], "Avustralya": ["036"], "Fransa": ["250"], "Belçika": ["056"], "Avusturya": ["040"], "İsviçre": ["756"],
+  "BAE": ["784", "Birleşik Arap Emirlikleri"], "Katar": ["634"], "Singapur": ["702"], "Kanada": ["124"], "Türkiye": ["792"],
+  "İrlanda": ["372"], "İspanya": ["724"], "İtalya": ["380"], "Danimarka": ["208"], "Norveç": ["578"], "Finlandiya": ["246"],
+  "Polonya": ["616"], "Suudi Arabistan": ["682"], "Japonya": ["392"], "Azerbaycan": ["031"], "Kuveyt": ["414"]};
+const CITY = {   // [enlem, boylam]
+  "İstanbul": [41.01, 28.98], "London": [51.51, -0.13], "Los Angeles": [34.05, -118.24], "Washington": [38.91, -77.04],
+  "Stockholm": [59.33, 18.07], "Phoenix": [33.45, -112.07], "Berlin": [52.52, 13.40], "San Jose": [37.34, -121.89],
+  "Seattle": [47.61, -122.33], "Chicago": [41.88, -87.63], "New Jersey": [40.74, -74.17], "San Francisco": [37.77, -122.42],
+  "Amsterdam": [52.37, 4.90], "Austin": [30.27, -97.74], "Rotterdam": [51.92, 4.48], "Miami": [25.76, -80.19],
+  "Houston": [29.76, -95.37], "Boston": [42.36, -71.06], "Paris": [48.86, 2.35], "Munich": [48.14, 11.58],
+  "Brussels": [50.85, 4.35], "Philadelphia": [39.95, -75.17], "Vienna": [48.21, 16.37], "Atlanta": [33.75, -84.39],
+  "New York": [40.71, -74.01], "Melbourne": [-37.81, 144.96], "Zurich": [47.38, 8.54], "Doha": [25.29, 51.53],
+  "Sydney": [-33.87, 151.21], "Abu Dhabi": [24.45, 54.38], "Dallas": [32.78, -96.80], "Dubai": [25.20, 55.27],
+  "Singapore": [1.35, 103.82], "Montreal": [45.50, -73.57], "Toronto": [43.65, -79.38], "Frankfurt": [50.11, 8.68],
+  "Hamburg": [53.55, 9.99], "Dublin": [53.35, -6.26], "Madrid": [40.42, -3.70], "Milan": [45.46, 9.19],
+  "Copenhagen": [55.68, 12.57], "Oslo": [59.91, 10.75], "Helsinki": [60.17, 24.94], "Riyadh": [24.71, 46.68],
+  "Tokyo": [35.68, 139.69], "Baku": [40.41, 49.87], "Manchester": [53.48, -2.24], "Geneva": [46.20, 6.14]};
+const BINS = [[5000, 4, "$5,000+"], [1000, 3, "$1,000–5,000"], [400, 2, "$400–1,000"], [0, 1, "$400 altı"]];
+const VIEWS = {world: [-130, 66, 158, -44], eu: [-11, 61, 57, 23]};   // [batı, kuzey, doğu, güney]
+let WORLD = null, worldP = null, atlasView = "world", atlasVB = null, atlasAgg = null, atlasAnimDone = false;
+const SVGNS = "http://www.w3.org/2000/svg";
+function mercXY(lat, lon) {
+  const p = WORLD.projection, m = a => Math.log(Math.tan(Math.PI / 4 + Math.max(-85, Math.min(85, a)) * Math.PI / 360));
+  return [(lon + 180) / 360 * p.width, (m(p.lat_top) - m(lat)) * p.width / (2 * Math.PI)];
+}
+function fitView(name) {
+  const st = $("#atlasStage"), asp = st.clientWidth / Math.max(1, st.clientHeight) || 1000 / 520;
+  const [w, n, e, s] = VIEWS[name], [x0, y0] = mercXY(n, w), [x1, y1] = mercXY(s, e);
+  let bw = x1 - x0, bh = y1 - y0, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  if (bw / bh > asp) bh = bw / asp; else bw = bh * asp;
+  return [cx - bw / 2, Math.max(0, cy - bh / 2), bw, bh];   // 78°K üstü (kesik kutup adaları) görünmesin
+}
+function setVB(vb) {
+  atlasVB = vb; const svg = $("#atlasSvg"), k = vb[2] / 1000;
+  svg.setAttribute("viewBox", vb.map(v => v.toFixed(2)).join(" "));
+  for (const c of svg.querySelectorAll("[data-r]")) c.setAttribute("r", (+c.dataset.r * k).toFixed(3));
+  const hub = svg.querySelector(".hub"), tag = $("#hubTag");
+  if (hub) { tag.hidden = false;
+    tag.style.left = ((+hub.getAttribute("cx") - vb[0]) / vb[2] * 100) + "%";
+    tag.style.top = ((+hub.getAttribute("cy") - vb[1]) / vb[3] * 100) + "%"; }
+}
+function goView(name, animate) {
+  atlasView = name;
+  for (const b of $("#atlasView").children) b.setAttribute("aria-pressed", b.dataset.v === name);
+  const to = fitView(name), from = atlasVB;
+  if (!animate || !from || matchMedia("(prefers-reduced-motion: reduce)").matches) return setVB(to);
+  const t0 = performance.now(), D = 450, ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+  const step = now => { const t = Math.min(1, (now - t0) / D), e = ease(t);
+    setVB(from.map((v, i) => v + (to[i] - v) * e)); if (t < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function aggregateSales() {
+  const by = {}, cities = {}, reg = {};
+  for (const l of DATA.leads) {
+    const c = by[l.country] ??= {country: l.country, leads: 0, orders: 0, revenue: 0, region: l.region};
+    c.leads++;
+    if (!l.order) continue;
+    c.orders++; c.revenue += l.order.amount || 0;
+    reg[l.region] = (reg[l.region] || 0) + (l.order.amount || 0);
+    const k = l.city + "|" + l.country, ct = cities[k] ??= {city: l.city, country: l.country, orders: 0, revenue: 0, leads: 0};
+    ct.orders++; ct.revenue += l.order.amount || 0;
+  }
+  for (const l of DATA.leads) { const ct = cities[l.city + "|" + l.country]; if (ct) ct.leads++; }
+  const ranked = Object.values(by).filter(c => c.orders).sort((a, b) => b.revenue - a.revenue || b.orders - a.orders);
+  return {by, ranked, cities: Object.values(cities).sort((a, b) => a.orders - b.orders), reg,
+    total: ranked.reduce((s, c) => s + c.revenue, 0), orders: ranked.reduce((s, c) => s + c.orders, 0)};
+}
+const longName = c => (COUNTRY[c] || [])[1] || c;
+function drawAtlas() {
+  atlasAgg = aggregateSales();
+  const A = atlasAgg;
+  $("#sAtlas").textContent = A.orders
+    ? `${num(A.orders)} satış · ${num(A.ranked.length)} ülke · ${usd0(A.total)}. Her yay, satış yapılan bir şehirden etkinliğin yapılacağı İstanbul'a.`
+    : "Bu veride henüz satış yok.";
+  $("#atlasLegend").innerHTML = BINS.slice().reverse().map(([, b, t]) => `<li><i style="background:var(${["", "--brand-line", "--o1", "--o2", "--o3"][b]})"></i>${t}</li>`).join("") +
+    `<li><i style="background:#d2cdbd"></i>Lead var, satış yok</li><li><i class="ring"></i>İstanbul · Global Connect 2027</li>`;
+  const share = r => A.total ? pct0((A.reg[r] || 0) / A.total) : "—";
+  $("#atlasShare").innerHTML = ["US", "EU", "OTHER"].map(r => `<div><dt>${REGION[r]}</dt><dd>${share(r)}</dd></div>`).join("");
+  const max = A.ranked[0]?.revenue || 1;
+  $("#atlasRank").innerHTML = A.ranked.length ? A.ranked.map((c, i) =>
+    `<li><button type="button" data-c="${esc(c.country)}" aria-label="${esc(longName(c.country))}: ${c.orders} satış, ${usd0(c.revenue)} — leadlerini aç">
+      <span class="n">${i + 1}</span><span class="c">${esc(c.country)}</span><span class="r">${usd0(c.revenue)}</span>
+      <span class="bar"><i style="width:${Math.max(2, c.revenue / max * 100).toFixed(1)}%"></i></span>
+      <span class="d">${num(c.orders)} satış · ${num(c.leads)} lead · dönüşüm ${pct0(c.orders / c.leads)}</span></button></li>`).join("")
+    : `<li class="empty" style="padding:16px 20px">Henüz satış yok.</li>`;
+  $("#atlasRank").classList.remove("all");
+  $("#rankMore").hidden = A.ranked.length <= 5;
+  $("#rankMore").textContent = `Tüm ülkeleri göster (${A.ranked.length})`;
+  (worldP ??= fetch("world-110m.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }))
+    .then(w => { WORLD = w; drawMap(); })
+    .catch(() => { $("#atlasStage").insertAdjacentHTML("beforeend", `<p class="nodata">Harita dosyası yüklenemedi (world-110m.json).</p>`); });
+}
+function drawMap() {
+  const A = atlasAgg, svg = $("#atlasSvg"), byId = {};
+  for (const [name, c] of Object.entries(A.by)) { const id = (COUNTRY[name] || [])[0]; if (id) byId[id] = c; }
+  const homeId = COUNTRY["Türkiye"][0];
+  const centroid = {}; for (const f of WORLD.countries) centroid[f.id] = f.c;
+  const land = WORLD.countries.map(f => {
+    const c = byId[f.id], bin = c?.orders ? BINS.find(([t]) => c.revenue >= t)[1] : 0;
+    const cls = f.id === homeId ? "home" : c ? "lead" : "";
+    return `<path d="${f.d}"${cls ? ` class="${cls}"` : ""}${bin ? ` data-b="${bin}" data-c="${esc(c.country)}"` : ""}><title>${esc(c ? longName(c.country) : f.name)}</title></path>`;
+  }).join("");
+  const [hx, hy] = mercXY(...CITY["İstanbul"]);
+  let arcs = "", dots = "";
+  A.cities.forEach((ct, i) => {
+    const ll = CITY[ct.city], id = (COUNTRY[ct.country] || [])[0];
+    const p = ll ? mercXY(...ll) : id && centroid[id];
+    if (!p) return;
+    const [x, y] = p, dx = hx - x, dy = hy - y, len = Math.hypot(dx, dy) || 1;
+    let nx = dy / len, ny = -dx / len; if (ny > 0) { nx = -nx; ny = -ny; }   // yay hep kuzeye kavislenir
+    const bend = Math.min(140, len * .22), mx = (x + hx) / 2 + nx * bend, my = (y + hy) / 2 + ny * bend;
+    const w = Math.min(3.2, .9 + Math.sqrt(ct.orders) * .45).toFixed(2), delay = (i * 35) + "ms";
+    arcs += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${hx.toFixed(1)} ${hy.toFixed(1)}" pathLength="1" stroke-width="${w}" data-c="${esc(ct.country)}" style="animation-delay:${delay}"/>`;
+    dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" data-r="${(2.6 + Math.sqrt(ct.orders) * 1.3).toFixed(2)}" stroke-width="1.2" data-c="${esc(ct.country)}" data-city="${esc(ct.city)}" style="animation-delay:${(i * 35 + 500)}ms"/>`;
+  });
+  svg.innerHTML = `<g class="land">${land}</g><g class="arcs">${arcs}</g><g class="dots">${dots}</g>` +
+    `<circle class="hubring" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" data-r="11" stroke-width="1.5"/><circle class="hub" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" data-r="5.5" stroke-width="2"/>`;
+  $("#atlas").classList.toggle("atlas-anim", !atlasAnimDone);
+  if (!atlasAnimDone) setTimeout(() => { atlasAnimDone = true; $("#atlas").classList.remove("atlas-anim"); }, 2600);
+  goView(atlasView, false);
+}
+function atlasFocus(country) {
+  const box = $("#atlas");
+  box.classList.toggle("focus", !!country);
+  for (const el of box.querySelectorAll(".hl")) el.classList.remove("hl");
+  if (country) for (const el of box.querySelectorAll(`[data-c="${CSS.escape(country)}"]`)) el.classList.add("hl");
+}
+function atlasTip(e, country, city) {
+  const tip = $("#atlasTip"), A = atlasAgg, c = A?.by[country];
+  if (!c) { tip.hidden = true; return; }
+  const ct = city && A.cities.find(x => x.city === city && x.country === country);
+  const head = ct ? `<b>${esc(city)}</b><span class="m">${esc(longName(country))}</span>` : `<b>${esc(longName(country))}</b><span class="m">${esc(REGION[c.region] ?? c.region)}</span>`;
+  const s = ct || c;
+  tip.innerHTML = head + `<div class="v"><span>${num(s.orders)}<small>satış</small></span><span>${usd0(s.revenue)}<small>gelir</small></span><span>${pct0(s.orders / s.leads)}<small>dönüşüm</small></span></div>` +
+    (ct ? `<span class="m">Ülke toplamı: ${num(c.orders)} satış · ${usd0(c.revenue)}</span>` : `<span class="m">${num(c.leads)} lead · gelirin ${pctEk(c.revenue / (A.total || 1))}</span>`);
+  tip.hidden = false;
+  const st = $("#atlasStage").getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+  let x = e.clientX - st.left + 14, y = e.clientY - st.top + 14;
+  if (x + tw > st.width - 6) x = e.clientX - st.left - tw - 14;
+  if (y + th > st.height - 6) y = e.clientY - st.top - th - 14;
+  tip.style.left = Math.max(6, x) + "px"; tip.style.top = Math.max(6, y) + "px";
+}
+$("#atlasSvg").addEventListener("pointermove", e => {
+  const t = e.target.closest("[data-c]");
+  atlasFocus(t ? t.dataset.c : null);
+  atlasTip(e, t?.dataset.c, t?.dataset.city);
+});
+$("#atlasSvg").addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") { const t = e.target.closest("[data-c]");
+  atlasFocus(t ? t.dataset.c : null); atlasTip(e, t?.dataset.c, t?.dataset.city); } });
+$("#rankMore").onclick = () => { $("#atlasRank").classList.add("all"); $("#rankMore").hidden = true; };
+$("#atlasSvg").addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { atlasFocus(null); $("#atlasTip").hidden = true; } });
+$("#atlasSvg").addEventListener("click", e => { if (!e.target.closest("[data-c]")) { atlasFocus(null); $("#atlasTip").hidden = true; } });
+$("#atlasView").onclick = e => { const b = e.target.closest("button[data-v]"); if (b && WORLD) goView(b.dataset.v, true); };
+$("#atlasRank").addEventListener("pointerover", e => { const b = e.target.closest("button[data-c]"); atlasFocus(b ? b.dataset.c : null); });
+$("#atlasRank").addEventListener("pointerleave", () => atlasFocus(null));
+$("#atlasRank").addEventListener("focusin", e => { const b = e.target.closest("button[data-c]"); if (b) atlasFocus(b.dataset.c); });
+$("#atlasRank").addEventListener("focusout", () => atlasFocus(null));
+$("#atlasRank").onclick = e => {
+  const b = e.target.closest("button[data-c]"); if (!b) return;
+  F.region = ""; F.outcome = "order"; $("#fDiff").value = $("#fSeg").value = ""; $("#fViol").checked = $("#fGroup").checked = false;
+  $("#fText").value = b.dataset.c;
+  drawFilters(); drawRows(); showTab("lead");
+};
+new ResizeObserver(() => { if (WORLD && atlasVB) goView(atlasView, false); }).observe($("#atlasStage"));
 
 /* ---------- Genel bakış ---------- */
 function drawBreakdowns() {
