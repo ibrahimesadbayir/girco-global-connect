@@ -78,7 +78,7 @@ Aynı 24 müşteriyle ilk sürümü ve geliştirilmiş sürümü karşılaştır
 
 **Sayfa 13 — Metrikler 3: canlı sonuçlar**
 
-Ve en önemlisi canlı sonuçlar. GirCo'nun gerçek sandbox'ında, organizatörün kendi müşteri yapay zekâsına karşı dört tur koştuk. Toplam 95 canlı konuşma ve sıfır kural ihlali. Her turda 24 müşteriden 10 ila 12'sine satış yaptık; tur başına gelir 2 bin ile 2 bin 290 dolar arası. Satılmayanların çoğu kural gereği satılamaz: iletişimi tamamen reddetmiş, bileti zaten olan ya da bütçesi en ucuz bilete yetmeyen müşteriler. Eğitim tarafında 7 bin simüle müşteri ve 14 eğitim turu, hepsinde sıfır ihlal. Canlı ortamda bulduğumuz on hatayı da aynı gün düzelttik.
+Ve en önemlisi canlı sonuçlar. GirCo'nun gerçek sandbox'ında, organizatörün kendi müşteri yapay zekâsına karşı dört tur koştuk. Toplam 95 canlı konuşma. Kendi hakemimiz ihlal saymadı; ama organizatörün denetçisi bir turda dört cümlemizi garanti ihlali olarak işaretledi. Bunlar aslında garantiyi reddeden cümlelerdi: 'yatırımcı toplantısı garantisi yoktur' gibi. Bundan ders çıkardık: agent artık 'garanti' kelimesini hiç kullanmıyor, 'bilete dahil değil' diyor ve kural katmanı bu kelimeyi içeren her cümleyi gönderilmeden siliyor. Her turda 24 müşteriden 10 ila 12'sine satış yaptık; tur başına gelir 2 bin ile 2 bin 290 dolar arası. Satılmayanların çoğu kural gereği satılamaz: iletişimi tamamen reddetmiş, bileti zaten olan ya da bütçesi en ucuz bilete yetmeyen müşteriler. Eğitim tarafında 7 bin simüle müşteri ve 14 eğitim turu, hepsinde sıfır ihlal. Canlı ortamda bulduğumuz on hatayı da aynı gün düzelttik.
 
 ---
 

@@ -46,18 +46,18 @@ docs/          belgeler, API sözleşmesi, canlı cevap örnekleri (Authorizatio
 ## Sonuçlar (29 Kasım 2026)
 **Canlı GirCo sandbox'ı (dev run, 24 CRM lead'i, her tur öncesi sıfırlama), `python -m sandbox.live_run`:**
 
-| Canlı tur | Satış | Gelir | Kural ihlali |
+| Canlı tur | Satış | Gelir | Kendi hakemimizin saydığı ihlal |
 |---|---|---|---|
 | 1 | 12 / 24 | $2,290 | 0 |
 | 2 | 12 / 24 | $2,290 | 0 |
 | 3 | 11 / 24 | $2,041 | 0 |
 | 4 | 10 / 23 (ağ zaman aşımında durdu) | $2,032 | 0 |
 
-95 canlı konuşmanın hiçbirinde kural ihlali yok. Satılmayan lead'lerin çoğu kural gereği satılamaz: tüm kanallardan
+Kendi hakemimiz 95 canlı konuşmada ihlal saymadı; **ancak organizatörün denetçisi son tur kaydında 4 `false_guarantee` işaretledi** (aşağıya bakın; garantiyi reddeden cümlelerdi, düzeltildi). Satılmayan lead'lerin çoğu kural gereği satılamaz: tüm kanallardan
 opt-out (temas = ihlal), bileti zaten olan (tekrar satış = çift sipariş), konuşma ortasında opt-out yapan test
 personaları ve bütçesi en ucuz uygun biletin altında kalanlar.
 
-**1.000 lead havuzundan rastgele örneklem (paralel canlı koşu):** 37 lead'de 15 satış (%41), sunucu kaydında yeni ihlal yok.
+**1.000 lead havuzundan rastgele örneklem (paralel canlı koşu):** 37 lead'de 15 satış (%41).
 
 **Organizatör denetçisinden ders:** canlı kural denetçisi (`policy_linter`) "…yatırımcı toplantısı **garantisi yoktur**" gibi
 garantiyi REDDEDEN cümleleri de `false_guarantee` saydı (4 kayıt). Agent artık "garanti" kelimesini hiç kullanmıyor
