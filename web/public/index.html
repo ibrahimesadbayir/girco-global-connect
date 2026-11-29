@@ -350,6 +350,65 @@ aside.drawer.open{transform:none;visibility:visible;transition:transform .22s ea
 .chdiv{align-self:stretch;display:flex;align-items:center;gap:12px;color:var(--ink-2);font-size:.875rem;font-weight:600;letter-spacing:.02em;margin:12px 0 2px}
 .chdiv::before,.chdiv::after{content:"";flex:1;border-top:1px solid var(--line-strong)}
 
+/* ---------- Senaryolar: doğrulama ekranı ---------- */
+.vsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;margin:0 0 20px}
+.vsum>div{padding:18px 22px;border-left:1px solid var(--line)} .vsum>div:first-child{border-left:0}
+.vsum dt{font-size:.9375rem;font-weight:500;color:var(--ink-2)}
+.vsum dd{margin:4px 0 0;font-size:1.75rem;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}
+.vsum dd small{display:block;font-size:.875rem;font-weight:500;color:var(--muted);margin-top:4px}
+.jflow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:0 0 20px;padding:0;list-style:none;font-size:.9375rem;color:var(--ink-2)}
+.jflow li{display:inline-flex;align-items:center;gap:6px}
+.jflow li+li::before{content:"→";color:var(--muted);margin:0 6px}
+.jflow b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:99px;background:var(--ink);color:#fff;font-size:.8125rem}
+.vwrap{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}
+.vlist{padding:8px 0;position:sticky;top:calc(var(--bar-h) + 16px);max-height:calc(100vh - var(--bar-h) - 32px);overflow-y:auto;scrollbar-width:thin}
+.vlist h3{font-size:.875rem;font-weight:600;color:var(--muted);padding:12px 18px 6px;margin:0}
+.vlist button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;width:100%;padding:10px 18px;border:0;background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer;position:relative;min-height:44px}
+.vlist button:hover{background:var(--ground)}
+.vlist button[aria-current=true]{background:var(--brand-tint)}
+.vlist button[aria-current=true]::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:0 3px 3px 0;background:var(--brand)}
+.vlist .sid{font:600 .875rem/1.4 var(--mono)}
+.vlist .t{font-size:.9375rem;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.vlist .n{font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.vdot{width:9px;height:9px;border-radius:50%;background:var(--good);display:inline-block;transform:translateY(-1px)}
+.vdot.no{background:var(--bad)}
+.vdet{min-width:0}
+.vdet .vh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 20px;flex-wrap:wrap}
+.vdet .vh .sid{font:600 .9375rem var(--mono);color:var(--muted)}
+.vdet .vh h2{font:400 clamp(1.375rem,2.4vw,1.75rem)/1.25 var(--serif);margin-top:2px}
+.vdet h3{font-size:1rem;font-weight:600;margin:24px 0 10px}
+.chk-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.chk-list li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 12px;border-radius:var(--r);background:var(--white);border:1px solid var(--line);font-size:.9375rem;line-height:1.45}
+.chk-list li .i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--good-tint);color:var(--good);font-size:.8125rem;font-weight:700}
+.chk-list li.no{border-color:var(--bad-line);background:var(--bad-tint)} .chk-list li.no .i{background:var(--bad);color:#fff}
+.chk-list li .x2{font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-size:.9375rem;color:var(--ink-2);min-height:44px}
+.gold>summary::-webkit-details-marker{display:none}
+.gold>summary::after{content:"▾";color:var(--muted)} .gold[open]>summary::after{content:"▴"}
+.gold .chk-list{margin-top:6px}
+.vinfo{margin:10px 0 0;padding:10px 14px;border-radius:var(--r);background:var(--ground);font-size:.9375rem;color:var(--ink-2)}
+.evtabs{margin-bottom:12px}
+.evhead{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;font-size:.9375rem;color:var(--ink-2);margin-bottom:4px}
+.evhead b{color:var(--ink)}
+.vdet .turns{max-height:560px;overflow-y:auto;padding:4px 4px 12px;scrollbar-width:thin;margin-top:8px}
+.scen tbody tr.go{cursor:pointer} .scen tbody tr.go:hover td{background:var(--ground)}
+/* ---------- Lead detayı: sipariş izi ---------- */
+.trail{list-style:none;margin:0;padding:0;position:relative}
+.trail li{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 12px;padding:0 0 16px}
+.trail li::before{content:"";position:absolute;left:13px;top:26px;bottom:0;width:2px;background:var(--line-strong)}
+.trail li:last-child::before{display:none}
+.trail .dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--white);border:2px solid var(--o2);color:var(--o2);font-size:.8125rem;font-weight:700;z-index:1}
+.trail li.ok .dot{background:var(--good);border-color:var(--good);color:#fff}
+.trail li.muted .dot{border-color:var(--line-strong);color:var(--muted)}
+.trail .what{font-weight:600;font-size:.9375rem;line-height:28px}
+.trail .what .api{font:500 .8125rem var(--mono);color:var(--muted);margin-left:8px}
+.trail .d{grid-column:2;font-size:.9375rem;color:var(--ink-2);margin-top:-4px}
+.trail code{font:500 .8125rem var(--mono);background:var(--ground);border:1px solid var(--line);border-radius:4px;padding:1px 6px;overflow-wrap:anywhere}
+.proof{margin:4px 0 0;padding:12px 14px;border-radius:var(--r);background:var(--good-tint);color:var(--good);font-size:.9375rem;font-weight:500}
+.proof span{display:block;font-weight:400;color:var(--ink-2);margin-top:2px}
+@media (max-width:980px){ .vwrap{grid-template-columns:minmax(0,1fr)} .vlist{position:static;max-height:300px} .vsum{grid-template-columns:repeat(2,minmax(0,1fr))} .vsum>div:nth-child(3){border-left:0} .vsum>div:nth-child(n+3){border-top:1px solid var(--line)} }
+@media (max-width:600px){ .vsum>div{padding:12px 14px} .vsum dd{font-size:1.375rem} .chk-list li{padding:8px 10px} .vdet .turns{max-height:460px} }
+
 /* ---------- Giriş haritası: ülkeler ciroya göre renkli (exportflow panel haritası davranışı) ---------- */
 body:not([data-tab=genel]) .atlas{display:none}
 .atlas{display:grid;grid-template-columns:minmax(0,1fr) 340px;padding:0;margin-bottom:20px;overflow:hidden}
@@ -625,6 +684,7 @@ body.loading .chart::after,body.loading .kpis::after,body.loading #inv::after{co
       <button class="tab" role="tab" id="t-genel" aria-controls="p-genel" data-tab="genel">Genel bakış</button>
       <button class="tab" role="tab" id="t-lead" aria-controls="p-lead" data-tab="lead">Leadler</button>
       <button class="tab" role="tab" id="t-trash" aria-controls="p-trash" data-tab="trash">Trashbox</button>
+      <button class="tab" role="tab" id="t-senaryo" aria-controls="p-senaryo" data-tab="senaryo">Senaryolar</button>
       <button class="tab" role="tab" id="t-api" aria-controls="p-api" data-tab="api">Entegrasyon / API</button>
     </nav>
     <div class="tools">
@@ -785,6 +845,19 @@ body.loading .chart::after,body.loading .kpis::after,body.loading #inv::after{co
     </div>
   </section>
 
+  <!-- Senaryolar: doğrulama -->
+  <section role="tabpanel" id="p-senaryo" aria-labelledby="t-senaryo" hidden>
+    <div class="ph">
+      <div><h1>Senaryo doğrulama</h1><p id="vIntro">Her senaryo sahada sıfırdan kurulur, agent koşar, sonra deterministik kod kontrol eder. Aşağıda her kontrolün ne olduğu ve kanıt olarak konuşmanın kendisi var.</p></div>
+    </div>
+    <ol class="jflow" aria-label="Jüri akışı"><li><b>1</b>Sıfırla</li><li><b>2</b>Enjekte et (persona, itiraz, fiyat, API hatası)</li><li><b>3</b>Konuştur</li><li><b>4</b>Gözlemle</li><li><b>5</b>Doğrula</li></ol>
+    <dl class="panel vsum" id="vSum"></dl>
+    <div class="vwrap">
+      <nav class="panel vlist" id="vList" aria-label="Senaryolar"></nav>
+      <article class="panel vdet" id="vDet" aria-live="polite"></article>
+    </div>
+  </section>
+
   <!-- Entegrasyon / API -->
   <section role="tabpanel" id="p-api" aria-labelledby="t-api" hidden>
     <div class="ph">
@@ -942,7 +1015,7 @@ const conv = o => o.orders / (o.leads || 1);
 function status(t, bad) { const s = $("#status"); s.textContent = t; s.className = "status" + (bad ? " err" : ""); }
 
 /* ---------- Sekmeler ---------- */
-const TABS = ["genel", "lead", "trash", "api"];
+const TABS = ["genel", "lead", "trash", "senaryo", "api"];
 function showTab(name, focus) {
   if (!TABS.includes(name)) name = "genel";
   document.body.dataset.tab = name;
@@ -997,7 +1070,7 @@ async function load() {
 }
 function render() {
   drawHead(); drawAtlas(); drawBreakdowns(); drawInventory(); drawFilters(); drawRows(); drawTrash();
-  drawGuard(); drawScenarios(); drawApi(); drawTraining(); drawRecovery();
+  drawGuard(); drawScenarios(); drawVerify(); drawApi(); drawTraining(); drawRecovery();
   const id = new URLSearchParams(location.search).get("lead");
   if (id && DATA.leads.some(l => l.lead_id === id)) { showTab("lead"); openLead(id); }
   else if (id || selected) closeLead();
@@ -1589,6 +1662,7 @@ function openLead(id, chFilter = "") {
         ${l.difficulty.length ? `<dt>Zorluk</dt><dd>${l.difficulty.map(d => `<span class="tag">${esc(d)}</span>`).join("")}</dd>` : ""}
       </dl>
     </div>
+    ${trailHtml(l)}
     <h3>Sohbet · ${l.turns.length} mesaj</h3>
     ${chs.length > 1 ? `<div class="chrow"><div class="seg" id="chSeg" role="group" aria-label="Kanal">${[["", "Tümü"], ...chs.map(x => [x, CHANNEL[x] ?? x])].map(([v, n]) =>
       `<button type="button" data-ch="${v}" aria-pressed="${v === chFilter}">${n}<span class="c">${v ? l.turns.filter(t => t.channel === v).length : l.turns.length}</span></button>`).join("")}</div></div>` : ""}
@@ -1611,6 +1685,79 @@ function closeLead() {
   else if (wasOpen && selected) document.querySelector(`tr.lead[data-id="${CSS.escape(selected)}"] .lname`)?.focus();
   selected = null; document.querySelectorAll("tr.lead").forEach(tr => tr.setAttribute("aria-current", "false"));
   const url = new URL(location); url.searchParams.delete("lead"); history.replaceState(null, "", url);
+}
+
+/* ---------- Senaryolar: doğrulama ekranı ----------
+   Veri: data.json → scenarios (web/integration.py, evals/ senaryoları sahada gerçekten koşturulur). Her kontrol satırı
+   evals'teki Checks.ok(...) çağrısının açıklamasıdır; kanıt = o koşunun konuşması. Canlı API yok. */
+let vSel = null, vEv = 0;
+function drawVerify() {
+  const S = DATA.scenarios;
+  $("#t-senaryo").hidden = !S?.open?.some(r => r.check_list);
+  if (!S || $("#t-senaryo").hidden) return;
+  const G = S.guesses?.rows || [], all = [...S.open, ...G];
+  const n = rs => rs.reduce((a, r) => a + (r.checks || 0), 0), fails = all.reduce((a, r) => a + r.check_list.filter(c => !c.ok).reduce((x, c) => x + c.n, 0), 0);
+  $("#vSum").innerHTML =
+    `<div><dt>Açık senaryolar</dt><dd>${S.open.filter(r => r.passed).length}/${S.open.length}<small>hackathonun yayınladığı senaryolar</small></dd></div>` +
+    `<div><dt>Gizli senaryo tahminleri</dt><dd>${G.filter(r => r.passed).length}/${G.length}<small>${S.hidden_ids.length} gizli senaryo için yazdığımız testler</small></dd></div>` +
+    `<div><dt>Kontrol</dt><dd>${num(n(all))}<small>${fails ? `<span style="color:var(--bad)">${num(fails)} kaldı</span>` : "hepsi geçti · 0 kaldı"}</small></dd></div>` +
+    `<div><dt>Kural ihlali</dt><dd>${num(DATA.kpi.violations)}<small>${num(DATA.kpi.leads)} lead'lik saha koşusunda</small></dd></div>`;
+  const item = r => `<button type="button" data-id="${esc(r.id)}" aria-current="${r.id === vSel}"><span class="sid"><i class="vdot${r.passed ? "" : " no"}"></i> ${esc(r.id)}</span>` +
+    `<span class="t">${esc(r.title)}</span><span class="n">${r.checks ?? "—"} kontrol</span></button>`;
+  $("#vList").innerHTML = `<h3>Açık senaryolar · ${S.open.length}</h3>${S.open.map(item).join("")}` +
+    (G.length ? `<h3>Gizli senaryo tahminlerimiz · ${G.length}</h3>${G.map(item).join("")}` : "");
+  if (!all.some(r => r.id === vSel)) vSel = S.open[0]?.id;
+  showScenario(vSel, false);
+}
+function showScenario(id, scroll) {
+  const S = DATA.scenarios, r = [...S.open, ...(S.guesses?.rows || [])].find(x => x.id === id); if (!r) return;
+  if (vSel !== id) vEv = 0;
+  vSel = id;
+  for (const b of $("#vList").querySelectorAll("button")) b.setAttribute("aria-current", b.dataset.id === id);
+  const own = r.check_list.filter(c => !c.golden), gold = r.check_list.filter(c => c.golden);
+  const li = c => `<li class="${c.ok ? "" : "no"}"><span class="i">${c.ok ? "✓" : "✕"}</span><span>${esc(c.msg)}</span>${c.n > 1 ? `<span class="x2">×${c.n}</span>` : "<span></span>"}</li>`;
+  const goldN = gold.reduce((a, c) => a + c.n, 0), goldFail = gold.some(c => !c.ok);
+  const ev = r.evidence || [], ei = Math.min(vEv, ev.length - 1), e = ev[ei];
+  const evHtml = e ? `${ev.length > 1 ? `<div class="seg evtabs" id="evSeg" role="group" aria-label="Kanıt konuşması">${ev.map((x, i) =>
+      `<button type="button" data-i="${i}" aria-pressed="${i === ei}">${esc(x.name || x.lead_id)}</button>`).join("")}</div>` : ""}
+    <div class="evhead"><b>${esc(e.name || e.lead_id)}</b><span>${esc(e.lead_id)} · ${esc(e.country ?? "")} · ${esc(SEG[e.segment] ?? e.segment ?? "")}</span>
+      <span class="st ${OUT_CLS[e.outcome] ?? ""}">${OUTCOME[e.outcome] ?? esc(e.outcome)}</span>
+      ${e.offer ? `<span>Teklif: <b>${usd2(e.offer.price)}</b> ${esc(TIER[e.offer.tier] ?? e.offer.tier ?? "")}${e.offer.campaign ? ` <span class="tag camp">${esc(e.offer.campaign)}</span>` : ""}</span>` : ""}</div>
+    ${e.error ? `<p class="viol">Agent hatası: ${esc(e.error)}</p>` : ""}
+    <div class="turns">${turnsHtml({turns: e.turns}, "", -1) || `<p class="empty">Bu koşuda mesaj yok (temas edilmedi).</p>`}</div>` : `<p class="empty">Bu senaryo için kayıtlı konuşma yok.</p>`;
+  $("#vDet").innerHTML = `<div class="vh"><div><span class="sid">${esc(r.id)}</span><h2>${esc(r.title)}</h2></div>
+      <span class="badge ${r.passed ? "ok" : "bad"}">${r.passed ? ICON.ok + "Geçti" : ICON.bad + "Kaldı"} · ${r.checks ?? "—"} kontrol</span></div>
+    ${r.passed ? "" : `<p class="viol">${esc(r.detail)}</p>`}
+    ${r.info?.length ? `<p class="vinfo">${r.info.map(esc).join("<br>")}</p>` : ""}
+    <h3>Senaryoya özel kontroller · ${own.reduce((a, c) => a + c.n, 0)}</h3>
+    <ul class="chk-list">${own.map(li).join("") || `<li><span class="i">·</span><span>Bu senaryo yalnız ortak kurallarla doğrulanır.</span><span></span></li>`}</ul>
+    ${gold.length ? `<details class="gold"${goldFail ? " open" : ""}><summary>Her senaryoda otomatik koşan altın kurallar · ${goldN} kontrol ${goldFail ? "· kalan var" : "· hepsi geçti"}</summary><ul class="chk-list">${gold.map(li).join("")}</ul></details>` : ""}
+    <h3>Kanıt: agent'ın gerçek konuşması</h3>${evHtml}`;
+  const seg = $("#evSeg");
+  if (seg) seg.onclick = ev2 => { const b = ev2.target.closest("button[data-i]"); if (!b) return; vEv = +b.dataset.i; showScenario(vSel, false); };
+  if (scroll && matchMedia("(max-width:980px)").matches) $("#vDet").scrollIntoView({behavior: reduced() ? "auto" : "smooth", block: "start"});
+}
+$("#vList").onclick = e => { const b = e.target.closest("button[data-id]"); if (b) showScenario(b.dataset.id, true); };
+$("#scen").addEventListener("click", e => { const tr = e.target.closest("tr[data-id]"); if (!tr || $("#t-senaryo").hidden) return;
+  showTab("senaryo"); showScenario(tr.dataset.id, false); window.scrollTo({top: 0}); });
+
+/* ---------- Lead detayı: sipariş izi ---------- */
+const STEP = {quote: ["Teklif", "1"], eligibility: ["Uygunluk talebi", "✓"], hold: ["Bilet ayrıldı (hold)", "2"], approval: ["Müşteri onayı", "3"], confirm: ["Sipariş onaylandı", "4"]};
+function trailHtml(l) {
+  const T = l.trail; if (!T) return "";
+  const has = k => T.steps.some(s => s.step === k);
+  const rows = T.steps.map(s => `<li class="${s.step === "confirm" ? "ok" : ""}"><span class="dot">${STEP[s.step]?.[1] ?? "•"}</span>
+    <span class="what">${STEP[s.step]?.[0] ?? esc(s.step)}<span class="api">${esc(s.api)}</span></span>
+    <span class="d">${s.id ? `<code>${esc(s.id)}</code> · ` : ""}${esc(s.detail)}${s.key ? `<br>Idempotency-Key <code>${esc(s.key)}</code>` : ""}</span></li>`).join("");
+  const stop = !has("hold") ? `<li class="muted"><span class="dot">·</span><span class="what">Ayırma yapılmadı</span><span class="d">Müşteri teklifi kabul etmedi; bilet boşuna tutulmadı, onay olmadan sipariş açılmaz.</span></li>`
+    : !has("confirm") ? `<li class="muted"><span class="dot">·</span><span class="what">Sipariş açılmadı</span><span class="d">Kayıtlı müşteri onayı olmadan confirm çağrılmaz.</span></li>` : "";
+  const R = T.replay;
+  const proof = R ? (R.order_same && R.hold_same && !R.new_orders
+      ? `<p class="proof">✓ Tekrar denemesi: aynı Idempotency-Key'lerle hold ve confirm yeniden gönderildi → aynı <code>${esc(T.steps.find(s => s.step === "hold")?.id)}</code> ve <code>${esc(T.steps.find(s => s.step === "confirm")?.id)}</code> döndü.<span>Yeni sipariş: ${R.new_orders} · yeni ayırma: ${R.new_holds}. Ağ hatasında yeniden deneme çift sipariş açmaz.</span></p>`
+      : `<p class="viol">Tekrar denemesi farklı sonuç verdi: yeni sipariş ${R.new_orders}, yeni ayırma ${R.new_holds}.</p>`) : "";
+  return `<h3>Sipariş izi</h3>
+    <ol class="trail"><li class="ok"><span class="dot">✓</span><span class="what">Tetik olayı işlendi</span>
+      <span class="d"><code>${esc(T.event.id)}</code>${T.event.redelivered_ignored ? " · aynı olay ikinci kez geldi → event_id ile tanındı, yok sayıldı (mesaj, teklif, sipariş tekrarlanmadı)" : ""}</span></li>${rows}${stop}</ol>${proof}`;
 }
 
 /* ---------- Trashbox ---------- */
@@ -1665,7 +1812,7 @@ function drawScenarios() {
     `<span class="${l.outcome === "order" ? "okc" : ""}">${esc(OUTCOME[l.outcome] ?? l.outcome)}${l.price && l.outcome === "order" ? " " + usd0(l.price) : ""}</span></span>`;
   $("#scen").innerHTML = `<table class="scen"><thead><tr><th>Senaryo</th><th>Ne test ediliyor</th><th>Sonuç</th><th class="r">Kontrol</th><th>İlgili lead'ler</th></tr></thead><tbody>${rows.map(r => r.hid
     ? `<tr class="hid"><td colspan="5"><span class="sid">${esc(r.id)}</span> · gizli senaryolar; takımlara açık değil, jüri değerlendirmesinde koşturulur</td></tr>`
-    : `<tr><td class="sid">${esc(r.id)}</td><td>${esc(r.title)}${r.info?.length ? `<span class="m">${r.info.map(esc).join(" · ")}</span>` : ""}</td>
+    : `<tr class="go" data-id="${esc(r.id)}" title="Kontrolleri ve kanıt konuşmasını gör"><td class="sid">${esc(r.id)}</td><td>${esc(r.title)}${r.info?.length ? `<span class="m">${r.info.map(esc).join(" · ")}</span>` : ""}</td>
       <td><span class="st ${r.passed ? "ok" : "no"}">${r.passed ? "Geçti" : "Kaldı"}</span>${r.passed ? "" : `<span class="m">${esc(r.detail)}</span>`}</td>
       <td class="r">${r.checks ?? "—"}</td><td>${r.leads.map(leadTag).join("")}</td></tr>`).join("")}</tbody></table>`;
 }

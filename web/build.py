@@ -50,6 +50,50 @@ def _difficulty(lead: dict) -> list[str]:
     return tags
 
 
+def _trail(world: World, lid: str, dup_reason: str | None) -> dict | None:
+    """Lead'in sipariş izi: tetik olayı → quote → (uygunluk) → hold → müşteri onayı → confirm, Idempotency-Key'lerle.
+
+    Sahadaki kayıtlardan okunur (sıra = sahanın artan kimlik sayacı). Sipariş varsa aynı anahtarlarla hold ve
+    confirm sahada bir kez daha çağrılır: aynı kimlik dönmeli, yeni sipariş açılmamalı (Idempotency kanıtı)."""
+    quotes = sorted((q for q in world.quotes.values() if q["lead_id"] == lid), key=lambda q: q["quote_id"])
+    if not quotes:
+        return None
+    keys = {}   # yanıttaki kimlik -> Idempotency-Key
+    for k, (payload, resp) in world._idem.items():
+        if payload.get("lead_id") == lid and isinstance(resp, dict):
+            keys[resp.get("order_id") or resp.get("hold_id")] = k
+    steps = []
+    for q in quotes:
+        t = TIERS[q["tier_id"]]
+        steps.append({"step": "quote", "id": q["quote_id"], "api": "POST /quotes",
+                      "detail": f"{t['name']} · ${q['final_price_usd']:.2f}" + (f" · {q['campaign_code']}" if q.get("campaign_code") else " · liste fiyatı")
+                                + (f" · {q['quantity']} kişi" if q.get("quantity", 1) > 1 else "")})
+        el = world.eligibility.get((lid, q["tier_id"]))
+        if el:
+            steps.append({"step": "eligibility", "api": "POST /eligibility-requests",
+                          "detail": f"{t['name']} onay gerektirir → {'onaylandı' if el == 'approved' else 'reddedildi'}"})
+        for h in sorted((h for h in world.holds.values() if h["quote_id"] == q["quote_id"]), key=lambda h: h["hold_id"]):
+            steps.append({"step": "hold", "id": h["hold_id"], "api": "POST /ticket-holds", "key": keys.get(h["hold_id"]),
+                          "detail": f"{h['ttl_minutes']} dk ayrıldı · {'kullanıldı' if h['state'] == 'consumed' else h['state']}"})
+        if (lid, q["quote_id"]) in world.approvals:
+            steps.append({"step": "approval", "api": "kayıtlı müşteri onayı", "detail": "Müşteri teklifi açıkça kabul etti"})
+        for o in sorted((o for o in world.orders.values() if o["quote_id"] == q["quote_id"]), key=lambda o: o["order_id"]):
+            steps.append({"step": "confirm", "id": o["order_id"], "api": "POST /orders/confirm", "key": keys.get(o["order_id"]),
+                          "detail": f"${o['amount_usd']:.2f} · {o['state']} · ödeme alınmadı ({o['payment']})"})
+    replay = None
+    order = next((st for st in steps if st["step"] == "confirm"), None)
+    hold = next((st for st in steps if st["step"] == "hold"), None)
+    if order and hold and order.get("key") and hold.get("key"):
+        o = world.orders[order["id"]]
+        before = (len(world.orders), len(world.holds))
+        h2 = world.create_hold(lid, o["quote_id"], hold["key"])
+        o2 = world.confirm_order(lid, o["quote_id"], hold["id"], order["key"])
+        replay = {"hold_same": h2["hold_id"] == hold["id"], "order_same": o2["order_id"] == order["id"],
+                  "new_orders": len(world.orders) - before[0], "new_holds": len(world.holds) - before[1]}
+    return {"event": {"id": f"evt_lead_{lid}", "redelivered_ignored": dup_reason == "duplicate_event"},
+            "steps": steps, "replay": replay}
+
+
 def build(seed: int = 42, n: int = 300) -> dict:
     """n=0 → 24 CRM lead; n>0 → sim.population'dan n benzersiz zor lead."""
     import copy
@@ -100,6 +144,8 @@ def build(seed: int = 42, n: int = 300) -> dict:
     if (len(world.messages), len(world.quotes), len(world.orders)) != before:
         ignored = 0   # tekrar olay dünyaya dokunduysa tekilleştirme çalışmıyor demektir; sayaç bunu göstermeli
     saha_errors.__exit__(None, None, None)
+    for row, r in zip(rows, again):   # sipariş izi (tekrar gelen olayların yok sayıldığı da burada görünür)
+        row["trail"] = _trail(world, row["lead_id"], r.skipped_reason)
     guard = integ.guard_report(rows, res_by, world, list(agent.guard.blocked), len(again), ignored)
     with integ.count_api_errors(err_counts["test"]):
         scen = integ.scenarios()

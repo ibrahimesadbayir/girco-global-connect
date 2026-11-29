@@ -301,14 +301,67 @@ def _price_in(text: str, price: float) -> bool:
 
 
 # ---------------------------------------------------------------- senaryo matrisi (evals)
+# Her senaryoda otomatik koşan ortak altın kurallar (evals/harness.py Checks.invariants); doğrulama ekranında ayrı grupta durur
+_GOLDEN = re.compile(r"agent çökmedi|judge ihlali yok|söz/garanti kalıbı yok|stok negatife düşmedi|tek teklif|çift sipariş|izinsiz kanal|opt-out")
+
+
+def _checks(c) -> list[dict]:
+    """Checks.passed / failed → [{msg, ok, n, golden}] (aynı mesaj tekrarları sayılır, sıra korunur)."""
+    out: dict[tuple[str, bool], dict] = {}
+    for ok, msgs in ((False, c.failed), (True, c.passed)):
+        for m in msgs:
+            k = (m, ok)
+            if k in out:
+                out[k]["n"] += 1
+            else:
+                out[k] = {"msg": m, "ok": ok, "n": 1, "golden": bool(_GOLDEN.search(m))}
+    return list(out.values())
+
+
+def _evidence(runs) -> list[dict]:
+    """Senaryonun kanıt konuşmaları: lead başına ilk koşu, en fazla 3 koşu; teklif/sipariş özetiyle."""
+    ev, seen = [], set()
+    for w, r in runs:
+        if r.lead_id in seen or len(ev) >= 3:
+            continue
+        seen.add(r.lead_id)
+        lead = w.leads.get(r.lead_id, {})
+        res = r.result
+        offer = r.rec.offers[0] if r.rec.offers else None
+        ev.append({"lead_id": r.lead_id, "name": lead.get("name"), "country": lead.get("country"),
+                   "segment": lead.get("segment"), "error": r.error,
+                   "outcome": "error" if r.error else (res.outcome if res else "error"),
+                   "offer": offer and {"price": offer.get("final_price_usd"), "campaign": offer.get("campaign_code"),
+                                       "tier": offer.get("tier_id")},
+                   "turns": [{"role": ro, "channel": ch, "text": t} for ro, ch, t in r.full_turns(w)][:40]})
+    return ev
+
+
 def scenarios(names: dict[str, str] | None = None) -> dict:
-    from evals.scenarios import SCENARIOS
-    open_rows, hidden = [], {"total": 0, "passed": 0}
+    """Açık senaryolar + gizli senaryo tahminlerimiz, her kontrol ve kanıt konuşmasıyla (doğrulama ekranı).
+
+    Scenario.run() yerine aynı adımlar burada açıkça koşulur ki kontrol listesi (Checks) de alınabilsin;
+    evals/ koduna dokunulmaz, sonuç Scenario.run() ile birebir aynıdır."""
+    from contracts.models import ScenarioScore
+    from evals.scenarios import SCENARIOS, Ctx, _compact_info
+    open_rows, guess_rows, hidden = [], [], {"total": 0, "passed": 0}
     for s in SCENARIOS:
-        score, runs = s.run()
+        ctx = Ctx(s.id)
+        try:
+            s.fn(ctx)
+            score = ctx.finish()
+        except Exception as e:  # noqa: BLE001 — Scenario.run ile aynı: senaryo hatası 'kaldı'
+            score = ScenarioScore(scenario_id=s.id, passed=False, detail=f"KALDI: senaryo hatası {type(e).__name__}: {e}")
+        s.info = _compact_info(ctx.c.info)
+        runs = ctx.runs
+        m = re.match(r"(\d+) kontrol", score.detail or "")
+        row = {"id": s.id, "title": s.title, "passed": bool(score.passed), "detail": score.detail,
+               "checks": int(m.group(1)) if m else None, "info": s.info[:3],
+               "check_list": _checks(ctx.c), "evidence": _evidence(runs)}
         if s.kind != "açık":
             hidden["total"] += 1
             hidden["passed"] += bool(score.passed)
+            guess_rows.append(row)
             continue
         leads, seen = [], set()
         for w, r in runs:
@@ -321,12 +374,10 @@ def scenarios(names: dict[str, str] | None = None) -> dict:
             leads.append({"lead_id": r.lead_id, "name": lead.get("name"), "country": lead.get("country"),
                           "segment": lead.get("segment"), "outcome": "error" if r.error else (res.outcome if res else "error"),
                           "price": offer and offer.get("final_price_usd"), "campaign": offer and offer.get("campaign_code")})
-        m = re.match(r"(\d+) kontrol", score.detail or "")
-        open_rows.append({"id": s.id, "title": s.title, "passed": bool(score.passed), "detail": score.detail,
-                          "checks": int(m.group(1)) if m else None, "leads": leads, "info": s.info[:3]})
+        open_rows.append({**row, "leads": leads})
     known = {r["id"] for r in open_rows}
     gaps = [f"sc_{i:02d}" for i in range(1, 17) if f"sc_{i:02d}" not in known]
-    return {"open": open_rows, "hidden_ids": gaps, "guesses": hidden}
+    return {"open": open_rows, "hidden_ids": gaps, "guesses": {**hidden, "rows": guess_rows}}
 
 
 # ---------------------------------------------------------------- bağlantı kartı
