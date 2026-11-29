@@ -6,7 +6,7 @@
 Kaynak: world-atlas 2.0.2 (Mike Bostock, ISC) — Natural Earth 1:110m (kamu malı) tabanlı TopoJSON.
 Tarayıcıda d3/topojson yok: şekiller burada bir kez Mercator'a izdüşürülüp SVG path olarak yazılır.
 Sayfa (index.html) şehirleri aynı formülle izdüşürür: x = (lon+180)/360·W, y = (m(LAT_TOP) − m(lat))·W/2π.
-Antarktika atılır; enlem 78…−56 arası kırpılır (SVG viewBox). Çıktı repoda durur, yeniden üretmek gerekmez.
+Antarktika atılır; 180°'yi kesen halkalar kesintisiz yapılır; enlem 78…−56 arası kırpılır (SVG viewBox). Çıktı repoda durur, yeniden üretmek gerekmez.
 """
 from __future__ import annotations
 
@@ -26,7 +26,6 @@ def merc(lat: float) -> float:
 
 
 def project(lon: float, lat: float) -> tuple[float, float]:
-    lon = max(-180.0, min(180.0, lon))   # Rusya/Fiji 180°'yi aşar (world-atlas süreklilik için 190° yazar): kenarda kes
     return (lon + 180) / 360 * W, (merc(LAT_TOP) - merc(lat)) * W / (2 * math.pi)
 
 
@@ -49,6 +48,26 @@ def ring(arcs: list, idx: list[int]) -> list[tuple[float, float]]:
         a = arcs[i] if i >= 0 else arcs[~i][::-1]
         pts.extend(a[1:] if pts else a)
     return pts
+
+
+def unwrap(pts: list[tuple[float, float]]) -> list[tuple[float, float]]:
+    """180. boylamı kesen halka (Rusya'nın Çukotka ucu, Fiji): −179°'dan +179°'a atlayınca SVG aradaki bütün haritayı
+    yatay şerit gibi doldurur. Halkayı kesintisiz yap (−179° → 181°); harita dışına taşan uç viewBox'ta görünmez."""
+    out, off = [], 0.0
+    for i, (lon, lat) in enumerate(pts):
+        if i:
+            d = lon + off - out[-1][0]
+            if d > 180:
+                off -= 360
+            elif d < -180:
+                off += 360
+        out.append((lon + off, lat))
+    mean = sum(p[0] for p in out) / len(out)
+    if mean > 180:
+        out = [(x - 360, y) for x, y in out]
+    elif mean < -180:
+        out = [(x + 360, y) for x, y in out]
+    return out
 
 
 def area(pts: list[tuple[float, float]]) -> float:
@@ -95,7 +114,7 @@ def main(src: str, res: str = "110m") -> None:
         rings_px, biggest = [], (0.0, None)
         for poly in polys:
             for k, idx in enumerate(poly):
-                px = [project(lon, lat) for lon, lat in ring(arcs, idx)]
+                px = [project(lon, lat) for lon, lat in unwrap(ring(arcs, idx))]
                 rings_px.append(px)
                 if k == 0 and abs(area(px)) > biggest[0]:
                     biggest = (abs(area(px)), px)
