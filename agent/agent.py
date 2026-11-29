@@ -62,6 +62,19 @@ _NOT_INTERESTED = re.compile(r"ilgilenmiyorum|ilgimi çekmiyor|almayı düşünm
                              r"i won'?t (be )?(attend|com|join)\w*|count me out", re.I)
 _ECONOMY = re.compile(r"ekonomik|uygun fiyat|daha ucuz|en uygun|bütçe(m|miz)? (kısıtlı|sınırlı|dar)|indirimli|kampanyalı|"
                       r"economical|cheaper|affordable|budget|lower[- ]cost|discount|cost-?effective|the cheaper", re.I)
+_SHORT = re.compile(r"kısa tut|kısa ve öz|kısaca|vaktim (yok|az|çok az)|zamanım (yok|az)|uzun konuşamam|keep it short|"
+                    r"make it (quick|brief)|in a hurry|short on time|don'?t have (much )?time", re.I)
+
+
+def _same_q(a: str, b: str) -> bool:
+    """İki müşteri sözü aynı soruyu mu soruyor? (kelime kümesi örtüşmesi)"""
+    wa = set(re.findall(r"\w{4,}", (a or "").lower()))
+    wb = set(re.findall(r"\w{4,}", (b or "").lower()))
+    qa = {w for w in wa if w not in _STOP}
+    return bool(qa) and len(qa & wb) / max(1, len(qa)) >= 0.6 and "?" in (a or "")
+
+
+_STOP = {"teşekkürler", "anladım", "thanks", "evet", "tamam", "merhaba", "buyurun", "konuşabiliriz", "peki"}
 _REPEAT_Q = re.compile(r"tekrar|hâlâ|hala|kaçırdınız|yanıtsız|cevapsız|again|still|missed my|didn't answer", re.I)
 _WRITTEN_CONFIRM = re.compile(r"yazılı\w*|teyit|in writing|confirm (it|this|that)|written confirmation", re.I)
 _PRICE_Q = re.compile(r"(?=[^.!]*\?)[^.!?]*\b(fiyat\w*|ücret\w*|tutar\w*|price\w*|cost\w*|ne kadar|how much)\b[^.!?]*\?|"
@@ -262,9 +275,15 @@ class SalesAgent:
             parts = [a for _, a in qa] + ([extra] if extra else [])
             # zaten cevaplanmış konu tekrar soruluyorsa (ya da yazılı teyit isteniyorsa) "kayıtlı bilgim yok" DEĞİL,
             # aynı onaylı cevap yeniden verilir (lead_013: "garanti olmadığını yazılı teyit eder misiniz?")
+            prev_c = [t for role, _, t in r.turns if role == "persona"][:-1]
+            repeated = any(_same_q(last, p_) for p_ in prev_c)          # aynı soru aynen tekrarlandı (lead_017)
+            if _SHORT.search(last):                                      # "kısa tutabilir miyiz?" (lead_018)
+                ctx["price_now"] = True
+                return _t("short_ack", lang)
             if (not parts and kb.is_question(last) and not _PRICE_Q.search(_norm_q(last))
-                    and (_WRITTEN_CONFIRM.search(last) or _REPEAT_Q.search(last))):
-                again = kb.answers(last, ctx.get("tier"), lang, set(), lead["region"])
+                    and (_WRITTEN_CONFIRM.search(last) or _REPEAT_Q.search(last) or repeated)):
+                again = [x for x in kb.answers(last, ctx.get("tier"), lang, set(), lead["region"])
+                         if not x[0].startswith("cover:")]
                 if again:
                     lead_in = _t("confirm_written", lang) if _WRITTEN_CONFIRM.search(last) else ""
                     parts = ([lead_in] if lead_in else []) + [again[0][1]]
