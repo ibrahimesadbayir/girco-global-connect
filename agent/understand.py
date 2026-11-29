@@ -595,7 +595,7 @@ _ACK_NEG = re.compile(
 _POLITE_COND = re.compile(r"\w+(ırsanız|irseniz|ursanız|ürseniz|arsanız|erseniz)\s+(çok\s+)?(memnun olurum|sevinirim|iyi olur|"
                           r"minnettar olurum|seviniriz|memnun oluruz|teşekkür ederim|teşekkür ederiz)\b|"
                           # kabulden sonra işlem lojistiği: "doğrulamayı nasıl yapacağımı paylaşırsanız hemen tamamlarım"
-                          r"\b(paylaşırsanız|gönderirseniz|iletirseniz|yazarsanız)\s+(hemen\s+)?(tamamlarım|hallederim)\b", re.I)
+                          r"\b(paylaşırsanız|gönderirseniz|iletirseniz|yazarsanız)\s+(hemen\s+)?(işlemi\s+)?(tamamlarım|hallederim|tamamlayalım)\b", re.I)
 
 
 def is_clear_yes_v3(text: str) -> bool:
@@ -635,7 +635,7 @@ _OPENER = re.compile(
     r"^\W*(tamam[,!.]?\s*)?(evet[,!]?\s*)?(student|founder|community|investor) pass'?i alıyorum\s*([.!,;]|$)|"
     r"^\W*yes[,!]?\s*i'?ll take (it|the (student|founder|community|investor) pass)\b[^.!?;]{0,25}[.!;]", re.I)
 # müşterinin agent'ın CTA'sını onaylayarak alıntılaması: "… için 'Evet, alıyorum'." / "… 'Evet, alıyorum' diyorum."
-_QUOTED_CTA_YES = re.compile(r"(?:için|bu yüzden|so)\s+['\"“‘]evet, alıyorum['\"”’](\s+diyorum)?\s*[.!]", re.I)
+_QUOTED_CTA_YES = re.compile(r"(?:için|bu yüzden|so)\s+['\"“‘]evet, alıyorum['\"”’](\s+diyorum)?\s*[.!;,]", re.I)
 _V4_NO = re.compile(
     r"almıyorum|almayacağım|almayayım|alamam|alamayacağım|alamıyorum|almam\b|vazgeç|istemiyorum|pas geç|hayır|"
     r"kabul etmiyorum|kabul edemem|"
@@ -657,6 +657,7 @@ _V4_NO = re.compile(
 # yapıp onay sürecini bekleyeceğim", "doğrulama bilgilerini paylaşırsanız teşekkür ederim"
 _V4_BENIGN = re.compile(
     r",?\s*(ama|fakat|but)\s+[^.;!?]{0,90}\b(benim için|for me)\s+(yeterli|yeterli değer|enough|worth it)\b[^.;!?]*|"
+    r",?\s*(ama|but)\s+(net|dürüst|açık)\s+(cevab|yanıt|anlatım)\w*\s+için\s+teşekkür\w*|"
     r"(matchmaking|başvuru|onay süreci|doğrulama)\S*[^.;!?]{0,70}\bbekleyeceğim\b|"
     r"\b\w+(ırsanız|irseniz|ursanız|ürseniz|arsanız|erseniz)\s+teşekkür ederim\b", re.I)
 

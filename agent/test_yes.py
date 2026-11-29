@@ -3,7 +3,9 @@ import pytest
 
 from agent.understand import is_clear_yes_combined as is_clear_yes
 
-YES = ["Evet, alıyorum. $549 fiyatı bütçeme uygun ve iade koşullarını da anladım. Investor Pass'i ekip arkadaşım için de ayrıca değerlendireceğim.",
+YES = ["Evet, alıyorum! Kişi başı yaklaşık 169 dolar, bütçemin içinde kalıyor. Uçak ve otel ayrı planlanacak, ama net cevabınız için teşekkürler. Fatura ve onay detaylarını e-postaya yazarsanız işlemi tamamlayalım.",
+       "Tamam, Founder Pass için 'Evet, alıyorum' diyorum; yüz yüze networking bana değer katar. Kayıt ve ödeme detaylarını WhatsApp'tan gönderin.",
+       "Evet, alıyorum. $549 fiyatı bütçeme uygun ve iade koşullarını da anladım. Investor Pass'i ekip arkadaşım için de ayrıca değerlendireceğim.",
        "Evet, alıyorum. Fiyat ve iade koşulları da bana uygun. Lütfen ödeme ve Community Pass onay bilgilerini gönderin.",
        "Evet, alıyorum. Birebir görüşmenin garanti olmadığını açıkça söylediğiniz için teşekkürler, ama Matchmaking ve networking fırsatları benim için yeterli değer. Fiyat da uygun, o yüzden Founder Pass'i onaylıyorum.",
        "Evet, alıyorum. İki Community Pass'i birlikte onaylıyorum, Investor Lounge'a girişimi ise kendi görüşmelerimle değerlendireceğim.",
@@ -48,7 +50,8 @@ YES = ["Evet, alıyorum. $549 fiyatı bütçeme uygun ve iade koşullarını da 
        "Evet, alıyorum. Student Pass uygun, roundtable'ların dahil olmadığını da not ettim. Kayıt adımlarını bana iletin.",
        "Evet, alıyorum. Öğrenci belgemi nasıl ileteceğimi bana yazarsanız memnun olurum.",
        "Evet, alıyorum! Ekibimden iki kişi için de aynı paketi aynı kişi başı fiyatla ayarlayabilir misiniz?"]
-NO = ["Evet, alıyorum. Bu bileti kendi planıma göre değerlendireceğim.", "Ekip arkadaşım için değerlendireceğim, şimdilik almıyorum.",
+NO = ["Evet, alıyorum demek isterdim ama net cevap alamadım.", "İndirim yazarsanız tamamlayalım, yoksa almıyorum.",
+      "Evet, alıyorum. Bu bileti kendi planıma göre değerlendireceğim.", "Ekip arkadaşım için değerlendireceğim, şimdilik almıyorum.",
       "I'll pass on the Community Pass, thanks.", "I'm going to pass on this for now.", "Teşekkürler, I pass on it.",
       "Evet, alıyorum demek isterdim ama fiyat benim için yeterli değil.", "Evet, alıyorum. Ama önce ekibimin onayını bekleyeceğim.",
       "Founder Pass güzel ama benim için yeterli değil, almayacağım.", "Fiyatı düşürürseniz teşekkür ederim, o zaman alırım.",
