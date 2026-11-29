@@ -1,0 +1,75 @@
+{
+  "ts": "2026-11-29T10:35:44.735425+00:00",
+  "elapsed_s": 0.565,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjQyOX0",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:35:44 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_959dc327-307d-4169-82e8-6d9637243503",
+      "content-length": "456"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_430",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_023",
+          "sequence": 430,
+          "occurred_at": "2026-11-29T10:35:43.296Z",
+          "payload": {
+            "status": "delivered",
+            "channel": "email",
+            "thread_id": "thread_10756db7e02db58d",
+            "message_id": "msg_d69069bc5c95c7cf"
+          }
+        },
+        {
+          "event_id": "evt_431",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_022",
+          "sequence": 431,
+          "occurred_at": "2026-11-29T10:35:43.733Z",
+          "payload": {
+            "text": "Hi, thank you. I have no more questions for now.\n\nMerve",
+            "sender": "synthetic_customer_ai",
+            "channel": "email",
+            "direction": "inbound",
+            "thread_id": "thread_d7a8035e00000c61",
+            "message_id": "msg_4b156b05568cde8b",
+            "in_reply_to": "msg_1af52613be5df7b8"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjQzMX0",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

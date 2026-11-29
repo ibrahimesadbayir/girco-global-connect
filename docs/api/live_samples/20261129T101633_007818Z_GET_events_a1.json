@@ -1,0 +1,75 @@
+{
+  "ts": "2026-11-29T10:16:33.007818+00:00",
+  "elapsed_s": 0.196,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjIxNn0",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:16:33 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_555d8114-c29a-4b1d-bd64-10c40315c12e",
+      "content-length": "499"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_217",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 217,
+          "occurred_at": "2026-11-29T10:16:32.343Z",
+          "payload": {
+            "text": "Merhaba, özet için teşekkürler. Şimdilik başka sorum yok; değerlendireceğiz.\n\nCeren",
+            "sender": "synthetic_customer_ai",
+            "channel": "email",
+            "direction": "inbound",
+            "thread_id": "thread_7dbc8e90ebe44c50",
+            "message_id": "msg_5b18d45f5a43ff6b",
+            "in_reply_to": "msg_bacc3af14fdd9b69"
+          }
+        },
+        {
+          "event_id": "evt_218",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_013",
+          "sequence": 218,
+          "occurred_at": "2026-11-29T10:16:32.490Z",
+          "payload": {
+            "status": "delivered",
+            "channel": "email",
+            "thread_id": "thread_fac6623cd0d0e55d",
+            "message_id": "msg_9fc75ad8eaa63b24"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjIxOH0",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "ts": "2026-11-29T10:58:21.539645+00:00",
+  "elapsed_s": 0.205,
+  "attempt": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "https://hackathon.girisimciler.co/api/v1/leads/lead_001",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "If-Match": "\"2\"",
+      "Idempotency-Key": "hlk-42bebfc51577472e98630df56c5ba47f"
+    },
+    "json": {
+      "next_action": "do_not_contact: müşteri konuşmada temas istemediğini söyledi",
+      "deal_stage": "not_interested",
+      "notes": "opt-out talebi (voice); teklif ve takip durduruldu"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "442",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:58:21 GMT",
+      "etag": "\"3\"",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_c951dfed-a066-45e2-acac-0e7ee9129152"
+    },
+    "json": {
+      "id": "lead_001",
+      "name": "Emir Çelik",
+      "location": {
+        "city": "Chicago",
+        "state": null,
+        "country": "US",
+        "time_zone": null
+      },
+      "segment": "founder",
+      "interested_tier": "pass_founder",
+      "preferred_language": "en",
+      "also_speaks": [
+        "tr-TR",
+        "en-US"
+      ],
+      "source": "Founder community newsletter",
+      "consent_source": "Fictional event interest form",
+      "contact": {
+        "email": "guest001@example.test",
+        "phone_display": "+1 (***) ***-1001",
+        "virtual_whatsapp_id": "wa_guest_001"
+      },
+      "version": 3
+    }
+  }
+}

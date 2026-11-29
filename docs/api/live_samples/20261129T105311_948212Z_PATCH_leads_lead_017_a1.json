@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T10:53:11.948212+00:00",
+  "elapsed_s": 0.396,
+  "attempt": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "https://hackathon.girisimciler.co/api/v1/leads/lead_017",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-2c240d14aba140e287475db950d6f856"
+    },
+    "json": {
+      "key_objection": "online_value",
+      "preferred_language": "tr"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "434",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:53:11 GMT",
+      "etag": "\"2\"",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_960ebe2f-37d4-461d-954c-e79403c8d519"
+    },
+    "json": {
+      "id": "lead_017",
+      "name": "Mina Aksoy",
+      "location": {
+        "city": "Austin",
+        "state": null,
+        "country": "US",
+        "time_zone": null
+      },
+      "segment": "investor",
+      "interested_tier": "pass_investor",
+      "preferred_language": "tr",
+      "also_speaks": [
+        "tr-TR"
+      ],
+      "source": "Founder community newsletter",
+      "consent_source": "Fictional event interest form",
+      "contact": {
+        "email": "guest017@example.test",
+        "phone_display": "+1 (***) ***-1017",
+        "virtual_whatsapp_id": "wa_guest_017"
+      },
+      "version": 2
+    }
+  }
+}

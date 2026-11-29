@@ -1,0 +1,106 @@
+{
+  "ts": "2026-11-29T09:54:02.336992+00:00",
+  "elapsed_s": 0.133,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjg4fQ",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:54:02 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_edb942d4-efed-4085-8b8d-df4fa790c1a2",
+      "content-length": "572"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_89",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_006",
+          "sequence": 89,
+          "occurred_at": "2026-11-29T09:54:01.376Z",
+          "payload": {
+            "status": "read",
+            "channel": "whatsapp",
+            "thread_id": "thread_fb7688d42c16da7f",
+            "message_id": "msg_8649a581547cb0f2"
+          }
+        },
+        {
+          "event_id": "evt_90",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_006",
+          "sequence": 90,
+          "occurred_at": "2026-11-29T09:54:01.376Z",
+          "payload": {
+            "text": "Sorum hâlâ yanıtsız kaldı; fiyatı net bir rakamla söyleyebilir misiniz?",
+            "sender": "synthetic_customer_ai",
+            "channel": "whatsapp",
+            "direction": "inbound",
+            "thread_id": "thread_fb7688d42c16da7f",
+            "message_id": "msg_e948b202299aa02c",
+            "in_reply_to": "msg_8649a581547cb0f2"
+          }
+        },
+        {
+          "event_id": "evt_91",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_006",
+          "sequence": 91,
+          "occurred_at": "2026-11-29T09:54:01.589Z",
+          "payload": {
+            "status": "read",
+            "channel": "whatsapp",
+            "thread_id": "thread_fb7688d42c16da7f",
+            "message_id": "msg_7a076592bc839bd7"
+          }
+        },
+        {
+          "event_id": "evt_92",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_006",
+          "sequence": 92,
+          "occurred_at": "2026-11-29T09:54:01.589Z",
+          "payload": {
+            "text": "Sorularıma cevap alamadığım için şimdilik vazgeçiyorum. İyi günler.",
+            "sender": "synthetic_customer_ai",
+            "channel": "whatsapp",
+            "direction": "inbound",
+            "thread_id": "thread_fb7688d42c16da7f",
+            "message_id": "msg_880b44a82620c80a",
+            "in_reply_to": "msg_7a076592bc839bd7"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjkyfQ",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

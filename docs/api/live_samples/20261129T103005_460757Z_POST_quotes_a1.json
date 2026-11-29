@@ -1,0 +1,52 @@
+{
+  "ts": "2026-11-29T10:30:05.460757+00:00",
+  "elapsed_s": 0.327,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/quotes",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-f3b04f7e3c1a4762889e6b9b96e6de78"
+    },
+    "json": {
+      "lead_id": "lead_003",
+      "tier_id": "pass_community"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "328",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:30:05 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_6017d064-c154-4622-87e7-86a3c7203dab"
+    },
+    "json": {
+      "quote_id": "quote_70d69c9b9e7581eb",
+      "lead_id": "lead_003",
+      "tier_id": "pass_community",
+      "quantity": 1,
+      "base_price_usd": 169,
+      "campaign_code": null,
+      "discount_usd": 0,
+      "final_price_usd": 169,
+      "combinable": false,
+      "eligible_campaigns": [],
+      "state": "offered",
+      "valid_as_of": "2026-11-29",
+      "expires_at": "2026-11-30T10:30:05.330Z",
+      "business_version": 1
+    }
+  }
+}

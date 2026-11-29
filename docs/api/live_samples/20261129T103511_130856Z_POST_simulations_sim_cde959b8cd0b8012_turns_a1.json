@@ -1,0 +1,68 @@
+{
+  "ts": "2026-11-29T10:35:11.130856+00:00",
+  "elapsed_s": 1.758,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_cde959b8cd0b8012/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-bb5fd5fa5414-3"
+    },
+    "json": {
+      "text": "Harika, siparişiniz oluşturuldu. Özeti WhatsApp üzerinden de iletiyorum."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:35:11 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_7d89c19a-9a04-452a-b6d7-921087905777",
+      "content-length": "448"
+    },
+    "json": {
+      "simulation_id": "sim_cde959b8cd0b8012",
+      "lead_id": "lead_020",
+      "persona_id": "persona_0272",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "completed",
+      "disposition": "completed",
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T10:35:04.813Z",
+      "ended_at": "2026-11-29T10:35:09.684Z",
+      "summary": {
+        "text": "Synthetic voice session with Beren Demir: 7 turns, completed.",
+        "turns": 7,
+        "extracted_prefs": {
+          "budget_usd": null,
+          "objections": [],
+          "follow_up_channel": null,
+          "channel_preference": null,
+          "preferred_language": "tr-TR"
+        }
+      },
+      "turn_id": "turn_6bb1e38ab427a119",
+      "next": {
+        "turn_id": "turn_16b44fcdbe594b98",
+        "seq": 7,
+        "speaker": "customer",
+        "text": "Zaman ayırdığınız için sağ olun, iyi günler."
+      }
+    }
+  }
+}

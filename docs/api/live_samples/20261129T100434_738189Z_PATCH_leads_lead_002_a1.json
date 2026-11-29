@@ -1,0 +1,62 @@
+{
+  "ts": "2026-11-29T10:04:34.738189+00:00",
+  "elapsed_s": 0.137,
+  "attempt": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "https://hackathon.girisimciler.co/api/v1/leads/lead_002",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-74c4b16ad3ca47fe86e80c35918e1644"
+    },
+    "json": {
+      "key_objection": "investor_match",
+      "preferred_language": "en"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "435",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:04:34 GMT",
+      "etag": "\"2\"",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_b8dee1a3-2770-4f18-9b79-8a393645c587"
+    },
+    "json": {
+      "id": "lead_002",
+      "name": "Emre Aydın",
+      "location": {
+        "city": "Berlin",
+        "state": null,
+        "country": "DE",
+        "time_zone": null
+      },
+      "segment": "investor",
+      "interested_tier": "pass_investor",
+      "preferred_language": "en",
+      "also_speaks": [
+        "tr-TR",
+        "en-US"
+      ],
+      "source": "Event interest form",
+      "consent_source": "Fictional event interest form",
+      "contact": {
+        "email": "guest002@example.test",
+        "phone_display": "+49 (***) ***-1002",
+        "virtual_whatsapp_id": "wa_guest_002"
+      },
+      "version": 2
+    }
+  }
+}

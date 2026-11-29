@@ -1,0 +1,70 @@
+{
+  "ts": "2026-11-29T10:53:38.202444+00:00",
+  "elapsed_s": 1.622,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_915b90e7095aee66/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-c0d20e7d6481-2"
+    },
+    "json": {
+      "text": "Tabii, kısa tutuyorum. Özetle: size Student Pass öneriyorum; Main Stage, Builder Sessions ve Community Networking dahil. Tek kişilik biletin nihai fiyatı $89.00 (USD); uçak, konaklama ve vize hariç. İade kuralı: etkinliğe 30 günden fazla süre varken kısmi iade, son 30 günde iade yok. Almak ister misiniz? Onaylıyorsanız \"Evet, alıyorum\" demeniz yeterli."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:53:38 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_c2df6af0-ea97-4d27-b784-6bdb6c39224f",
+      "content-length": "478"
+    },
+    "json": {
+      "simulation_id": "sim_915b90e7095aee66",
+      "lead_id": "lead_018",
+      "persona_id": "persona_0947",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "completed",
+      "disposition": "not_interested",
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T10:53:15.810Z",
+      "ended_at": "2026-11-29T10:53:36.824Z",
+      "summary": {
+        "text": "Synthetic voice session with Umut Güler: 5 turns, not_interested.",
+        "turns": 5,
+        "extracted_prefs": {
+          "budget_usd": null,
+          "objections": [
+            "limited_time"
+          ],
+          "follow_up_channel": null,
+          "channel_preference": null,
+          "preferred_language": "tr-TR"
+        }
+      },
+      "turn_id": "turn_ae49ab01ac6710a2",
+      "next": {
+        "turn_id": "turn_6a9bf0767a8c88cc",
+        "seq": 5,
+        "speaker": "customer",
+        "text": "Beklediğim yanıtları alamadım, şimdilik ilgilenmiyorum. İyi günler."
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "ts": "2026-11-29T10:26:41.683154+00:00",
+  "elapsed_s": 0.155,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjQxNn0",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:26:41 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_5cb2981a-c109-4a2c-a965-9214f366039a",
+      "content-length": "386"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_417",
+          "event_type": "quote.created",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_022",
+          "sequence": 417,
+          "occurred_at": "2026-11-29T10:26:41.403Z",
+          "payload": {
+            "tier_id": "pass_founder",
+            "quote_id": "quote_026a7382667d8d78",
+            "campaign_code": "USFOUNDER40",
+            "final_price_usd": 249
+          }
+        },
+        {
+          "event_id": "evt_418",
+          "event_type": "message.queued",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_022",
+          "sequence": 418,
+          "occurred_at": "2026-11-29T10:26:41.603Z",
+          "payload": {
+            "channel": "whatsapp",
+            "thread_id": "thread_ad382be664352f14",
+            "message_id": "msg_ff12e3b4c15228ef"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjQxOH0",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

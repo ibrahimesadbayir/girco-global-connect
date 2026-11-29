@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T10:27:28.892457+00:00",
+  "elapsed_s": 0.668,
+  "attempt": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "https://hackathon.girisimciler.co/api/v1/leads/lead_023",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "If-Match": "\"2\"",
+      "Idempotency-Key": "hlk-7d210bf4110545969537cc5bdfa71977"
+    },
+    "json": {
+      "deal_stage": "proposal_sent"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "420",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:27:28 GMT",
+      "etag": "\"3\"",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_fe0aed44-19a6-4f58-8a58-24bf1b991f2b"
+    },
+    "json": {
+      "id": "lead_023",
+      "name": "Ece Koç",
+      "location": {
+        "city": "New York",
+        "state": null,
+        "country": "US",
+        "time_zone": null
+      },
+      "segment": "student",
+      "interested_tier": "pass_student",
+      "preferred_language": "tr",
+      "also_speaks": [
+        "tr-TR"
+      ],
+      "source": "Partner referral",
+      "consent_source": "Fictional event interest form",
+      "contact": {
+        "email": "guest023@example.test",
+        "phone_display": "+1 (***) ***-1023",
+        "virtual_whatsapp_id": "wa_guest_023"
+      },
+      "version": 3
+    }
+  }
+}

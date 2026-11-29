@@ -1,0 +1,45 @@
+{
+  "ts": "2026-11-29T10:32:20.231060+00:00",
+  "elapsed_s": 1.227,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-33b3586bf64b4ec7bc77fe70f39e356b"
+    },
+    "json": {
+      "lead_id": "lead_012",
+      "channel": "email",
+      "text": "Özetle: size Founder Pass öneriyorum; Main Stage, Founder Sessions, Startup Showcase erişimi, networking alanları ve Matchmaking başvuru hakkı dahil. Tek kişilik biletin nihai fiyatı $231.20 (USD) (EARLY20 kampanyasıyla); uçak, konaklama ve vize hariç. İade kuralı: etkinliğe 30 günden fazla süre varken kısmi iade, son 30 günde iade yok. Almak ister misiniz? Onaylıyorsanız \"Evet, alıyorum\" demeniz yeterli.",
+      "subject": "Girişimciler Global Connect 2027"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "132",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:32:20 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_96cf77d5-920d-4348-9427-4a0e09cdf6a3"
+    },
+    "json": {
+      "message_id": "msg_6112cb1f3cc5384c",
+      "thread_id": "thread_7d96a36b08d116ff",
+      "lead_id": "lead_012",
+      "channel": "email",
+      "status": "queued"
+    }
+  }
+}

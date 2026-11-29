@@ -1,0 +1,45 @@
+{
+  "ts": "2026-11-29T10:32:51.150443+00:00",
+  "elapsed_s": 0.127,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-dd8c79819ed94ce48701dac82036bf3c"
+    },
+    "json": {
+      "lead_id": "lead_013",
+      "channel": "email",
+      "text": "Özetle: size Investor Pass öneriyorum; Main Stage, Investor Lounge, Investor Roundtables ve Matchmaking başvuru hakkı dahil. Tek kişilik biletin nihai fiyatı $549.00 (USD); uçak, konaklama ve vize hariç. İade kuralı: etkinliğe 30 günden fazla süre varken kısmi iade, son 30 günde iade yok. Almak ister misiniz? Onaylıyorsanız \"Evet, alıyorum\" demeniz yeterli.",
+      "subject": "Girişimciler Global Connect 2027"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "132",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:32:51 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_fe3ccc01-d9cc-4aa9-b5c9-9e552ead87a9"
+    },
+    "json": {
+      "message_id": "msg_3a815dc162a44975",
+      "thread_id": "thread_51d254a54017bd91",
+      "lead_id": "lead_013",
+      "channel": "email",
+      "status": "queued"
+    }
+  }
+}

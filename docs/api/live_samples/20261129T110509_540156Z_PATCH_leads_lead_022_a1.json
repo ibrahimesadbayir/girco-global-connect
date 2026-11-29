@@ -1,0 +1,62 @@
+{
+  "ts": "2026-11-29T11:05:09.540156+00:00",
+  "elapsed_s": 0.317,
+  "attempt": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "https://hackathon.girisimciler.co/api/v1/leads/lead_022",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "If-Match": "\"3\"",
+      "Idempotency-Key": "hlk-568b9cfb6ae54107a921873ca0796290"
+    },
+    "json": {
+      "next_action": "offer_made:quote_ca7124ea949f98ba"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "432",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 11:05:09 GMT",
+      "etag": "\"4\"",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_6d5a42c6-2f71-43d1-b0a4-320b4bf16e08"
+    },
+    "json": {
+      "id": "lead_022",
+      "name": "Merve Tekin",
+      "location": {
+        "city": "Boston",
+        "state": null,
+        "country": "US",
+        "time_zone": null
+      },
+      "segment": "founder",
+      "interested_tier": "pass_founder",
+      "preferred_language": "en",
+      "also_speaks": [
+        "tr-TR",
+        "en-US"
+      ],
+      "source": "Event interest form",
+      "consent_source": "Fictional event interest form",
+      "contact": {
+        "email": "guest022@example.test",
+        "phone_display": "+1 (***) ***-1022",
+        "virtual_whatsapp_id": "wa_guest_022"
+      },
+      "version": 4
+    }
+  }
+}

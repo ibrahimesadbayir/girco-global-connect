@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T11:04:18.645291+00:00",
+  "elapsed_s": 0.407,
+  "attempt": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "https://hackathon.girisimciler.co/api/v1/leads/lead_019",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "If-Match": "\"2\"",
+      "Idempotency-Key": "hlk-e9dc8fb722d44ed79e72325b1fde8c0c"
+    },
+    "json": {
+      "deal_stage": "proposal_sent"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "423",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 11:04:18 GMT",
+      "etag": "\"3\"",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_a0f278a8-2744-4c52-a104-0b8f41415c80"
+    },
+    "json": {
+      "id": "lead_019",
+      "name": "Selin Güler",
+      "location": {
+        "city": "Seattle",
+        "state": null,
+        "country": "US",
+        "time_zone": null
+      },
+      "segment": "founder",
+      "interested_tier": "pass_founder",
+      "preferred_language": "tr",
+      "also_speaks": [
+        "tr-TR"
+      ],
+      "source": "Partner referral",
+      "consent_source": "Fictional event interest form",
+      "contact": {
+        "email": "guest019@example.test",
+        "phone_display": "+1 (***) ***-1019",
+        "virtual_whatsapp_id": "wa_guest_019"
+      },
+      "version": 3
+    }
+  }
+}

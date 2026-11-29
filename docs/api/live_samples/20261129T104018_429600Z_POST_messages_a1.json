@@ -1,0 +1,45 @@
+{
+  "ts": "2026-11-29T10:40:18.429600+00:00",
+  "elapsed_s": 0.88,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-17deda8cc6f3471db46d43fe86466511"
+    },
+    "json": {
+      "lead_id": "lead_012",
+      "channel": "email",
+      "text": "Harika, siparişiniz oluşturuldu. Özeti WhatsApp üzerinden de iletiyorum.",
+      "subject": "Girişimciler Global Connect 2027"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "132",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:40:18 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_063ac5a4-a23e-4318-bc07-f5f4ebdb911a"
+    },
+    "json": {
+      "message_id": "msg_13e5049f816d50a7",
+      "thread_id": "thread_f3833129ddcf7891",
+      "lead_id": "lead_012",
+      "channel": "email",
+      "status": "queued"
+    }
+  }
+}

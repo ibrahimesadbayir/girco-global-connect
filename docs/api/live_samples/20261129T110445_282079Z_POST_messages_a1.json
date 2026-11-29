@@ -1,0 +1,44 @@
+{
+  "ts": "2026-11-29T11:04:45.282079+00:00",
+  "elapsed_s": 0.662,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-e2653000cf984ba29d55c51e15388159"
+    },
+    "json": {
+      "lead_id": "lead_022",
+      "channel": "whatsapp",
+      "text": "Bu arada, ekibinizden ya da kurucu ortağınızdan sizinle birlikte katılmak isteyen var mı? Varsa biletleri tek seferde birlikte ayarlayabilirim."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "135",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 11:04:45 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_1570bf47-aea1-4bc7-9766-71c5b92a0b78"
+    },
+    "json": {
+      "message_id": "msg_2dc9e536ffa3db3d",
+      "thread_id": "thread_74d3bc2cf72efcaf",
+      "lead_id": "lead_022",
+      "channel": "whatsapp",
+      "status": "queued"
+    }
+  }
+}

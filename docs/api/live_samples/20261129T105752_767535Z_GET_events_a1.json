@@ -1,0 +1,138 @@
+{
+  "ts": "2026-11-29T10:57:52.767535+00:00",
+  "elapsed_s": 0.209,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjQ1NH0",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:57:52 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_8a3ea536-5a02-497c-af1b-b2496b3ac3c5",
+      "content-length": "823"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_455",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_023",
+          "sequence": 455,
+          "occurred_at": "2026-11-29T10:57:52.383Z",
+          "payload": {
+            "text": "Merhaba,\n\nKısa bilgilendirmeniz için teşekkür ederim. Zaman ayırdığınız için sağ olun, iyi günler.\n\nEce",
+            "sender": "synthetic_customer_ai",
+            "channel": "email",
+            "direction": "inbound",
+            "thread_id": "thread_3ef25662469c7e35",
+            "message_id": "msg_bf08ad942263f7b5",
+            "in_reply_to": "msg_6c4784aa41e5064d"
+          }
+        },
+        {
+          "event_id": "evt_456",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_024",
+          "sequence": 456,
+          "occurred_at": "2026-11-29T10:57:52.428Z",
+          "payload": {
+            "status": "delivered",
+            "channel": "whatsapp",
+            "thread_id": "thread_1c67f50b13e75c1d",
+            "message_id": "msg_9574311068337a67"
+          }
+        },
+        {
+          "event_id": "evt_457",
+          "event_type": "order.confirmed_mock",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_023",
+          "sequence": 457,
+          "occurred_at": "2026-11-29T10:57:52.447Z",
+          "payload": {
+            "reason": "eligibility confirmed",
+            "tier_id": "pass_student",
+            "order_id": "order_24b1769e275445eb",
+            "quantity": 1,
+            "amount_usd": 89,
+            "reviewed_by": "organizer_simulation",
+            "payment_status": "not_charged"
+          }
+        },
+        {
+          "event_id": "evt_458",
+          "event_type": "lead.updated",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_023",
+          "sequence": 458,
+          "occurred_at": "2026-11-29T10:57:52.447Z",
+          "payload": {
+            "cause": "order_confirmed",
+            "fields": [
+              "deal_stage"
+            ],
+            "deal_stage": "booked"
+          }
+        },
+        {
+          "event_id": "evt_459",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_023",
+          "sequence": 459,
+          "occurred_at": "2026-11-29T10:57:52.599Z",
+          "payload": {
+            "status": "read",
+            "channel": "whatsapp",
+            "thread_id": "thread_6bad6849a27d1948",
+            "message_id": "msg_592a5e3dac4dd17a"
+          }
+        },
+        {
+          "event_id": "evt_460",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_023",
+          "sequence": 460,
+          "occurred_at": "2026-11-29T10:57:52.599Z",
+          "payload": {
+            "text": "Teşekkürler, benim için bu konu tamam.",
+            "sender": "synthetic_customer_ai",
+            "channel": "whatsapp",
+            "direction": "inbound",
+            "thread_id": "thread_6bad6849a27d1948",
+            "message_id": "msg_f37c1ddae62dfc5f",
+            "in_reply_to": "msg_592a5e3dac4dd17a"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjQ2MH0",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "ts": "2026-11-29T10:57:45.834194+00:00",
+  "elapsed_s": 0.125,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-18beccce54a24398ad73591b4f74898e"
+    },
+    "json": {
+      "lead_id": "lead_023",
+      "channel": "email",
+      "text": "Talebiniz alındı; bu bilet organizatör onayına tabi, onay gelince bilgilendireceğiz.",
+      "subject": "Girişimciler Global Connect 2027"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "132",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:57:45 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_519ee7c1-e0dd-4a59-a69c-ce9a57f2726c"
+    },
+    "json": {
+      "message_id": "msg_6c4784aa41e5064d",
+      "thread_id": "thread_3ef25662469c7e35",
+      "lead_id": "lead_023",
+      "channel": "email",
+      "status": "queued"
+    }
+  }
+}

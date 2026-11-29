@@ -1,0 +1,56 @@
+{
+  "ts": "2026-11-29T10:11:06.434478+00:00",
+  "elapsed_s": 1.126,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_bc3f087aaad3de57/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-0426dc1468ed-2"
+    },
+    "json": {
+      "text": "I'll match the ticket to your role. For product and tech people there are the Founder Pass and the Community Pass; the AI & Technology sessions should interest you. Student and investor passes require approval, and I'll check eligibility for you."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "484",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:11:06 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_e40d65c9-867b-4e40-81c0-7f302a1a90fb"
+    },
+    "json": {
+      "simulation_id": "sim_bc3f087aaad3de57",
+      "lead_id": "lead_003",
+      "persona_id": "persona_0081",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "in_progress",
+      "disposition": null,
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T10:11:03.480Z",
+      "ended_at": null,
+      "summary": null,
+      "turn_id": "turn_124bac131dec54f9",
+      "next": {
+        "turn_id": "turn_9dd3b42d4663e4ec",
+        "seq": 5,
+        "speaker": "customer",
+        "text": "Galiba sorumu kaçırdınız; şirket faturası konusunda net bir cevap bekliyorum."
+      }
+    }
+  }
+}

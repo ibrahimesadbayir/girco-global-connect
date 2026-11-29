@@ -1,0 +1,56 @@
+{
+  "ts": "2026-11-29T11:04:23.189451+00:00",
+  "elapsed_s": 1.667,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/start",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-simstart-lead_020-ff72411d586e"
+    },
+    "json": {
+      "lead_id": "lead_020",
+      "mode": "ai_to_ai_voice"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "424",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 11:04:23 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_7e727706-747c-42b8-a8fa-125dbd48adaf"
+    },
+    "json": {
+      "simulation_id": "sim_33a47f64c5a138da",
+      "lead_id": "lead_020",
+      "persona_id": "persona_0272",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "in_progress",
+      "disposition": null,
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T11:04:21.708Z",
+      "ended_at": null,
+      "summary": null,
+      "next": {
+        "turn_id": "turn_2423497b400a0e2c",
+        "seq": 1,
+        "speaker": "customer",
+        "text": "Merhaba, dinliyorum. Fiyat ne kadar? Bir indirim var mı?"
+      }
+    }
+  }
+}

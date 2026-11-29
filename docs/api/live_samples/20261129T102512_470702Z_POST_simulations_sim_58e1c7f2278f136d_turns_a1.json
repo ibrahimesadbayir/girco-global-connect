@@ -1,0 +1,56 @@
+{
+  "ts": "2026-11-29T10:25:12.470702+00:00",
+  "elapsed_s": 2.266,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_58e1c7f2278f136d/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-3d0d2ed92203-1"
+    },
+    "json": {
+      "text": "Merhaba Umut, ben Girişimciler Global Connect ekibinden arıyorum; 15–16 Mayıs 2027, İstanbul. Bu konuda kayıtlı bir bilgim yok, o yüzden tahmin yürütüp söz vermek istemem. Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "487",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:25:12 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_c9d61927-0ba6-4bc0-9ec9-df29e6620ce6"
+    },
+    "json": {
+      "simulation_id": "sim_58e1c7f2278f136d",
+      "lead_id": "lead_018",
+      "persona_id": "persona_0947",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "in_progress",
+      "disposition": null,
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T10:25:08.774Z",
+      "ended_at": null,
+      "summary": null,
+      "turn_id": "turn_5c5d5780afd1ae96",
+      "next": {
+        "turn_id": "turn_17f27e37bc064f01",
+        "seq": 3,
+        "speaker": "customer",
+        "text": "Tekrar edeyim, biraz daha kısa ve öz anlatabilir misiniz? Vaktim gerçekten çok az."
+      }
+    }
+  }
+}

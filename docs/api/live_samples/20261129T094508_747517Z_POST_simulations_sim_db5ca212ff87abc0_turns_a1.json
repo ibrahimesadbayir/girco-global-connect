@@ -1,0 +1,56 @@
+{
+  "ts": "2026-11-29T09:45:08.747517+00:00",
+  "elapsed_s": 1.952,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_db5ca212ff87abc0/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-067db8d87abc-3"
+    },
+    "json": {
+      "text": "İade kuralı: etkinliğe 30 günden fazla süre varken kısmi iade yapılıyor; son 30 günde iade yok. Etkinliğe daha aylar var; iade kuralımıza göre etkinliğe 30 günden fazla süre varken kısmi iade yapılıyor, yani planlarınız değişirse tamamen kaybetmiş olmazsınız. İade kuralı: etkinliğe 30 günden fazla süre varken kısmi iade yapılıyor; son 30 günde iade yok. Bilet önermeden önce aklınızda başka bir soru var mı?"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "473",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:45:08 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_424b7d02-7b4c-4941-8dec-ebf3728c3698"
+    },
+    "json": {
+      "simulation_id": "sim_db5ca212ff87abc0",
+      "lead_id": "lead_002",
+      "persona_id": "persona_0701",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "in_progress",
+      "disposition": null,
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T09:45:02.855Z",
+      "ended_at": null,
+      "summary": null,
+      "turn_id": "turn_c996564fc56c34b1",
+      "next": {
+        "turn_id": "turn_4ac63ade0e07bbd8",
+        "seq": 7,
+        "speaker": "customer",
+        "text": "That’s clear, thanks. Could you send me an offer with the exact price?"
+      }
+    }
+  }
+}

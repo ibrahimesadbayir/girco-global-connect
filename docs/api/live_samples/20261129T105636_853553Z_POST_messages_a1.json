@@ -1,0 +1,44 @@
+{
+  "ts": "2026-11-29T10:56:36.853553+00:00",
+  "elapsed_s": 0.192,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-0a5e8644d52e48e491356a9ebf5ac424"
+    },
+    "json": {
+      "lead_id": "lead_020",
+      "channel": "whatsapp",
+      "text": "Beren, telefonda konuştuğumuz gibi Community Pass siparişinizin özeti: $169.00, 15–16 Mayıs 2027 İstanbul. Uçak, konaklama ve vize dahil değildir. Ayrıntıları e-postayla da gönderiyorum."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "135",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:56:36 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_2994bfe2-891b-41f9-a407-5e3cc865d797"
+    },
+    "json": {
+      "message_id": "msg_ea362935501c41c8",
+      "thread_id": "thread_b358ceb6530af9f8",
+      "lead_id": "lead_020",
+      "channel": "whatsapp",
+      "status": "queued"
+    }
+  }
+}

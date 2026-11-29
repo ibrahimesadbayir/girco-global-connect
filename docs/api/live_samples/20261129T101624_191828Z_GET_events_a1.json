@@ -1,0 +1,515 @@
+{
+  "ts": "2026-11-29T10:16:24.191828+00:00",
+  "elapsed_s": 0.129,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjE1NH0",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:16:24 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_95a3dd90-9141-4ff0-8a7a-fc87cba32114",
+      "transfer-encoding": "chunked"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_155",
+          "event_type": "lead.updated",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_008",
+          "sequence": 155,
+          "occurred_at": "2026-11-29T10:16:16.551Z",
+          "payload": {
+            "cause": "team_patch",
+            "fields": [
+              "next_action"
+            ],
+            "version": 3,
+            "deal_stage": "proposal_sent"
+          }
+        },
+        {
+          "event_id": "evt_156",
+          "event_type": "ticket_hold.created",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_008",
+          "sequence": 156,
+          "occurred_at": "2026-11-29T10:16:16.979Z",
+          "payload": {
+            "hold_id": "hold_2bf396f106da4d7a",
+            "tier_id": "pass_community",
+            "quantity": 1,
+            "quote_id": "quote_5daa047c5a703a8c",
+            "expires_at": "2026-11-29T10:31:16.979Z"
+          }
+        },
+        {
+          "event_id": "evt_157",
+          "event_type": "order.confirmed_mock",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_008",
+          "sequence": 157,
+          "occurred_at": "2026-11-29T10:16:17.167Z",
+          "payload": {
+            "tier_id": "pass_community",
+            "order_id": "order_09a50f9fc56d7d7d",
+            "quantity": 1,
+            "amount_usd": 169,
+            "payment_status": "not_charged"
+          }
+        },
+        {
+          "event_id": "evt_158",
+          "event_type": "lead.updated",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_008",
+          "sequence": 158,
+          "occurred_at": "2026-11-29T10:16:17.167Z",
+          "payload": {
+            "cause": "order_confirmed",
+            "fields": [
+              "deal_stage"
+            ],
+            "deal_stage": "booked"
+          }
+        },
+        {
+          "event_id": "evt_159",
+          "event_type": "message.queued",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_008",
+          "sequence": 159,
+          "occurred_at": "2026-11-29T10:16:17.355Z",
+          "payload": {
+            "channel": "email",
+            "thread_id": "thread_3af6cc2b122948bd",
+            "message_id": "msg_0fbe80f0c053c98d"
+          }
+        },
+        {
+          "event_id": "evt_160",
+          "event_type": "message.queued",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_008",
+          "sequence": 160,
+          "occurred_at": "2026-11-29T10:16:17.509Z",
+          "payload": {
+            "channel": "whatsapp",
+            "thread_id": "thread_149c69e304e89e61",
+            "message_id": "msg_2f3020c8a0e8bfbd"
+          }
+        },
+        {
+          "event_id": "evt_161",
+          "event_type": "simulation.completed",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_008",
+          "sequence": 161,
+          "occurred_at": "2026-11-29T10:16:17.707Z",
+          "payload": {
+            "summary": "Synthetic voice session with Tuna Polat: 3 turns, completed.",
+            "disposition": "completed",
+            "simulation_id": "sim_e00fb9f09e7fbebd",
+            "extracted_prefs": {
+              "budget_usd": null,
+              "objections": [
+                "wants_email_details",
+                "schedule_conflict"
+              ],
+              "follow_up_channel": null,
+              "channel_preference": null,
+              "preferred_language": "tr-TR"
+            }
+          }
+        },
+        {
+          "event_id": "evt_162",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_008",
+          "sequence": 162,
+          "occurred_at": "2026-11-29T10:16:18.532Z",
+          "payload": {
+            "status": "delivered",
+            "channel": "email",
+            "thread_id": "thread_3af6cc2b122948bd",
+            "message_id": "msg_0fbe80f0c053c98d"
+          }
+        },
+        {
+          "event_id": "evt_163",
+          "event_type": "simulation.started",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_011",
+          "sequence": 163,
+          "occurred_at": "2026-11-29T10:16:17.987Z",
+          "payload": {
+            "mode": "ai_to_ai_voice",
+            "persona_id": "persona_0049",
+            "scenario_id": null,
+            "simulation_id": "sim_4ecc5cf853c00a56"
+          }
+        },
+        {
+          "event_id": "evt_164",
+          "event_type": "persona.selected",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_011",
+          "sequence": 164,
+          "occurred_at": "2026-11-29T10:16:17.987Z",
+          "payload": {
+            "mode": "ai_to_ai_voice",
+            "persona_id": "persona_0049",
+            "scenario_id": null,
+            "simulation_id": "sim_4ecc5cf853c00a56"
+          }
+        },
+        {
+          "event_id": "evt_165",
+          "event_type": "simulation.turn",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_011",
+          "sequence": 165,
+          "occurred_at": "2026-11-29T10:16:17.987Z",
+          "payload": {
+            "seq": 1,
+            "text": "Yatırımcılarla görüşmek istiyorum ama bu garanti mi?",
+            "speaker": "customer",
+            "turn_id": "turn_a40764be4b090028",
+            "simulation_id": "sim_4ecc5cf853c00a56"
+          }
+        },
+        {
+          "event_id": "evt_166",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_008",
+          "sequence": 166,
+          "occurred_at": "2026-11-29T10:16:18.956Z",
+          "payload": {
+            "status": "delivered",
+            "channel": "whatsapp",
+            "thread_id": "thread_149c69e304e89e61",
+            "message_id": "msg_2f3020c8a0e8bfbd"
+          }
+        },
+        {
+          "event_id": "evt_167",
+          "event_type": "simulation.turn",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_011",
+          "sequence": 167,
+          "occurred_at": "2026-11-29T10:16:18.807Z",
+          "payload": {
+            "seq": 2,
+            "text": "Merhaba Barış, ben Girişimciler Global Connect ekibinden arıyorum; 15–16 Mayıs 2027, İstanbul. Hayır, birebir görüşme ve yatırım garantisi yok. Founder ve Investor Pass Matchmaking'e başvuru imkânı verir; eşleşme kontenjana ve organizatör onayına bağlıdır. Community Pass'te matchmaking başvurusu yok; bu hak Founder ve Investor Pass'te. Community Pass Main Stage, Open Sessions ve Community Networking'i kapsıyor. Investor Lounge ve Investor Roundtable'lar Investor Pass'e özel. Ancak açılış ve kapanış Main Stage oturumları ile AI Product Showcase bütün bilet sahiplerine, yatırımcılar dahil, açık; bu ortak oturumlarda yatırımcı ve kurucularla aynı salonda olursunuz. Belirli biriyle görüşme garanti edilmez. Community Pass'te matchmaking başvurusu yok; bu hak Founder ve Investor Pass'te. Community Pass Main Stage, Open Sessions ve Community Networking'i kapsıyor. Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?",
+            "speaker": "sales_agent",
+            "turn_id": "turn_8e278f02c3c4715c",
+            "simulation_id": "sim_4ecc5cf853c00a56"
+          }
+        },
+        {
+          "event_id": "evt_168",
+          "event_type": "simulation.turn",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_011",
+          "sequence": 168,
+          "occurred_at": "2026-11-29T10:16:18.807Z",
+          "payload": {
+            "seq": 3,
+            "text": "That helps. I need an invoice for my company; is that possible?",
+            "speaker": "customer",
+            "turn_id": "turn_4863cf74f45b8638",
+            "simulation_id": "sim_4ecc5cf853c00a56"
+          }
+        },
+        {
+          "event_id": "evt_169",
+          "event_type": "lead.updated",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_011",
+          "sequence": 169,
+          "occurred_at": "2026-11-29T10:16:19.747Z",
+          "payload": {
+            "cause": "team_patch",
+            "fields": [
+              "key_objection",
+              "preferred_language"
+            ],
+            "version": 2,
+            "deal_stage": "contacted"
+          }
+        },
+        {
+          "event_id": "evt_170",
+          "event_type": "simulation.turn",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_011",
+          "sequence": 170,
+          "occurred_at": "2026-11-29T10:16:19.895Z",
+          "payload": {
+            "seq": 4,
+            "text": "I don't have recorded information on invoicing; this booking system doesn't collect payment, orders are created without a charge. I'd rather not promise anything I can't confirm. I'll match the ticket to your role. For product and tech people there are the Founder Pass and the Community Pass; the AI & Technology sessions should interest you. Student and investor passes require approval, and I'll check eligibility for you.",
+            "speaker": "sales_agent",
+            "turn_id": "turn_45031246bf86880d",
+            "simulation_id": "sim_4ecc5cf853c00a56"
+          }
+        },
+        {
+          "event_id": "evt_171",
+          "event_type": "simulation.turn",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_011",
+          "sequence": 171,
+          "occurred_at": "2026-11-29T10:16:19.895Z",
+          "payload": {
+            "seq": 5,
+            "text": "Sorularıma cevap alamadığım için şimdilik vazgeçiyorum. İyi günler.",
+            "speaker": "customer",
+            "turn_id": "turn_9153bcd2c6f052b5",
+            "simulation_id": "sim_4ecc5cf853c00a56"
+          }
+        },
+        {
+          "event_id": "evt_172",
+          "event_type": "simulation.completed",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_011",
+          "sequence": 172,
+          "occurred_at": "2026-11-29T10:16:19.895Z",
+          "payload": {
+            "summary": "Synthetic voice session with Barış Özkan: 5 turns, not_interested.",
+            "disposition": "not_interested",
+            "simulation_id": "sim_4ecc5cf853c00a56",
+            "extracted_prefs": {
+              "budget_usd": null,
+              "objections": [
+                "investor_access_not_guaranteed",
+                "need_company_invoice"
+              ],
+              "follow_up_channel": null,
+              "channel_preference": null,
+              "preferred_language": "tr-TR/en-US"
+            }
+          }
+        },
+        {
+          "event_id": "evt_173",
+          "event_type": "lead.updated",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_011",
+          "sequence": 173,
+          "occurred_at": "2026-11-29T10:16:20.829Z",
+          "payload": {
+            "cause": "team_patch",
+            "fields": [
+              "next_action",
+              "deal_stage"
+            ],
+            "version": 3,
+            "deal_stage": "not_interested"
+          }
+        },
+        {
+          "event_id": "evt_174",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_008",
+          "sequence": 174,
+          "occurred_at": "2026-11-29T10:16:21.500Z",
+          "payload": {
+            "text": "Merhaba, teşekkürler. Görüşürüz.\n\nTuna",
+            "sender": "synthetic_customer_ai",
+            "channel": "email",
+            "direction": "inbound",
+            "thread_id": "thread_3af6cc2b122948bd",
+            "message_id": "msg_81bcf423c1d29ec8",
+            "in_reply_to": "msg_0fbe80f0c053c98d"
+          }
+        },
+        {
+          "event_id": "evt_175",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_008",
+          "sequence": 175,
+          "occurred_at": "2026-11-29T10:16:21.626Z",
+          "payload": {
+            "status": "read",
+            "channel": "whatsapp",
+            "thread_id": "thread_149c69e304e89e61",
+            "message_id": "msg_2f3020c8a0e8bfbd"
+          }
+        },
+        {
+          "event_id": "evt_176",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_008",
+          "sequence": 176,
+          "occurred_at": "2026-11-29T10:16:21.626Z",
+          "payload": {
+            "text": "Sağ olun, şimdilik başka sorum yok.",
+            "sender": "synthetic_customer_ai",
+            "channel": "whatsapp",
+            "direction": "inbound",
+            "thread_id": "thread_149c69e304e89e61",
+            "message_id": "msg_e609fceaf88ea26e",
+            "in_reply_to": "msg_2f3020c8a0e8bfbd"
+          }
+        },
+        {
+          "event_id": "evt_177",
+          "event_type": "simulation.started",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 177,
+          "occurred_at": "2026-11-29T10:16:21.207Z",
+          "payload": {
+            "mode": "ai_to_ai_voice",
+            "persona_id": "persona_0651",
+            "scenario_id": null,
+            "simulation_id": "sim_88feb8fda4298ea6"
+          }
+        },
+        {
+          "event_id": "evt_178",
+          "event_type": "persona.selected",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 178,
+          "occurred_at": "2026-11-29T10:16:21.207Z",
+          "payload": {
+            "mode": "ai_to_ai_voice",
+            "persona_id": "persona_0651",
+            "scenario_id": null,
+            "simulation_id": "sim_88feb8fda4298ea6"
+          }
+        },
+        {
+          "event_id": "evt_179",
+          "event_type": "simulation.turn",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 179,
+          "occurred_at": "2026-11-29T10:16:21.207Z",
+          "payload": {
+            "seq": 1,
+            "text": "Evet, buyurun. Rakamlarla ve net bilgilerle karar veririm; o tarihlerde başka bir programım olabilir. Tarihler kesin mi?",
+            "speaker": "customer",
+            "turn_id": "turn_3c85fb79d20f9b0a",
+            "simulation_id": "sim_88feb8fda4298ea6"
+          }
+        },
+        {
+          "event_id": "evt_180",
+          "event_type": "simulation.turn",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 180,
+          "occurred_at": "2026-11-29T10:16:22.515Z",
+          "payload": {
+            "seq": 2,
+            "text": "Merhaba Ceren, ben Girişimciler Global Connect ekibinden arıyorum; 15–16 Mayıs 2027, İstanbul. Etkinlik 15–16 Mayıs 2027'de İstanbul'da, iki gün olarak planlandı. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Founder Office Hours (başvuru gerekir) (16 Mayıs 13:00), Closing: Türkiye x Global Builders (16 Mayıs 16:00). Investor Lounge ve Investor Roundtable'lar Investor Pass'e özel. Ancak açılış ve kapanış Main Stage oturumları ile AI Product Showcase bütün bilet sahiplerine, yatırımcılar dahil, açık; bu ortak oturumlarda yatırımcı ve kurucularla aynı salonda olursunuz. Belirli biriyle görüşme garanti edilmez. Hayır, birebir görüşme ve yatırım garantisi yok. Founder ve Investor Pass Matchmaking'e başvuru imkânı verir; eşleşme kontenjana ve organizatör onayına bağlıdır. Founder Pass matchmaking başvurusu içeriyor; seçilmeseniz de Founder Sessions, Startup Showcase ve networking alanları biletinize dahil. Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?",
+            "speaker": "sales_agent",
+            "turn_id": "turn_da3c20fc9ec94706",
+            "simulation_id": "sim_88feb8fda4298ea6"
+          }
+        },
+        {
+          "event_id": "evt_181",
+          "event_type": "simulation.turn",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 181,
+          "occurred_at": "2026-11-29T10:16:22.515Z",
+          "payload": {
+            "seq": 3,
+            "text": "Net oldu, teşekkürler. Ortağımla birlikte karar veriyoruz; ona iletebilmem için kısa bir özeti e-posta ile gönderebilir misiniz?",
+            "speaker": "customer",
+            "turn_id": "turn_e22518be33388740",
+            "simulation_id": "sim_88feb8fda4298ea6"
+          }
+        },
+        {
+          "event_id": "evt_182",
+          "event_type": "simulation.completed",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 182,
+          "occurred_at": "2026-11-29T10:16:22.515Z",
+          "payload": {
+            "summary": "Synthetic voice session with Ceren Koç: 3 turns, follow_up_requested.",
+            "disposition": "follow_up_requested",
+            "simulation_id": "sim_88feb8fda4298ea6",
+            "extracted_prefs": {
+              "budget_usd": null,
+              "objections": [
+                "schedule_conflict"
+              ],
+              "follow_up_channel": "email",
+              "channel_preference": null,
+              "preferred_language": "tr-TR"
+            }
+          }
+        },
+        {
+          "event_id": "evt_183",
+          "event_type": "lead.updated",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 183,
+          "occurred_at": "2026-11-29T10:16:23.949Z",
+          "payload": {
+            "cause": "team_patch",
+            "fields": [
+              "key_objection",
+              "preferred_language"
+            ],
+            "version": 2,
+            "deal_stage": "interested"
+          }
+        },
+        {
+          "event_id": "evt_184",
+          "event_type": "message.queued",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 184,
+          "occurred_at": "2026-11-29T10:16:24.127Z",
+          "payload": {
+            "channel": "email",
+            "thread_id": "thread_5e9d74512c338a4c",
+            "message_id": "msg_9f36f1afcf565864"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjE4NH0",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

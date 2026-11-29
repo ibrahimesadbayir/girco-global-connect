@@ -1,0 +1,56 @@
+{
+  "ts": "2026-11-29T10:14:59.874325+00:00",
+  "elapsed_s": 0.911,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_03e5c2c491991af9/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-eeb217b942f9-3"
+    },
+    "json": {
+      "text": "Özetle: size Community Pass öneriyorum; Main Stage, Open Sessions ve Community Networking dahil. Tek kişilik biletin nihai fiyatı $169.00 (USD); uçak, konaklama ve vize hariç. İade kuralı: etkinliğe 30 günden fazla süre varken kısmi iade, son 30 günde iade yok. Almak ister misiniz? Onaylıyorsanız \"Evet, alıyorum\" demeniz yeterli."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "469",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:14:59 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_542142b4-4b00-4e2f-949e-e6bd386d2e38"
+    },
+    "json": {
+      "simulation_id": "sim_03e5c2c491991af9",
+      "lead_id": "lead_003",
+      "persona_id": "persona_0081",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "in_progress",
+      "disposition": null,
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T10:14:55.751Z",
+      "ended_at": null,
+      "summary": null,
+      "turn_id": "turn_d9e0979c8a84f8e8",
+      "next": {
+        "turn_id": "turn_2564f1c3fee57f82",
+        "seq": 7,
+        "speaker": "customer",
+        "text": "That price works for me. Yes, I’d like to buy it; let’s proceed."
+      }
+    }
+  }
+}

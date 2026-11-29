@@ -1,0 +1,75 @@
+{
+  "ts": "2026-11-29T11:01:57.922190+00:00",
+  "elapsed_s": 0.549,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjI4Mn0",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 11:01:57 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_d373abda-b116-4952-a445-6f58ab52061b",
+      "content-length": "507"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_283",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_016",
+          "sequence": 283,
+          "occurred_at": "2026-11-29T11:01:57.012Z",
+          "payload": {
+            "status": "read",
+            "channel": "whatsapp",
+            "thread_id": "thread_e9843e989bd55bb2",
+            "message_id": "msg_c84e7f77041dff29"
+          }
+        },
+        {
+          "event_id": "evt_284",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_016",
+          "sequence": 284,
+          "occurred_at": "2026-11-29T11:01:57.012Z",
+          "payload": {
+            "text": "Bu cevap işime yaradı, teşekkürler. Peki katılımcı profili nasıl olacak? Programın detayları henüz net değil gibi; neler planlanıyor?",
+            "sender": "synthetic_customer_ai",
+            "channel": "whatsapp",
+            "direction": "inbound",
+            "thread_id": "thread_e9843e989bd55bb2",
+            "message_id": "msg_451764e21db8d8e3",
+            "in_reply_to": "msg_c84e7f77041dff29"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjI4NH0",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

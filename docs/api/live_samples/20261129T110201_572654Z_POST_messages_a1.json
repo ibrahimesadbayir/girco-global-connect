@@ -1,0 +1,44 @@
+{
+  "ts": "2026-11-29T11:02:01.572654+00:00",
+  "elapsed_s": 0.387,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-588ccaa16d3a4537bde4c32724a17fe9"
+    },
+    "json": {
+      "lead_id": "lead_016",
+      "channel": "whatsapp",
+      "text": "Konuşmacı isimleri garanti edilmiyor; programda oturum başlıkları belli. Katılımcı profili ABD, Avrupa ve diğer bölgelerden Türk kurucu, yatırımcı ve teknoloji profesyonelleri. Hedef kitle: ağırlıklı olarak ABD, ardından Avrupa/BK ve diğer ülkelerdeki Türk girişimci, yatırımcı ve teknoloji profesyonelleri. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). Investor Lounge ve Investor Roundtable'lar Investor Pass'e özel. Ancak açılış ve kapanış Main Stage oturumları ile AI Product Showcase bütün bilet sahiplerine, yatırımcılar dahil, açık; bu ortak oturumlarda yatırımcı ve kurucularla aynı salonda olursunuz. Belirli biriyle görüşme garanti edilmez. Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "135",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 11:02:01 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_0840f667-73fd-49d3-a0d9-04e975dc02b7"
+    },
+    "json": {
+      "message_id": "msg_e5ccf76f584c52af",
+      "thread_id": "thread_e9843e989bd55bb2",
+      "lead_id": "lead_016",
+      "channel": "whatsapp",
+      "status": "queued"
+    }
+  }
+}

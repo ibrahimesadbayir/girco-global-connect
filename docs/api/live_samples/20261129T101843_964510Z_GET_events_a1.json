@@ -1,0 +1,90 @@
+{
+  "ts": "2026-11-29T10:18:43.964510+00:00",
+  "elapsed_s": 0.144,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjk2fQ",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:18:44 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_582a97ca-39cd-4681-b39e-d59e93a04b77",
+      "content-length": "485"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_97",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_005",
+          "sequence": 97,
+          "occurred_at": "2026-11-29T10:18:42.892Z",
+          "payload": {
+            "status": "delivered",
+            "channel": "email",
+            "thread_id": "thread_cfa103324d8797c0",
+            "message_id": "msg_357977f3e8507b58"
+          }
+        },
+        {
+          "event_id": "evt_98",
+          "event_type": "order.confirmed_mock",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_005",
+          "sequence": 98,
+          "occurred_at": "2026-11-29T10:18:43.465Z",
+          "payload": {
+            "reason": "eligibility confirmed",
+            "tier_id": "pass_student",
+            "order_id": "order_58305ded4c4f2fa4",
+            "quantity": 1,
+            "amount_usd": 89,
+            "reviewed_by": "organizer_simulation",
+            "payment_status": "not_charged"
+          }
+        },
+        {
+          "event_id": "evt_99",
+          "event_type": "lead.updated",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_005",
+          "sequence": 99,
+          "occurred_at": "2026-11-29T10:18:43.465Z",
+          "payload": {
+            "cause": "order_confirmed",
+            "fields": [
+              "deal_stage"
+            ],
+            "deal_stage": "booked"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjk5fQ",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

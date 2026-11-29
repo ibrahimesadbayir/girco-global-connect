@@ -1,0 +1,70 @@
+{
+  "ts": "2026-11-29T10:25:17.390279+00:00",
+  "elapsed_s": 3.168,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_58e1c7f2278f136d/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-3d0d2ed92203-2"
+    },
+    "json": {
+      "text": "Bu konuda kayıtlı bir bilgim yok, o yüzden tahmin yürütüp söz vermek istemem. Açık olmak isterim: birebir yatırımcı görüşmesi ya da yatırım garanti edemeyiz. Investor-Founder Matchmaking için başvuru yapabilirsiniz; onay kontenjana bağlı. Programda ayrıca Founder & Investor Networking oturumları ve Startup Showcase var; yatırımcılarla tanışma fırsatlarını iki gün boyunca oradan değerlendirebilirsiniz."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:25:17 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_3019b3ec-53ae-4ab1-afae-9a1c15839fc1",
+      "content-length": "488"
+    },
+    "json": {
+      "simulation_id": "sim_58e1c7f2278f136d",
+      "lead_id": "lead_018",
+      "persona_id": "persona_0947",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "completed",
+      "disposition": "not_interested",
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T10:25:08.774Z",
+      "ended_at": "2026-11-29T10:25:14.489Z",
+      "summary": {
+        "text": "Synthetic voice session with Umut Güler: 5 turns, not_interested.",
+        "turns": 5,
+        "extracted_prefs": {
+          "budget_usd": null,
+          "objections": [
+            "limited_time"
+          ],
+          "follow_up_channel": null,
+          "channel_preference": null,
+          "preferred_language": "tr-TR"
+        }
+      },
+      "turn_id": "turn_f7bb56272845f294",
+      "next": {
+        "turn_id": "turn_c008c2fa4f84a80d",
+        "seq": 5,
+        "speaker": "customer",
+        "text": "Açıkçası aradığım cevapları alamadım, şimdilik ilgilenmiyorum. İyi günler."
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T10:05:02.021747+00:00",
+  "elapsed_s": 0.314,
+  "attempt": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "https://hackathon.girisimciler.co/api/v1/leads/lead_005",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-6e7979be612b476bb29669a93c7ff3c3"
+    },
+    "json": {
+      "key_objection": "online_value",
+      "preferred_language": "tr"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "434",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:05:02 GMT",
+      "etag": "\"2\"",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_b5b8e7bb-43e9-4b38-92ee-30ce5097c492"
+    },
+    "json": {
+      "id": "lead_005",
+      "name": "İdil Demir",
+      "location": {
+        "city": "Munich",
+        "state": null,
+        "country": "DE",
+        "time_zone": null
+      },
+      "segment": "student",
+      "interested_tier": "pass_student",
+      "preferred_language": "tr",
+      "also_speaks": [
+        "tr-TR"
+      ],
+      "source": "Founder community newsletter",
+      "consent_source": "Fictional event interest form",
+      "contact": {
+        "email": "guest005@example.test",
+        "phone_display": "+49 (***) ***-1005",
+        "virtual_whatsapp_id": "wa_guest_005"
+      },
+      "version": 2
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T10:31:45.431273+00:00",
+  "elapsed_s": 0.717,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjE0M30",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:31:45 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_d5b4cdc3-ba53-449a-885d-ce5b3b0c1955",
+      "content-length": "425"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_144",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_008",
+          "sequence": 144,
+          "occurred_at": "2026-11-29T10:31:43.790Z",
+          "payload": {
+            "text": "Merhaba, anladım, teşekkürler. Teklifi ve fiyatı buraya yazarsanız karar verebilirim.\n\nTuna",
+            "sender": "synthetic_customer_ai",
+            "channel": "email",
+            "direction": "inbound",
+            "thread_id": "thread_8feec8c3a68499a1",
+            "message_id": "msg_18ef3ca3ef2552d6",
+            "in_reply_to": "msg_14df6cce242bb9b0"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjE0NH0",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

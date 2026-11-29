@@ -1,0 +1,58 @@
+{
+  "ts": "2026-11-29T10:12:31.099862+00:00",
+  "elapsed_s": 1.257,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_b8bd79ba5b2083a7/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-09a723386f91-1"
+    },
+    "json": {
+      "text": "Merhaba Can, ben Girişimciler Global Connect ekibinden arıyorum; 15–16 Mayıs 2027, İstanbul. Hayır, birebir görüşme ve yatırım garantisi yok. Founder ve Investor Pass Matchmaking'e başvuru imkânı verir; eşleşme kontenjana ve organizatör onayına bağlıdır. Investor Pass matchmaking başvurusu içeriyor; seçilmeseniz de Investor Lounge ve Investor Roundtables biletinize dahil. Investor Pass matchmaking başvurusu içeriyor; seçilmeseniz de Investor Lounge ve Investor Roundtables biletinize dahil. Size uygun bilet Investor Pass: Main Stage, Investor Lounge, Investor Roundtables ve Matchmaking başvuru hakkı dahil; programda Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00) oturumlarına katılabilirsiniz. Belirli kurucularla eşleşme garantisi yoktur. Melek yatırımcı / VC / LP profili; profil ve uygunluk değerlendirmesine tabidir, otomatik onay değildir. Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:12:31 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_7a2c92dd-8175-4457-8694-24b75e03286e",
+      "content-length": "367"
+    },
+    "json": {
+      "simulation_id": "sim_b8bd79ba5b2083a7",
+      "lead_id": "lead_013",
+      "persona_id": "persona_0235",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "in_progress",
+      "disposition": null,
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T10:12:29.142Z",
+      "ended_at": null,
+      "summary": null,
+      "turn_id": "turn_81577ca5aa7dce7a",
+      "next": {
+        "turn_id": "turn_5cbf6f36f269dc35",
+        "seq": 3,
+        "speaker": "customer",
+        "text": "Anladım, eşleşmenin garanti olmadığını söylüyorsunuz. Bu bilgiyi yazılı olarak teyit edebilir misiniz?"
+      }
+    }
+  }
+}

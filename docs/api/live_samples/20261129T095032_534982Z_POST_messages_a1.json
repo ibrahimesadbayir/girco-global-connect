@@ -1,0 +1,45 @@
+{
+  "ts": "2026-11-29T09:50:32.534982+00:00",
+  "elapsed_s": 0.182,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-msg-99c243c80e5e-4"
+    },
+    "json": {
+      "lead_id": "lead_013",
+      "channel": "email",
+      "text": "Açık olmak isterim: birebir yatırımcı görüşmesi ya da yatırım garanti edemeyiz. Investor-Founder Matchmaking için başvuru yapabilirsiniz; onay kontenjana bağlı. Programda ayrıca Founder & Investor Networking oturumları ve Startup Showcase var; yatırımcılarla tanışma fırsatlarını iki gün boyunca oradan değerlendirebilirsiniz.",
+      "subject": "Girişimciler Global Connect 2027"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "132",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:50:32 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_a5c9c035-2406-4a6e-893b-21c3adbf4647"
+    },
+    "json": {
+      "message_id": "msg_e35f7a4bc68ebf38",
+      "thread_id": "thread_c6ad35dc81ff8e68",
+      "lead_id": "lead_013",
+      "channel": "email",
+      "status": "queued"
+    }
+  }
+}

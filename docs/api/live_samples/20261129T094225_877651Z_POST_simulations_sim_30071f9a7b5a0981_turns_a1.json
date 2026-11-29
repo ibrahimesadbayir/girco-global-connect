@@ -1,0 +1,56 @@
+{
+  "ts": "2026-11-29T09:42:25.877651+00:00",
+  "elapsed_s": 0.232,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_30071f9a7b5a0981/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-0453e23f59ac-1"
+    },
+    "json": {
+      "text": "Merhaba Tuna, ben Girişimciler Global Connect ekibinden arıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz; Brussels, BE merkezli diaspora kurucu ve yatırımcılarını da aramızda görmek istiyoruz. Birkaç dakikanız var mı?"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "489",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:42:26 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_13691cfe-f563-4dbb-adb3-6d56adb384b0"
+    },
+    "json": {
+      "simulation_id": "sim_30071f9a7b5a0981",
+      "lead_id": "lead_008",
+      "persona_id": "persona_0840",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "in_progress",
+      "disposition": null,
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T09:42:25.669Z",
+      "ended_at": null,
+      "summary": null,
+      "turn_id": "turn_b4c69369505ddd5b",
+      "next": {
+        "turn_id": "turn_7af1f532a4fbcecf",
+        "seq": 3,
+        "speaker": "customer",
+        "text": "Anladım, teşekkürler. O tarihlerde başka bir programım olabilir; tarihler kesin mi?"
+      }
+    }
+  }
+}

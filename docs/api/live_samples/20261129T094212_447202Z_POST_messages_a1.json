@@ -1,0 +1,45 @@
+{
+  "ts": "2026-11-29T09:42:12.447202+00:00",
+  "elapsed_s": 0.157,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-msg-e27d18d9f179-6"
+    },
+    "json": {
+      "lead_id": "lead_005",
+      "channel": "whatsapp",
+      "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). Investor Lounge ve Investor Roundtable'lar Investor Pass'e özel. Ancak açılış ve kapanış Main Stage oturumları ile AI Product Showcase bütün bilet sahiplerine, yatırımcılar dahil, açık; bu ortak oturumlarda yatırımcı ve kurucularla aynı salonda olursunuz. Belirli biriyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?",
+      "thread_id": "thread_97f0da4aabfa4a05"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "135",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:42:12 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_d1dac061-2a02-4b28-ad68-e3b2541d62f6"
+    },
+    "json": {
+      "message_id": "msg_a76b42f820ad46fc",
+      "thread_id": "thread_97f0da4aabfa4a05",
+      "lead_id": "lead_005",
+      "channel": "whatsapp",
+      "status": "queued"
+    }
+  }
+}

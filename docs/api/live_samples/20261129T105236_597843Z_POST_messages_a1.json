@@ -1,0 +1,44 @@
+{
+  "ts": "2026-11-29T10:52:36.597843+00:00",
+  "elapsed_s": 0.448,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-b3d446e52c734edd80034eda0505524e"
+    },
+    "json": {
+      "lead_id": "lead_016",
+      "channel": "whatsapp",
+      "text": "Tabii, kısa tutuyorum. Net olayım: uçak, konaklama ve vize bilete dahil değil. Etkinlik 15–16 Mayıs 2027'de iki gün; tarihler belli olduğu için yolculuğu şimdiden planlayabilirsiniz. Diaspora ve İstanbul ekosistemini tek seferde, tek yerde bulmak yolculuğu değerli kılan kısım."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "135",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:52:36 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_11c8841d-11c6-4213-b9c0-3a13fe63b30d"
+    },
+    "json": {
+      "message_id": "msg_abb97993d3007162",
+      "thread_id": "thread_6ac9b61c4aa424c7",
+      "lead_id": "lead_016",
+      "channel": "whatsapp",
+      "status": "queued"
+    }
+  }
+}

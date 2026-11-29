@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T10:51:34.677443+00:00",
+  "elapsed_s": 0.145,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjI3Mn0",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:51:34 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_795ac614-f808-45f5-9561-66dd204f9305",
+      "content-length": "407"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_273",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_015",
+          "sequence": 273,
+          "occurred_at": "2026-11-29T10:51:34.582Z",
+          "payload": {
+            "text": "Merhaba, kısa bir soru: fiyat ne kadar? Bir indirim var mı?\n\nEmir",
+            "sender": "synthetic_customer_ai",
+            "channel": "email",
+            "direction": "inbound",
+            "thread_id": "thread_84b57553f7447b4d",
+            "message_id": "msg_06bc187842a35b9f",
+            "in_reply_to": "msg_1bf6b2cfbb796c59"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjI3M30",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

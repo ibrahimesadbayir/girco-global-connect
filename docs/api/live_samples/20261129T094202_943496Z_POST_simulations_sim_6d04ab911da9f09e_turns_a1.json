@@ -1,0 +1,56 @@
+{
+  "ts": "2026-11-29T09:42:02.943496+00:00",
+  "elapsed_s": 1.084,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_6d04ab911da9f09e/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-f10284ee1155-2"
+    },
+    "json": {
+      "text": "So I can suggest the best fit: what's your current role, what do you hope to get from the event, and do you have a ticket budget in mind?"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "505",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:42:03 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_036f722f-c86f-416a-8bc5-66b0eca8625f"
+    },
+    "json": {
+      "simulation_id": "sim_6d04ab911da9f09e",
+      "lead_id": "lead_003",
+      "persona_id": "persona_0081",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "in_progress",
+      "disposition": null,
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T09:41:59.758Z",
+      "ended_at": null,
+      "summary": null,
+      "turn_id": "turn_42fa0af886645851",
+      "next": {
+        "turn_id": "turn_60438220571d2b5a",
+        "seq": 5,
+        "speaker": "customer",
+        "text": "Galiba sorumu kaçırdınız; şirket faturası kesip kesemediğiniz konusunda net bir cevap bekliyorum."
+      }
+    }
+  }
+}

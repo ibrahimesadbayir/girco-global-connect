@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T10:09:08.346791+00:00",
+  "elapsed_s": 0.191,
+  "attempt": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "https://hackathon.girisimciler.co/api/v1/leads/lead_006",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "If-Match": "\"2\"",
+      "Idempotency-Key": "hlk-883056ff90e04a0dace2479cde08b7c4"
+    },
+    "json": {
+      "deal_stage": "proposal_sent"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "426",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:09:08 GMT",
+      "etag": "\"3\"",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_b74e63aa-bd06-4a5a-b861-cd6f73865112"
+    },
+    "json": {
+      "id": "lead_006",
+      "name": "Derya Güler",
+      "location": {
+        "city": "Zurich",
+        "state": null,
+        "country": "CH",
+        "time_zone": null
+      },
+      "segment": "founder",
+      "interested_tier": "pass_founder",
+      "preferred_language": "tr",
+      "also_speaks": [
+        "tr-TR"
+      ],
+      "source": "Event interest form",
+      "consent_source": "Fictional event interest form",
+      "contact": {
+        "email": "guest006@example.test",
+        "phone_display": "+41 (***) ***-1006",
+        "virtual_whatsapp_id": "wa_guest_006"
+      },
+      "version": 3
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "ts": "2026-11-29T10:04:24.612045+00:00",
+  "elapsed_s": 3.136,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/runs/8c90b1e1-d8cf-408d-bd17-df40f7be757c/reset",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "halaskar-reset-1795946661"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "267",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:04:24 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_e91c600c-d454-454c-be93-3b6ac7188478"
+    },
+    "json": {
+      "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+      "team_id": "dbda26fe-0218-41b8-96be-e4fca6d058a2",
+      "kind": "dev",
+      "status": "active",
+      "scenario_id": null,
+      "business_version": 1,
+      "clock": {
+        "mode": "real",
+        "offset_ms": 0
+      },
+      "created_at": "2026-11-28T12:01:55.151Z",
+      "completed_at": null
+    }
+  }
+}

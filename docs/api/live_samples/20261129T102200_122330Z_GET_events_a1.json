@@ -1,0 +1,74 @@
+{
+  "ts": "2026-11-29T10:22:00.122330+00:00",
+  "elapsed_s": 0.728,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjI1M30",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:22:00 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_5e773484-b00d-466d-b3a3-3c47f6faf9b8",
+      "content-length": "488"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_254",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_014",
+          "sequence": 254,
+          "occurred_at": "2026-11-29T10:21:58.844Z",
+          "payload": {
+            "text": "Merhaba, bu fiyat uygun; evet, almak istiyorum. Lütfen devam edelim.\n\nDefne",
+            "sender": "synthetic_customer_ai",
+            "channel": "email",
+            "direction": "inbound",
+            "thread_id": "thread_75d3b81201fff795",
+            "message_id": "msg_af895ae0d876f2dc",
+            "in_reply_to": "msg_dbb7739eb0dc36fb"
+          }
+        },
+        {
+          "event_id": "evt_255",
+          "event_type": "customer.approval_recorded",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_014",
+          "sequence": 255,
+          "occurred_at": "2026-11-29T10:21:58.844Z",
+          "payload": {
+            "source": "message",
+            "quote_id": "quote_245df2088f017fbc",
+            "approval_id": "appr_1356c07e8432df5f"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjI1NX0",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

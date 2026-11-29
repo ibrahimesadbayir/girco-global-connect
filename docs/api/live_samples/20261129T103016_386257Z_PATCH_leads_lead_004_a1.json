@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T10:30:16.386257+00:00",
+  "elapsed_s": 0.651,
+  "attempt": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "https://hackathon.girisimciler.co/api/v1/leads/lead_004",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-93aa2517a14b4972b38db41492651e26"
+    },
+    "json": {
+      "key_objection": "travel",
+      "preferred_language": "tr"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "423",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:30:16 GMT",
+      "etag": "\"2\"",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_7d85e196-2a6f-4069-b0e5-9299d57d3d89"
+    },
+    "json": {
+      "id": "lead_004",
+      "name": "Eylül Aksoy",
+      "location": {
+        "city": "Rotterdam",
+        "state": null,
+        "country": "NL",
+        "time_zone": null
+      },
+      "segment": "founder",
+      "interested_tier": "pass_founder",
+      "preferred_language": "tr",
+      "also_speaks": [
+        "tr-TR"
+      ],
+      "source": "Waitlist form",
+      "consent_source": "Fictional event interest form",
+      "contact": {
+        "email": "guest004@example.test",
+        "phone_display": "+31 (***) ***-1004",
+        "virtual_whatsapp_id": "wa_guest_004"
+      },
+      "version": 2
+    }
+  }
+}

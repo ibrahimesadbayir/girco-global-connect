@@ -1,0 +1,89 @@
+{
+  "ts": "2026-11-29T10:58:00.167859+00:00",
+  "elapsed_s": 0.146,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjQ2Mn0",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:58:00 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_8ba93c21-ef53-4c28-afd8-8e254d737791",
+      "content-length": "474"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_463",
+          "event_type": "lead.updated",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_024",
+          "sequence": 463,
+          "occurred_at": "2026-11-29T10:57:59.741Z",
+          "payload": {
+            "cause": "team_patch",
+            "fields": [
+              "key_objection",
+              "budget_usd",
+              "preferred_language"
+            ],
+            "version": 2,
+            "deal_stage": "qualified"
+          }
+        },
+        {
+          "event_id": "evt_464",
+          "event_type": "quote.created",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_024",
+          "sequence": 464,
+          "occurred_at": "2026-11-29T10:57:59.861Z",
+          "payload": {
+            "tier_id": "pass_community",
+            "quote_id": "quote_5483a70031752f94",
+            "campaign_code": null,
+            "final_price_usd": 169
+          }
+        },
+        {
+          "event_id": "evt_465",
+          "event_type": "message.queued",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_024",
+          "sequence": 465,
+          "occurred_at": "2026-11-29T10:58:00.005Z",
+          "payload": {
+            "channel": "whatsapp",
+            "thread_id": "thread_1c67f50b13e75c1d",
+            "message_id": "msg_7ce7fd2d08a80b47"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjQ2NX0",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

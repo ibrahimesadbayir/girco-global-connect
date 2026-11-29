@@ -1,0 +1,56 @@
+{
+  "ts": "2026-11-29T11:02:57.199464+00:00",
+  "elapsed_s": 3.617,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/start",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-simstart-lead_017-4008d32b4337"
+    },
+    "json": {
+      "lead_id": "lead_017",
+      "mode": "ai_to_ai_voice"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "445",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 11:02:57 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_63e7ae08-dff9-4505-9cc9-e34ab0596f12"
+    },
+    "json": {
+      "simulation_id": "sim_903ee7332c31c7d1",
+      "lead_id": "lead_017",
+      "persona_id": "persona_0274",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "in_progress",
+      "disposition": null,
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T11:02:54.587Z",
+      "ended_at": null,
+      "summary": null,
+      "next": {
+        "turn_id": "turn_973c61ecb43161c2",
+        "seq": 1,
+        "speaker": "customer",
+        "text": "Evet, buyurun. O tarihlerde başka bir programım olabilir; tarihler kesin mi?"
+      }
+    }
+  }
+}

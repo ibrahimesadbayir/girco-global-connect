@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T11:01:04.419163+00:00",
+  "elapsed_s": 0.365,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_6972a6d8d0b78237/end",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-simend-d8933debede2"
+    },
+    "json": {
+      "disposition": "not_interested"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 11:01:04 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_514b7106-e423-4734-be7f-59518d156cf9",
+      "content-length": "354"
+    },
+    "json": {
+      "simulation_id": "sim_6972a6d8d0b78237",
+      "lead_id": "lead_013",
+      "persona_id": "persona_0235",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "completed",
+      "disposition": "follow_up_requested",
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T11:00:19.722Z",
+      "ended_at": "2026-11-29T11:00:25.181Z",
+      "summary": {
+        "text": "Synthetic voice session with Can Ergin: 7 turns, follow_up_requested.",
+        "turns": 7,
+        "extracted_prefs": {
+          "budget_usd": null,
+          "objections": [],
+          "follow_up_channel": "email",
+          "channel_preference": null,
+          "preferred_language": "tr-TR"
+        }
+      }
+    }
+  }
+}

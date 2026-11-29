@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T10:20:51.733224+00:00",
+  "elapsed_s": 0.169,
+  "attempt": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "https://hackathon.girisimciler.co/api/v1/leads/lead_013",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "If-Match": "\"3\"",
+      "Idempotency-Key": "hlk-46c3772099a24bd2b2160edfb7cc088f"
+    },
+    "json": {
+      "next_action": "offer_made:quote_4fc2c6048820941d"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "434",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:20:51 GMT",
+      "etag": "\"4\"",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_5b0a75bb-b0bb-422d-b843-d735924fd31f"
+    },
+    "json": {
+      "id": "lead_013",
+      "name": "Can Ergin",
+      "location": {
+        "city": "Chicago",
+        "state": null,
+        "country": "US",
+        "time_zone": null
+      },
+      "segment": "investor",
+      "interested_tier": "pass_investor",
+      "preferred_language": "tr",
+      "also_speaks": [
+        "tr-TR"
+      ],
+      "source": "Founder community newsletter",
+      "consent_source": "Fictional event interest form",
+      "contact": {
+        "email": "guest013@example.test",
+        "phone_display": "+1 (***) ***-1013",
+        "virtual_whatsapp_id": "wa_guest_013"
+      },
+      "version": 4
+    }
+  }
+}

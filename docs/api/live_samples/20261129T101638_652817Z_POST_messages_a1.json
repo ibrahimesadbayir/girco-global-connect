@@ -1,0 +1,45 @@
+{
+  "ts": "2026-11-29T10:16:38.652817+00:00",
+  "elapsed_s": 0.186,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-54d6001d404b451d920942ce540dbffe"
+    },
+    "json": {
+      "lead_id": "lead_013",
+      "channel": "email",
+      "text": "Chicago, US merkezli bir yatırımcı olarak Startup Showcase'te diaspora girişimlerini tek salonda görebilir, ABD–Türkiye hattındaki Cross-Border Entrepreneurship oturumlarında yeni fırsatlara bakabilirsiniz. Kulağa uygun geliyor mu? Size uygun bilet Investor Pass: Main Stage, Investor Lounge, Investor Roundtables ve Matchmaking başvuru hakkı dahil; programda Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00) oturumlarına katılabilirsiniz. Belirli kurucularla eşleşme garantisi yoktur. Melek yatırımcı / VC / LP profili; profil ve uygunluk değerlendirmesine tabidir, otomatik onay değildir.",
+      "subject": "Girişimciler Global Connect 2027"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "132",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:16:38 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_4087ccb3-bc6f-4697-8bc3-4a0ce6f38044"
+    },
+    "json": {
+      "message_id": "msg_7f25234b8abdb021",
+      "thread_id": "thread_3d0d6cda48df65fb",
+      "lead_id": "lead_013",
+      "channel": "email",
+      "status": "queued"
+    }
+  }
+}

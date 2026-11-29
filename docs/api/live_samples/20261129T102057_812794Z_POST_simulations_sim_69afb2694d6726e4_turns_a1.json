@@ -1,0 +1,68 @@
+{
+  "ts": "2026-11-29T10:20:57.812794+00:00",
+  "elapsed_s": 1.013,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_69afb2694d6726e4/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-30b5639d8efc-3"
+    },
+    "json": {
+      "text": "Tabii, hiç sorun değil; e-posta üzerinden devam ediyorum."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:20:57 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_0de86241-ab6c-4f5a-9bef-bfba64418ede",
+      "content-length": "448"
+    },
+    "json": {
+      "simulation_id": "sim_69afb2694d6726e4",
+      "lead_id": "lead_014",
+      "persona_id": "persona_0459",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "completed",
+      "disposition": "follow_up_requested",
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T10:20:52.488Z",
+      "ended_at": "2026-11-29T10:20:57.018Z",
+      "summary": {
+        "text": "Synthetic voice session with Defne Avcı: 7 turns, follow_up_requested.",
+        "turns": 7,
+        "extracted_prefs": {
+          "budget_usd": null,
+          "objections": [],
+          "follow_up_channel": "email",
+          "channel_preference": null,
+          "preferred_language": "tr-TR"
+        }
+      },
+      "turn_id": "turn_4fad7cb0cc3eea9e",
+      "next": {
+        "turn_id": "turn_1210218e56624f5f",
+        "seq": 7,
+        "speaker": "customer",
+        "text": "Teşekkürler, görüşürüz."
+      }
+    }
+  }
+}

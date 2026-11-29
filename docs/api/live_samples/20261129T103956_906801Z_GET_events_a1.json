@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T10:39:56.906801+00:00",
+  "elapsed_s": 0.861,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjE4MX0",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:39:56 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_d18e9b10-db2d-49d7-971a-bab3694cc7ea",
+      "content-length": "438"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_182",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 182,
+          "occurred_at": "2026-11-29T10:39:55.960Z",
+          "payload": {
+            "text": "Merhaba, net olduğunuz için teşekkürler. Bana net fiyatı içeren bir teklif gönderebilir misiniz?\n\nCeren",
+            "sender": "synthetic_customer_ai",
+            "channel": "email",
+            "direction": "inbound",
+            "thread_id": "thread_31f913e84c714aa1",
+            "message_id": "msg_a7f3562ce59f1d1b",
+            "in_reply_to": "msg_5ebc206ad45dc99e"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjE4Mn0",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

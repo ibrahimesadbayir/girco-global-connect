@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T10:33:41.865963+00:00",
+  "elapsed_s": 0.25,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjI3NH0",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:33:41 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_23744268-ba77-4bbc-b155-b2bd46933a68",
+      "content-length": "408"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_275",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_015",
+          "sequence": 275,
+          "occurred_at": "2026-11-29T10:33:41.339Z",
+          "payload": {
+            "text": "Merhaba, bu fiyat bütçemi aşıyor. Bütçem yaklaşık $100.\n\nEmir",
+            "sender": "synthetic_customer_ai",
+            "channel": "email",
+            "direction": "inbound",
+            "thread_id": "thread_202015426f2c0096",
+            "message_id": "msg_6aad50fdb5521268",
+            "in_reply_to": "msg_c21320873ee27bc8"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjI3NX0",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

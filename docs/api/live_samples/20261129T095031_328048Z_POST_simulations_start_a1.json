@@ -1,0 +1,56 @@
+{
+  "ts": "2026-11-29T09:50:31.328048+00:00",
+  "elapsed_s": 0.196,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/start",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-simstart-lead_013-99c243c80e5e"
+    },
+    "json": {
+      "lead_id": "lead_013",
+      "mode": "ai_to_ai_voice"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "443",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:50:31 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_a744b56c-636f-4457-8bb8-6dc056d2fac2"
+    },
+    "json": {
+      "simulation_id": "sim_fcea32b02b502995",
+      "lead_id": "lead_013",
+      "persona_id": "persona_0235",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "in_progress",
+      "disposition": null,
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T09:50:31.392Z",
+      "ended_at": null,
+      "summary": null,
+      "next": {
+        "turn_id": "turn_5e0674c859bc37e1",
+        "seq": 1,
+        "speaker": "customer",
+        "text": "Evet, konuşabiliriz. Founder Pass ile yatırımcı görüşmesi garanti mi?"
+      }
+    }
+  }
+}

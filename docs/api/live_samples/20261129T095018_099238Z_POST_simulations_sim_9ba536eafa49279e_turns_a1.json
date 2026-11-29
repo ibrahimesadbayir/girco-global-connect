@@ -1,0 +1,70 @@
+{
+  "ts": "2026-11-29T09:50:18.099238+00:00",
+  "elapsed_s": 0.203,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_9ba536eafa49279e/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-5f5f4734d1e0-2"
+    },
+    "json": {
+      "text": "Açık olmak isterim: birebir yatırımcı görüşmesi ya da yatırım garanti edemeyiz. Investor-Founder Matchmaking için başvuru yapabilirsiniz; onay kontenjana bağlı. Programda ayrıca Founder & Investor Networking oturumları ve Startup Showcase var; yatırımcılarla tanışma fırsatlarını iki gün boyunca oradan değerlendirebilirsiniz."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:50:18 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_035d089a-3752-437e-b7e4-74f05e9c2ba3",
+      "content-length": "485"
+    },
+    "json": {
+      "simulation_id": "sim_9ba536eafa49279e",
+      "lead_id": "lead_006",
+      "persona_id": "persona_0727",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "completed",
+      "disposition": "not_interested",
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T09:50:17.519Z",
+      "ended_at": "2026-11-29T09:50:18.172Z",
+      "summary": {
+        "text": "Synthetic voice session with Derya Güler: 5 turns, not_interested.",
+        "turns": 5,
+        "extracted_prefs": {
+          "budget_usd": 600,
+          "objections": [
+            "follow_up_after_whatsapp"
+          ],
+          "follow_up_channel": null,
+          "channel_preference": null,
+          "preferred_language": "tr-TR"
+        }
+      },
+      "turn_id": "turn_f9e5df8266039e50",
+      "next": {
+        "turn_id": "turn_7d2cdd3e1add510e",
+        "seq": 5,
+        "speaker": "customer",
+        "text": "Beklediğim cevapları alamadım, şimdilik ilgilenmiyorum. İyi günler."
+      }
+    }
+  }
+}

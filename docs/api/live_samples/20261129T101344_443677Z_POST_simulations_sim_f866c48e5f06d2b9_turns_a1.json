@@ -1,0 +1,56 @@
+{
+  "ts": "2026-11-29T10:13:44.443677+00:00",
+  "elapsed_s": 1.85,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_f866c48e5f06d2b9/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-59ae7d58356f-2"
+    },
+    "json": {
+      "text": "Bu konuda kayıtlı bir bilgim yok, o yüzden tahmin yürütüp söz vermek istemem. Rolünüze göre en uygun bileti seçiyorum. Kurucular için Founder Pass öne çıkıyor; Founder & Investor Networking ve Startup Showcase odaklı. Öğrenci ve yatırımcı biletleri onaya tabi; uygunluğu ben kontrol ediyorum."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "461",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:13:44 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_8bf79b4d-ccde-4f5c-99ec-572997f2d144"
+    },
+    "json": {
+      "simulation_id": "sim_f866c48e5f06d2b9",
+      "lead_id": "lead_015",
+      "persona_id": "persona_0855",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "follow_up_requested",
+      "disposition": null,
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T10:13:39.652Z",
+      "ended_at": null,
+      "summary": null,
+      "turn_id": "turn_44d421f7f9a88ed1",
+      "next": {
+        "turn_id": "turn_708e96db513d5ec6",
+        "seq": 5,
+        "speaker": "customer",
+        "text": "Tamam, lütfen ayrıntıları e-posta ile gönderin."
+      }
+    }
+  }
+}

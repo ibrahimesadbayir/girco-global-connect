@@ -1,0 +1,121 @@
+{
+  "ts": "2026-11-29T10:23:32.022602+00:00",
+  "elapsed_s": 0.994,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjI4OX0",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:23:32 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_a26be07a-2906-4d77-aebf-67df8923f7bb",
+      "content-length": "425"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_290",
+          "event_type": "lead.updated",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_015",
+          "sequence": 290,
+          "occurred_at": "2026-11-29T10:23:24.235Z",
+          "payload": {
+            "cause": "team_patch",
+            "fields": [
+              "deal_stage"
+            ],
+            "version": 3,
+            "deal_stage": "proposal_sent"
+          }
+        },
+        {
+          "event_id": "evt_291",
+          "event_type": "lead.updated",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_015",
+          "sequence": 291,
+          "occurred_at": "2026-11-29T10:23:25.131Z",
+          "payload": {
+            "cause": "team_patch",
+            "fields": [
+              "next_action"
+            ],
+            "version": 4,
+            "deal_stage": "proposal_sent"
+          }
+        },
+        {
+          "event_id": "evt_292",
+          "event_type": "lead.updated",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_015",
+          "sequence": 292,
+          "occurred_at": "2026-11-29T10:23:26.435Z",
+          "payload": {
+            "cause": "team_patch",
+            "fields": [
+              "next_action"
+            ],
+            "version": 5,
+            "deal_stage": "proposal_sent"
+          }
+        },
+        {
+          "event_id": "evt_293",
+          "event_type": "lead.updated",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_015",
+          "sequence": 293,
+          "occurred_at": "2026-11-29T10:23:27.968Z",
+          "payload": {
+            "cause": "team_patch",
+            "fields": [
+              "next_action"
+            ],
+            "version": 6,
+            "deal_stage": "proposal_sent"
+          }
+        },
+        {
+          "event_id": "evt_294",
+          "event_type": "message.queued",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_016",
+          "sequence": 294,
+          "occurred_at": "2026-11-29T10:23:29.356Z",
+          "payload": {
+            "channel": "whatsapp",
+            "thread_id": "thread_dc69c3e3a370dae3",
+            "message_id": "msg_69e949edcd264bef"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjI5NH0",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

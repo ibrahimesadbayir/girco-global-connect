@@ -1,0 +1,56 @@
+{
+  "ts": "2026-11-29T10:04:54.807264+00:00",
+  "elapsed_s": 1.77,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/start",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-simstart-lead_004-fb55398070c1"
+    },
+    "json": {
+      "lead_id": "lead_004",
+      "mode": "ai_to_ai_voice"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "445",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:04:54 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_4d69e221-9563-40f3-b085-4cb01e388b1d"
+    },
+    "json": {
+      "simulation_id": "sim_754c2b8a31643920",
+      "lead_id": "lead_004",
+      "persona_id": "persona_0714",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "in_progress",
+      "disposition": null,
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T10:04:53.374Z",
+      "ended_at": null,
+      "summary": null,
+      "next": {
+        "turn_id": "turn_d8dfc084685a375f",
+        "seq": 1,
+        "speaker": "customer",
+        "text": "Merhaba, dinliyorum. Networking benim sektörüme gerçekten uygun olacak mı?"
+      }
+    }
+  }
+}

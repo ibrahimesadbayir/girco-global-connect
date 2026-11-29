@@ -1,0 +1,45 @@
+{
+  "ts": "2026-11-29T10:59:53.836090+00:00",
+  "elapsed_s": 0.301,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-29b1b1942a8f442e84d51483aadcff93"
+    },
+    "json": {
+      "lead_id": "lead_012",
+      "channel": "email",
+      "text": "Net olayım: uçak, konaklama ve vize bilete dahil değil. Etkinlik 15–16 Mayıs 2027'de iki gün; tarihler belli olduğu için yolculuğu şimdiden planlayabilirsiniz. Diaspora ve İstanbul ekosistemini tek seferde, tek yerde bulmak yolculuğu değerli kılan kısım.",
+      "subject": "Girişimciler Global Connect 2027"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "132",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:59:53 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_19bab466-e2d8-46e1-b27d-8db04ca8ac21"
+    },
+    "json": {
+      "message_id": "msg_e8467cdbb3391d0b",
+      "thread_id": "thread_92f5afea13f2f5f9",
+      "lead_id": "lead_012",
+      "channel": "email",
+      "status": "queued"
+    }
+  }
+}

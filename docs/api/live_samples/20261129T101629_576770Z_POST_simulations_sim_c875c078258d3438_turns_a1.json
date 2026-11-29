@@ -1,0 +1,56 @@
+{
+  "ts": "2026-11-29T10:16:29.576770+00:00",
+  "elapsed_s": 1.157,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_c875c078258d3438/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-5020b3f5407d-2"
+    },
+    "json": {
+      "text": "Bu konuda kayıtlı bir bilgim yok, o yüzden tahmin yürütüp söz vermek istemem. Online'da bağlantı kurulabilir ama güven çoğu zaman yüz yüze oluşuyor. İki gün boyunca Founder & Investor Networking, Startup Showcase ve AI & Technology oturumlarında İstanbul ekosistemi ve dünyanın farklı yerlerinden diaspora girişimcileriyle aynı salonda olacaksınız; program Türkçe ve İngilizce."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "461",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:16:29 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_83b1fa56-6a47-4599-af97-af9cf94890bb"
+    },
+    "json": {
+      "simulation_id": "sim_c875c078258d3438",
+      "lead_id": "lead_013",
+      "persona_id": "persona_0235",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "follow_up_requested",
+      "disposition": null,
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T10:16:26.435Z",
+      "ended_at": null,
+      "summary": null,
+      "turn_id": "turn_7622ac7991e200fc",
+      "next": {
+        "turn_id": "turn_427148e96d48300a",
+        "seq": 5,
+        "speaker": "customer",
+        "text": "Tabii, lütfen ayrıntıları e-posta ile gönderin."
+      }
+    }
+  }
+}

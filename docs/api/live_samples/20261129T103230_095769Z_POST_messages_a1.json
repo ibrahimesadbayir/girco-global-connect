@@ -1,0 +1,44 @@
+{
+  "ts": "2026-11-29T10:32:30.095769+00:00",
+  "elapsed_s": 0.123,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-8d34d9d558974573aad221258b7515d4"
+    },
+    "json": {
+      "lead_id": "lead_012",
+      "channel": "whatsapp",
+      "text": "Ceren, e-postada konuştuğumuz gibi Founder Pass siparişinizin özeti: $231.20, 15–16 Mayıs 2027 İstanbul. Uçak, konaklama ve vize dahil değildir."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "135",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:32:30 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_318cdabc-83c6-45d8-b9b6-cbb5d1559c6f"
+    },
+    "json": {
+      "message_id": "msg_9193e0a2fc2fcaa9",
+      "thread_id": "thread_30309809bfca3221",
+      "lead_id": "lead_012",
+      "channel": "whatsapp",
+      "status": "queued"
+    }
+  }
+}

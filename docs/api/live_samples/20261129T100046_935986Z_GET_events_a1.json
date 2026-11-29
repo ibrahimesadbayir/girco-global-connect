@@ -1,0 +1,70 @@
+{
+  "ts": "2026-11-29T10:00:46.935986+00:00",
+  "elapsed_s": 0.121,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjE2N30",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:00:47 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_af38b16b-0c64-4203-8039-85849bbd92fb",
+      "content-length": "326"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_168",
+          "event_type": "message.queued",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_008",
+          "sequence": 168,
+          "occurred_at": "2026-11-29T10:00:46.719Z",
+          "payload": {
+            "channel": "email",
+            "thread_id": "thread_b29d2eed5db2e665",
+            "message_id": "msg_62c5e6c1215869ec"
+          }
+        },
+        {
+          "event_id": "evt_169",
+          "event_type": "message.queued",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_008",
+          "sequence": 169,
+          "occurred_at": "2026-11-29T10:00:46.852Z",
+          "payload": {
+            "channel": "email",
+            "thread_id": "thread_682dca743823ef8f",
+            "message_id": "msg_d9ecea8d922744db"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjE2OX0",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

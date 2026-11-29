@@ -1,0 +1,45 @@
+{
+  "ts": "2026-11-29T09:57:46.683977+00:00",
+  "elapsed_s": 0.147,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-698a37152e9d47f498a5e81916d0f2fc"
+    },
+    "json": {
+      "lead_id": "lead_008",
+      "channel": "email",
+      "text": "Merhaba Tuna, ben Girişimciler Global Connect ekibinden arıyorum; 15–16 Mayıs 2027, İstanbul. Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?",
+      "subject": "Girişimciler Global Connect 2027"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "132",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:57:46 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_e7f782dd-1a73-4f2f-81d7-5b9c5bd3bffe"
+    },
+    "json": {
+      "message_id": "msg_3077d0826109eb28",
+      "thread_id": "thread_840418fd2ab49b39",
+      "lead_id": "lead_008",
+      "channel": "email",
+      "status": "queued"
+    }
+  }
+}

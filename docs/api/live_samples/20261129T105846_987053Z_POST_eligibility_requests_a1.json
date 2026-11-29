@@ -1,0 +1,48 @@
+{
+  "ts": "2026-11-29T10:58:46.987053+00:00",
+  "elapsed_s": 0.203,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/eligibility-requests",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-7e09d0dc39d3453992744c4447ee4f13"
+    },
+    "json": {
+      "lead_id": "lead_005",
+      "tier_id": "pass_student"
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "223",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:58:47 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_5c3e5453-cadd-4d94-ad58-ed6f4e9abd95"
+    },
+    "json": {
+      "request_id": "orq_02d42222cb251a7a",
+      "kind": "eligibility",
+      "lead_id": "lead_005",
+      "tier_id": "pass_student",
+      "slot_id": null,
+      "state": "requested",
+      "note": null,
+      "reason": null,
+      "created_at": "2026-11-29T10:58:46.954Z",
+      "decided_at": null
+    }
+  }
+}

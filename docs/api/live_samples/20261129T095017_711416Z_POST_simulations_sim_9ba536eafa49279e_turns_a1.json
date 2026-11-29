@@ -1,0 +1,56 @@
+{
+  "ts": "2026-11-29T09:50:17.711416+00:00",
+  "elapsed_s": 0.286,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_9ba536eafa49279e/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-5f5f4734d1e0-1"
+    },
+    "json": {
+      "text": "Merhaba Derya, ben Girişimciler Global Connect ekibinden arıyorum; 15–16 Mayıs 2027, İstanbul. Bu konuda kayıtlı bir bilgim yok, o yüzden tahmin yürütüp söz vermek istemem. Not aldım. Şu an hangi roldesiniz ve etkinlikten en çok ne bekliyorsunuz?"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "487",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:50:17 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_ad8003fb-29ce-4b19-9f75-e655c877a365"
+    },
+    "json": {
+      "simulation_id": "sim_9ba536eafa49279e",
+      "lead_id": "lead_006",
+      "persona_id": "persona_0727",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "in_progress",
+      "disposition": null,
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T09:50:17.519Z",
+      "ended_at": null,
+      "summary": null,
+      "turn_id": "turn_da4c2218fd0fa11c",
+      "next": {
+        "turn_id": "turn_f324308fe5f14123",
+        "seq": 3,
+        "speaker": "customer",
+        "text": "Tekrar edeyim: Detayları WhatsApp’tan gönderip göndermeyeceğinizi söylemediniz."
+      }
+    }
+  }
+}

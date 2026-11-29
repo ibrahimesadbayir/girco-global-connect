@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T11:01:28.897416+00:00",
+  "elapsed_s": 0.153,
+  "attempt": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "https://hackathon.girisimciler.co/api/v1/leads/lead_014",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "If-Match": "\"2\"",
+      "Idempotency-Key": "hlk-6330d294ffdb4da8abbfd62968b402c9"
+    },
+    "json": {
+      "next_action": "offer_made:quote_5b05060f174da658"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "431",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 11:01:28 GMT",
+      "etag": "\"3\"",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_85a52d9d-0775-40d5-bb73-28134633f03f"
+    },
+    "json": {
+      "id": "lead_014",
+      "name": "Defne Avcı",
+      "location": {
+        "city": "Washington DC",
+        "state": null,
+        "country": "US",
+        "time_zone": null
+      },
+      "segment": "founder",
+      "interested_tier": "pass_founder",
+      "preferred_language": "tr",
+      "also_speaks": [
+        "tr-TR"
+      ],
+      "source": "Event interest form",
+      "consent_source": "Fictional event interest form",
+      "contact": {
+        "email": "guest014@example.test",
+        "phone_display": "+1 (***) ***-1014",
+        "virtual_whatsapp_id": "wa_guest_014"
+      },
+      "version": 3
+    }
+  }
+}

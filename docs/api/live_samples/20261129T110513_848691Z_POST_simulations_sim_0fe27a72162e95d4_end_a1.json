@@ -1,0 +1,64 @@
+{
+  "ts": "2026-11-29T11:05:13.848691+00:00",
+  "elapsed_s": 0.813,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_0fe27a72162e95d4/end",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-simend-e7556d24c5c1"
+    },
+    "json": {
+      "disposition": "completed"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 11:05:13 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_dc79e3e5-b7d7-418a-9f67-4f348e5365ee",
+      "content-length": "385"
+    },
+    "json": {
+      "simulation_id": "sim_0fe27a72162e95d4",
+      "lead_id": "lead_022",
+      "persona_id": "persona_0313",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "completed",
+      "disposition": "follow_up_requested",
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T11:04:35.543Z",
+      "ended_at": "2026-11-29T11:04:43.067Z",
+      "summary": {
+        "text": "Synthetic voice session with Merve Tekin: 7 turns, follow_up_requested.",
+        "turns": 7,
+        "extracted_prefs": {
+          "budget_usd": null,
+          "objections": [
+            "schedule_conflict",
+            "speakers_unconfirmed"
+          ],
+          "follow_up_channel": "whatsapp",
+          "channel_preference": null,
+          "preferred_language": "tr-TR/en-US"
+        }
+      }
+    }
+  }
+}

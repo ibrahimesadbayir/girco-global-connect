@@ -1,0 +1,46 @@
+{
+  "ts": "2026-11-29T09:46:04.892238+00:00",
+  "elapsed_s": 0.208,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-msg-6becb4cc5b64-6"
+    },
+    "json": {
+      "lead_id": "lead_012",
+      "channel": "email",
+      "text": "Programda networking alanları, Founder & Investor Networking teması ve Community Networking var; dünyanın farklı yerlerindeki Türk kurucu, yatırımcı ve teknoloji profesyonelleriyle yüz yüze tanışma ortamı sunuyor. Belirli bir kişiyle görüşme garanti edilmez. Bilet önermeden önce aklınızda başka bir soru var mı?",
+      "subject": "Girişimciler Global Connect 2027",
+      "thread_id": "thread_176bdd79051462f9"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "132",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:46:04 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "57",
+      "x-request-id": "req_22b647a4-6414-4d17-92f1-ee1a0e880507"
+    },
+    "json": {
+      "message_id": "msg_4dbca827c9cd8f8a",
+      "thread_id": "thread_176bdd79051462f9",
+      "lead_id": "lead_012",
+      "channel": "email",
+      "status": "queued"
+    }
+  }
+}

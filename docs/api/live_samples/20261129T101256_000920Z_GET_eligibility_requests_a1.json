@@ -1,0 +1,50 @@
+{
+  "ts": "2026-11-29T10:12:56.000920+00:00",
+  "elapsed_s": 0.127,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/eligibility-requests",
+    "params": {
+      "lead_id": "lead_013"
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "275",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:12:56 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_5d68da39-f647-4af5-a21e-304a28a2efa2"
+    },
+    "json": {
+      "data": [
+        {
+          "request_id": "orq_e599401a1da74eff",
+          "kind": "eligibility",
+          "lead_id": "lead_013",
+          "tier_id": "pass_investor",
+          "slot_id": null,
+          "state": "approved",
+          "note": null,
+          "reason": "eligibility confirmed",
+          "created_at": "2026-11-29T10:12:48.177Z",
+          "decided_at": "2026-11-29T10:12:53.480Z"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "ts": "2026-11-29T10:59:24.925169+00:00",
+  "elapsed_s": 0.14,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_fe6fa318b55a3783/end",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-simend-dbe15ede1ace"
+    },
+    "json": {
+      "disposition": "not_interested"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:59:24 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_2387d560-b15c-40a6-860e-abf6ab0b6985",
+      "content-length": "358"
+    },
+    "json": {
+      "simulation_id": "sim_fe6fa318b55a3783",
+      "lead_id": "lead_007",
+      "persona_id": "persona_0905",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "completed",
+      "disposition": "opted_out",
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T10:59:21.040Z",
+      "ended_at": "2026-11-29T10:59:23.350Z",
+      "summary": {
+        "text": "Synthetic voice session with Mert Çelik: 5 turns, opted_out.",
+        "turns": 5,
+        "extracted_prefs": {
+          "budget_usd": null,
+          "objections": [
+            "language_preference"
+          ],
+          "follow_up_channel": null,
+          "channel_preference": null,
+          "preferred_language": "tr-TR/en-US"
+        }
+      }
+    }
+  }
+}

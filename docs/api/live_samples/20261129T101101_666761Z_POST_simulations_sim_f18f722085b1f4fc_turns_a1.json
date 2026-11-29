@@ -1,0 +1,56 @@
+{
+  "ts": "2026-11-29T10:11:01.666761+00:00",
+  "elapsed_s": 1.333,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_f18f722085b1f4fc/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-ba36244affd6-3"
+    },
+    "json": {
+      "text": "Özetle: size Investor Pass öneriyorum; Main Stage, Investor Lounge, Investor Roundtables ve Matchmaking başvuru hakkı dahil. Tek kişilik biletin nihai fiyatı $549.00 (USD); uçak, konaklama ve vize hariç. İade kuralı: etkinliğe 30 günden fazla süre varken kısmi iade, son 30 günde iade yok. Almak ister misiniz? Onaylıyorsanız \"Evet, alıyorum\" demeniz yeterli."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "456",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:11:01 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_a95f8979-2ea7-4446-bc17-b096321e4b39"
+    },
+    "json": {
+      "simulation_id": "sim_f18f722085b1f4fc",
+      "lead_id": "lead_002",
+      "persona_id": "persona_0701",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "in_progress",
+      "disposition": null,
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T10:10:47.978Z",
+      "ended_at": null,
+      "summary": null,
+      "turn_id": "turn_18e9818a4f742824",
+      "next": {
+        "turn_id": "turn_7c451d8f152140ac",
+        "seq": 7,
+        "speaker": "customer",
+        "text": "That’s above my budget; I’m looking at around $100."
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "ts": "2026-11-29T09:50:07.943345+00:00",
+  "elapsed_s": 0.149,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_56b012f325037159/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-0519f16bf826-4"
+    },
+    "json": {
+      "text": "Tabii, hiç sorun değil; WhatsApp üzerinden devam ediyorum."
+    }
+  },
+  "response": {
+    "status": 409,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "214",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:50:08 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_d8ca7042-f8c3-4ba9-9b19-1b15f47de758"
+    },
+    "json": {
+      "error": {
+        "code": "SIMULATION_NOT_ACTIVE",
+        "message": "The session is completed; no more turns can be added.",
+        "details": {
+          "state": "completed"
+        },
+        "request_id": "req_d8ca7042-f8c3-4ba9-9b19-1b15f47de758",
+        "retryable": false
+      }
+    }
+  }
+}

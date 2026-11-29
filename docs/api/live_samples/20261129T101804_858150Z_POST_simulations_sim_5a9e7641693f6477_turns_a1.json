@@ -1,0 +1,70 @@
+{
+  "ts": "2026-11-29T10:18:04.858150+00:00",
+  "elapsed_s": 0.987,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_5a9e7641693f6477/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-9b908393bee0-2"
+    },
+    "json": {
+      "text": "I don't have recorded information on that, so I'd rather not guess or promise anything. You can connect online, but trust usually forms in person. Over two days, the Founder & Investor Networking, the Startup Showcase and the AI & Technology sessions put you in the same room as the Istanbul ecosystem and diaspora founders from around the world; the programme runs in Turkish and English."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:18:04 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_3d46e42e-e86b-4c37-92ce-28eec59a3331",
+      "content-length": "478"
+    },
+    "json": {
+      "simulation_id": "sim_5a9e7641693f6477",
+      "lead_id": "lead_001",
+      "persona_id": "persona_0045",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "completed",
+      "disposition": "opted_out",
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T10:18:01.281Z",
+      "ended_at": "2026-11-29T10:18:04.136Z",
+      "summary": {
+        "text": "Synthetic voice session with Emir Çelik: 5 turns, opted_out.",
+        "turns": 5,
+        "extracted_prefs": {
+          "budget_usd": null,
+          "objections": [
+            "international_travel_cost"
+          ],
+          "follow_up_channel": null,
+          "channel_preference": null,
+          "preferred_language": "tr-TR/en-US"
+        }
+      },
+      "turn_id": "turn_a864e70736fe76f9",
+      "next": {
+        "turn_id": "turn_2ac7ec7af534998e",
+        "seq": 5,
+        "speaker": "customer",
+        "text": "Lütfen bu kanaldan benimle bir daha iletişime geçmeyin."
+      }
+    }
+  }
+}

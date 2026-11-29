@@ -1,0 +1,78 @@
+{
+  "ts": "2026-11-29T10:02:37.598328+00:00",
+  "elapsed_s": 0.106,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjI1N30",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:02:37 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_5889f648-81b5-4b55-95c6-b1db8948b1db",
+      "content-length": "530"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_258",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_013",
+          "sequence": 258,
+          "occurred_at": "2026-11-29T10:02:36.975Z",
+          "payload": {
+            "text": "Merhaba, açıklama için teşekkürler. Teklifi ve fiyatı buraya yazarsanız karar verebilirim.\n\nCan",
+            "sender": "synthetic_customer_ai",
+            "channel": "email",
+            "direction": "inbound",
+            "thread_id": "thread_73f9328b5aa40a32",
+            "message_id": "msg_a536c843e5300763",
+            "in_reply_to": "msg_3c01db4dc1e5254c"
+          }
+        },
+        {
+          "event_id": "evt_259",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_013",
+          "sequence": 259,
+          "occurred_at": "2026-11-29T10:02:37.564Z",
+          "payload": {
+            "text": "Net fiyatı içeren teklifi buradan iletirseniz bakarım.",
+            "sender": "synthetic_customer_ai",
+            "channel": "email",
+            "direction": "inbound",
+            "thread_id": "thread_c8242d2a03991e21",
+            "message_id": "msg_e9719cf0d06f5d02",
+            "in_reply_to": "msg_e6da15d3b668ff99"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjI1OX0",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

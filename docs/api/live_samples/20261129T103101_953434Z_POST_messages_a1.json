@@ -1,0 +1,44 @@
+{
+  "ts": "2026-11-29T10:31:01.953434+00:00",
+  "elapsed_s": 0.189,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-716f39c1b1f54a2f9a7a6929b97298ad"
+    },
+    "json": {
+      "lead_id": "lead_006",
+      "channel": "whatsapp",
+      "text": "Özetle: size Founder Pass öneriyorum; Main Stage, Founder Sessions, Startup Showcase erişimi, networking alanları ve Matchmaking başvuru hakkı dahil. Tek kişilik biletin nihai fiyatı $289.00 (USD); uçak, konaklama ve vize hariç. İade kuralı: etkinliğe 30 günden fazla süre varken kısmi iade, son 30 günde iade yok. Almak ister misiniz? Onaylıyorsanız \"Evet, alıyorum\" demeniz yeterli."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "135",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:31:02 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_5a052e40-c59f-4445-b5be-ea5eb57f5b90"
+    },
+    "json": {
+      "message_id": "msg_03ae4f430c2fa6a1",
+      "thread_id": "thread_fc45762dd5546765",
+      "lead_id": "lead_006",
+      "channel": "whatsapp",
+      "status": "queued"
+    }
+  }
+}

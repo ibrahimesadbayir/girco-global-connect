@@ -1,0 +1,46 @@
+{
+  "ts": "2026-11-29T09:45:57.791285+00:00",
+  "elapsed_s": 0.488,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_9269eaa708cd4b7c/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-fed9e89c9bec-3"
+    },
+    "json": {
+      "text": "Washington DC, US merkezli bir ürün/teknoloji profesyoneli olarak AI & Technology oturumları ve ABD–Türkiye hattındaki diaspora ağıyla yüz yüze networking sizin için öne çıkıyor. Kulağa uygun geliyor mu? Size uygun bilet Community Pass: Main Stage, Open Sessions ve Community Networking dahil; programda Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00) oturumlarına katılabilirsiniz. Investor Lounge ve davetli (invite-only) oturumlar bu bilete dahil değil. Main Stage ve AI Product Showcase ise yatırımcılar dahil bütün bilet sahiplerine açık ortak oturumlar. Girişimcilik ekosistemine ilgi duyan profesyoneller için."
+    }
+  },
+  "response": {
+    "status": 409,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "214",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:45:57 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_1d0e15ab-969a-46d7-af6e-cc9864e1e0f8"
+    },
+    "json": {
+      "error": {
+        "code": "SIMULATION_NOT_ACTIVE",
+        "message": "The session is completed; no more turns can be added.",
+        "details": {
+          "state": "completed"
+        },
+        "request_id": "req_1d0e15ab-969a-46d7-af6e-cc9864e1e0f8",
+        "retryable": false
+      }
+    }
+  }
+}

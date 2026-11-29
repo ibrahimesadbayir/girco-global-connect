@@ -1,0 +1,75 @@
+{
+  "ts": "2026-11-29T10:59:03.892492+00:00",
+  "elapsed_s": 0.116,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjEwNH0",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:59:03 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_11ca5303-b1c5-42cf-aae2-3dec79e3fd4a",
+      "content-length": "466"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_105",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_006",
+          "sequence": 105,
+          "occurred_at": "2026-11-29T10:59:03.726Z",
+          "payload": {
+            "status": "read",
+            "channel": "whatsapp",
+            "thread_id": "thread_27fa2617222844f6",
+            "message_id": "msg_5a8f2ae1172baf55"
+          }
+        },
+        {
+          "event_id": "evt_106",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_006",
+          "sequence": 106,
+          "occurred_at": "2026-11-29T10:59:03.726Z",
+          "payload": {
+            "text": "Bir şeyi netleştireyim; fiyatı henüz öğrenemedim. Fiyatı net bir rakamla söyler misiniz?",
+            "sender": "synthetic_customer_ai",
+            "channel": "whatsapp",
+            "direction": "inbound",
+            "thread_id": "thread_27fa2617222844f6",
+            "message_id": "msg_43ce44085b3bba19",
+            "in_reply_to": "msg_5a8f2ae1172baf55"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjEwNn0",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

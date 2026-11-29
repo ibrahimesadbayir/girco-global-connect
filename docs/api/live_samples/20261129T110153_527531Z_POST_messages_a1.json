@@ -1,0 +1,44 @@
+{
+  "ts": "2026-11-29T11:01:53.527531+00:00",
+  "elapsed_s": 0.347,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-7f7202cd1201443fafe4dd825525400c"
+    },
+    "json": {
+      "lead_id": "lead_016",
+      "channel": "whatsapp",
+      "text": "Merhaba Cem, ben Girişimciler Global Connect ekibinden yazıyorum. 15–16 Mayıs 2027 tarihinde İstanbul'da dünyanın dört bir yanındaki Türk girişimcileri buluşturuyoruz; Abu Dhabi, AE merkezli diaspora kurucu ve yatırımcılarını da aramızda görmek istiyoruz. Birkaç dakikanız var mı?"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "135",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 11:01:53 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_20d89bb1-1301-4024-93bd-e11cdc50a5ef"
+    },
+    "json": {
+      "message_id": "msg_c84e7f77041dff29",
+      "thread_id": "thread_e9843e989bd55bb2",
+      "lead_id": "lead_016",
+      "channel": "whatsapp",
+      "status": "queued"
+    }
+  }
+}

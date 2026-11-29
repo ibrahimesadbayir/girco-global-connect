@@ -1,0 +1,45 @@
+{
+  "ts": "2026-11-29T10:30:10.896551+00:00",
+  "elapsed_s": 0.716,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-5a7afe14397c4621adbf597b923c6680"
+    },
+    "json": {
+      "lead_id": "lead_003",
+      "channel": "email",
+      "text": "Hi Ceren,\n\nHere's a summary of what we discussed on the phone:\n- Product/tech professional based in New York, US; your ticket: Community Pass — $169.00\n- Date/place: 15–16 May 2027, Istanbul (venue to be announced)\n- The ticket we discussed was matched to your profile.\n- Your order is recorded; no payment has been taken at this stage.\n- Flights, accommodation and visas are not included in the ticket.\n\nJust reply to this e-mail with any questions.\nThe Girişimciler Global Connect team",
+      "subject": "Global Connect 2027 · your Community Pass summary"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "132",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:30:10 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_414723b6-f6d6-4aea-84d6-8bd508c215a3"
+    },
+    "json": {
+      "message_id": "msg_46acca4527ef86ad",
+      "thread_id": "thread_9198ac3e190bf915",
+      "lead_id": "lead_003",
+      "channel": "email",
+      "status": "queued"
+    }
+  }
+}

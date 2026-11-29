@@ -1,0 +1,88 @@
+{
+  "ts": "2026-11-29T10:57:10.705458+00:00",
+  "elapsed_s": 0.305,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjQwNn0",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:57:10 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_bcf91c25-68e8-4755-bf27-9b53f01db772",
+      "content-length": "517"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_407",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_022",
+          "sequence": 407,
+          "occurred_at": "2026-11-29T10:57:09.767Z",
+          "payload": {
+            "status": "read",
+            "channel": "whatsapp",
+            "thread_id": "thread_d2dfea9d8f6fcc5b",
+            "message_id": "msg_2c58e4290290947d"
+          }
+        },
+        {
+          "event_id": "evt_408",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_022",
+          "sequence": 408,
+          "occurred_at": "2026-11-29T10:57:09.767Z",
+          "payload": {
+            "text": "That price works for me. Yes, I’d like to buy it—let’s proceed.",
+            "sender": "synthetic_customer_ai",
+            "channel": "whatsapp",
+            "direction": "inbound",
+            "thread_id": "thread_d2dfea9d8f6fcc5b",
+            "message_id": "msg_218a65bc6ac3673e",
+            "in_reply_to": "msg_2c58e4290290947d"
+          }
+        },
+        {
+          "event_id": "evt_409",
+          "event_type": "customer.approval_recorded",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_022",
+          "sequence": 409,
+          "occurred_at": "2026-11-29T10:57:09.767Z",
+          "payload": {
+            "source": "message",
+            "quote_id": "quote_a68192ea1e54dfd0",
+            "approval_id": "appr_9df030ce85832e21"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjQwOX0",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

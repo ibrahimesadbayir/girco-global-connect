@@ -1,0 +1,45 @@
+{
+  "ts": "2026-11-29T10:26:57.737824+00:00",
+  "elapsed_s": 0.184,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-a56306160bb44b4aae8191df7b677eee"
+    },
+    "json": {
+      "lead_id": "lead_023",
+      "channel": "email",
+      "text": "Rolünüze göre en uygun bileti seçiyorum. Öğrenciler için Student Pass ve Community Pass var. Öğrenci ve yatırımcı biletleri onaya tabi; uygunluğu ben kontrol ediyorum.",
+      "subject": "Girişimciler Global Connect 2027"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "132",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:26:57 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_e3069e82-5357-431d-97ab-4c08ca84cd0e"
+    },
+    "json": {
+      "message_id": "msg_8839f3c139b3a6e4",
+      "thread_id": "thread_81e593053468c330",
+      "lead_id": "lead_023",
+      "channel": "email",
+      "status": "queued"
+    }
+  }
+}

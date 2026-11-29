@@ -1,0 +1,48 @@
+{
+  "ts": "2026-11-29T10:58:40.892229+00:00",
+  "elapsed_s": 0.132,
+  "attempt": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "https://hackathon.girisimciler.co/api/v1/leads/lead_003",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "If-Match": "\"4\"",
+      "Idempotency-Key": "hlk-9f891e3246c741b8b72df3d3ac570d74"
+    },
+    "json": {
+      "next_action": "agent_done:order"
+    }
+  },
+  "response": {
+    "status": 412,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "246",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:58:40 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_eb7df659-b0af-42c3-9e33-b0e179658c73"
+    },
+    "json": {
+      "error": {
+        "code": "PRECONDITION_FAILED",
+        "message": "The lead changed since you read it. Reload it and apply your change again.",
+        "details": {
+          "current_version": 5,
+          "if_match": 4
+        },
+        "request_id": "req_eb7df659-b0af-42c3-9e33-b0e179658c73",
+        "retryable": false
+      }
+    }
+  }
+}

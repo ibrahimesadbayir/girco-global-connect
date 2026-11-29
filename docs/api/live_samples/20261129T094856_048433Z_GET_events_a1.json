@@ -1,0 +1,41 @@
+{
+  "ts": "2026-11-29T09:48:56.048433+00:00",
+  "elapsed_s": 0.168,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjIxNn0",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "81",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:48:56 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_9d9905a3-77fa-44c1-9b1d-8635a82cd1e5"
+    },
+    "json": {
+      "data": [],
+      "next_cursor": "eyJzZXEiOjIxNn0",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

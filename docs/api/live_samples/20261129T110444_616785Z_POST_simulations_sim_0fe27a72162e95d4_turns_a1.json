@@ -1,0 +1,71 @@
+{
+  "ts": "2026-11-29T11:04:44.616785+00:00",
+  "elapsed_s": 2.038,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_0fe27a72162e95d4/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-e7556d24c5c1-3"
+    },
+    "json": {
+      "text": "Tabii, hiç sorun değil; WhatsApp üzerinden devam ediyorum."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 11:04:44 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_41203bcc-bcb5-4ef8-b6a9-70782cd8965c",
+      "content-length": "465"
+    },
+    "json": {
+      "simulation_id": "sim_0fe27a72162e95d4",
+      "lead_id": "lead_022",
+      "persona_id": "persona_0313",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "completed",
+      "disposition": "follow_up_requested",
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T11:04:35.543Z",
+      "ended_at": "2026-11-29T11:04:43.067Z",
+      "summary": {
+        "text": "Synthetic voice session with Merve Tekin: 7 turns, follow_up_requested.",
+        "turns": 7,
+        "extracted_prefs": {
+          "budget_usd": null,
+          "objections": [
+            "schedule_conflict",
+            "speakers_unconfirmed"
+          ],
+          "follow_up_channel": "whatsapp",
+          "channel_preference": null,
+          "preferred_language": "tr-TR/en-US"
+        }
+      },
+      "turn_id": "turn_1ccdfa1bbd1f4e7b",
+      "next": {
+        "turn_id": "turn_d040c36bdd676e48",
+        "seq": 7,
+        "speaker": "customer",
+        "text": "Thanks for your time, take care."
+      }
+    }
+  }
+}

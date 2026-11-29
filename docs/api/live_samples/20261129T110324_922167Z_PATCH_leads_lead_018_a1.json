@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T11:03:24.922167+00:00",
+  "elapsed_s": 2.795,
+  "attempt": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "https://hackathon.girisimciler.co/api/v1/leads/lead_018",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "If-Match": "\"3\"",
+      "Idempotency-Key": "hlk-74849889c4b84ea6a64df675140e017d"
+    },
+    "json": {
+      "next_action": "offer_made:quote_b8920b1f16efade2"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "425",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 11:03:24 GMT",
+      "etag": "\"4\"",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_6ccb7f2e-4d4b-4208-ae96-d80d3892a22c"
+    },
+    "json": {
+      "id": "lead_018",
+      "name": "Umut Güler",
+      "location": {
+        "city": "Dubai",
+        "state": null,
+        "country": "AE",
+        "time_zone": null
+      },
+      "segment": "student",
+      "interested_tier": "pass_student",
+      "preferred_language": "tr",
+      "also_speaks": [
+        "tr-TR"
+      ],
+      "source": "Event interest form",
+      "consent_source": "Fictional event interest form",
+      "contact": {
+        "email": "guest018@example.test",
+        "phone_display": "+971 (***) ***-1018",
+        "virtual_whatsapp_id": "wa_guest_018"
+      },
+      "version": 4
+    }
+  }
+}

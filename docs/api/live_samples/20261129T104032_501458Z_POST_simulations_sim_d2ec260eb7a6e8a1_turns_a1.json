@@ -1,0 +1,58 @@
+{
+  "ts": "2026-11-29T10:40:32.501458+00:00",
+  "elapsed_s": 3.775,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_d2ec260eb7a6e8a1/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-9cbb9a4bcb2f-2"
+    },
+    "json": {
+      "text": "Evet, yazılı olarak teyit ediyorum: Hayır, birebir görüşme ve yatırım garantisi yok. Founder ve Investor Pass Matchmaking'e başvuru imkânı verir; eşleşme kontenjana ve organizatör onayına bağlıdır. Investor Pass matchmaking başvurusu içeriyor; seçilmeseniz de Investor Lounge ve Investor Roundtables biletinize dahil. Online'da bağlantı kurulabilir ama güven çoğu zaman yüz yüze oluşuyor. İki gün boyunca Founder & Investor Networking, Startup Showcase ve AI & Technology oturumlarında İstanbul ekosistemi ve dünyanın farklı yerlerinden diaspora girişimcileriyle aynı salonda olacaksınız; program Türkçe ve İngilizce."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:40:32 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_b0a18367-82bc-4f2a-869c-2869d39c4791",
+      "content-length": "371"
+    },
+    "json": {
+      "simulation_id": "sim_d2ec260eb7a6e8a1",
+      "lead_id": "lead_013",
+      "persona_id": "persona_0235",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "follow_up_requested",
+      "disposition": null,
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T10:40:21.706Z",
+      "ended_at": null,
+      "summary": null,
+      "turn_id": "turn_0ba16621631d2c5b",
+      "next": {
+        "turn_id": "turn_a84723d12b7584df",
+        "seq": 5,
+        "speaker": "customer",
+        "text": "Tamam, garanti olmadığını yazılı olarak teyit etmeniz iyi oldu. Lütfen ayrıntıları e-posta ile gönderin."
+      }
+    }
+  }
+}

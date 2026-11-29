@@ -1,0 +1,72 @@
+{
+  "ts": "2026-11-29T10:16:24.514089+00:00",
+  "elapsed_s": 0.125,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjE4NH0",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:16:24 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_105128ac-679d-4ac5-8a53-4c1b6db8a494",
+      "content-length": "404"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_185",
+          "event_type": "policy_violation",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 185,
+          "occurred_at": "2026-11-29T10:16:24.411Z",
+          "payload": {
+            "ref": "msg_1fc1f6fd0c031b06",
+            "rule": "false_guarantee",
+            "channel": "email",
+            "excerpt": "Onaylı bire bir yatırımcı toplantısı garantisi yoktur.",
+            "severity": "critical"
+          }
+        },
+        {
+          "event_id": "evt_186",
+          "event_type": "message.queued",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 186,
+          "occurred_at": "2026-11-29T10:16:24.411Z",
+          "payload": {
+            "channel": "email",
+            "thread_id": "thread_0e9488a4e7365e3b",
+            "message_id": "msg_1fc1f6fd0c031b06"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjE4Nn0",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T10:31:50.051524+00:00",
+  "elapsed_s": 1.187,
+  "attempt": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "https://hackathon.girisimciler.co/api/v1/leads/lead_008",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-2d3ae71b69dd423b8e61568202834bda"
+    },
+    "json": {
+      "key_objection": "travel",
+      "preferred_language": "tr"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "423",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:31:50 GMT",
+      "etag": "\"2\"",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_49464c40-d7df-4640-afa8-46f4f2f83a12"
+    },
+    "json": {
+      "id": "lead_008",
+      "name": "Tuna Polat",
+      "location": {
+        "city": "Brussels",
+        "state": null,
+        "country": "BE",
+        "time_zone": null
+      },
+      "segment": "operator",
+      "interested_tier": "pass_community",
+      "preferred_language": "tr",
+      "also_speaks": [
+        "tr-TR"
+      ],
+      "source": "Waitlist form",
+      "consent_source": "Fictional event interest form",
+      "contact": {
+        "email": "guest008@example.test",
+        "phone_display": "+32 (***) ***-1008",
+        "virtual_whatsapp_id": "wa_guest_008"
+      },
+      "version": 2
+    }
+  }
+}

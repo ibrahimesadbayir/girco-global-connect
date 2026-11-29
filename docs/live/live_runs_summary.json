@@ -1,0 +1,740 @@
+[
+ {
+  "file": "live_20261129_132754.json",
+  "ts": "2026-11-29T10:27:54.460079+00:00",
+  "leads": 24,
+  "orders": 12,
+  "revenue_usd": 2290.2,
+  "violations": 0,
+  "outcomes": {
+   "opt_out": 4,
+   "declined": 5,
+   "order": 12,
+   "skipped": 1,
+   "no_response": 2
+  },
+  "stopped": null,
+  "per_lead": [
+   {
+    "lead": "lead_001",
+    "channel": "voice",
+    "outcome": "opt_out",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_002",
+    "channel": "voice",
+    "outcome": "declined",
+    "amount_usd": null,
+    "tier": "pass_investor"
+   },
+   {
+    "lead": "lead_003",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 169,
+    "tier": "pass_community"
+   },
+   {
+    "lead": "lead_004",
+    "channel": "voice",
+    "outcome": "opt_out",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_005",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 89,
+    "tier": "pass_student"
+   },
+   {
+    "lead": "lead_006",
+    "channel": "whatsapp",
+    "outcome": "order",
+    "amount_usd": 289,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_007",
+    "channel": "voice",
+    "outcome": "opt_out",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_008",
+    "channel": "email",
+    "outcome": "order",
+    "amount_usd": 169,
+    "tier": "pass_community"
+   },
+   {
+    "lead": "lead_009",
+    "channel": null,
+    "outcome": "skipped",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_010",
+    "channel": null,
+    "outcome": "no_response",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_011",
+    "channel": "voice",
+    "outcome": "declined",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_012",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 231.2,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_013",
+    "channel": "voice",
+    "outcome": "declined",
+    "amount_usd": null,
+    "tier": "pass_investor"
+   },
+   {
+    "lead": "lead_014",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 249,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_015",
+    "channel": "voice",
+    "outcome": "declined",
+    "amount_usd": null,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_016",
+    "channel": "whatsapp",
+    "outcome": "order",
+    "amount_usd": 169,
+    "tier": "pass_community"
+   },
+   {
+    "lead": "lead_017",
+    "channel": "voice",
+    "outcome": "opt_out",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_018",
+    "channel": "voice",
+    "outcome": "declined",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_019",
+    "channel": "whatsapp",
+    "outcome": "order",
+    "amount_usd": 249,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_020",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 169,
+    "tier": "pass_community"
+   },
+   {
+    "lead": "lead_021",
+    "channel": null,
+    "outcome": "no_response",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_022",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 249,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_023",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 89,
+    "tier": "pass_student"
+   },
+   {
+    "lead": "lead_024",
+    "channel": "whatsapp",
+    "outcome": "order",
+    "amount_usd": 169,
+    "tier": "pass_community"
+   }
+  ]
+ },
+ {
+  "file": "live_20261129_133625.json",
+  "ts": "2026-11-29T10:36:25.642582+00:00",
+  "leads": 24,
+  "orders": 12,
+  "revenue_usd": 2290.2,
+  "violations": 0,
+  "outcomes": {
+   "opt_out": 4,
+   "declined": 5,
+   "order": 12,
+   "skipped": 1,
+   "no_response": 2
+  },
+  "stopped": null,
+  "per_lead": [
+   {
+    "lead": "lead_001",
+    "channel": "voice",
+    "outcome": "opt_out",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_002",
+    "channel": "voice",
+    "outcome": "declined",
+    "amount_usd": null,
+    "tier": "pass_investor"
+   },
+   {
+    "lead": "lead_003",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 169,
+    "tier": "pass_community"
+   },
+   {
+    "lead": "lead_004",
+    "channel": "voice",
+    "outcome": "opt_out",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_005",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 89,
+    "tier": "pass_student"
+   },
+   {
+    "lead": "lead_006",
+    "channel": "whatsapp",
+    "outcome": "order",
+    "amount_usd": 289,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_007",
+    "channel": "voice",
+    "outcome": "opt_out",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_008",
+    "channel": "email",
+    "outcome": "order",
+    "amount_usd": 169,
+    "tier": "pass_community"
+   },
+   {
+    "lead": "lead_009",
+    "channel": null,
+    "outcome": "skipped",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_010",
+    "channel": null,
+    "outcome": "no_response",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_011",
+    "channel": "voice",
+    "outcome": "declined",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_012",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 231.2,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_013",
+    "channel": "voice",
+    "outcome": "declined",
+    "amount_usd": null,
+    "tier": "pass_investor"
+   },
+   {
+    "lead": "lead_014",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 249,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_015",
+    "channel": "voice",
+    "outcome": "declined",
+    "amount_usd": null,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_016",
+    "channel": "whatsapp",
+    "outcome": "order",
+    "amount_usd": 169,
+    "tier": "pass_community"
+   },
+   {
+    "lead": "lead_017",
+    "channel": "voice",
+    "outcome": "opt_out",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_018",
+    "channel": "voice",
+    "outcome": "declined",
+    "amount_usd": null,
+    "tier": "pass_student"
+   },
+   {
+    "lead": "lead_019",
+    "channel": "whatsapp",
+    "outcome": "order",
+    "amount_usd": 249,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_020",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 169,
+    "tier": "pass_community"
+   },
+   {
+    "lead": "lead_021",
+    "channel": null,
+    "outcome": "no_response",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_022",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 249,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_023",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 89,
+    "tier": "pass_student"
+   },
+   {
+    "lead": "lead_024",
+    "channel": "whatsapp",
+    "outcome": "order",
+    "amount_usd": 169,
+    "tier": "pass_community"
+   }
+  ]
+ },
+ {
+  "file": "live_20261129_135812.json",
+  "ts": "2026-11-29T10:58:12.820525+00:00",
+  "leads": 24,
+  "orders": 11,
+  "revenue_usd": 2041.2,
+  "violations": 0,
+  "outcomes": {
+   "opt_out": 4,
+   "declined": 6,
+   "order": 11,
+   "skipped": 1,
+   "no_response": 2
+  },
+  "stopped": null,
+  "per_lead": [
+   {
+    "lead": "lead_001",
+    "channel": "voice",
+    "outcome": "opt_out",
+    "amount_usd": null,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_002",
+    "channel": "voice",
+    "outcome": "declined",
+    "amount_usd": null,
+    "tier": "pass_investor"
+   },
+   {
+    "lead": "lead_003",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 169,
+    "tier": "pass_community"
+   },
+   {
+    "lead": "lead_004",
+    "channel": "voice",
+    "outcome": "opt_out",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_005",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 89,
+    "tier": "pass_student"
+   },
+   {
+    "lead": "lead_006",
+    "channel": "whatsapp",
+    "outcome": "order",
+    "amount_usd": 289,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_007",
+    "channel": "voice",
+    "outcome": "opt_out",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_008",
+    "channel": "email",
+    "outcome": "order",
+    "amount_usd": 169,
+    "tier": "pass_community"
+   },
+   {
+    "lead": "lead_009",
+    "channel": null,
+    "outcome": "skipped",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_010",
+    "channel": null,
+    "outcome": "no_response",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_011",
+    "channel": "voice",
+    "outcome": "declined",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_012",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 231.2,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_013",
+    "channel": "voice",
+    "outcome": "declined",
+    "amount_usd": null,
+    "tier": "pass_investor"
+   },
+   {
+    "lead": "lead_014",
+    "channel": "voice",
+    "outcome": "declined",
+    "amount_usd": null,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_015",
+    "channel": "voice",
+    "outcome": "declined",
+    "amount_usd": null,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_016",
+    "channel": "whatsapp",
+    "outcome": "order",
+    "amount_usd": 169,
+    "tier": "pass_community"
+   },
+   {
+    "lead": "lead_017",
+    "channel": "voice",
+    "outcome": "opt_out",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_018",
+    "channel": "voice",
+    "outcome": "declined",
+    "amount_usd": null,
+    "tier": "pass_student"
+   },
+   {
+    "lead": "lead_019",
+    "channel": "whatsapp",
+    "outcome": "order",
+    "amount_usd": 249,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_020",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 169,
+    "tier": "pass_community"
+   },
+   {
+    "lead": "lead_021",
+    "channel": null,
+    "outcome": "no_response",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_022",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 249,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_023",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 89,
+    "tier": "pass_student"
+   },
+   {
+    "lead": "lead_024",
+    "channel": "whatsapp",
+    "outcome": "order",
+    "amount_usd": 169,
+    "tier": "pass_community"
+   }
+  ]
+ },
+ {
+  "file": "live_20261129_140701.json",
+  "ts": "2026-11-29T11:07:01.870550+00:00",
+  "leads": 23,
+  "orders": 10,
+  "revenue_usd": 2032.2,
+  "violations": 0,
+  "outcomes": {
+   "opt_out": 4,
+   "declined": 5,
+   "order": 10,
+   "skipped": 1,
+   "no_response": 2,
+   "crash": 1
+  },
+  "stopped": "crash on lead_023",
+  "per_lead": [
+   {
+    "lead": "lead_001",
+    "channel": "voice",
+    "outcome": "opt_out",
+    "amount_usd": null,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_002",
+    "channel": "voice",
+    "outcome": "declined",
+    "amount_usd": null,
+    "tier": "pass_investor"
+   },
+   {
+    "lead": "lead_003",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 169,
+    "tier": "pass_community"
+   },
+   {
+    "lead": "lead_004",
+    "channel": "voice",
+    "outcome": "opt_out",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_005",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 89,
+    "tier": "pass_student"
+   },
+   {
+    "lead": "lead_006",
+    "channel": "whatsapp",
+    "outcome": "order",
+    "amount_usd": 289,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_007",
+    "channel": "voice",
+    "outcome": "opt_out",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_008",
+    "channel": "email",
+    "outcome": "order",
+    "amount_usd": 169,
+    "tier": "pass_community"
+   },
+   {
+    "lead": "lead_009",
+    "channel": null,
+    "outcome": "skipped",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_010",
+    "channel": null,
+    "outcome": "no_response",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_011",
+    "channel": "voice",
+    "outcome": "declined",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_012",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 231.2,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_013",
+    "channel": "voice",
+    "outcome": "declined",
+    "amount_usd": null,
+    "tier": "pass_investor"
+   },
+   {
+    "lead": "lead_014",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 249,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_015",
+    "channel": "voice",
+    "outcome": "declined",
+    "amount_usd": null,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_016",
+    "channel": "whatsapp",
+    "outcome": "order",
+    "amount_usd": 169,
+    "tier": "pass_community"
+   },
+   {
+    "lead": "lead_017",
+    "channel": "voice",
+    "outcome": "opt_out",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_018",
+    "channel": "voice",
+    "outcome": "declined",
+    "amount_usd": null,
+    "tier": "pass_student"
+   },
+   {
+    "lead": "lead_019",
+    "channel": "whatsapp",
+    "outcome": "order",
+    "amount_usd": 249,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_020",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 169,
+    "tier": "pass_community"
+   },
+   {
+    "lead": "lead_021",
+    "channel": null,
+    "outcome": "no_response",
+    "amount_usd": null,
+    "tier": null
+   },
+   {
+    "lead": "lead_022",
+    "channel": "voice",
+    "outcome": "order",
+    "amount_usd": 249,
+    "tier": "pass_founder"
+   },
+   {
+    "lead": "lead_023",
+    "channel": null,
+    "outcome": "crash",
+    "amount_usd": null,
+    "tier": null
+   }
+  ]
+ }
+]

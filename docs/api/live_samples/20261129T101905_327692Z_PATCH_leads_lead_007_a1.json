@@ -1,0 +1,62 @@
+{
+  "ts": "2026-11-29T10:19:05.327692+00:00",
+  "elapsed_s": 0.13,
+  "attempt": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "https://hackathon.girisimciler.co/api/v1/leads/lead_007",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-5a6b132f71c24e5fa0bcc3c3ec765898"
+    },
+    "json": {
+      "key_objection": "fit",
+      "preferred_language": "en"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "432",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:19:05 GMT",
+      "etag": "\"2\"",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_3a829033-d078-4984-9572-c4c1f3933fa2"
+    },
+    "json": {
+      "id": "lead_007",
+      "name": "Mert Çelik",
+      "location": {
+        "city": "Toronto",
+        "state": null,
+        "country": "CA",
+        "time_zone": null
+      },
+      "segment": "investor",
+      "interested_tier": "pass_investor",
+      "preferred_language": "en",
+      "also_speaks": [
+        "tr-TR",
+        "en-US"
+      ],
+      "source": "Partner referral",
+      "consent_source": "Fictional event interest form",
+      "contact": {
+        "email": "guest007@example.test",
+        "phone_display": "+1 (***) ***-1007",
+        "virtual_whatsapp_id": "wa_guest_007"
+      },
+      "version": 2
+    }
+  }
+}

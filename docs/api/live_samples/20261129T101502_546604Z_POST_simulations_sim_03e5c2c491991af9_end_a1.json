@@ -1,0 +1,64 @@
+{
+  "ts": "2026-11-29T10:15:02.546604+00:00",
+  "elapsed_s": 0.266,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_03e5c2c491991af9/end",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-simend-eeb217b942f9"
+    },
+    "json": {
+      "disposition": "completed"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:15:02 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_5e3f1adc-d24b-4165-8e6c-10da470de33f",
+      "content-length": "378"
+    },
+    "json": {
+      "simulation_id": "sim_03e5c2c491991af9",
+      "lead_id": "lead_003",
+      "persona_id": "persona_0081",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "completed",
+      "disposition": "completed",
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T10:14:55.751Z",
+      "ended_at": "2026-11-29T10:15:00.906Z",
+      "summary": {
+        "text": "Synthetic voice session with Ceren Aydın: 9 turns, completed.",
+        "turns": 9,
+        "extracted_prefs": {
+          "budget_usd": null,
+          "objections": [
+            "need_company_invoice",
+            "wants_refund_policy"
+          ],
+          "follow_up_channel": null,
+          "channel_preference": null,
+          "preferred_language": "tr-TR/en-US"
+        }
+      }
+    }
+  }
+}

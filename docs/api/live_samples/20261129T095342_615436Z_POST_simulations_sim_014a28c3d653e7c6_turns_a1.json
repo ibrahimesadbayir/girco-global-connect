@@ -1,0 +1,68 @@
+{
+  "ts": "2026-11-29T09:53:42.615436+00:00",
+  "elapsed_s": 1.517,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_014a28c3d653e7c6/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-497fd0a89e2a-3"
+    },
+    "json": {
+      "text": "Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). Investor Lounge ve Investor Roundtable'lar Investor Pass'e özel. Ancak açılış ve kapanış Main Stage oturumları ile AI Product Showcase bütün bilet sahiplerine, yatırımcılar dahil, açık; bu ortak oturumlarda yatırımcı ve kurucularla aynı salonda olursunuz. Belirli biriyle görüşme garanti edilmez. Munich, DE merkezli bir öğrenci olarak AI & Technology oturumları ve girişimcilerle yüz yüze networking kariyeriniz için iyi bir başlangıç olur. Kulağa uygun geliyor mu? Size uygun bilet Student Pass: Main Stage, Builder Sessions ve Community Networking dahil; programda Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00) oturumlarına katılabilirsiniz. Investor-only roundtable'lar bu bilete dahil değil. Main Stage ve AI Product Showcase ise yatırımcılar dahil bütün bilet sahiplerine açık ortak oturumlar. Aktif öğrenci belgesi veya .edu e-posta doğrulaması gerekir."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:53:42 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_8ee9df25-1c7f-40ea-b670-82429b4f5af6",
+      "content-length": "494"
+    },
+    "json": {
+      "simulation_id": "sim_014a28c3d653e7c6",
+      "lead_id": "lead_005",
+      "persona_id": "persona_0552",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "completed",
+      "disposition": "follow_up_requested",
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T09:53:36.896Z",
+      "ended_at": "2026-11-29T09:53:41.417Z",
+      "summary": {
+        "text": "Synthetic voice session with İdil Demir: 7 turns, follow_up_requested.",
+        "turns": 7,
+        "extracted_prefs": {
+          "budget_usd": null,
+          "objections": [],
+          "follow_up_channel": "whatsapp",
+          "channel_preference": null,
+          "preferred_language": "tr-TR"
+        }
+      },
+      "turn_id": "turn_b65f7ed5fcff3a37",
+      "next": {
+        "turn_id": "turn_7a05f0b93d4db849",
+        "seq": 7,
+        "speaker": "customer",
+        "text": "Detayları WhatsApp’tan gönderirseniz memnun olurum. Teşekkürler, iyi günler."
+      }
+    }
+  }
+}

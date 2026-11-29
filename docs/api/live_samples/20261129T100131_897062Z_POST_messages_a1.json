@@ -1,0 +1,46 @@
+{
+  "ts": "2026-11-29T10:01:31.897062+00:00",
+  "elapsed_s": 0.158,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-msg-b21335c4076e-7"
+    },
+    "json": {
+      "lead_id": "lead_008",
+      "channel": "email",
+      "text": "Özetle: size Community Pass öneriyorum; Main Stage, Open Sessions ve Community Networking dahil. Tek kişilik biletin nihai fiyatı $169.00 (USD); uçak, konaklama ve vize hariç. İade kuralı: etkinliğe 30 günden fazla süre varken kısmi iade, son 30 günde iade yok. Almak ister misiniz? Onaylıyorsanız \"Evet, alıyorum\" demeniz yeterli.",
+      "subject": "Girişimciler Global Connect 2027",
+      "thread_id": "thread_682dca743823ef8f"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "132",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:01:31 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_e2783db3-42c1-42c4-80e8-39d6806e38a0"
+    },
+    "json": {
+      "message_id": "msg_9227266959629d11",
+      "thread_id": "thread_682dca743823ef8f",
+      "lead_id": "lead_008",
+      "channel": "email",
+      "status": "queued"
+    }
+  }
+}

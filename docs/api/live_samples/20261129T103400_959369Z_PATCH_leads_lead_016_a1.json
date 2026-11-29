@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T10:34:00.959369+00:00",
+  "elapsed_s": 0.118,
+  "attempt": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "https://hackathon.girisimciler.co/api/v1/leads/lead_016",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-a63e117d81bf426d9d284f210789424e"
+    },
+    "json": {
+      "key_objection": "travel",
+      "preferred_language": "tr"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "425",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:34:01 GMT",
+      "etag": "\"2\"",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_565262b7-a52d-4d5e-8029-eaecfd3be6ac"
+    },
+    "json": {
+      "id": "lead_016",
+      "name": "Cem Arslan",
+      "location": {
+        "city": "Abu Dhabi",
+        "state": null,
+        "country": "AE",
+        "time_zone": null
+      },
+      "segment": "operator",
+      "interested_tier": "pass_community",
+      "preferred_language": "tr",
+      "also_speaks": [
+        "tr-TR"
+      ],
+      "source": "Waitlist form",
+      "consent_source": "Fictional event interest form",
+      "contact": {
+        "email": "guest016@example.test",
+        "phone_display": "+971 (***) ***-1016",
+        "virtual_whatsapp_id": "wa_guest_016"
+      },
+      "version": 2
+    }
+  }
+}

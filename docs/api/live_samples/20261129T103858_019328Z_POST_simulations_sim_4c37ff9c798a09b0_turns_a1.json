@@ -1,0 +1,56 @@
+{
+  "ts": "2026-11-29T10:38:58.019328+00:00",
+  "elapsed_s": 3.387,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_4c37ff9c798a09b0/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-7289a78c7fbb-1"
+    },
+    "json": {
+      "text": "Tabii, hiç sorun değil; e-posta üzerinden devam ediyorum."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "489",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:38:58 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_84a60a9f-dcb5-4d4a-9b6d-f06fae9a646f"
+    },
+    "json": {
+      "simulation_id": "sim_4c37ff9c798a09b0",
+      "lead_id": "lead_008",
+      "persona_id": "persona_0840",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "in_progress",
+      "disposition": null,
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T10:38:52.692Z",
+      "ended_at": null,
+      "summary": null,
+      "turn_id": "turn_6d3065b441340746",
+      "next": {
+        "turn_id": "turn_802346fa75bbbf5b",
+        "seq": 3,
+        "speaker": "customer",
+        "text": "Anladım, teşekkürler. O tarihlerde başka bir programım olabilir; tarihler kesin mi?"
+      }
+    }
+  }
+}

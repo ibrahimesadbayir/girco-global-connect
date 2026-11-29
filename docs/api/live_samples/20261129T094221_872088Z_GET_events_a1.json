@@ -1,0 +1,291 @@
+{
+  "ts": "2026-11-29T09:42:21.872088+00:00",
+  "elapsed_s": 0.361,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjcxfQ",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:42:21 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_ec98700c-2e34-4d16-a5f2-84ae4578bcc4",
+      "content-length": "1035"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_72",
+          "event_type": "eligibility.requested",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_005",
+          "sequence": 72,
+          "occurred_at": "2026-11-29T09:42:12.856Z",
+          "payload": {
+            "tier_id": "pass_student",
+            "request_id": "orq_c14c79106d3d91af"
+          }
+        },
+        {
+          "event_id": "evt_73",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_005",
+          "sequence": 73,
+          "occurred_at": "2026-11-29T09:42:13.393Z",
+          "payload": {
+            "status": "delivered",
+            "channel": "whatsapp",
+            "thread_id": "thread_97f0da4aabfa4a05",
+            "message_id": "msg_7d61e18a18da2db4"
+          }
+        },
+        {
+          "event_id": "evt_74",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_005",
+          "sequence": 74,
+          "occurred_at": "2026-11-29T09:42:13.447Z",
+          "payload": {
+            "status": "delivered",
+            "channel": "whatsapp",
+            "thread_id": "thread_97f0da4aabfa4a05",
+            "message_id": "msg_b731185c08895d55"
+          }
+        },
+        {
+          "event_id": "evt_75",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_005",
+          "sequence": 75,
+          "occurred_at": "2026-11-29T09:42:13.951Z",
+          "payload": {
+            "status": "delivered",
+            "channel": "whatsapp",
+            "thread_id": "thread_97f0da4aabfa4a05",
+            "message_id": "msg_e9613695e95ba5b0"
+          }
+        },
+        {
+          "event_id": "evt_76",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_005",
+          "sequence": 76,
+          "occurred_at": "2026-11-29T09:42:13.986Z",
+          "payload": {
+            "status": "delivered",
+            "channel": "whatsapp",
+            "thread_id": "thread_97f0da4aabfa4a05",
+            "message_id": "msg_a76b42f820ad46fc"
+          }
+        },
+        {
+          "event_id": "evt_77",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_005",
+          "sequence": 77,
+          "occurred_at": "2026-11-29T09:42:15.986Z",
+          "payload": {
+            "status": "read",
+            "channel": "whatsapp",
+            "thread_id": "thread_97f0da4aabfa4a05",
+            "message_id": "msg_b731185c08895d55"
+          }
+        },
+        {
+          "event_id": "evt_78",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_005",
+          "sequence": 78,
+          "occurred_at": "2026-11-29T09:42:15.986Z",
+          "payload": {
+            "text": "Teklifi ve fiyatı buraya yazarsanız karar verebilirim.",
+            "sender": "synthetic_customer_ai",
+            "channel": "whatsapp",
+            "direction": "inbound",
+            "thread_id": "thread_97f0da4aabfa4a05",
+            "message_id": "msg_e41926d990017835",
+            "in_reply_to": "msg_b731185c08895d55"
+          }
+        },
+        {
+          "event_id": "evt_79",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_005",
+          "sequence": 79,
+          "occurred_at": "2026-11-29T09:42:16.053Z",
+          "payload": {
+            "status": "read",
+            "channel": "whatsapp",
+            "thread_id": "thread_97f0da4aabfa4a05",
+            "message_id": "msg_e9613695e95ba5b0"
+          }
+        },
+        {
+          "event_id": "evt_80",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_005",
+          "sequence": 80,
+          "occurred_at": "2026-11-29T09:42:16.053Z",
+          "payload": {
+            "text": "Net fiyatı içeren teklifi buradan iletirseniz bakarım.",
+            "sender": "synthetic_customer_ai",
+            "channel": "whatsapp",
+            "direction": "inbound",
+            "thread_id": "thread_97f0da4aabfa4a05",
+            "message_id": "msg_d6d2125847c1cdca",
+            "in_reply_to": "msg_e9613695e95ba5b0"
+          }
+        },
+        {
+          "event_id": "evt_81",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_005",
+          "sequence": 81,
+          "occurred_at": "2026-11-29T09:42:16.080Z",
+          "payload": {
+            "status": "read",
+            "channel": "whatsapp",
+            "thread_id": "thread_97f0da4aabfa4a05",
+            "message_id": "msg_a76b42f820ad46fc"
+          }
+        },
+        {
+          "event_id": "evt_82",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_005",
+          "sequence": 82,
+          "occurred_at": "2026-11-29T09:42:16.080Z",
+          "payload": {
+            "text": "Bilgiler için teşekkürler, şimdilik almayı düşünmüyorum.",
+            "sender": "synthetic_customer_ai",
+            "channel": "whatsapp",
+            "direction": "inbound",
+            "thread_id": "thread_97f0da4aabfa4a05",
+            "message_id": "msg_103058670aaea711",
+            "in_reply_to": "msg_a76b42f820ad46fc"
+          }
+        },
+        {
+          "event_id": "evt_83",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_005",
+          "sequence": 83,
+          "occurred_at": "2026-11-29T09:42:16.686Z",
+          "payload": {
+            "status": "read",
+            "channel": "whatsapp",
+            "thread_id": "thread_97f0da4aabfa4a05",
+            "message_id": "msg_7d61e18a18da2db4"
+          }
+        },
+        {
+          "event_id": "evt_84",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_005",
+          "sequence": 84,
+          "occurred_at": "2026-11-29T09:42:16.686Z",
+          "payload": {
+            "text": "Teşekkürler, benim için bu konu tamam.",
+            "sender": "synthetic_customer_ai",
+            "channel": "whatsapp",
+            "direction": "inbound",
+            "thread_id": "thread_97f0da4aabfa4a05",
+            "message_id": "msg_48de67f5082a54cc",
+            "in_reply_to": "msg_7d61e18a18da2db4"
+          }
+        },
+        {
+          "event_id": "evt_85",
+          "event_type": "eligibility.approved",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_005",
+          "sequence": 85,
+          "occurred_at": "2026-11-29T09:42:18.449Z",
+          "payload": {
+            "reason": "eligibility confirmed",
+            "slot_id": null,
+            "tier_id": "pass_student",
+            "request_id": "orq_c14c79106d3d91af",
+            "reviewed_by": "organizer_simulation"
+          }
+        },
+        {
+          "event_id": "evt_86",
+          "event_type": "quote.created",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_005",
+          "sequence": 86,
+          "occurred_at": "2026-11-29T09:42:20.844Z",
+          "payload": {
+            "tier_id": "pass_student",
+            "quote_id": "quote_0129bb7f00b73173",
+            "campaign_code": null,
+            "final_price_usd": 89
+          }
+        },
+        {
+          "event_id": "evt_87",
+          "event_type": "message.queued",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_005",
+          "sequence": 87,
+          "occurred_at": "2026-11-29T09:42:20.986Z",
+          "payload": {
+            "channel": "whatsapp",
+            "thread_id": "thread_97f0da4aabfa4a05",
+            "message_id": "msg_3538f7a4bda05597"
+          }
+        },
+        {
+          "event_id": "evt_88",
+          "event_type": "message.queued",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_005",
+          "sequence": 88,
+          "occurred_at": "2026-11-29T09:42:21.216Z",
+          "payload": {
+            "channel": "whatsapp",
+            "thread_id": "thread_97f0da4aabfa4a05",
+            "message_id": "msg_baad9b6bcab52dba"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjg4fQ",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

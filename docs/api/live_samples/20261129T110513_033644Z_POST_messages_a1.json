@@ -1,0 +1,45 @@
+{
+  "ts": "2026-11-29T11:05:13.033644+00:00",
+  "elapsed_s": 1.275,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-94d267c30d944ce98c9d755214239676"
+    },
+    "json": {
+      "lead_id": "lead_022",
+      "channel": "email",
+      "text": "Hi Merve,\n\nHere's a summary of what we discussed on WhatsApp:\n- Founder based in Boston, US; your ticket: Founder Pass — $249.00 (with the USFOUNDER40 campaign)\n- Date/place: 15–16 May 2027, Istanbul (venue to be announced)\n- On investors: 1:1 meetings are not guaranteed; you can apply for Investor-Founder Matchmaking.\n- Your order is recorded; no payment has been taken at this stage.\n- Flights, accommodation and visas are not included in the ticket.\n\nJust reply to this e-mail with any questions.\nThe Girişimciler Global Connect team",
+      "subject": "Global Connect 2027 · your Founder Pass summary"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "132",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 11:05:12 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_f66dc399-97e1-4a4c-9ed5-26a5f3038cfc"
+    },
+    "json": {
+      "message_id": "msg_35d2d8007b1e4bec",
+      "thread_id": "thread_47984ae962d7ae1f",
+      "lead_id": "lead_022",
+      "channel": "email",
+      "status": "queued"
+    }
+  }
+}

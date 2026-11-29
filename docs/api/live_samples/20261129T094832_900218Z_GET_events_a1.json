@@ -1,0 +1,111 @@
+{
+  "ts": "2026-11-29T09:48:32.900218+00:00",
+  "elapsed_s": 0.125,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjIwN30",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:48:33 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_58c1a41b-bb79-400c-a6a4-5abb356ebfd6",
+      "content-length": "533"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_208",
+          "event_type": "eligibility.requested",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_013",
+          "sequence": 208,
+          "occurred_at": "2026-11-29T09:48:24.471Z",
+          "payload": {
+            "tier_id": "pass_investor",
+            "request_id": "orq_daf7de0c20117735"
+          }
+        },
+        {
+          "event_id": "evt_209",
+          "event_type": "eligibility.approved",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_013",
+          "sequence": 209,
+          "occurred_at": "2026-11-29T09:48:29.777Z",
+          "payload": {
+            "reason": "eligibility confirmed",
+            "slot_id": null,
+            "tier_id": "pass_investor",
+            "request_id": "orq_daf7de0c20117735",
+            "reviewed_by": "organizer_simulation"
+          }
+        },
+        {
+          "event_id": "evt_210",
+          "event_type": "quote.created",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_013",
+          "sequence": 210,
+          "occurred_at": "2026-11-29T09:48:32.578Z",
+          "payload": {
+            "tier_id": "pass_investor",
+            "quote_id": "quote_a03210b954707b2e",
+            "campaign_code": null,
+            "final_price_usd": 549
+          }
+        },
+        {
+          "event_id": "evt_211",
+          "event_type": "message.queued",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_013",
+          "sequence": 211,
+          "occurred_at": "2026-11-29T09:48:32.733Z",
+          "payload": {
+            "channel": "email",
+            "thread_id": "thread_1f7395b55b790d7a",
+            "message_id": "msg_eefbd5970ff53283"
+          }
+        },
+        {
+          "event_id": "evt_212",
+          "event_type": "message.queued",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_013",
+          "sequence": 212,
+          "occurred_at": "2026-11-29T09:48:32.877Z",
+          "payload": {
+            "channel": "email",
+            "thread_id": "thread_d889b1b68aa5d8e5",
+            "message_id": "msg_bc121d034691a15e"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjIxMn0",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

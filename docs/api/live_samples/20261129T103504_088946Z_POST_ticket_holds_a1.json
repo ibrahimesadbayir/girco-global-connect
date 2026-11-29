@@ -1,0 +1,46 @@
+{
+  "ts": "2026-11-29T10:35:04.088946+00:00",
+  "elapsed_s": 0.124,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/ticket-holds",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hold:lead_019:quote_aa486e65d38846ec"
+    },
+    "json": {
+      "quote_id": "quote_aa486e65d38846ec"
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "252",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:35:04 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_fb4822af-474a-4bca-a5bd-dba36c152524"
+    },
+    "json": {
+      "hold_id": "hold_c77bdad4391e1149",
+      "quote_id": "quote_aa486e65d38846ec",
+      "lead_id": "lead_019",
+      "tier_id": "pass_founder",
+      "quantity": 1,
+      "state": "active",
+      "expires_at": "2026-11-29T10:50:04.140Z",
+      "created_at": "2026-11-29T10:35:04.140Z",
+      "availability_after": 124
+    }
+  }
+}

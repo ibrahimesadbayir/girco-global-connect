@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T11:04:34.916776+00:00",
+  "elapsed_s": 0.285,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_33a47f64c5a138da/end",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-simend-ff72411d586e"
+    },
+    "json": {
+      "disposition": "completed"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 11:04:34 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_2e49bc0f-6828-401d-88f0-6c22a71c9591",
+      "content-length": "340"
+    },
+    "json": {
+      "simulation_id": "sim_33a47f64c5a138da",
+      "lead_id": "lead_020",
+      "persona_id": "persona_0272",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "completed",
+      "disposition": "completed",
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T11:04:21.708Z",
+      "ended_at": "2026-11-29T11:04:31.415Z",
+      "summary": {
+        "text": "Synthetic voice session with Beren Demir: 7 turns, completed.",
+        "turns": 7,
+        "extracted_prefs": {
+          "budget_usd": null,
+          "objections": [],
+          "follow_up_channel": null,
+          "channel_preference": null,
+          "preferred_language": "tr-TR"
+        }
+      }
+    }
+  }
+}

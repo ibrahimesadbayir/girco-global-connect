@@ -1,0 +1,44 @@
+{
+  "ts": "2026-11-29T10:24:59.041324+00:00",
+  "elapsed_s": 1.165,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-5b40de3591ce4e298be2cc2711e4f28a"
+    },
+    "json": {
+      "lead_id": "lead_016",
+      "channel": "whatsapp",
+      "text": "Harika, siparişiniz oluşturuldu. Özeti e-posta üzerinden de iletiyorum."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "135",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:24:59 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_d584a8ba-794b-49cc-a242-b1bf1fe9582a"
+    },
+    "json": {
+      "message_id": "msg_4083ce4e4b7a35ef",
+      "thread_id": "thread_dc69c3e3a370dae3",
+      "lead_id": "lead_016",
+      "channel": "whatsapp",
+      "status": "queued"
+    }
+  }
+}

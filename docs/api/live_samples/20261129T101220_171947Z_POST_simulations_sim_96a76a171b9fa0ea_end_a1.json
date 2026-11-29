@@ -1,0 +1,64 @@
+{
+  "ts": "2026-11-29T10:12:20.171947+00:00",
+  "elapsed_s": 0.141,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_96a76a171b9fa0ea/end",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-simend-56d30fd71523"
+    },
+    "json": {
+      "disposition": "completed"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:12:20 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_11406ab5-2edb-4aa7-8477-fdc46af1b872",
+      "content-length": "363"
+    },
+    "json": {
+      "simulation_id": "sim_96a76a171b9fa0ea",
+      "lead_id": "lead_008",
+      "persona_id": "persona_0840",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "completed",
+      "disposition": "completed",
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T10:11:49.519Z",
+      "ended_at": "2026-11-29T10:12:20.237Z",
+      "summary": {
+        "text": "Synthetic voice session with Tuna Polat: 3 turns, completed.",
+        "turns": 3,
+        "extracted_prefs": {
+          "budget_usd": null,
+          "objections": [
+            "wants_email_details",
+            "schedule_conflict"
+          ],
+          "follow_up_channel": null,
+          "channel_preference": null,
+          "preferred_language": "tr-TR"
+        }
+      }
+    }
+  }
+}

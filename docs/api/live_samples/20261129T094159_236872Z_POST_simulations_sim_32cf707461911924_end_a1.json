@@ -1,0 +1,64 @@
+{
+  "ts": "2026-11-29T09:41:59.236872+00:00",
+  "elapsed_s": 0.33,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_32cf707461911924/end",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-simend-575eb153e207"
+    },
+    "json": {
+      "disposition": "not_interested"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:41:59 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_83344e86-9e78-494c-8be5-d24150a8c58c",
+      "content-length": "395"
+    },
+    "json": {
+      "simulation_id": "sim_32cf707461911924",
+      "lead_id": "lead_002",
+      "persona_id": "persona_0701",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "completed",
+      "disposition": "not_interested",
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T09:41:43.021Z",
+      "ended_at": "2026-11-29T09:41:59.255Z",
+      "summary": {
+        "text": "Synthetic voice session with Emre Aydın: 13 turns, not_interested.",
+        "turns": 13,
+        "extracted_prefs": {
+          "budget_usd": 100,
+          "objections": [
+            "investor_access_not_guaranteed",
+            "wants_refund_policy"
+          ],
+          "follow_up_channel": null,
+          "channel_preference": null,
+          "preferred_language": "tr-TR/en-US"
+        }
+      }
+    }
+  }
+}

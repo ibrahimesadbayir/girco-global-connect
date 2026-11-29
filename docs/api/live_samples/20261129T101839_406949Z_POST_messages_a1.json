@@ -1,0 +1,44 @@
+{
+  "ts": "2026-11-29T10:18:39.406949+00:00",
+  "elapsed_s": 0.201,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-ce4d82bb8cab4322908229a322e887d8"
+    },
+    "json": {
+      "lead_id": "lead_005",
+      "channel": "whatsapp",
+      "text": "İdil, telefonda konuştuğumuz Student Pass talebiniz alındı ($89.00); bilet organizatör onayına tabi, sonuç gelince haber vereceğiz. Uçak, konaklama ve vize dahil değildir."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "135",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:18:39 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_cf7fcb02-5d2a-4825-b6e0-c767bccbc43b"
+    },
+    "json": {
+      "message_id": "msg_c428fd07f1b406bf",
+      "thread_id": "thread_32e7031d493d17d6",
+      "lead_id": "lead_005",
+      "channel": "whatsapp",
+      "status": "queued"
+    }
+  }
+}

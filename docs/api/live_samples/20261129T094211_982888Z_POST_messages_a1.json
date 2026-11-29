@@ -1,0 +1,44 @@
+{
+  "ts": "2026-11-29T09:42:11.982888+00:00",
+  "elapsed_s": 0.121,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-msg-e27d18d9f179-5"
+    },
+    "json": {
+      "lead_id": "lead_005",
+      "channel": "whatsapp",
+      "text": "Munich, DE merkezli bir öğrenci olarak AI & Technology oturumları ve girişimcilerle yüz yüze networking kariyeriniz için iyi bir başlangıç olur. Kulağa uygun geliyor mu? Size uygun bilet Student Pass: Main Stage, Builder Sessions ve Community Networking dahil; programda Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00) oturumlarına katılabilirsiniz. Investor-only roundtable'lar bu bilete dahil değil. Main Stage ve AI Product Showcase ise yatırımcılar dahil bütün bilet sahiplerine açık ortak oturumlar. Aktif öğrenci belgesi veya .edu e-posta doğrulaması gerekir."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "135",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:42:12 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_2bfd591e-a453-4c7f-aadd-fba056475ac2"
+    },
+    "json": {
+      "message_id": "msg_b731185c08895d55",
+      "thread_id": "thread_97f0da4aabfa4a05",
+      "lead_id": "lead_005",
+      "channel": "whatsapp",
+      "status": "queued"
+    }
+  }
+}

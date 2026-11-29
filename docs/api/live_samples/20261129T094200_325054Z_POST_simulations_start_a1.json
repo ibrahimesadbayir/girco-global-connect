@@ -1,0 +1,56 @@
+{
+  "ts": "2026-11-29T09:42:00.325054+00:00",
+  "elapsed_s": 0.841,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/start",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-simstart-lead_003-f10284ee1155"
+    },
+    "json": {
+      "lead_id": "lead_003",
+      "mode": "ai_to_ai_voice"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "411",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:42:00 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_50bf3a46-ca6b-4694-b75c-21f2c16a619d"
+    },
+    "json": {
+      "simulation_id": "sim_6d04ab911da9f09e",
+      "lead_id": "lead_003",
+      "persona_id": "persona_0081",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "in_progress",
+      "disposition": null,
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T09:41:59.758Z",
+      "ended_at": null,
+      "summary": null,
+      "next": {
+        "turn_id": "turn_ef37b5a7429ba45e",
+        "seq": 1,
+        "speaker": "customer",
+        "text": "Şirket adına fatura kesmeniz mümkün mü?"
+      }
+    }
+  }
+}

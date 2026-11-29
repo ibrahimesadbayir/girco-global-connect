@@ -1,0 +1,62 @@
+{
+  "ts": "2026-11-29T10:32:04.907986+00:00",
+  "elapsed_s": 0.115,
+  "attempt": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "https://hackathon.girisimciler.co/api/v1/leads/lead_011",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-4d40421b9205411dac560f97120ddb7d"
+    },
+    "json": {
+      "key_objection": "fit",
+      "preferred_language": "en"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "442",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:32:04 GMT",
+      "etag": "\"2\"",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_45b8d552-ab2f-4fd3-b204-a4819b873bd3"
+    },
+    "json": {
+      "id": "lead_011",
+      "name": "Barış Özkan",
+      "location": {
+        "city": "Washington DC",
+        "state": null,
+        "country": "US",
+        "time_zone": null
+      },
+      "segment": "operator",
+      "interested_tier": "pass_community",
+      "preferred_language": "en",
+      "also_speaks": [
+        "tr-TR",
+        "en-US"
+      ],
+      "source": "Partner referral",
+      "consent_source": "Fictional event interest form",
+      "contact": {
+        "email": "guest011@example.test",
+        "phone_display": "+1 (***) ***-1011",
+        "virtual_whatsapp_id": "wa_guest_011"
+      },
+      "version": 2
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "ts": "2026-11-29T09:46:09.437769+00:00",
+  "elapsed_s": 0.898,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_8c0194933d60c9ff/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-49973b8d8f88-2"
+    },
+    "json": {
+      "text": "Online'da bağlantı kurulabilir ama güven çoğu zaman yüz yüze oluşuyor. İki gün boyunca Founder & Investor Networking, Startup Showcase ve AI & Technology oturumlarında İstanbul ekosistemi ve dünyanın farklı yerlerinden diaspora girişimcileriyle aynı salonda olacaksınız; program Türkçe ve İngilizce."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "464",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:46:09 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_bbb25f80-6c00-4dea-b422-06acf82760ab"
+    },
+    "json": {
+      "simulation_id": "sim_8c0194933d60c9ff",
+      "lead_id": "lead_013",
+      "persona_id": "persona_0235",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "follow_up_requested",
+      "disposition": null,
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T09:46:06.759Z",
+      "ended_at": null,
+      "summary": null,
+      "turn_id": "turn_de8d5685ef28888d",
+      "next": {
+        "turn_id": "turn_9f7b4d994837e332",
+        "seq": 5,
+        "speaker": "customer",
+        "text": "Anladım, lütfen ayrıntıları e-posta ile gönderin."
+      }
+    }
+  }
+}

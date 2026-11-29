@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T10:56:29.684015+00:00",
+  "elapsed_s": 1.027,
+  "attempt": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "https://hackathon.girisimciler.co/api/v1/leads/lead_020",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-ffb6db1d8a1c43ca9f9a4e4e6ca3ea3f"
+    },
+    "json": {
+      "key_objection": "travel",
+      "preferred_language": "tr"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "428",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:56:29 GMT",
+      "etag": "\"2\"",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_1d1ee4ff-a29d-4deb-9252-fef1e038cd5f"
+    },
+    "json": {
+      "id": "lead_020",
+      "name": "Beren Demir",
+      "location": {
+        "city": "San Francisco",
+        "state": null,
+        "country": "US",
+        "time_zone": null
+      },
+      "segment": "operator",
+      "interested_tier": "pass_community",
+      "preferred_language": "tr",
+      "also_speaks": [
+        "tr-TR"
+      ],
+      "source": "Waitlist form",
+      "consent_source": "Fictional event interest form",
+      "contact": {
+        "email": "guest020@example.test",
+        "phone_display": "+1 (***) ***-1020",
+        "virtual_whatsapp_id": "wa_guest_020"
+      },
+      "version": 2
+    }
+  }
+}

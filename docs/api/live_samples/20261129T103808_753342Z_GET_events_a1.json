@@ -1,0 +1,56 @@
+{
+  "ts": "2026-11-29T10:38:08.753342+00:00",
+  "elapsed_s": 1.067,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjEwMn0",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "389",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:38:08 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_5b1685a6-52a9-4b96-91b9-d6048d9ff014"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_103",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_006",
+          "sequence": 103,
+          "occurred_at": "2026-11-29T10:38:06.713Z",
+          "payload": {
+            "status": "delivered",
+            "channel": "whatsapp",
+            "thread_id": "thread_de8520eb285ff9b6",
+            "message_id": "msg_0d88d5aff479b55d"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjEwM30",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

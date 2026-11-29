@@ -1,0 +1,56 @@
+{
+  "ts": "2026-11-29T11:04:42.575895+00:00",
+  "elapsed_s": 1.691,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_0fe27a72162e95d4/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-e7556d24c5c1-2"
+    },
+    "json": {
+      "text": "Speaker names aren't guaranteed; the session titles are set. Attendees are Turkish founders, investors and tech professionals from the US, Europe and beyond. As a founder based in Boston, US, the highlights for you are Founder & Investor Networking, the Startup Showcase and the Cross-Border Entrepreneurship track for people building across the US–Turkey corridor. Does that sound relevant? The right pass for you is the Founder Pass: it includes Main Stage, Founder Sessions, Startup Showcase access, networking areas and the right to apply for Matchmaking, and you can join Opening: Building Between Two Ecosystems (15 Mayıs 10:00), From Silicon Valley to Istanbul: Founder Playbooks (15 Mayıs 11:15), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Founder Office Hours (başvuru gerekir) (16 Mayıs 13:00), Closing: Türkiye x Global Builders (16 Mayıs 16:00). There is no guaranteed confirmed 1:1 investor meeting. For active founders and startup teams."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "483",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 11:04:42 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_1ea9c566-90d8-4c43-9cc1-481ff782005a"
+    },
+    "json": {
+      "simulation_id": "sim_0fe27a72162e95d4",
+      "lead_id": "lead_022",
+      "persona_id": "persona_0313",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "follow_up_requested",
+      "disposition": null,
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T11:04:35.543Z",
+      "ended_at": null,
+      "summary": null,
+      "turn_id": "turn_29158224687db115",
+      "next": {
+        "turn_id": "turn_05213a2024fec0d3",
+        "seq": 5,
+        "speaker": "customer",
+        "text": "Tamam, mantıklı; detayları WhatsApp’tan gönderirseniz memnun olurum."
+      }
+    }
+  }
+}

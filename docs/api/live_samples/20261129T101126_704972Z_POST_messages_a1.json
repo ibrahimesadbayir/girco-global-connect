@@ -1,0 +1,45 @@
+{
+  "ts": "2026-11-29T10:11:26.704972+00:00",
+  "elapsed_s": 0.227,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-fd2c526ecaa04d8486581fd63686d9ac"
+    },
+    "json": {
+      "lead_id": "lead_005",
+      "channel": "email",
+      "text": "Merhaba İdil,\n\ntelefonda konuştuklarımızın özeti:\n- Munich, DE merkezli öğrenci; seçtiğiniz bilet: Student Pass — $89.00\n- Tarih/yer: 15–16 Mayıs 2027, İstanbul (mekân daha sonra duyurulacak)\n- Yüz yüze networking, Startup Showcase ve AI & Technology oturumları programda.\n- Bu bilet organizatör onayına tabi; onay gelince ayrıca bilgilendireceğiz.\n- Uçak, konaklama ve vize bilete dahil değildir.\n\nSorularınız için bu e-postayı yanıtlamanız yeterli.\nGirişimciler Global Connect ekibi",
+      "subject": "Global Connect 2027 · Student Pass özeti"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "132",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:11:26 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_e3b5a67e-81bd-4f1a-8b1e-94aca60bff8c"
+    },
+    "json": {
+      "message_id": "msg_a8bbf786aa479f60",
+      "thread_id": "thread_7f5815a03cf1d2e0",
+      "lead_id": "lead_005",
+      "channel": "email",
+      "status": "queued"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "ts": "2026-11-29T09:49:23.513610+00:00",
+  "elapsed_s": 0.138,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-4b109b9068654dacb5b9f106ae5291a3"
+    },
+    "json": {
+      "lead_id": "lead_014",
+      "channel": "email",
+      "text": "Bu arada, ekibinizden ya da kurucu ortağınızdan sizinle birlikte katılmak isteyen var mı? Varsa biletleri tek seferde birlikte ayarlayabilirim.",
+      "subject": "Girişimciler Global Connect 2027"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "132",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:49:23 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_962355b9-e123-4529-86d9-1f3eafe7a46d"
+    },
+    "json": {
+      "message_id": "msg_f28037db85526292",
+      "thread_id": "thread_4ba4733b7303e55c",
+      "lead_id": "lead_014",
+      "channel": "email",
+      "status": "queued"
+    }
+  }
+}

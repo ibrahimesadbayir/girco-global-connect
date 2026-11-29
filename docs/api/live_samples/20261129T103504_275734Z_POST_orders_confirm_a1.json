@@ -1,0 +1,49 @@
+{
+  "ts": "2026-11-29T10:35:04.275734+00:00",
+  "elapsed_s": 0.185,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/orders/confirm",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "order:lead_019:quote_aa486e65d38846ec"
+    },
+    "json": {
+      "quote_id": "quote_aa486e65d38846ec",
+      "hold_id": "hold_c77bdad4391e1149"
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "317",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:35:04 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_7839f452-3fd1-48b4-9303-e57486e52f3a"
+    },
+    "json": {
+      "order_id": "order_84afc02f51a67ac4",
+      "lead_id": "lead_019",
+      "tier_id": "pass_founder",
+      "quote_id": "quote_aa486e65d38846ec",
+      "hold_id": "hold_c77bdad4391e1149",
+      "approval_id": "appr_c02d34b58e4b4f5e",
+      "quantity": 1,
+      "amount_usd": 249,
+      "state": "confirmed_mock",
+      "payment_status": "not_charged",
+      "created_at": "2026-11-29T10:35:04.280Z"
+    }
+  }
+}

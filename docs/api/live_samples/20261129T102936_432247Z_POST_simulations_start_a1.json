@@ -1,0 +1,56 @@
+{
+  "ts": "2026-11-29T10:29:36.432247+00:00",
+  "elapsed_s": 3.635,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/start",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-simstart-lead_002-0e8d8c8d9c05"
+    },
+    "json": {
+      "lead_id": "lead_002",
+      "mode": "ai_to_ai_voice"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "425",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:29:36 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_3637e6f1-cc9b-41a3-a739-64daf60912cd"
+    },
+    "json": {
+      "simulation_id": "sim_14cb10c7081888f7",
+      "lead_id": "lead_002",
+      "persona_id": "persona_0701",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "in_progress",
+      "disposition": null,
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T10:29:33.667Z",
+      "ended_at": null,
+      "summary": null,
+      "next": {
+        "turn_id": "turn_182c6e73433f70e7",
+        "seq": 1,
+        "speaker": "customer",
+        "text": "Yatırımcılarla görüşmek istiyorum ama bu garanti mi?"
+      }
+    }
+  }
+}

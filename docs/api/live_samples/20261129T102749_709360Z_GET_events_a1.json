@@ -1,0 +1,88 @@
+{
+  "ts": "2026-11-29T10:27:49.709360+00:00",
+  "elapsed_s": 0.2,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjQ3OX0",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:27:49 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_45971ce9-bbe4-4e2e-afc9-19aa8dc85956",
+      "content-length": "501"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_480",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_024",
+          "sequence": 480,
+          "occurred_at": "2026-11-29T10:27:49.441Z",
+          "payload": {
+            "status": "read",
+            "channel": "whatsapp",
+            "thread_id": "thread_8b10b8cb4f786dcb",
+            "message_id": "msg_5b5edeb0dc597359"
+          }
+        },
+        {
+          "event_id": "evt_481",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_024",
+          "sequence": 481,
+          "occurred_at": "2026-11-29T10:27:49.441Z",
+          "payload": {
+            "text": "Ortağım da onayladı; evet, alıyorum, devam edelim.",
+            "sender": "synthetic_customer_ai",
+            "channel": "whatsapp",
+            "direction": "inbound",
+            "thread_id": "thread_8b10b8cb4f786dcb",
+            "message_id": "msg_b70625d060f2d550",
+            "in_reply_to": "msg_5b5edeb0dc597359"
+          }
+        },
+        {
+          "event_id": "evt_482",
+          "event_type": "customer.approval_recorded",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_024",
+          "sequence": 482,
+          "occurred_at": "2026-11-29T10:27:49.441Z",
+          "payload": {
+            "source": "message",
+            "quote_id": "quote_96aebfdc2f61dbaa",
+            "approval_id": "appr_d8b1e714c47d62aa"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjQ4Mn0",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

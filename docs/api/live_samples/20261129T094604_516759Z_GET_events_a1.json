@@ -1,0 +1,84 @@
+{
+  "ts": "2026-11-29T09:46:04.516759+00:00",
+  "elapsed_s": 0.16,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjE0NH0",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:46:04 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "58",
+      "x-request-id": "req_3c2628c4-b017-47ed-858f-d93f9636b893",
+      "content-length": "386"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_145",
+          "event_type": "message.queued",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 145,
+          "occurred_at": "2026-11-29T09:46:03.704Z",
+          "payload": {
+            "channel": "email",
+            "thread_id": "thread_ac8e3032f2f7f4c1",
+            "message_id": "msg_8d3f3fa8902ca2f0"
+          }
+        },
+        {
+          "event_id": "evt_146",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 146,
+          "occurred_at": "2026-11-29T09:46:04.280Z",
+          "payload": {
+            "status": "delivered",
+            "channel": "email",
+            "thread_id": "thread_b4e8bc89f5275cc6",
+            "message_id": "msg_0a36c92ca15cf385"
+          }
+        },
+        {
+          "event_id": "evt_147",
+          "event_type": "message.queued",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 147,
+          "occurred_at": "2026-11-29T09:46:04.274Z",
+          "payload": {
+            "channel": "email",
+            "thread_id": "thread_176bdd79051462f9",
+            "message_id": "msg_5924f484bedd038a"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjE0N30",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

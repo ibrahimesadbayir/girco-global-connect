@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T10:44:42.734838+00:00",
+  "elapsed_s": 1.63,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjI0MH0",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:44:42 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_c403de31-fd9c-4399-998b-891fb1d40c46",
+      "content-length": "409"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_241",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_014",
+          "sequence": 241,
+          "occurred_at": "2026-11-29T10:44:40.431Z",
+          "payload": {
+            "text": "Merhaba,\n\nTeklifi ve fiyatı buraya yazarsanız değerlendirebilirim.\n\nDefne",
+            "sender": "synthetic_customer_ai",
+            "channel": "email",
+            "direction": "inbound",
+            "thread_id": "thread_65a339643ed93dc9",
+            "message_id": "msg_dd9faf3809643eb2",
+            "in_reply_to": "msg_460e054e84c0188d"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjI0MX0",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

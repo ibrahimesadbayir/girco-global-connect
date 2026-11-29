@@ -1,0 +1,45 @@
+{
+  "ts": "2026-11-29T11:02:51.300381+00:00",
+  "elapsed_s": 3.004,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/messages",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-75abedde86554e97b1f3fddd4b4875fa"
+    },
+    "json": {
+      "lead_id": "lead_016",
+      "channel": "email",
+      "text": "Merhaba Cem,\n\nWhatsApp'ta konuştuklarımızın özeti:\n- Abu Dhabi, AE merkezli ürün/teknoloji profesyoneli; seçtiğiniz bilet: Community Pass — $169.00\n- Tarih/yer: 15–16 Mayıs 2027, İstanbul (mekân daha sonra duyurulacak)\n- Konuştuğumuz gibi yolculuğu tarihlere göre şimdiden planlayabilirsiniz.\n- Siparişiniz kayıtlı; ödeme bu aşamada alınmadı.\n- Uçak, konaklama ve vize bilete dahil değildir.\n\nSorularınız için bu e-postayı yanıtlamanız yeterli.\nGirişimciler Global Connect ekibi",
+      "subject": "Global Connect 2027 · Community Pass özeti"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "132",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 11:02:51 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_8f2236ad-044c-46b6-afc6-a344dd17a8be"
+    },
+    "json": {
+      "message_id": "msg_58db936e544e9ab3",
+      "thread_id": "thread_a489a0015e8fee7f",
+      "lead_id": "lead_016",
+      "channel": "email",
+      "status": "queued"
+    }
+  }
+}

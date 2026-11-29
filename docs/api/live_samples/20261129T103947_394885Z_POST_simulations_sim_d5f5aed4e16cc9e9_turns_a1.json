@@ -1,0 +1,70 @@
+{
+  "ts": "2026-11-29T10:39:47.394885+00:00",
+  "elapsed_s": 1.866,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_d5f5aed4e16cc9e9/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-27bbc1e5f802-1"
+    },
+    "json": {
+      "text": "Merhaba Ceren, ben Girişimciler Global Connect ekibinden arıyorum; 15–16 Mayıs 2027, İstanbul. Etkinlik 15–16 Mayıs 2027'de İstanbul'da, iki gün olarak planlandı. Bu bilet şu oturumları kapsıyor: Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Founder Office Hours (başvuru gerekir) (16 Mayıs 13:00), Closing: Türkiye x Global Builders (16 Mayıs 16:00). Investor Lounge ve Investor Roundtable'lar Investor Pass'e özel. Ancak açılış ve kapanış Main Stage oturumları ile AI Product Showcase bütün bilet sahiplerine, yatırımcılar dahil, açık; bu ortak oturumlarda yatırımcı ve kurucularla aynı salonda olursunuz. Belirli biriyle görüşme garanti edilmez. Hayır, birebir görüşme ve yatırım garantisi yok. Founder ve Investor Pass Matchmaking'e başvuru imkânı verir; eşleşme kontenjana ve organizatör onayına bağlıdır. Founder Pass matchmaking başvurusu içeriyor; seçilmeseniz de Founder Sessions, Startup Showcase ve networking alanları biletinize dahil. Size en uygun seçeneği önerebilmem için: şu an hangi roldesiniz ve etkinlikten ne bekliyorsunuz? Bilet için aklınızda bir bütçe var mı?"
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:39:47 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_5c734864-073a-47fc-81d5-dc611269c3cc",
+      "content-length": "554"
+    },
+    "json": {
+      "simulation_id": "sim_d5f5aed4e16cc9e9",
+      "lead_id": "lead_012",
+      "persona_id": "persona_0651",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "completed",
+      "disposition": "follow_up_requested",
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T10:39:44.453Z",
+      "ended_at": "2026-11-29T10:39:45.751Z",
+      "summary": {
+        "text": "Synthetic voice session with Ceren Koç: 3 turns, follow_up_requested.",
+        "turns": 3,
+        "extracted_prefs": {
+          "budget_usd": null,
+          "objections": [
+            "schedule_conflict"
+          ],
+          "follow_up_channel": "email",
+          "channel_preference": null,
+          "preferred_language": "tr-TR"
+        }
+      },
+      "turn_id": "turn_324e35c40373ce74",
+      "next": {
+        "turn_id": "turn_691d28707327d9ec",
+        "seq": 3,
+        "speaker": "customer",
+        "text": "Netleştirdiğiniz için teşekkürler. Ortağımla birlikte karar veriyoruz; ona iletebilmem için kısa bir özeti e-posta ile gönderir misiniz? Görüşmek üzere."
+      }
+    }
+  }
+}

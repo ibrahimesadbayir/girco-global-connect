@@ -1,0 +1,202 @@
+{
+  "ts": "2026-11-29T09:50:33.789349+00:00",
+  "elapsed_s": 0.128,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjE3N30",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:50:33 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_dd3088b0-114e-4731-a0aa-22a09f429369",
+      "content-length": "924"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_178",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 178,
+          "occurred_at": "2026-11-29T09:50:32.779Z",
+          "payload": {
+            "text": "Garanti dediğinizi duydum; bunu yazılı olarak teyit edebilir misiniz?",
+            "sender": "synthetic_customer_ai",
+            "channel": "email",
+            "direction": "inbound",
+            "thread_id": "thread_2507665ccd700f57",
+            "message_id": "msg_2b5a1d44ce7dbedc",
+            "in_reply_to": "msg_b528536522f9562f"
+          }
+        },
+        {
+          "event_id": "evt_179",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 179,
+          "occurred_at": "2026-11-29T09:50:32.809Z",
+          "payload": {
+            "status": "delivered",
+            "channel": "email",
+            "thread_id": "thread_963fd97a4720aa97",
+            "message_id": "msg_d4999132a2f09186"
+          }
+        },
+        {
+          "event_id": "evt_180",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 180,
+          "occurred_at": "2026-11-29T09:50:32.782Z",
+          "payload": {
+            "text": "Fiyat ne kadar? Bir indirim var mı?",
+            "sender": "synthetic_customer_ai",
+            "channel": "email",
+            "direction": "inbound",
+            "thread_id": "thread_2507665ccd700f57",
+            "message_id": "msg_d9c425bb86504d33",
+            "in_reply_to": "msg_1f66350e95126395"
+          }
+        },
+        {
+          "event_id": "evt_181",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 181,
+          "occurred_at": "2026-11-29T09:50:32.820Z",
+          "payload": {
+            "status": "delivered",
+            "channel": "email",
+            "thread_id": "thread_2507665ccd700f57",
+            "message_id": "msg_885cd3d211353251"
+          }
+        },
+        {
+          "event_id": "evt_182",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 182,
+          "occurred_at": "2026-11-29T09:50:32.835Z",
+          "payload": {
+            "text": "Fiyat ne kadar? Bir indirim var mı?",
+            "sender": "synthetic_customer_ai",
+            "channel": "email",
+            "direction": "inbound",
+            "thread_id": "thread_a9a785211c3d6544",
+            "message_id": "msg_ffc66aba72567471",
+            "in_reply_to": "msg_6df980043a498b24"
+          }
+        },
+        {
+          "event_id": "evt_183",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 183,
+          "occurred_at": "2026-11-29T09:50:32.853Z",
+          "payload": {
+            "text": "Bilgiler için teşekkürler, şimdilik almayı düşünmüyorum.",
+            "sender": "synthetic_customer_ai",
+            "channel": "email",
+            "direction": "inbound",
+            "thread_id": "thread_2507665ccd700f57",
+            "message_id": "msg_6a658527deeedadb",
+            "in_reply_to": "msg_86994b32dd767ac6"
+          }
+        },
+        {
+          "event_id": "evt_184",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 184,
+          "occurred_at": "2026-11-29T09:50:32.875Z",
+          "payload": {
+            "text": "Teşekkürler, şu an için karar vermeyeceğim.",
+            "sender": "synthetic_customer_ai",
+            "channel": "email",
+            "direction": "inbound",
+            "thread_id": "thread_1652d3a464413c0d",
+            "message_id": "msg_0301749cba09d8b4",
+            "in_reply_to": "msg_7163a4cb353c33d0"
+          }
+        },
+        {
+          "event_id": "evt_185",
+          "event_type": "message.received",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 185,
+          "occurred_at": "2026-11-29T09:50:32.893Z",
+          "payload": {
+            "text": "Teşekkürler, benim için bu konu tamam.",
+            "sender": "synthetic_customer_ai",
+            "channel": "email",
+            "direction": "inbound",
+            "thread_id": "thread_2507665ccd700f57",
+            "message_id": "msg_c86daf61a7de5d00",
+            "in_reply_to": "msg_844378ba1806001f"
+          }
+        },
+        {
+          "event_id": "evt_186",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_013",
+          "sequence": 186,
+          "occurred_at": "2026-11-29T09:50:33.488Z",
+          "payload": {
+            "status": "delivered",
+            "channel": "email",
+            "thread_id": "thread_d5b3e74872ec8b9a",
+            "message_id": "msg_a19c089aa8a5f606"
+          }
+        },
+        {
+          "event_id": "evt_187",
+          "event_type": "message.delivered",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_013",
+          "sequence": 187,
+          "occurred_at": "2026-11-29T09:50:33.707Z",
+          "payload": {
+            "status": "delivered",
+            "channel": "email",
+            "thread_id": "thread_c6ad35dc81ff8e68",
+            "message_id": "msg_e35f7a4bc68ebf38"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjE4N30",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

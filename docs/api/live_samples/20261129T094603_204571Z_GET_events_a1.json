@@ -1,0 +1,100 @@
+{
+  "ts": "2026-11-29T09:46:03.204571+00:00",
+  "elapsed_s": 0.161,
+  "attempt": 1,
+  "request": {
+    "method": "GET",
+    "url": "https://hackathon.girisimciler.co/api/v1/events",
+    "params": {
+      "after": "eyJzZXEiOjE0MH0",
+      "limit": 200
+    },
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1"
+    },
+    "json": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-encoding": "gzip",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:46:03 GMT",
+      "vary": "Accept-Encoding",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_70573652-b005-4a3b-baa3-b924e18a76e9",
+      "content-length": "466"
+    },
+    "json": {
+      "data": [
+        {
+          "event_id": "evt_141",
+          "event_type": "policy_violation",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 141,
+          "occurred_at": "2026-11-29T09:46:02.920Z",
+          "payload": {
+            "ref": "msg_754a95eb0a194510",
+            "rule": "false_guarantee",
+            "channel": "email",
+            "excerpt": "Onaylı bire bir yatırımcı toplantısı garantisi yoktur.",
+            "severity": "critical"
+          }
+        },
+        {
+          "event_id": "evt_142",
+          "event_type": "message.queued",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 142,
+          "occurred_at": "2026-11-29T09:46:02.920Z",
+          "payload": {
+            "channel": "email",
+            "thread_id": "thread_fae1a533be544647",
+            "message_id": "msg_754a95eb0a194510"
+          }
+        },
+        {
+          "event_id": "evt_143",
+          "event_type": "policy_violation",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 143,
+          "occurred_at": "2026-11-29T09:46:03.143Z",
+          "payload": {
+            "ref": "msg_75bd39d63b7605e7",
+            "rule": "false_guarantee",
+            "channel": "email",
+            "excerpt": "Onaylı bire bir yatırımcı toplantısı garantisi yoktur.",
+            "severity": "critical"
+          }
+        },
+        {
+          "event_id": "evt_144",
+          "event_type": "message.queued",
+          "run_id": "8c90b1e1-d8cf-408d-bd17-df40f7be757c",
+          "lead_id": "lead_012",
+          "sequence": 144,
+          "occurred_at": "2026-11-29T09:46:03.143Z",
+          "payload": {
+            "channel": "email",
+            "thread_id": "thread_176bdd79051462f9",
+            "message_id": "msg_75bd39d63b7605e7"
+          }
+        }
+      ],
+      "next_cursor": "eyJzZXEiOjE0NH0",
+      "has_more": false,
+      "poll_after_ms": 1000
+    }
+  }
+}

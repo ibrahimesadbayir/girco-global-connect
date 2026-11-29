@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T10:14:11.485576+00:00",
+  "elapsed_s": 0.138,
+  "attempt": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "https://hackathon.girisimciler.co/api/v1/leads/lead_015",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "If-Match": "\"2\"",
+      "Idempotency-Key": "hlk-6801226a91d64bce9934d7d90ab1f5d5"
+    },
+    "json": {
+      "deal_stage": "proposal_sent"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "421",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:14:11 GMT",
+      "etag": "\"3\"",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_b6cedbef-fdeb-4c89-a093-8c4a829fe153"
+    },
+    "json": {
+      "id": "lead_015",
+      "name": "Emir Ergin",
+      "location": {
+        "city": "London",
+        "state": null,
+        "country": "GB",
+        "time_zone": null
+      },
+      "segment": "founder",
+      "interested_tier": "pass_founder",
+      "preferred_language": "tr",
+      "also_speaks": [
+        "tr-TR"
+      ],
+      "source": "Partner referral",
+      "consent_source": "Fictional event interest form",
+      "contact": {
+        "email": "guest015@example.test",
+        "phone_display": "+44 (***) ***-1015",
+        "virtual_whatsapp_id": "wa_guest_015"
+      },
+      "version": 3
+    }
+  }
+}

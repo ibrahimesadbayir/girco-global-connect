@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T10:27:53.332619+00:00",
+  "elapsed_s": 0.136,
+  "attempt": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "https://hackathon.girisimciler.co/api/v1/leads/lead_024",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "If-Match": "\"3\"",
+      "Idempotency-Key": "hlk-dd230ad925e24408a5b937b35c7c4f62"
+    },
+    "json": {
+      "next_action": "offer_made:quote_96aebfdc2f61dbaa"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "426",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:27:53 GMT",
+      "etag": "\"4\"",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_b0b98ef9-43ad-49c1-a162-165a9d76f660"
+    },
+    "json": {
+      "id": "lead_024",
+      "name": "Beren Kara",
+      "location": {
+        "city": "San Francisco",
+        "state": null,
+        "country": "US",
+        "time_zone": null
+      },
+      "segment": "investor",
+      "interested_tier": "pass_investor",
+      "preferred_language": "tr",
+      "also_speaks": [
+        "tr-TR"
+      ],
+      "source": "Waitlist form",
+      "consent_source": "Fictional event interest form",
+      "contact": {
+        "email": "guest024@example.test",
+        "phone_display": "+1 (***) ***-1024",
+        "virtual_whatsapp_id": "wa_guest_024"
+      },
+      "version": 4
+    }
+  }
+}

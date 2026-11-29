@@ -1,0 +1,61 @@
+{
+  "ts": "2026-11-29T10:32:10.249669+00:00",
+  "elapsed_s": 0.319,
+  "attempt": 1,
+  "request": {
+    "method": "PATCH",
+    "url": "https://hackathon.girisimciler.co/api/v1/leads/lead_012",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-e6e8345bb3d2446e9a8fe8a2ac4628d5"
+    },
+    "json": {
+      "key_objection": "travel",
+      "preferred_language": "tr"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "418",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 10:32:10 GMT",
+      "etag": "\"2\"",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_6518af0b-3af8-4f3d-b2ca-10c218fb3449"
+    },
+    "json": {
+      "id": "lead_012",
+      "name": "Ceren Koç",
+      "location": {
+        "city": "Berlin",
+        "state": null,
+        "country": "DE",
+        "time_zone": null
+      },
+      "segment": "founder",
+      "interested_tier": "pass_founder",
+      "preferred_language": "tr",
+      "also_speaks": [
+        "tr-TR"
+      ],
+      "source": "Waitlist form",
+      "consent_source": "Fictional event interest form",
+      "contact": {
+        "email": "guest012@example.test",
+        "phone_display": "+49 (***) ***-1012",
+        "virtual_whatsapp_id": "wa_guest_012"
+      },
+      "version": 2
+    }
+  }
+}

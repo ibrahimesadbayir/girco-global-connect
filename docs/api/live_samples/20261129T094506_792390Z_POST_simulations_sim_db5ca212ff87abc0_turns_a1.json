@@ -1,0 +1,56 @@
+{
+  "ts": "2026-11-29T09:45:06.792390+00:00",
+  "elapsed_s": 1.433,
+  "attempt": 1,
+  "request": {
+    "method": "POST",
+    "url": "https://hackathon.girisimciler.co/api/v1/simulations/sim_db5ca212ff87abc0/turns",
+    "params": {},
+    "headers": {
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer ***",
+      "accept": "application/json",
+      "user-agent": "halaskar-agent/0.1",
+      "Idempotency-Key": "hlk-turn-067db8d87abc-2"
+    },
+    "json": {
+      "text": "As an investor based in Berlin, DE, you can see diaspora startups in one room at the Startup Showcase and explore cross-border opportunities along the Europe–Turkey corridor. Does that sound relevant? The right pass for you is the Investor Pass: it includes Main Stage, Investor Lounge, Investor Roundtables and the right to apply for Matchmaking, and you can join Opening: Building Between Two Ecosystems (15 Mayıs 10:00), AI Product Showcase (15 Mayıs 13:30), Investor-Founder Matchmaking Window (başvuru gerekir) (15 Mayıs 15:00), Cross-Border Fundraising 101 (16 Mayıs 10:30), Closing: Türkiye x Global Builders (16 Mayıs 16:00). There is no guaranteed match with specific founders. For angel / VC / LP profiles; subject to a profile and eligibility review, not automatic approval."
+    }
+  },
+  "response": {
+    "status": 202,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000",
+      "content-length": "483",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Sun, 29 Nov 2026 09:45:06 GMT",
+      "via": "1.1 Caddy",
+      "x-business-version": "1",
+      "x-ratelimit-limit": "600",
+      "x-ratelimit-remaining": "59",
+      "x-request-id": "req_73bdb57c-8994-43e2-8da5-f34e6be829bb"
+    },
+    "json": {
+      "simulation_id": "sim_db5ca212ff87abc0",
+      "lead_id": "lead_002",
+      "persona_id": "persona_0701",
+      "scenario_id": null,
+      "mode": "ai_to_ai_voice",
+      "state": "in_progress",
+      "disposition": null,
+      "human_participant": false,
+      "audio": "none",
+      "started_at": "2026-11-29T09:45:02.855Z",
+      "ended_at": null,
+      "summary": null,
+      "turn_id": "turn_10d87ff294506fc5",
+      "next": {
+        "turn_id": "turn_f081ab617004bbfa",
+        "seq": 5,
+        "speaker": "customer",
+        "text": "Galiba sorumu kaçırdınız; iade koşullarını net olarak öğrenmek istiyorum."
+      }
+    }
+  }
+}
