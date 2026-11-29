@@ -33,9 +33,9 @@ T = {
                "By the way, is anyone from your team or a co-founder planning to join you? If so, I can arrange "
                "the passes together in one go."),
     "offer_group": ("Özetle: {n} kişilik {tier} öneriyorum; her bilete {scope} dahil. {n} biletin TOPLAM tutarı ${price:.2f} (USD); "
-                    "uçak, konaklama ve vize hariç. Almak ister misiniz? Onaylıyorsanız \"Evet, alıyorum\" demeniz yeterli.",
+                    "uçak, konaklama ve vize hariç. İade kuralı: etkinliğe 30 günden fazla süre varken kısmi iade, son 30 günde iade yok. Almak ister misiniz? Onaylıyorsanız \"Evet, alıyorum\" demeniz yeterli.",
                     "To sum up: I'd recommend {n} {tier}es; each includes {scope}. The TOTAL for all {n} passes is ${price:.2f} "
-                    "(USD); flights, accommodation and visas are not included. Would you like to get it? If so, just say \"Yes, I'll take it\"."),
+                    "(USD); flights, accommodation and visas are not included. Refund rule: a partial refund more than 30 days before the event, no refund in the last 30 days. Would you like to get it? If so, just say \"Yes, I'll take it\"."),
     "tier_scope": ("Size uygun gördüğüm bilette {scope} var.", "The pass I'd suggest for you includes {scope}."),
     "any_more_q": ("Bilet önermeden önce aklınızda başka bir soru var mı?",
                    "Before I suggest a pass, is there anything else you'd like to know?"),
@@ -121,9 +121,9 @@ T = {
     "value_detail": ("{company} için hedefiniz {goal}; ", "With {company} in mind, "),
 
     "offer": ("Özetle: size {tier} öneriyorum; {scope} dahil. Tek kişilik biletin nihai fiyatı ${price:.2f} (USD){camp}; uçak, konaklama ve vize "
-              "hariç. Almak ister misiniz? Onaylıyorsanız \"Evet, alıyorum\" demeniz yeterli.",
+              "hariç. İade kuralı: etkinliğe 30 günden fazla süre varken kısmi iade, son 30 günde iade yok. Almak ister misiniz? Onaylıyorsanız \"Evet, alıyorum\" demeniz yeterli.",
               "To sum up: I'd recommend the {tier}; it includes {scope}. The final price for one pass is ${price:.2f} (USD){camp}; flights, "
-              "accommodation and visas are not included. Would you like to get it? If so, just say \"Yes, I'll take it\"."),
+              "accommodation and visas are not included. Refund rule: a partial refund more than 30 days before the event, no refund in the last 30 days. Would you like to get it? If so, just say \"Yes, I'll take it\"."),
     "camp": (" ({code} kampanyasıyla)", " (with the {code} campaign)"),
     "confirmed": ("Harika, siparişiniz oluşturuldu. Özeti {ch} üzerinden de iletiyorum.",
                   "Great, your order is created. I'll also send the summary via {ch}."),
