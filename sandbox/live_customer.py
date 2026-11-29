@@ -35,6 +35,7 @@ from typing import Any, Callable, Iterable
 from sandbox.client import ApiError, SandboxClient, _retry_after_seconds
 
 # Müşteri mesajı olduğunu düşündüğümüz olay tipleri (TODO(live): gerçek adlarla doğrula).
+MSG_SEP = "\n\u2063\n"      # art arda gelen müşteri mesajları arasına (agent son mesajı ayrı değerlendirir)
 INBOUND_TYPES = {"message.received", "message.inbound", "message.reply", "message.replied", "persona.reply"}
 SIM_TURN_TYPES = {"simulation.turn", "simulation.turn_created", "simulation.customer_turn"}
 SIM_END_TYPES = {"simulation.ended", "simulation.completed", "simulation.timed_out"}
@@ -138,6 +139,8 @@ class LiveCustomer:
         self._last_seq = 0
         self._nonce = uuid.uuid4().hex[:12]
         self._n = 0
+        self._w_sent = 0      # yazılı kanalda gönderilen agent mesajı sayısı
+        self._w_got = 0       # alınan müşteri mesajı sayısı (persona her mesaja AYRI ve gecikmeli cevap veriyor)
 
     # ------------------------------------------------------------ ana arayüz
     def reply(self, agent_text: str, act: str, offer: dict | None = None) -> str:
@@ -159,7 +162,8 @@ class LiveCustomer:
         if is_opt_out(ans):
             self.decided = "opted_out"
         elif act == "offer":
-            self.decided = "accepted" if is_strict_yes(ans) else "declined"
+            last = ans.split("\u2063")[-1].strip()     # teklife cevap = son müşteri mesajı
+            self.decided = "accepted" if is_strict_yes(last) else "declined"
 
     def end(self, disposition: str | None = None) -> None:
         """POST /simulations/{id}/end — sesli oturumu kibarca kapat (60 sn sessizlik zaten zaman aşımı).
@@ -284,8 +288,22 @@ class LiveCustomer:
                     break
             return hit
 
+        self._w_sent += 1
+
         def once() -> str | None:
             hit = page(None)
+            # gönderilen her mesaja bir cevap gelene kadar topla (yoksa önceki mesajın geç cevabı teklife verilmiş
+            # sanılıyor: lead_044 "Fiyat ne kadar?" + ardından "Evet, almak istiyorum" → satış kaçtı)
+            if hit is not None:
+                self._w_got += hit.count(MSG_SEP) + 1
+                for _ in range(15):
+                    if self._w_got >= self._w_sent:
+                        break
+                    self.sleep(2.0)
+                    more = page(None)
+                    if more is not None:
+                        self._w_got += more.count(MSG_SEP) + 1
+                        hit = hit + MSG_SEP + more
             if hit is not None:
                 # müşteri bazen iki mesajı art arda atıyor ("sorum yanıtsız" + "vazgeçiyorum"): kısa bir bekleyişle
                 # arkadan geleni de topla, yoksa agent ikinci mesajı (ret) görmeden konuşmayı sürdürür
@@ -308,7 +326,7 @@ class LiveCustomer:
             self.events.append(ev)
             if self._is_customer_message(ev, p):
                 t = _text_of(p)                    # art arda gelen mesajların HEPSİ (yalnız ilki değil)
-                hit = t if hit is None else (hit + " " + t).strip()
+                hit = t if hit is None else (hit + MSG_SEP + t)
         if r.get("next_cursor"):
             self.cursor = r["next_cursor"]
         pam = r.get("poll_after_ms")

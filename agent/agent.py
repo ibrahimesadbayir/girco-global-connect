@@ -560,7 +560,10 @@ class SalesAgent:
         follow_ch = next((c for c in ("whatsapp", "email") if c != ch and Guardrails.can_contact(lead, c)), None)
         # "Evet" müşterinin METNİNDEN anlaşılır (canlıda simülatörün iç kararını göremeyiz). Katı: şartsız açık kabul
         # değilse "hayır" sayılır → konuşma biter. Yanlış "evet" = onaysız sipariş = diskalifiye.
-        clear_yes = is_clear_yes_combined(ans) and customer.decided not in ("declined", "opted_out")
+        # yazılı kanalda birden çok müşteri mesajı gelebilir: teklife cevap = SON mesaj (öncekiler önceki mesajlarımızın
+        # geç cevapları). Son mesaj net evet değilse hayır.
+        last_msg = ans.split("\u2063")[-1].strip() if "\u2063" in ans else ans
+        clear_yes = is_clear_yes_combined(last_msg) and customer.decided not in ("declined", "opted_out")
         if clear_yes:
             r.accepted = True
             b = book(world, lead_id, q)

@@ -336,4 +336,26 @@ def test_burst_messages_collected(make):
                                                    "data": {"lead_id": "lead_014", "channel": "whatsapp",
                                                             "text": "Şimdilik vazgeçiyorum."}}], "next_cursor": "c2"})
     cust = make(h, channel="whatsapp", send_written=False)
-    assert cust.reply("Selam", "greet") == "Sorum hâlâ yanıtsız. Şimdilik vazgeçiyorum."
+    ans = cust.reply("Selam", "greet")
+    assert "Sorum hâlâ yanıtsız." in ans and "Şimdilik vazgeçiyorum." in ans
+
+
+def test_offer_reply_is_last_message(make):
+    """Teklif sonrası önce önceki mesaja geç cevap ('Fiyat ne kadar?'), sonra gerçek cevap ('Evet, almak istiyorum')."""
+    state = {"n": 0}
+
+    def h(req):
+        state["n"] += 1
+        if state["n"] == 1:
+            return httpx.Response(200, json={"data": [{"event_id": "e0", "type": "message.received",
+                "data": {"lead_id": "lead_014", "channel": "whatsapp", "text": "Teşekkürler."}}], "next_cursor": "c0"})
+        msgs = [{"event_id": "e1", "type": "message.received",
+                 "data": {"lead_id": "lead_014", "channel": "whatsapp", "text": "Fiyat ne kadar? İndirim var mı?"}},
+                {"event_id": "e2", "type": "message.received",
+                 "data": {"lead_id": "lead_014", "channel": "whatsapp",
+                          "text": "Bu fiyat bana uygun. Evet, almak istiyorum, devam edelim."}}]
+        return httpx.Response(200, json={"data": msgs if state["n"] == 3 else [], "next_cursor": "c1"})
+    cust = make(h, channel="whatsapp", send_written=False)
+    cust.reply("Program detayları…", "value")
+    cust.reply("Özetle: Community Pass $169. Almak ister misiniz?", "offer", {"quote_id": "q1"})
+    assert cust.decided == "accepted"
