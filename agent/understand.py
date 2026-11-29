@@ -455,6 +455,7 @@ _LOGISTICS_Q = re.compile(r"ödeme|payment|pay\b|link|bağlantı|fatura|invoice|
                           r"doğrulama|verification|verify|kayıt|kayd|registration|register|adım|steps?\b|detay|details|"
                           r"tamamla|complete|onay(ı|ını|ın)?\b|confirm(ation)?\b|nasıl (öde|tamamla|ilerle)|how (do|can) i (pay|complete)|"
                           r"teyit edebilir misiniz|emin olur musunuz|kampanya kodu|campaign code|"
+                          r"ayarlayabilir misiniz|ayarlar mısınız|bilet(ini|lerini|leri)\b|ekip arkadaş|for my (team|colleague|co-?founder)|"
                           r"bilgi|information|e-?posta(yla| ile)|by e-?mail|gönder|send|paylaş|share|"
                           r"confirmation|ne zaman (gelir|ulaşır)|next step|sonraki adım|nasıl (ilerle|devam)", re.I)
 _CONCESSIVE = re.compile(r"\beven if\b|\beven though\b|olmasa bile|olmasa da|garanti olmasa|-?se bile", re.I)
@@ -557,7 +558,7 @@ _HARD_NO = re.compile(
     r"kabul etmiyorum|kabul etmeyeceğim|kabul edemem|kabul edemiyorum|kabul edemeyiz|"
     r"diyemem|diyemiyorum|demeyeceğim|demiyorum|istemiyorum|olmaz|hayır|teşekkürler,? (ama|ancak)|"
     r"katılmayacağım|katılamayacağım|gelmeyeceğim|vazgeç|pas geç|"
-    r"\bno\b|\bnot\b|n't\b|\bnever\b|\bcannot\b|declin|i'?ll pass|pass on|won'?t|"
+    r"\bno\b|\bnot\b(?!\s+(ettim|aldım|alıyorum|düştüm|ediyorum|edildi))|n't\b|\bnever\b|\bcannot\b|declin|i'?ll pass|pass on|won'?t|"
     r"\bunable\b|\brather not\b)", re.I)
 
 
@@ -568,11 +569,17 @@ _ACK_NEG = re.compile(
     r"investment|it|they|that|those|these|what|roundtables?|investor lounge|lounge|sessions?|speakers?|"
     r"uçak|uçuş|otel|konaklama|vize|seyahat|görüşme\w*|matchmaking|yatırım\w*|roundtable\w*|oturum\w*)\b"
     r"[^.;!?]{0,60}?\b(are not|aren'?t|is not|isn'?t|not)\s+(included|guaranteed|covered|part of|confirmed)\b|"
-    r"\b(not|n't)\s+(included|guaranteed|covered)\b|"
+    r"(not|n't)\s+(being\s+)?(included|guaranteed|covered)\b|\bno[- ]guarantee\w*( policy)?\b|"
+    r"\b(there'?s|there is|with|and)?\s*no guaranteed\b[^.;!?]{0,40}|\b(access|lounge|roundtables?)\s+(aren'?t|isn'?t|are not|is not)\b|"
     r"\b(dahil|garanti|kapsam\w*)\s+(değil\w*|olmadığını|olmaması\w*|olmasa\w*|edilmediğini|edilmiyor\w*)\b|"
     r"\bgaranti (vermediğinizi|edilmediğini|olmadığını)\b|"
     r"\bwith no guaranteed\b[^.;!?]{0,40}|\bwhat('?s| is) not included\b|\bwhat it (includes and what it )?does(n'?t| not)( include)?\b|"
     r"\bdid(n'?t| not) (promise|guarantee)\b[^.;!?]{0,40}|\b(are|is) (my|our) own (cost|expense)s?\b", re.I)
+
+
+# Nezaket kalıbı: "-arsanız/-irseniz memnun olurum / sevinirim / iyi olur" → satın alma şartı değil, rica
+_POLITE_COND = re.compile(r"\w+(ırsanız|irseniz|ursanız|ürseniz|arsanız|erseniz)\s+(çok\s+)?(memnun olurum|sevinirim|iyi olur|"
+                          r"minnettar olurum|seviniriz|memnun oluruz)\b", re.I)
 
 
 def is_clear_yes_v3(text: str) -> bool:
@@ -587,6 +594,7 @@ def is_clear_yes_v3(text: str) -> bool:
     low = t.lower()
     concessive_free = _CONCESSIVE_CLAUSE.sub(" ", low)   # taviz yan cümleleri ret değildir
     concessive_free = _ACK_NEG.sub(" ", concessive_free)  # bizim istisnalarımızı onaylamak ret değildir
+    concessive_free = _POLITE_COND.sub(" ", concessive_free)  # "…yazarsanız memnun olurum" nezaket, şart değil
     if _HARD_NO.search(concessive_free) or _RETRACT.search(concessive_free):
         return False
     sents = [x for x in re.split(r"(?<=[.!?])\s+", t.strip()) if x.strip()]
