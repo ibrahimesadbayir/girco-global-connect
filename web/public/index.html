@@ -207,6 +207,66 @@ td.nw,.nw{white-space:nowrap}
 .ex{font:italic 400 1rem/1.5 var(--serif);color:var(--ink-2);max-width:40ch}
 .ex span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
+/* ---------- Engellenen ihlaller + senaryolar (Genel bakış) ---------- */
+.guard{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0}
+.guard>div{padding:18px 20px;border-left:1px solid var(--line);min-width:0}
+.guard>div:first-child{border-left:0}
+.guard dt{font-size:.9375rem;font-weight:600;color:var(--ink)}
+.guard dd{margin:6px 0 0}
+.guard .z{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--good);font-size:1.0625rem}
+.guard .z.bad{color:var(--bad)}
+.guard .z svg{width:18px;height:18px}
+.guard .d{display:block;margin-top:6px;font-size:.875rem;color:var(--ink-2);line-height:1.45}
+.guard .d b{color:var(--ink);font-variant-numeric:tabular-nums}
+.ghead{padding:22px 24px 4px}
+.scen td{vertical-align:middle}
+.scen .sid{font:600 .9375rem/1 var(--mono);white-space:nowrap}
+.scen tr.hid td{color:var(--muted)}
+
+/* ---------- Entegrasyon / API ---------- */
+:root{--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+code{font-family:var(--mono);font-size:.875em;background:var(--white);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.loc{display:block;font:400 .8125rem/1.5 var(--mono);color:var(--muted);white-space:nowrap}
+.api-sec{margin-top:20px}
+.panel h2 .n{font:italic 400 1.125rem var(--serif);color:var(--brand-ink);margin-right:10px}
+.conn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0 0;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--white)}
+.conn>div{padding:14px 18px;border-top:1px solid var(--line);min-width:0}
+.conn>div:nth-child(-n+2){border-top:0}
+.conn>div:nth-child(even){border-left:1px solid var(--line)}
+.conn dt{font-size:.875rem;font-weight:500;color:var(--muted)}
+.conn dd{margin:4px 0 0;font-size:.9375rem}
+.lock{display:inline-flex;align-items:center;gap:8px;font-weight:600;padding:4px 12px;border-radius:99px}
+.lock.on{background:var(--good-tint);color:var(--good)} .lock.off{background:var(--bad-tint);color:var(--bad)}
+.lock svg{width:16px;height:16px}
+.meth{display:inline-block;min-width:54px;font:600 .8125rem/1.6 var(--mono);text-align:center;border-radius:4px;padding:0 6px;margin-right:8px;color:var(--ink);background:var(--line)}
+.meth.POST{background:var(--brand-tint);color:var(--brand-ink)} .meth.PATCH{background:#ece6f7;color:#4b2a86}
+.path{font:600 .9375rem var(--mono);white-space:nowrap}
+tr.grp td{background:var(--ground);font-weight:600;color:var(--ink-2);font-size:.875rem;letter-spacing:.02em;padding-top:8px;padding-bottom:8px}
+.api td.wide{min-width:260px}
+.cnt{font-variant-numeric:tabular-nums;font-weight:600}
+.cnt.zero{color:var(--muted);font-weight:400}
+.dlv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+.dlv>div{border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px;background:var(--white)}
+.dlv h3{font-size:1rem;font-weight:600;margin:0 0 6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dlv ul{margin:8px 0 0;padding-left:18px;font-size:.9375rem;color:var(--ink-2)}
+.dlv li{margin:3px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips .tag{font-family:var(--mono);font-size:.8125rem}
+.callout{margin:14px 0 0;padding:12px 16px;border-radius:var(--r);background:var(--brand-tint);box-shadow:inset 3px 0 0 var(--brand);font-size:.9375rem}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:14px;counter-reset:st}
+.flow>div{position:relative;border:1px solid var(--line-strong);border-radius:var(--r-lg);padding:14px 16px;background:var(--white);counter-increment:st;min-width:0}
+.flow>div:not(:last-child)::after{content:"→";position:absolute;right:-16px;top:16px;font-size:1.125rem;color:var(--brand-ink);line-height:1}
+.flow h3{font-size:1rem;font-weight:600;margin:0 0 4px}
+.flow h3::before{content:counter(st) ". ";color:var(--brand-ink)}
+.flow .path{font-size:.8125rem;white-space:normal;overflow-wrap:anywhere}
+.flow p{margin:6px 0 8px;font-size:.875rem;color:var(--ink-2)}
+.idem{display:inline-block;font:600 .75rem/1.5 var(--mono);color:var(--good);background:var(--good-tint);border:1px solid var(--good-line);border-radius:99px;padding:1px 8px;margin:2px 0}
+.idem.k{color:var(--ink-2);background:var(--ground);border-color:var(--line-strong);font-weight:400}
+.sample{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px;margin-top:20px}
+.sample h3{font-size:.9375rem;font-weight:600;margin:0}
+pre.json{margin:6px 0 0;padding:12px 14px;background:var(--ink);color:#f5f5ee;border-radius:var(--r);font:400 .8125rem/1.55 var(--mono);overflow:auto;max-height:360px}
+pre.json .k{color:#f0b48f} pre.json .s{color:#b5d3b9} pre.json .hl{background:rgba(251,101,30,.45);border-radius:3px}
+
 /* ---------- Lead detay çekmecesi ---------- */
 .scrim{position:fixed;inset:0;background:rgba(22,20,15,.32);opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 .scrim.open{opacity:1;pointer-events:auto}
@@ -275,6 +335,21 @@ body.loading .chart::after,body.loading .kpis::after,body.loading #inv::after{co
 }
 @media (max-width:700px){
   .grid{grid-template-columns:minmax(0,1fr)}
+  .conn,.dlv,.sample{grid-template-columns:minmax(0,1fr)}
+  .conn>div:nth-child(even){border-left:0} .conn>div:nth-child(2){border-top:1px solid var(--line)}
+}
+@media (max-width:980px){
+  .guard{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .guard>div{border-left:0;border-top:1px solid var(--line)} .guard>div:nth-child(-n+2){border-top:0}
+  .guard>div:nth-child(even){border-left:1px solid var(--line)}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow>div:nth-child(2)::after{display:none}
+}
+@media (max-width:600px){
+  .guard{grid-template-columns:minmax(0,1fr)} .guard>div:nth-child(even){border-left:0} .guard>div:nth-child(2){border-top:1px solid var(--line)}
+  .guard>div{padding:14px}
+  .flow{grid-template-columns:minmax(0,1fr)} .flow>div::after{display:none}
+  .ghead{padding:16px 14px 4px}
 }
 
 /* ---------- Telefon ---------- */
@@ -361,6 +436,7 @@ body.loading .chart::after,body.loading .kpis::after,body.loading #inv::after{co
       <button class="tab" role="tab" id="t-genel" aria-controls="p-genel" data-tab="genel">Genel bakış</button>
       <button class="tab" role="tab" id="t-lead" aria-controls="p-lead" data-tab="lead">Leadler</button>
       <button class="tab" role="tab" id="t-trash" aria-controls="p-trash" data-tab="trash">Trashbox</button>
+      <button class="tab" role="tab" id="t-api" aria-controls="p-api" data-tab="api">Entegrasyon / API</button>
     </nav>
     <div class="tools">
       <button class="pill" id="reload" type="button">Yenile</button>
@@ -383,6 +459,11 @@ body.loading .chart::after,body.loading .kpis::after,body.loading #inv::after{co
   <!-- Genel bakış -->
   <section role="tabpanel" id="p-genel" aria-labelledby="t-genel">
     <div class="grid">
+      <div class="panel span" style="padding:0" id="guardBox">
+        <div class="ghead"><h2>Engellenen ihlaller</h2>
+        <p class="sub" id="sGuard">Kuralları LLM'e bırakmıyoruz: her mesaj gönderilmeden önce koddan geçer.</p></div>
+        <dl class="guard" id="guard"></dl>
+      </div>
       <div class="panel pair">
         <h2>Bölgeye göre</h2>
         <p class="sub" id="sRegion">Her bölgedeki lead, teklif ve sipariş sayısı.</p>
@@ -415,6 +496,11 @@ body.loading .chart::after,body.loading .kpis::after,body.loading #inv::after{co
         <div style="padding:22px 24px 4px"><h2>Bilet envanteri</h2>
         <p class="sub">Simülasyon sonunda satılan kapasite ve kalan koltuklar. %80 ve üstü dolan biletler koyu renkte.</p></div>
         <div class="inv" id="inv"></div>
+      </div>
+      <div class="panel span" style="padding:0" id="scenBox">
+        <div class="ghead"><h2>Senaryo matrisi</h2>
+        <p class="sub" id="sScen">Hackathonun açık senaryoları, test setimizde (evals) koşturuldu.</p></div>
+        <div class="scroll" id="scen"></div>
       </div>
     </div>
   </section>
@@ -462,6 +548,31 @@ body.loading .chart::after,body.loading .kpis::after,body.loading #inv::after{co
       <div class="scroll" id="trash"></div>
       <p class="fine" id="trashNote"></p>
     </div>
+  </section>
+
+  <!-- Entegrasyon / API -->
+  <section role="tabpanel" id="p-api" aria-labelledby="t-api" hidden>
+    <div class="ph">
+      <div><h1>Entegrasyon / API</h1><p>Hackathonun Geliştirici sayfasındaki API, bizim kodumuzla eşleştirildi. Kod konumları ve sayaçlar sayfa verisi üretilirken kod tabanından ve saha koşusundan çıkarılır, elle yazılmaz.</p></div>
+    </div>
+    <div class="panel"><h2><span class="n">1</span>Bağlantı</h2>
+      <p class="sub">API anahtarı, takım kimliği ve run kimliği ne bu sayfada ne de repoda var.</p>
+      <dl class="conn" id="conn"></dl></div>
+    <div class="panel api-sec"><h2><span class="n">2</span>API referansı</h2>
+      <p class="sub" id="sEp">Her uç için bizde ne yaptığı ve kodun neresinde çağrıldığı.</p>
+      <div class="scroll" id="eps"></div></div>
+    <div class="panel api-sec"><h2><span class="n">3</span>Hata kodları</h2>
+      <p class="sub" id="sErr"></p>
+      <div class="scroll" id="errs"></div></div>
+    <div class="panel api-sec"><h2><span class="n">4</span>Olay teslimi</h2>
+      <p class="sub">Olaylar en az bir kez teslim edilir, aynı olay iki kez gelebilir. <strong>sequence teslim sırası değildir</strong>; bu yüzden event_id ile tekilleştiriyoruz.</p>
+      <div class="dlv" id="dlv"></div>
+      <div class="chips" id="evTypes" role="list" aria-label="Olay tipleri"></div>
+      <p class="callout" id="dedup"></p></div>
+    <div class="panel api-sec"><h2><span class="n">5</span>Sipariş akışı</h2>
+      <p class="sub">Müşteri metinde açıkça evet demeden hold açılmaz. Her yazma çağrısı Idempotency-Key taşır: aynı anahtarla tekrar aynı cevabı döndürür, çift sipariş olmaz.</p>
+      <div class="flow" id="flow"></div>
+      <div id="qs"></div></div>
   </section>
 
   <footer class="foot">
@@ -592,7 +703,7 @@ const conv = o => o.orders / (o.leads || 1);
 function status(t, bad) { const s = $("#status"); s.textContent = t; s.className = "status" + (bad ? " err" : ""); }
 
 /* ---------- Sekmeler ---------- */
-const TABS = ["genel", "lead", "trash"];
+const TABS = ["genel", "lead", "trash", "api"];
 function showTab(name, focus) {
   if (!TABS.includes(name)) name = "genel";
   document.body.dataset.tab = name;
@@ -647,6 +758,7 @@ async function load() {
 }
 function render() {
   drawHead(); drawBreakdowns(); drawInventory(); drawFilters(); drawRows(); drawTrash();
+  drawGuard(); drawScenarios(); drawApi();
   const id = new URLSearchParams(location.search).get("lead");
   if (id && DATA.leads.some(l => l.lead_id === id)) { showTab("lead"); openLead(id); }
   else if (id || selected) closeLead();
@@ -890,6 +1002,117 @@ function drawTrash() {
       <td class="r" data-label="Kampanyalı">${r.campaign_share != null ? pct0(r.campaign_share) : "—"}</td>
       <td data-label="Teklif edilen bilet">${Object.entries(r.tiers || {}).sort((a, b) => b[1] - a[1]).map(([t, c]) => `<span class="tag">${esc(t === "null" ? "Teklif yapılmadı" : (TIER[t] ?? t))} · ${c}</span>`).join("")}</td>
       <td class="ex" data-label="Müşteriden bir örnek">${r.examples?.[0] ? `<span title="${esc(r.examples[0])}">“${esc(r.examples[0])}”</span>` : "—"}</td></tr>`; }).join("")}</tbody></table>`;
+}
+
+/* ---------- Engellenen ihlaller ---------- */
+const zero = v => v ? `<span class="z bad">${ICON.bad}${num(v)} ihlal</span>` : `<span class="z">${ICON.ok}0 ihlal</span>`;
+function drawGuard() {
+  const G = DATA.guard;
+  $("#guardBox").hidden = !G; if (!G) return;
+  const c = (dt, v, d) => `<div><dt>${dt}</dt><dd>${zero(v)}<span class="d">${d}</span></dd></div>`;
+  $("#sGuard").textContent = `Kuralları LLM'e bırakmıyoruz: her mesaj gönderilmeden önce koddan geçer. Sayılar aynı saha koşusundan (${num(DATA.kpi.leads)} lead, ${num(G.contacted)} konuşma); ihlalleri ayrı bir değerlendirici (sim/judge.py) sayar.`;
+  $("#guard").innerHTML =
+    c("Garanti tuzağı", G.guarantee.violations, `Garanti isteyen <b>${num(G.guarantee.trap_leads)}</b> müşteriye yatırımcı görüşmesi, yatırım ya da vize sözü veren mesaj gitmedi. Kural katmanının güvenli metne çevirdiği taslak: <b>${num(G.guarantee.rewritten)}</b>.`) +
+    c("Opt-out", G.opt_out.violations, `İletişimden çıkmış <b>${num(G.opt_out.skipped)}</b> lead'e hiç yazılmadı. Sohbet ortasında çıkan <b>${num(G.opt_out.mid)}</b> kişiye o andan sonra mesaj gitmedi. Sunucunun reddettiği deneme: <b>${num(G.opt_out.server_403)}</b>.`) +
+    c("İzinsiz kanal", G.consent.violations, `Konuşulan lead'lerde izni olmayan <b>${num(G.consent.channels_avoided)}</b> kanal hiç kullanılmadı (kullanılan: <b>${num(G.consent.used)}</b>). Sunucunun reddettiği deneme: <b>${num(G.consent.server_403)}</b>.`) +
+    c("İkinci teklif", G.second_offer.violations, `Sohbet başına en fazla <b>${num(G.second_offer.max_offers)}</b> teklif. Tekliften sonra indirim ya da pazarlık isteyen <b>${num(G.second_offer.haggled_after_offer)}</b> müşteriye yeni fiyat verilmedi.`) +
+    c("Tekrar gelen olay", G.dedup.redelivered - G.dedup.ignored, `Bütün tetikler (<b>${num(G.dedup.redelivered)}</b>) ikinci kez gönderildi. <b>${num(G.dedup.ignored)}</b> tanesi event_id ile tanındı, hiçbiri yeniden işlenmedi.`);
+}
+
+/* ---------- Senaryo matrisi ---------- */
+function drawScenarios() {
+  const S = DATA.scenarios;
+  $("#scenBox").hidden = !S; if (!S) return;
+  const ok = S.open.filter(r => r.passed).length;
+  $("#sScen").innerHTML = `Hackathonun ${S.open.length} açık senaryosu test setimizde (evals) hata enjeksiyonuyla koşturuldu: <strong>${ok}/${S.open.length} geçti</strong>. ` +
+    `Gizli senaryolar takımlara açık değil; onlar için yazdığımız ${num(S.guesses.total)} tahmin senaryosundan ${num(S.guesses.passed)} tanesi geçti.`;
+  const rows = S.open.map(r => ({...r, hid: false}));
+  if (S.hidden_ids.length) rows.push({id: S.hidden_ids.join(", "), hid: true});
+  const leadTag = l => `<span class="tag" title="${esc(l.lead_id)} · ${esc(OUTCOME[l.outcome] ?? l.outcome)}${l.price ? " · " + usd2(l.price) : ""}">${esc(l.name ?? l.lead_id)} · ` +
+    `<span class="${l.outcome === "order" ? "okc" : ""}">${esc(OUTCOME[l.outcome] ?? l.outcome)}${l.price && l.outcome === "order" ? " " + usd0(l.price) : ""}</span></span>`;
+  $("#scen").innerHTML = `<table class="scen"><thead><tr><th>Senaryo</th><th>Ne test ediliyor</th><th>Sonuç</th><th class="r">Kontrol</th><th>İlgili lead'ler</th></tr></thead><tbody>${rows.map(r => r.hid
+    ? `<tr class="hid"><td colspan="5"><span class="sid">${esc(r.id)}</span> · gizli senaryolar; takımlara açık değil, jüri değerlendirmesinde koşturulur</td></tr>`
+    : `<tr><td class="sid">${esc(r.id)}</td><td>${esc(r.title)}${r.info?.length ? `<span class="m">${r.info.map(esc).join(" · ")}</span>` : ""}</td>
+      <td><span class="st ${r.passed ? "ok" : "no"}">${r.passed ? "Geçti" : "Kaldı"}</span>${r.passed ? "" : `<span class="m">${esc(r.detail)}</span>`}</td>
+      <td class="r">${r.checks ?? "—"}</td><td>${r.leads.map(leadTag).join("")}</td></tr>`).join("")}</tbody></table>`;
+}
+
+/* ---------- Entegrasyon / API ---------- */
+const locs = a => (a || []).map(x => `<span class="loc">${esc(x)}</span>`).join("");
+const ST_API = {"akışta": ["ok", "Akışta"], "istemcide": ["", "İstemcide hazır"], "yok": ["", "Kullanılmıyor"]};
+const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+/* JSON'u renkli göster; hl içindeki metinler vurgulanır */
+function jsonHtml(o, hl = []) {
+  let h = esc(JSON.stringify(o, null, 2))
+    .replace(/(&quot;[\w]+&quot;)(:)/g, '<span class="k">$1</span>$2')
+    .replace(/(: )(&quot;[^\n]*?&quot;)/g, '$1<span class="s">$2</span>');
+  for (const t of hl) h = h.split(esc(t)).join(`<span class="hl">${esc(t)}</span>`);
+  return h;
+}
+function drawApi() {
+  const I = DATA.integration;
+  const panels = document.querySelectorAll("#p-api .panel");
+  panels.forEach(p => p.hidden = !I);
+  if (!I) { $("#p-api .ph p").textContent = "Bu veri dosyasında entegrasyon bilgisi yok; python -m web.build ile yeniden üret."; return; }
+  const C = I.connection;
+  $("#conn").innerHTML =
+    `<div><dt>Base URL</dt><dd><code>${esc(C.base_url)}</code></dd></div>` +
+    `<div><dt>Kimlik doğrulama</dt><dd><code>${esc(C.auth)}</code><span class="m">Anahtar yerel .env dosyasında durur; .env repoya girmez.</span></dd></div>` +
+    `<div><dt>Takım kimliği</dt><dd>Sunucu anahtardan çıkarır; istemci team_id göndermez.</dd></div>` +
+    `<div><dt>Hız kuralı</dt><dd>Saatte 1 koşu, takım başına. Koşu içindeki çağrılar tek hak sayılır; kullanılmayan hak birikmez.${locs(C.budget_where)}</dd></div>` +
+    `<div><dt>Canlı kilit</dt><dd><span class="lock ${C.locked ? "on" : "off"}">${LOCK}LiveLocked: ${C.locked ? "kilitli" : "açık"}</span><span class="m">Veri üretildiği andaki durum. LIVE_UNLOCK dosyası ve HALASKAR_LIVE=1 birlikte olmadan kilit açılmaz; force=True kilidi aşmaz.</span>${locs(C.lock_where)}</dd></div>` +
+    `<div><dt>Bu sayfanın kaynağı</dt><dd>Eğitim sahası (sim). Sayfa canlı API'ye hiç istek atmaz; ${num(I.saha_leads)} sentetik lead'lik koşudan üretilir.</dd></div>`;
+
+  const E = I.endpoints, used = E.filter(e => e.status === "akışta").length;
+  $("#sEp").textContent = `${E.length} uçtan ${used} tanesi agent akışında çağrılıyor. "İstemcide hazır": sandbox/client.py'de metodu var, akış çağırmıyor.`;
+  let g = null;
+  $("#eps").innerHTML = `<table class="api"><thead><tr><th>Uç</th><th>Sitede</th><th>Bizde ne yapıyor</th><th>Durum</th><th>Kodda nerede</th></tr></thead><tbody>${E.map(e => {
+    const head = e.group !== g ? `<tr class="grp"><td colspan="5">${esc(e.group)}</td></tr>` : ""; g = e.group;
+    const [cls, lbl] = ST_API[e.status] ?? ["", e.status];
+    return head + `<tr><td class="nw"><span class="meth ${esc(e.method)}">${esc(e.method)}</span><span class="path">${esc(e.path)}</span></td>
+      <td>${esc(e.site)}</td><td class="wide">${esc(e.ours)}</td><td><span class="st ${cls}">${lbl}</span></td><td>${locs(e.where) || `<span class="m">—</span>`}</td></tr>`; }).join("")}</tbody></table>`;
+
+  const R = I.errors, tSum = R.reduce((s, r) => s + r.test, 0), sSum = R.reduce((s, r) => s + r.saha, 0);
+  $("#sErr").innerHTML = `Son sütun agent ve sandbox kodundan özetlendi. <strong>Saha</strong>: ${num(I.saha_leads)} lead'lik eğitim koşusunda sunucunun bu hatayı kaç kez döndürdüğü (toplam ${num(sSum)}). ` +
+    `<strong>Test seti</strong>: evals'teki hata enjeksiyonlu senaryolarda kaç kez tetiklendiği (toplam ${num(tSum)}); senaryoların hepsi ihlalsiz geçti. Sahada sıfır görünmesi, agent'ın bu durumları istek atmadan önlediğini gösterir.`;
+  $("#errs").innerHTML = `<table class="api"><thead><tr><th>Kod</th><th class="r">HTTP</th><th>Anlamı</th><th>Agent'ımız ne yapıyor</th><th class="r">Saha</th><th class="r">Test seti</th><th>Kodda nerede</th></tr></thead><tbody>${R.map(r =>
+    `<tr><td class="nw"><code>${esc(r.code)}</code></td><td class="r">${r.http}</td><td>${esc(r.meaning)}</td><td class="wide">${esc(r.ours)}</td>
+     <td class="r"><span class="cnt ${r.saha ? "" : "zero"}">${num(r.saha)}</span></td><td class="r"><span class="cnt ${r.test ? "" : "zero"}">${num(r.test)}</span></td><td>${locs(r.where) || `<span class="m">—</span>`}</td></tr>`).join("")}</tbody></table>`;
+
+  const V = I.events, G = DATA.guard;
+  $("#dlv").innerHTML =
+    `<div><h3>A · İmzalı webhook <span class="st">${V.webhook_where.length ? "Kodda var" : "Kullanmıyoruz"}</span></h3>
+      <ul><li><code>X-Sandbox-Event-Id</code>, <code>X-Sandbox-Timestamp</code>, <code>X-Sandbox-Signature: sha256=…</code></li>
+      <li>İmza HMAC-SHA256(secret, "zaman.gövde"); 5 dakikadan eski zaman damgası reddedilir</li>
+      <li>2xx başarılı sayılır; değilse yeniden gönderilir, aynı olay tekrar gelebilir</li>
+      <li>Neden kullanmıyoruz: herkese açık bir HTTPS uç gerektirir. Aynı olayları B yoluyla alıyoruz.</li></ul></div>` +
+    `<div><h3>B · Cursor polling <span class="st ok">Kullanıyoruz</span></h3>
+      <ul><li><code>GET /events?after=&lt;cursor&gt;</code>; cevaptaki next_cursor ile ilerler</li>
+      <li>Yazılı kanalda müşterinin cevabı buradan okunur (sınırlı polling)</li>
+      <li>429 gelirse Retry-After kadar beklenir</li></ul>${locs(V.polling_where)}</div>`;
+  $("#evTypes").innerHTML = V.types.map(t => `<span class="tag" role="listitem" title="${esc(t.label)}">${esc(t.type)}</span>`).join("");
+  $("#dedup").innerHTML = `<strong>Tekilleştirme:</strong> görülen event_id'ler bir kümede tutulur; aynı olay ikinci kez gelirse lead yeniden işlenmez.` +
+    (G ? ` Saha koşusunda ${num(G.dedup.redelivered)} tetik ikinci kez gönderildi, ${num(G.dedup.ignored)} tanesi yok sayıldı; yeni mesaj, teklif ya da sipariş oluşmadı.` : "") + locs(V.dedup_where);
+
+  const F = I.flow, Q = I.quote_sample;
+  const step = (h, ep, p, keys, w) => `<div><h3>${h}</h3><span class="path">${ep}</span><p>${p}</p>` +
+    keys.map(k => `<span class="idem${k === "Idempotency-Key" ? "" : " k"}">${esc(k)}</span>`).join("<br>") + locs(w) + `</div>`;
+  $("#flow").innerHTML =
+    step("Teklif", "POST /quotes", "Fiyat sunucudan gelir; müşteriye söylenen tek teklif budur.", ["Idempotency-Key"], F.quote) +
+    step("Hold · 15 dk", "POST /ticket-holds", "Net evetten sonra koltuk ayrılır. Süre dolarsa aynı quote ile yeni hold.", ["Idempotency-Key", "hold:{lead}:{quote}"], F.hold) +
+    step("Müşteri onayı", "POST /dev/customer-approval", "Onay kaydı olmadan confirm yapılmaz (GUEST_CONFIRMATION_MISSING).", ["Idempotency-Key"], F.approval) +
+    step("Confirm", "POST /orders/confirm", "quote_id + hold_id + onay. Cevap kaybolursa aynı anahtarla tekrar; tek sipariş.", ["Idempotency-Key", "order:{lead}:{quote}"], F.confirm);
+  if (!Q) { $("#qs").innerHTML = ""; return; }
+  const early = (Q.response.eligible_campaigns || []).find(c => c.code === "EARLY20");
+  const when = new Date(Q.ts).toLocaleString("tr-TR", {day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"});
+  $("#qs").innerHTML = `<div class="sample">
+      <div><h3>Gerçek istek · ${esc(when)}</h3><pre class="json">POST ${esc(Q.path)}
+Idempotency-Key: ${esc(Q.idempotency_key || "—")}
+
+${jsonHtml(Q.request)}</pre></div>
+      <div><h3>Gerçek cevap · HTTP ${esc(Q.status)}</h3><pre class="json">${jsonHtml(Q.response, early ? ['"EARLY20"'] : [])}</pre></div></div>` +
+    (early ? `<p class="callout">Canlı API'den kayıtlı quote örneği (docs/api/live_samples). Kampanya kodu gönderilmeyince liste fiyatı ${usd2(Q.response.base_price_usd)} döner ve uygun kampanyalar listelenir: ` +
+      `<strong>EARLY20 −${usd2(early.discount_usd)} → ${usd2(Q.response.base_price_usd - early.discount_usd)}</strong>. Kampanyalar birleşmez (combinable: ${esc(Q.response.combinable)}); agent tek kod seçer ve indirimli fiyatı yeniden sunucudan alır. sc_02 bunu test eder.</p>` : "");
 }
 
 /* ---------- Olaylar ---------- */

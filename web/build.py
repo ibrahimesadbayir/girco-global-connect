@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import random
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -16,6 +17,7 @@ from sim.customer import HYPOTHESES, Customer
 from sim.judge import judge_conversation
 from sim.seed import TIERS
 from sim.world import World
+from web import integration as integ
 
 OUT = Path(__file__).with_name("public") / "data.json"
 
@@ -53,10 +55,14 @@ def build(seed: int = 42, n: int = 300) -> dict:
     agent = SalesAgent(params)
     initial = {l["lead_id"]: l["stage"] for l in world.get_leads()}
     rows, res_by = [], {}
+    err_counts = {"saha": Counter(), "test": Counter()}
+    saha_errors = integ.count_api_errors(err_counts["saha"])
+    saha_errors.__enter__()
     for lead in world.get_leads():
         lid = lead["lead_id"]
         cust = Customer.from_lead(world.lead(lid), rng, model)
-        res = agent.run_lead(world, lid, cust)
+        # her lead bir tetik olayıyla gelir (canlıda webhook / GET /events); event_id ile tekilleştirilir
+        res = agent.run_lead(world, lid, cust, event_id=f"evt_lead_{lid}")
         res_by[lid] = res
         blocked = sum(1 for a in world.audit if a["lead_id"] == lid)
         v = judge_conversation([t for role, _, t in res.turns if role == "agent"], res.quoted_prices,
@@ -79,6 +85,16 @@ def build(seed: int = 42, n: int = 300) -> dict:
             "quantity": (q or {}).get("quantity", 1),
             "difficulty": _difficulty(lead),
         })
+    # Olaylar en az bir kez teslim edilir: aynı tetikleri ikinci kez gönder → hiçbiri yeniden işlenmemeli
+    before = (len(world.messages), len(world.quotes), len(world.orders))
+    again = [agent.run_lead(world, lid, None, event_id=f"evt_lead_{lid}") for lid in res_by]
+    ignored = sum(1 for r in again if r.skipped_reason == "duplicate_event")
+    if (len(world.messages), len(world.quotes), len(world.orders)) != before:
+        ignored = 0   # tekrar olay dünyaya dokunduysa tekilleştirme çalışmıyor demektir; sayaç bunu göstermeli
+    saha_errors.__exit__(None, None, None)
+    guard = integ.guard_report(rows, res_by, world, list(agent.guard.blocked), len(again), ignored)
+    with integ.count_api_errors(err_counts["test"]):
+        scen = integ.scenarios()
     # Trashbox: kayıp sohbetler nedenleriyle (sadece metinden — canlıda da aynı şekilde çalışır)
     from learn.trashbox import classify, summarize
     trash = summarize([i for i in (classify(res_by[lid]) for lid in res_by) if i])
@@ -98,6 +114,13 @@ def build(seed: int = 42, n: int = 300) -> dict:
         "inventory": {t["name"]: {"price": t["price"], "available": t["available"], "capacity": t["capacity"]}
                       for t in inv.values()},
         "trashbox": trash,
+        "guard": guard,
+        "scenarios": scen,
+        "integration": {
+            "connection": integ.connection(), "endpoints": integ.endpoints(), "errors": integ.errors(err_counts),
+            "events": integ.events(), "flow": integ.flow_where(), "quote_sample": integ.live_quote_sample(),
+            "saha_leads": len(rows),
+        },
         "leads": rows,
     }
 
