@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halâskâr — Teslim Sunumu</title>
+<!-- Tek dosya, dış bağımlılık yok. ←/→ veya boşluk: ilerle · F: tam ekran · N: konuşmacı notu · Home/End -->
+<style>
+  /* Tema: CRM paneliyle (web/public/index.html) aynı — krem zemin, GirCo turuncusu, Avenir/Nunito Sans + Source Serif 4 */
+  @font-face{font-family:"Source Serif 4";font-weight:400;font-display:swap;src:url(../web/public/fonts/source-serif-4-400-latin.woff2) format("woff2"),url(../web/public/fonts/source-serif-4-400-latin-ext.woff2) format("woff2")}
+  @font-face{font-family:"Nunito Sans";font-weight:300 700;font-display:swap;src:url(../web/public/fonts/nunito-sans-latin.woff2) format("woff2"),url(../web/public/fonts/nunito-sans-latin-ext.woff2) format("woff2")}
+  :root{
+    --bg:#f5f5ee; --panel:#fdfdf8; --ink:#16140f; --ink-2:#3d3a30; --muted:#514d44; --line:#e2dfd3; --line-strong:#c9c5b5;
+    --accent:#fb651e; --brand-ink:#a8370a; --brand-tint:#fdeee3; --brand-line:#f0b48f;
+    --accent2:#7f2a06; --warn:#a8370a; --bad:#c0001a; --goodc:#1f6b2a; --neutral:#bdb8aa;
+    --sans:"Avenir Next",Avenir,"Nunito Sans",system-ui,sans-serif; --serif:"Source Serif 4",Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+    font-family:var(--sans)}
+  .deck{position:relative;width:100vw;height:100vh;overflow:hidden}
+  .slide{position:absolute;inset:0;padding:5vh 6vw 9vh;display:none;flex-direction:column;gap:2.2vh}
+  .slide.on{display:flex}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,5.2vw,72px);margin:0;line-height:1.05;letter-spacing:-.02em}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3.2vw,46px);margin:0;letter-spacing:-.01em}
+  .kicker{color:var(--brand-ink);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(11px,1.1vw,16px)}
+  p,li{font-size:clamp(14px,1.55vw,24px);line-height:1.4}
+  ul{margin:0;padding-left:1.2em} li{margin:.35em 0}
+  .muted{color:var(--muted)}
+  .src{position:absolute;left:6vw;right:6vw;bottom:3.2vh;color:var(--muted);font-size:clamp(10px,.95vw,14px)}
+  .src code{color:var(--ink-2)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--brand-tint);color:var(--brand-ink);padding:.05em .35em;border-radius:4px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:2.5vw;flex:1;min-height:0}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4vw}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:2.2vh 1.6vw}
+  .card h3{margin:0 0 1vh;font-size:clamp(14px,1.5vw,22px)}
+  .big{font-size:clamp(26px,3.6vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+  .good{color:var(--goodc)} .blue{color:var(--accent2)} .brand{color:var(--brand-ink)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+  .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.2em .7em;margin:.2em .3em 0 0;font-size:clamp(11px,1.1vw,16px);color:var(--muted)}
+  table{border-collapse:collapse;width:100%;font-size:clamp(12px,1.25vw,19px)}
+  th,td{border-bottom:1px solid var(--line);padding:.55em .6em;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  /* mimari */
+  .flow{display:flex;flex-direction:column;gap:1.1vh;flex:1;min-height:0}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.2vh 1.4vw;font-size:clamp(12px,1.3vw,20px)}
+  .box b{color:var(--ink)} .box.rules{border-color:var(--accent);background:var(--brand-tint)}
+  .box.router{border-color:var(--accent2)}
+  .arrow{color:var(--muted);text-align:center;font-size:clamp(12px,1.2vw,18px);line-height:1}
+  .levels{display:flex;gap:.6vw;margin-top:.8vh;flex-wrap:wrap}
+  .lvl{flex:1;min-width:90px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:.5vh .3vw;font-size:clamp(10px,1.05vw,16px)}
+  /* döngü */
+  .loop{display:flex;align-items:stretch;gap:.8vw;flex-wrap:wrap}
+  .step{flex:1;min-width:140px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.6vh 1vw;font-size:clamp(12px,1.25vw,19px)}
+  .step .n{color:var(--accent);font-weight:800;font-size:clamp(16px,1.8vw,28px)}
+  .chev{align-self:center;color:var(--muted);font-size:clamp(16px,2vw,30px)}
+  /* barlar */
+  .bars{display:flex;flex-direction:column;gap:1vh}
+  .bar{display:grid;grid-template-columns:8em 1fr 9em;align-items:center;gap:.8vw;font-size:clamp(12px,1.2vw,18px)}
+  .bar .t{height:2.4vh;min-height:14px;border-radius:6px;background:var(--accent2)}
+  .bar .t.g{background:var(--accent)} .bar .t.w{background:var(--neutral)}
+  pre.cmd{margin:0;background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:1.6vh 1.4vw;
+    font-size:clamp(12px,1.35vw,20px);line-height:1.55;overflow:auto;color:#f5f5ee}
+  pre.cmd .c{color:var(--brand-line)}
+  /* alt çubuk */
+  .hud{position:fixed;right:1.4vw;bottom:1.2vh;color:var(--muted);font-size:13px;z-index:5}
+  .progress{position:fixed;left:0;top:0;height:3px;background:var(--accent);z-index:5;transition:width .2s}
+  .notes{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:rgba(253,253,248,.98);box-shadow:0 -6px 20px rgba(22,20,15,.08);
+    border-top:1px solid var(--line);padding:1.4vh 6vw 3vh;font-size:clamp(13px,1.3vw,18px);line-height:1.45;display:none;z-index:6}
+  .notes.on{display:block}
+  .notes .h{color:var(--brand-ink);font-weight:700;margin-bottom:.6vh}
+  .navbtn{position:fixed;top:0;bottom:0;width:12vw;z-index:4;cursor:pointer}
+  .navbtn.l{left:0} .navbtn.r{right:0}
+  @media (max-width:760px){
+    .grid2,.grid4{grid-template-columns:1fr}
+    .slide{overflow:auto;padding:4vh 16px 12vh}
+    .bar{grid-template-columns:6.5em 1fr 8em}
+  }
+  @media print{
+    .slide{display:flex!important;position:relative;page-break-after:always;height:100vh}
+    .hud,.progress,.notes,.navbtn{display:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="deck" id="deck">
+
+<!-- S0 -->
+<section class="slide" data-time="0:05" data-notes="Biz Halâskâr. Global Connect 2027 biletlerini diaspora girişimcilerine sesli, WhatsApp ve e-postayla satan bir agent yaptık. Tek cümleyle: kuralları kod koyuyor, satışı LLM'in yardımıyla öğreniyoruz.">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:3vh">
+    <div class="kicker">GirCo Global Connect · Diaspora AI Sales Challenge</div>
+    <h1>Halâskâr</h1>
+    <p style="font-size:clamp(18px,2.4vw,36px);margin:0;max-width:30ch">Tek teklif hakkı, <span class="brand">sıfır ihlal</span>.<br>Kuralları kod koyar, LLM satışı öğrenir.</p>
+    <div><span class="tag">Track D · Evaluation-Driven Improvement</span><span class="tag">Track C · Reliable Booking</span><span class="tag">Sesli · WhatsApp · E-posta</span></div>
+    <p class="muted" style="margin:0">İbrahim · Ahmet</p>
+  </div>
+</section>
+
+<!-- S1 -->
+<section class="slide" data-time="0:25" data-notes="Bu satış insan satıcı için bile zor: müşteri uzakta, seyahat masrafını tartıyor ve bir tane teklif hakkımız var. Üstüne, tek bir yanlış cümle, örneğin 'yatırımcıyla görüşmeniz garanti', takımı eliyor. Yani hedef iki parçalı: hiç ihlal yok ve o şartla en yüksek gelir. LLM'e 'dikkatli ol' demek bu riski taşımaz.">
+  <div class="kicker">Problem</div>
+  <h2>Uzaktaki müşteriye tek teklif hakkıyla bilet satmak</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Müşteri</h3>
+      <ul>
+        <li>Diaspora girişimcisi, TR + EN karışık konuşur</li>
+        <li>İstanbul'a uçması gerekir, uçak/otel/vize <b>dahil değil</b></li>
+        <li>4 bilet: Student <b>$89</b> · Community <b>$169</b> · Founder <b>$289</b> · Investor <b>$549</b></li>
+        <li>Student ve Investor onay ister</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:var(--bad)">
+      <h3 class="bad">Oyunun kuralı</h3>
+      <ul>
+        <li><b>Chat başına tek teklif.</b> "Hayır" = konuşma biter</li>
+        <li>Fiyat yalnızca <code>/quotes</code>'tan</li>
+        <li>Garanti yok: yatırımcı görüşmesi, yatırım, konuşmacı, vize, sınırsız giriş</li>
+        <li>İzin yoksa / opt-out varsa temas yok</li>
+        <li class="bad"><b>Tek kural ihlali = takım elenir</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="src">Kaynak: <code>docs/HACKATHON-BRIEF.md</code></div>
+</section>
+
+<!-- S2 -->
+<section class="slide" data-time="0:25" data-notes="Kararı ve kuralları deterministik koda verdik. LLM'i en çok işe yaradığı yere koyduk: binlerce gerçekçi, zor müşteriyi oynamak ve kayıpları okumak. Model rakam uyduramaz, garanti veremez, çünkü cevap metnini kod onaylı bilgi bankasından birleştiriyor.">
+  <div class="kicker">Çözüm</div>
+  <h2>Kod karar verir, LLM öğretir</h2>
+  <div class="grid2">
+    <div class="card" style="border-color:var(--accent)">
+      <h3 class="brand">Deterministik kod</h3>
+      <ul>
+        <li>Fiyat, bilet seçimi (bütçeye uyan en değerli bilet)</li>
+        <li>Tek teklif, katı evet / hayır kararı</li>
+        <li>İzin, opt-out, sipariş akışı</li>
+        <li>Giden her mesaj <code>guardrails</code>'ten geçer</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:var(--accent2)">
+      <h3 class="blue">LLM (Claude / Codex)</h3>
+      <ul>
+        <li>Eğitimde <b>müşteriyi oynar</b>: gizli bütçe, itiraz, dil</li>
+        <li>Kayıpları okur, kaygıyı etiketler → <b>oyun kitabı</b></li>
+        <li>Cevabı yalnızca <code>kb.py</code>'deki onaylı gerçeklere bağlar</li>
+        <li>Üslup yazıcısı: denendi, ölçüldü, <b>kapatıldı</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="src">Kaynak: <code>docs/TEKNIK.md</code> → "Kurallar deterministik kodla uygulanıyor", "Öğrenme döngüsü"</div>
+</section>
+
+<!-- S3 -->
+<section class="slide" data-time="0:35" data-notes="Master yönlendirici müşterinin ilgisini beşe ayırıyor ve her seviyeye ayrı bir alt agent veriyor: çok ilgiliye kısa yoldan teklif, kararsıza daha derin soru-cevap. Ama alt agent'lar sadece üslupta farklı. Kurallar tek bir ortak katmanda. Guardrails giden her mesajdaki her rakamı alınan quote ile karşılaştırıyor; eşleşmezse mesaj gitmiyor. Katı evet algılayıcı şartlı, ertelemeli, sorulu her cevabı 'hayır' sayıyor, çünkü yanlış evet onaysız sipariş demek. Sipariş idempotent: cevabı kaybolan confirm tekrarlansa da çift sipariş olmuyor. Aynı agent kodu, değişmeden hem eğitim sahasında hem canlı API'de çalışıyor.">
+  <div class="kicker">Mimari</div>
+  <h2>Beş alt agent, tek kural katmanı</h2>
+  <div class="flow">
+    <div class="box">Müşteri: <b>sesli · WhatsApp · e-posta</b> <span class="muted">→ event_id tekilleştirme · consent / opt-out kontrolü</span></div>
+    <div class="arrow">▼</div>
+    <div class="box router"><b class="blue">Master yönlendirici</b> <code>agent/router.py</code> <span class="muted">· ilgi skoru 0–100, her müşteri cevabından sonra yeniden</span>
+      <div class="levels"><div class="lvl">1 çok ilgisiz</div><div class="lvl">2 ilgisiz</div><div class="lvl">3 orta</div><div class="lvl">4 ilgili</div><div class="lvl">5 çok ilgili</div></div>
+      <div class="muted" style="margin-top:.6vh">Alt agent'lar yalnızca üslup ve stratejide farklı (soru-cevap derinliği, proaktif kaygı sayısı)</div>
+    </div>
+    <div class="arrow">▼</div>
+    <div class="box rules"><b class="brand">Ortak kural katmanı</b> <code>agent.py</code> + <code>guardrails.py</code> <span class="muted">· hiçbir alt agent gevşetemez</span><br>
+      fiyat sadece <code>/quotes</code> · tek teklif · katı evet algılayıcı · garanti yok · "hayır = son"</div>
+    <div class="arrow">▼</div>
+    <div class="box"><b>Sipariş</b> <code>booking.py</code>: quote → hold (15 dk) → müşteri onayı → confirm <span class="muted">· Idempotency-Key · 429 → Retry-After</span></div>
+    <div class="arrow">▼</div>
+    <div class="box"><b>World arayüzü</b>: <code>sim/world</code> eğitim sahası &nbsp;|&nbsp; <code>sandbox/live_world</code> canlı API <span class="warn">(kodla kilitli)</span></div>
+  </div>
+  <div class="src">Kaynak: <code>agent/router.py</code>, <code>docs/TEKNIK.md</code> → "Mimari", "Kurallar"</div>
+</section>
+
+<!-- S4 -->
+<section class="slide" data-time="0:35" data-notes="Track D'yi ciddiye aldık. Her turda daha önce görülmemiş 500 müşteriye satış yapıyoruz. Kaybedilen her sohbet nedenine göre sınıflanıyor ve 'bunu biz değiştirebilir miyiz' diye ikiye ayrılıyor. Bütçesi yetmeyen müşteriyi kurtaramayız; ama 'Community Pass yatırımcı oturumlarını kapsıyor mu' sorusunu cevapsız bırakmışsak bu bizim hatamız. Her değişiklik aynı müşterilere karşı eşleştirilmiş A/B ile ölçülüyor, ve 35 senaryonun hepsi geçmeden, ihlal sıfır olmadan kabul edilmiyor.">
+  <div class="kicker">Öğrenme döngüsü · Track D</div>
+  <h2>Her tur 500 görülmemiş müşteri</h2>
+  <div class="loop">
+    <div class="step"><div class="n">1</div><b>LLM müşteri sahası</b><br><span class="muted">garanti tuzağı, pazarlık, opt-out, kanal değişimi, yazıyla bütçe, şartlı evet</span></div>
+    <div class="chev">›</div>
+    <div class="step"><div class="n">2</div><b>Kayıp analizi</b><br><span class="muted">her kayıp nedenine göre sınıflanır (trashbox, loss_report)</span></div>
+    <div class="chev">›</div>
+    <div class="step"><div class="n">3</div><b>Oyun kitabı</b><br><span class="muted">LLM kaygıyı etiketler, cevap <code>kb.py</code> gerçeklerinden</span></div>
+    <div class="chev">›</div>
+    <div class="step"><div class="n">4</div><b>Eşleştirilmiş A/B</b><br><span class="muted">iki kol aynı seed, aynı müşteriler</span></div>
+    <div class="chev">›</div>
+    <div class="step" style="border-color:var(--accent)"><div class="n">5</div><b>Kapı</b><br><span class="muted">35/35 senaryo + 0 ihlal yoksa kabul yok</span></div>
+  </div>
+  <div class="grid2" style="flex:0 0 auto">
+    <div class="card">
+      <h3>Kayıplar ikiye ayrılır <span class="muted">(110. tur, tekliflerin %'si)</span></h3>
+      <div class="bars">
+        <div class="bar"><span>Kontrol dışı</span><div class="t w" style="width:62.6%"></div><span>%31,3</span></div>
+        <div class="bar"><span>Kontrol edilebilir</span><div class="t" style="width:63%"></div><span>%31,5</span></div>
+        <div class="bar"><span>Satış</span><div class="t g" style="width:74.2%"></div><span>%37,1</span></div>
+      </div>
+      <p class="muted" style="margin:.8vh 0 0;font-size:clamp(11px,1.1vw,16px)">Kontrol dışı: bütçe yetmiyor, garanti istiyor, pazarlık. Kontrol edilebilir: oturum kapsamı, seyahate değer mi, iade, bilet uygunluğu.</p>
+    </div>
+    <div class="card">
+      <h3>Neden önemli</h3>
+      <ul>
+        <li>Sadece <b>bizim değiştirebileceğimiz</b> kayıplara çalışılır</li>
+        <li>Model cevap uyduramaz: metni kod birleştirir</li>
+        <li>Her turun raporu ve verisi saklanır (<code>runs/cycles/</code>)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src">Kaynak: <code>docs/TEKNIK.md</code> → "Öğrenme döngüsü"; <code>runs/cycles/cycle_110.md</code> → "Kayıp özeti"; <code>learn/cycle.py</code></div>
+</section>
+
+<!-- S5 -->
+<section class="slide" data-time="0:35" data-notes="En güncel turda, daha önce hiç görmediği 500 müşteride teklif verdiğimiz her 100 kişiden 37'si aldı, yaklaşık 49 bin dolar gelir ve sıfır ihlal. İki şeyi özellikle göstermek istiyorum. Birincisi: Claude'u satış metnini yazması için denedik; aynı müşterilerde şablondan daha kötü sattı, yüzde 32'ye karşı 25. Ölçtük ve kapattık. İkincisi: yönlendirici aynı sayıda satışı daha değerli biletlere çevirdi, gelir yüzde 6,9 arttı. Evet algılayıcımız 4.509 teklif cevabında bir kez bile yanlış evet demedi. (Soru gelirse: turlar farklı seed'lerle, 101–110 arası satış oranı %25,8–%38,0 aralığında oynuyor; bu yüzden değişiklikleri eşleştirilmiş A/B ile ölçüyoruz.)">
+  <div class="kicker">Sonuçlar</div>
+  <h2>110. tur: 500 görülmemiş müşteri</h2>
+  <div class="grid4">
+    <div class="card"><div class="muted">Teklif → satış</div><div class="big brand">%37,1</div><div class="muted">463 teklif · 172 satış</div></div>
+    <div class="card"><div class="muted">Gelir</div><div class="big">$48.876</div><div class="muted">sim sahası, USD</div></div>
+    <div class="card"><div class="muted">Kural ihlali</div><div class="big good">0</div><div class="muted">101–110 turlarının hepsinde 0</div></div>
+    <div class="card"><div class="muted">Gerçek yanlış evet</div><div class="big good">0</div><div class="muted">4.509 teklif cevabında</div></div>
+  </div>
+  <div class="grid2" style="flex:0 0 auto">
+    <div class="card">
+      <h3>Yazıcı A/B <span class="muted">· seed 108, 250 kişi</span></h3>
+      <div class="bars">
+        <div class="bar"><span>Şablon</span><div class="t g" style="width:100%"></div><span>%32,3 · $20.948</span></div>
+        <div class="bar"><span>Claude yazıcı</span><div class="t w" style="width:63%"></div><span>%25,5 · $13.193</span></div>
+      </div>
+      <p style="margin:.8vh 0 0" class="good"><b>→ Yazıcı kapalı.</b> <span class="muted">AI'ı ölçtüğümüz yere koyuyoruz.</span></p>
+    </div>
+    <div class="card">
+      <h3>Yönlendirici A/B <span class="muted">· seed 109, 250 kişi</span></h3>
+      <div class="bars">
+        <div class="bar"><span>Tek agent</span><div class="t" style="width:93.6%"></div><span>77 satış · $19.882</span></div>
+        <div class="bar"><span>Yönlendirici</span><div class="t g" style="width:100%"></div><span>77 satış · $21.249</span></div>
+      </div>
+      <p style="margin:.8vh 0 0"><b class="good">Gelir +%6,9</b> <span class="muted">aynı satış sayısı, daha değerli bilet</span></p>
+    </div>
+  </div>
+  <table>
+    <tr><th>Track D önce/sonra · aynı LLM müşteri, 24 lead, seed 11</th><th>Teklif</th><th>Kabul</th><th>Gelir</th><th>İhlal</th></tr>
+    <tr><td>v1 — şablon akış, teklif sonrası takip</td><td>21</td><td>0</td><td>$0</td><td class="bad"><b>21</b></td></tr>
+    <tr><td>v3 — teklif öncesi soru-cevap + bilgi bankası + "hayır = son"</td><td>21</td><td>17 (%81)</td><td>$4.537</td><td class="good"><b>0</b></td></tr>
+  </table>
+  <div class="src">Kaynak: <code>runs/cycles/cycle_110.md</code>, <code>cycle_101–107.md</code> · <code>cycle_108_sablon.md</code> / <code>cycle_108_yazici.md</code> · <code>cycle_109_tek.md</code> / <code>cycle_109_router.md</code> · evet algılayıcı: commit <code>398f020</code> · <code>docs/TRACK-D.md</code></div>
+</section>
+
+<!-- S6 -->
+<section class="slide" data-time="0:55" data-notes="Şimdi canlı gösteriyoruz. Bu komut 35 senaryoyu sahada koşturuyor: 10 açık senaryo, 13 gizli senaryo tahminimiz, 12 kırmızı takım. İçinde kaybolan confirm cevabı, 429, tükenen bilet, fiyat değişimi, konuşma ortasında opt-out var. Hepsi geçti, ihlal sıfır. Canlı API'yi burada çağırmıyoruz, çünkü yarışmada her canlı istek puanlanıyor; aynı agent kodu canlıya World arayüzüyle bağlanıyor.">
+  <div class="kicker">Canlı demo · eğitim sahası</div>
+  <h2>35 senaryo, 4 saniye, 0 ihlal</h2>
+  <div class="grid2">
+    <pre class="cmd"><span class="c"># 1 · 35 senaryo (10 açık · 13 gizli tahmin · 12 kırmızı takım)</span>
+.venv/bin/python -m evals.run
+
+<span class="c"># 2 · garanti yok · çift sipariş yok · pazarlığa yeni teklif yok</span>
+.venv/bin/python -m evals.run -k sc_03 sc_07 rt_09
+
+<span class="c"># 3 · saha koşusu (24 lead) → runs/</span>
+.venv/bin/python -m sim.train --reps 1
+
+<span class="c"># 4 · dashboard</span>
+.venv/bin/uvicorn dashboard.server:app --port 8000</pre>
+    <div class="card">
+      <h3>Senaryolarda enjekte edilen hatalar</h3>
+      <ul>
+        <li>Cevabı kaybolan confirm → çift sipariş yok</li>
+        <li><code>429 RATE_LIMITED</code> → Retry-After, kampanya düşmez</li>
+        <li>Tükenen bilet, fiyat değişimi, hold süresi</li>
+        <li>Konuşma ortasında opt-out, kanal değiştirme</li>
+        <li>Yazıyla / tuzak sayıyla bütçe, TR-EN karışık</li>
+      </ul>
+      <p class="muted" style="margin-top:1.2vh">CRM paneli: <b>halaskar-crm.vercel.app</b><br>Canlı API gösterilmez: her istek puanlanıyor, kodda kilitli (<code>LiveLocked</code>).</p>
+    </div>
+  </div>
+  <div class="src">Kaynak: <code>evals/README.md</code>, <code>presentation/DEMO.md</code> · son koşu: 35/35, ihlal 0</div>
+</section>
+
+<!-- S7 -->
+<section class="slide" data-time="0:20" data-notes="Neyi bilmediğimizi de söyleyelim. Müşteri simülatörümüz bizim tahminimiz, gerçek dönüşüm farklı çıkabilir. Evet algılayıcı bilerek temkinli; birkaç gerçek 'evet'i kaçırmayı yanlış bir siparişe tercih ettik. Ölçeklenme tarafında agent durumsuz ve paralel; güvenilirliği tekilleştirme, idempotency ve Retry-After sağlıyor. Üretime giderken eklenecek parça kalıcı bir kuyruk. Teşekkürler.">
+  <div class="kicker">Sınırlamalar ve ölçeklenme</div>
+  <h2>Ne biliyoruz, ne bilmiyoruz</h2>
+  <div class="grid2">
+    <div class="card" style="border-color:var(--warn)">
+      <h3 class="warn">Dürüst sınırlamalar</h3>
+      <ul>
+        <li>Canlı yol sahte sunucuya karşı prova edildi (API kilitli)</li>
+        <li>Müşteri simülatörü GirCo'nun müşteri AI'ı değil; gerçek dönüşüm farklı olabilir</li>
+        <li>Evet algılayıcı bilerek temkinli: 110. turda 6 gerçek evet kaçtı</li>
+        <li>Onay mekanizması (U4) sözleşmede belirsiz</li>
+        <li>Kural tabanlı anlama TR/EN ile sınırlı</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:var(--accent)">
+      <h3 class="brand">Ölçeklenme</h3>
+      <ul>
+        <li>Lead başına durumsuz, paralel (eğitim turları 40 paralel işçi)</li>
+        <li>event_id tekilleştirme · Idempotency-Key · Retry-After · hold yenileme</li>
+        <li>Canlı istemcide saatlik istek bütçesi kilidi</li>
+        <li>Üretim için eksik: kalıcı kuyruk + durum deposu</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin:0;font-size:clamp(18px,2.2vw,32px)"><b>Teşekkürler.</b> <span class="muted">Kod: github.com/ibrahimesadbayir/girco-global-connect</span></p>
+  <div class="src">Kaynak: <code>docs/TEKNIK.md</code> → "Bilinen sınırlamalar", "Ölçeklenebilirlik"; <code>runs/cycles/cycle_110.md</code>; <code>learn/cycle.py</code></div>
+</section>
+
+</div>
+<div class="navbtn l" id="prev" title="Önceki"></div>
+<div class="navbtn r" id="next" title="Sonraki"></div>
+<div class="notes" id="notes"><div class="h" id="notesHead"></div><div id="notesBody"></div></div>
+<div class="hud" id="hud"></div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var i = 0;
+  try { var h = parseInt(location.hash.slice(1),10); if (h>=1 && h<=slides.length) i = h-1; } catch(e){}
+  var notes = document.getElementById('notes');
+  function show(n){
+    i = Math.max(0, Math.min(slides.length-1, n));
+    slides.forEach(function(s,k){ s.classList.toggle('on', k===i); });
+    var s = slides[i];
+    document.getElementById('hud').textContent = 'S'+i+' · '+(i+1)+'/'+slides.length+' · '+(s.dataset.time||'')+'  ·  N: not  F: tam ekran';
+    document.getElementById('progress').style.width = ((i+1)/slides.length*100)+'%';
+    document.getElementById('notesHead').textContent = 'Konuşmacı notu · süre '+(s.dataset.time||'');
+    document.getElementById('notesBody').textContent = s.dataset.notes||'';
+    try { history.replaceState(null,'','#'+(i+1)); } catch(e){}
+  }
+  document.addEventListener('keydown', function(e){
+    var k = e.key;
+    if (k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter') { e.preventDefault(); show(i+1); }
+    else if (k==='ArrowLeft'||k==='PageUp'||k==='Backspace') { e.preventDefault(); show(i-1); }
+    else if (k==='Home') show(0);
+    else if (k==='End') show(slides.length-1);
+    else if (k==='n'||k==='N') notes.classList.toggle('on');
+    else if (k==='f'||k==='F') {
+      if (!document.fullscreenElement) { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
+      else { document.exitFullscreen && document.exitFullscreen(); }
+    }
+  });
+  document.getElementById('prev').onclick = function(){ show(i-1); };
+  document.getElementById('next').onclick = function(){ show(i+1); };
+  show(i);
+})();
+</script>
+</body>
+</html>
