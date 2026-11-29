@@ -1,6 +1,7 @@
 """Giriş haritasının ülke şekillerini üretir: web/public/world-110m.json.
 
-  python -m web.make_world <world-atlas>/countries-110m.json
+  python -m web.make_world <world-atlas>/countries-110m.json            → world-110m.json (açılışta)
+  python -m web.make_world <world-atlas>/countries-50m.json 50m        → world-50m.json (yakınlaşınca)
 
 Kaynak: world-atlas 2.0.2 (Mike Bostock, ISC) — Natural Earth 1:110m (kamu malı) tabanlı TopoJSON.
 Tarayıcıda d3/topojson yok: şekiller burada bir kez Mercator'a izdüşürülüp SVG path olarak yazılır.
@@ -14,7 +15,7 @@ import math
 import sys
 from pathlib import Path
 
-OUT = Path(__file__).with_name("public") / "world-110m.json"
+OUT_DIR = Path(__file__).with_name("public")
 W = 1000.0
 LAT_TOP, LAT_BOT = 78.0, -56.0
 
@@ -25,6 +26,7 @@ def merc(lat: float) -> float:
 
 
 def project(lon: float, lat: float) -> tuple[float, float]:
+    lon = max(-180.0, min(180.0, lon))   # Rusya/Fiji 180°'yi aşar (world-atlas süreklilik için 190° yazar): kenarda kes
     return (lon + 180) / 360 * W, (merc(LAT_TOP) - merc(lat)) * W / (2 * math.pi)
 
 
@@ -74,13 +76,21 @@ def path(rings: list[list[tuple[float, float]]]) -> str:
     return "".join(parts)
 
 
-def main(src: str) -> None:
+def bbox(pts: list[tuple[float, float]]) -> list[float]:
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    return [round(min(xs), 1), round(min(ys), 1), round(max(xs), 1), round(max(ys), 1)]
+
+
+def main(src: str, res: str = "110m") -> None:
+    out = OUT_DIR / f"world-{res}.json"
     topo = json.loads(Path(src).read_text())
     arcs = decode_arcs(topo)
     countries = []
     for g in topo["objects"]["countries"]["geometries"]:
-        if g.get("id") in (None, "010"):          # Antarktika
+        if g.get("id") == "010":                  # Antarktika
             continue
+        if g.get("id") is None:                   # kodsuz parçalar (K. Kıbrıs, Kosova, Somaliland…) delik bırakmasın
+            g["id"] = "x-" + "".join(ch for ch in g["properties"]["name"].lower() if ch.isalnum())
         polys = g["arcs"] if g["type"] == "MultiPolygon" else [g["arcs"]] if g["type"] == "Polygon" else []
         rings_px, biggest = [], (0.0, None)
         for poly in polys:
@@ -93,15 +103,25 @@ def main(src: str) -> None:
         if not d:
             continue
         cx, cy = centroid(biggest[1])
-        countries.append({"id": g["id"], "name": g["properties"]["name"], "c": [round(cx, 1), round(cy, 1)], "d": d})
+        # c: ana kara parçasının ağırlık merkezi, b: o parçanın kutusu (uçuş/yakınlaşma hedefi; ABD = kıta ABD'si)
+        item = {"id": g["id"], "name": g["properties"]["name"], "c": [round(cx, 1), round(cy, 1)],
+                "b": bbox(biggest[1]), "d": d, "_a": biggest[0]}
+        prev = next((x for x in countries if x["id"] == g["id"]), None)
+        if prev:   # 50m'de aynı kodlu ikinci parça var (ör. 036 Ashmore adaları): tek ülkede birleştir, büyük parça kazanır
+            big = prev if prev["_a"] >= item["_a"] else item
+            prev.update({"name": big["name"], "c": big["c"], "b": big["b"], "_a": big["_a"], "d": prev["d"] + item["d"]})
+        else:
+            countries.append(item)
+    for x in countries:
+        x.pop("_a")
     h = round((merc(LAT_TOP) - merc(LAT_BOT)) * W / (2 * math.pi), 1)
-    OUT.write_text(json.dumps({
-        "source": "world-atlas 2.0.2 (ISC) · Natural Earth 1:110m (kamu malı)",
+    out.write_text(json.dumps({
+        "source": f"world-atlas 2.0.2 (ISC) · Natural Earth 1:{res} (kamu malı)",
         "projection": {"type": "mercator", "width": W, "height": h, "lat_top": LAT_TOP, "lat_bottom": LAT_BOT},
         "countries": countries,
     }, ensure_ascii=False, separators=(",", ":")))
-    print(f"{OUT} · {len(countries)} ülke · {OUT.stat().st_size // 1024} KB · {W:g}×{h:g}")
+    print(f"{out} · {len(countries)} ülke · {out.stat().st_size // 1024} KB · {W:g}×{h:g}")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:3])
