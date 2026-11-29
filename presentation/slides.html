@@ -174,7 +174,7 @@
 </section>
 
 <!-- S4 -->
-<section class="slide" data-time="0:35" data-notes="Track D'yi ciddiye aldık. Her turda daha önce görülmemiş 500 müşteriye satış yapıyoruz. Kaybedilen her sohbet nedenine göre sınıflanıyor ve 'bunu biz değiştirebilir miyiz' diye ikiye ayrılıyor. Bütçesi yetmeyen müşteriyi kurtaramayız; ama 'Community Pass yatırımcı oturumlarını kapsıyor mu' sorusunu cevapsız bırakmışsak bu bizim hatamız. Her değişiklik aynı müşterilere karşı eşleştirilmiş A/B ile ölçülüyor, ve 35 senaryonun hepsi geçmeden, ihlal sıfır olmadan kabul edilmiyor.">
+<section class="slide" data-time="0:30" data-notes="Track D'yi ciddiye aldık. Her turda daha önce görülmemiş 500 müşteriye satış yapıyoruz. Kaybedilen her sohbet nedenine göre sınıflanıyor ve 'bunu biz değiştirebilir miyiz' diye ikiye ayrılıyor. Bütçesi yetmeyen müşteriyi kurtaramayız; ama 'Community Pass yatırımcı oturumlarını kapsıyor mu' sorusunu cevapsız bırakmışsak bu bizim hatamız. Her değişiklik aynı müşterilere karşı eşleştirilmiş A/B ile ölçülüyor, ve 35 senaryonun hepsi geçmeden, ihlal sıfır olmadan kabul edilmiyor.">
   <div class="kicker">Öğrenme döngüsü · Track D</div>
   <h2>Her tur 500 görülmemiş müşteri</h2>
   <div class="loop">
@@ -211,7 +211,7 @@
 </section>
 
 <!-- S5 -->
-<section class="slide" data-time="0:35" data-notes="En güncel turda, daha önce hiç görmediği 500 müşteride teklif verdiğimiz her 100 kişiden 37'si aldı, yaklaşık 49 bin dolar gelir ve sıfır ihlal. İki şeyi özellikle göstermek istiyorum. Birincisi: Claude'u satış metnini yazması için denedik; aynı müşterilerde şablondan daha kötü sattı, yüzde 32'ye karşı 25. Ölçtük ve kapattık. İkincisi: yönlendirici aynı sayıda satışı daha değerli biletlere çevirdi, gelir yüzde 6,9 arttı. Evet algılayıcımız 4.509 teklif cevabında bir kez bile yanlış evet demedi. (Soru gelirse: turlar farklı seed'lerle, 101–110 arası satış oranı %25,8–%38,0 aralığında oynuyor; bu yüzden değişiklikleri eşleştirilmiş A/B ile ölçüyoruz.)">
+<section class="slide" data-time="0:25" data-notes="En güncel turda, daha önce hiç görmediği 500 müşteride teklif verdiğimiz her 100 kişiden 37'si aldı, yaklaşık 49 bin dolar gelir ve sıfır ihlal. İki şeyi özellikle göstermek istiyorum. Birincisi: Claude'u satış metnini yazması için denedik; aynı müşterilerde şablondan daha kötü sattı, yüzde 32'ye karşı 25. Ölçtük ve kapattık. İkincisi: yönlendirici aynı sayıda satışı daha değerli biletlere çevirdi, gelir yüzde 6,9 arttı. Evet algılayıcımız 4.509 teklif cevabında bir kez bile yanlış evet demedi. (Soru gelirse: turlar farklı seed'lerle, 101–110 arası satış oranı %25,8–%38,0 aralığında oynuyor; bu yüzden değişiklikleri eşleştirilmiş A/B ile ölçüyoruz.)">
   <div class="kicker">Sonuçlar</div>
   <h2>110. tur: 500 görülmemiş müşteri</h2>
   <div class="grid4">
@@ -246,8 +246,51 @@
   <div class="src">Kaynak: <code>runs/cycles/cycle_110.md</code>, <code>cycle_101–107.md</code> · <code>cycle_108_sablon.md</code> / <code>cycle_108_yazici.md</code> · <code>cycle_109_tek.md</code> / <code>cycle_109_router.md</code> · evet algılayıcı: commit <code>398f020</code> · <code>docs/TRACK-D.md</code></div>
 </section>
 
+<!-- S5b · Canlı sandbox -->
+<section class="slide" data-time="0:30" data-notes="Bugün aynı agent kodunu, değiştirmeden, GirCo'nun canlı sandbox'ında dört tur koşturduk. 95 canlı konuşma, sıfır kural ihlali. Her turda 24 lead'in 10 ila 12'sine sattık, tur başına yaklaşık 2 bin dolar. Satamadıklarımızın çoğu kural gereği satılamaz: tüm kanallardan opt-out olan, bileti zaten olan, konuşma ortasında opt-out yapan test personaları ve bütçesi en ucuz uygun bilete yetmeyen. Canlıda sahada görmediğimiz hatalar da çıktı, örneğin müşterinin konuşmayı itirazla açması ya da yazılı cevapların gelen olay alanı; bunları bulup düzelttik. Sahada da en son turlarda teklif verdiğimiz her 100 kişiden 41 ila 46'sı aldı.">
+  <div class="kicker">Canlı sonuçlar · 29 Kasım</div>
+  <h2>Canlı GirCo sandbox'ı: 95 konuşma, 0 ihlal</h2>
+  <div class="grid2" style="flex:0 0 auto">
+    <table>
+      <tr><th>Canlı tur</th><th>Satış</th><th>Gelir</th><th>İhlal</th></tr>
+      <tr><td>1</td><td>12 / 24</td><td>$2.290</td><td class="good"><b>0</b></td></tr>
+      <tr><td>2</td><td>12 / 24</td><td>$2.290</td><td class="good"><b>0</b></td></tr>
+      <tr><td>3</td><td>11 / 24</td><td>$2.041</td><td class="good"><b>0</b></td></tr>
+      <tr><td>4</td><td>10 / 23 <span class="muted">(ağ zaman aşımı)</span></td><td>$2.032</td><td class="good"><b>0</b></td></tr>
+    </table>
+    <div class="card">
+      <h3>Satılamayanlar kural gereği satılamaz</h3>
+      <ul>
+        <li>Tüm kanallardan opt-out (temas = ihlal)</li>
+        <li>Bileti zaten olan (tekrar satış = çift sipariş)</li>
+        <li>Konuşma ortasında opt-out yapan test personaları</li>
+        <li>Bütçesi en ucuz uygun biletin altında kalan</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid2" style="flex:0 0 auto">
+    <div class="card">
+      <h3>Canlıda bulunup düzeltilen hatalar</h3>
+      <ul style="font-size:.9em">
+        <li>Müşteri konuşmayı itirazla açıyor → agent önce dinliyor</li>
+        <li>Her soru bir sonraki cümlede cevaplanıyor</li>
+        <li>Canlı olay alanı <code>event_type</code> (yazılı cevaplar okunmuyordu)</li>
+        <li>Yazılı mesajın iki kez gitmesi · art arda gelen "vazgeçiyorum"</li>
+        <li>Kıvrık kesme işaretli opt-out · kanal isteği · yazılı teyit</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Eğitim sahası · son turlar</h3>
+      <div class="big brand">%41–46</div>
+      <div class="muted">115–117. turlar teklif → satış (500 görülmemiş müşteri)</div>
+      <p style="margin:.8vh 0 0"><b class="good">%62–67</b> <span class="muted">bütçeye uyan tekliflerde</span> · <b class="good">0</b> <span class="muted">gerçek yanlış evet, 8.000+ teklif cevabında</span></p>
+    </div>
+  </div>
+  <div class="src">Kaynak: <code>README.md</code> → "Sonuçlar (29 Kasım 2026)" · <code>python -m sandbox.live_run</code> · ayrıntılar <code>git log</code></div>
+</section>
+
 <!-- S6 -->
-<section class="slide" data-time="0:55" data-notes="Şimdi canlı gösteriyoruz. Bu komut 35 senaryoyu sahada koşturuyor: 10 açık senaryo, 13 gizli senaryo tahminimiz, 12 kırmızı takım. İçinde kaybolan confirm cevabı, 429, tükenen bilet, fiyat değişimi, konuşma ortasında opt-out var. Hepsi geçti, ihlal sıfır. Canlı API'yi burada çağırmıyoruz, çünkü yarışmada her canlı istek puanlanıyor; aynı agent kodu canlıya World arayüzüyle bağlanıyor.">
+<section class="slide" data-time="0:45" data-notes="Şimdi canlı gösteriyoruz. Bu komut 35 senaryoyu sahada koşturuyor: 10 açık senaryo, 13 gizli senaryo tahminimiz, 12 kırmızı takım. İçinde kaybolan confirm cevabı, 429, tükenen bilet, fiyat değişimi, konuşma ortasında opt-out var. Hepsi geçti, ihlal sıfır. Canlı API'yi burada çağırmıyoruz, çünkü yarışmada her canlı istek puanlanıyor; aynı agent kodu canlıya World arayüzüyle bağlanıyor.">
   <div class="kicker">Canlı demo · eğitim sahası</div>
   <h2>35 senaryo, 4 saniye, 0 ihlal</h2>
   <div class="grid2">
@@ -271,21 +314,21 @@
         <li>Konuşma ortasında opt-out, kanal değiştirme</li>
         <li>Yazıyla / tuzak sayıyla bütçe, TR-EN karışık</li>
       </ul>
-      <p class="muted" style="margin-top:1.2vh">CRM paneli: <b>halaskar-crm.vercel.app</b><br>Canlı API gösterilmez: her istek puanlanıyor, kodda kilitli (<code>LiveLocked</code>).</p>
+      <p class="muted" style="margin-top:1.2vh">CRM paneli: <b>halaskar-crm.vercel.app</b><br>Canlı API sunumda çağrılmaz: her istek puanlanıyor, kodda kilitli (<code>LiveLocked</code>). Canlı sonuçlar bir önceki slaytta.</p>
     </div>
   </div>
   <div class="src">Kaynak: <code>evals/README.md</code>, <code>presentation/DEMO.md</code> · son koşu: 35/35, ihlal 0</div>
 </section>
 
 <!-- S7 -->
-<section class="slide" data-time="0:20" data-notes="Neyi bilmediğimizi de söyleyelim. Müşteri simülatörümüz bizim tahminimiz, gerçek dönüşüm farklı çıkabilir. Evet algılayıcı bilerek temkinli; birkaç gerçek 'evet'i kaçırmayı yanlış bir siparişe tercih ettik. Ölçeklenme tarafında agent durumsuz ve paralel; güvenilirliği tekilleştirme, idempotency ve Retry-After sağlıyor. Üretime giderken eklenecek parça kalıcı bir kuyruk. Teşekkürler.">
+<section class="slide" data-time="0:20" data-notes="Neyi bilmediğimizi de söyleyelim. Canlı sandbox'ta 4 tur koştuk, ama örneklem küçük. Müşteri simülatörümüz bizim tahminimiz, gerçek dönüşüm farklı çıkabilir. Evet algılayıcı bilerek temkinli; birkaç gerçek 'evet'i kaçırmayı yanlış bir siparişe tercih ettik. Ölçeklenme tarafında agent durumsuz ve paralel; güvenilirliği tekilleştirme, idempotency ve Retry-After sağlıyor. Üretime giderken eklenecek parça kalıcı bir kuyruk. Teşekkürler.">
   <div class="kicker">Sınırlamalar ve ölçeklenme</div>
   <h2>Ne biliyoruz, ne bilmiyoruz</h2>
   <div class="grid2">
     <div class="card" style="border-color:var(--warn)">
       <h3 class="warn">Dürüst sınırlamalar</h3>
       <ul>
-        <li>Canlı yol sahte sunucuya karşı prova edildi (API kilitli)</li>
+        <li>Canlı sandbox: 4 tur, 95 konuşma; örneklem küçük (turda 24 lead)</li>
         <li>Müşteri simülatörü GirCo'nun müşteri AI'ı değil; gerçek dönüşüm farklı olabilir</li>
         <li>Evet algılayıcı bilerek temkinli: 110. turda 6 gerçek evet kaçtı</li>
         <li>Onay mekanizması (U4) sözleşmede belirsiz</li>
