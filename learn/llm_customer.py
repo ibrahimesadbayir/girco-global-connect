@@ -102,6 +102,11 @@ class LLMCustomer(Customer):
             ', "opt_out": <true sadece bir daha aranmak istemiyorsan, yoksa false>}'
         )
         be = getattr(self, "backend", None) or os.getenv("CUSTOMER_LLM")
+        # Bütçe üstü teklif: karar zaten "ret" olacak → modele de söyle ki METİN de ret olsun (yoksa metin "evet, alıyorum"
+        # deyip karar ret kalıyor ve evet algılayıcının denetimi sahte "yanlış evet" görüyor; 113. turda 4 vaka, $0.01–$0.35 fark)
+        over = bool(ask_decision and offer and offer["final_price_usd"] / max(1, offer.get("quantity", 1)) > self.budget)
+        if over:
+            agent_text = agent_text + "\n(GİZLİ NOT: bu fiyat gerçek bütçe üst sınırını aşıyor; kibarca ve açıkça REDDET.)"
         if be == "gemini":
             data = self._gemini_turn(agent_text, ask_decision)
             if data is None:                       # kota/hata → bu müşteri Claude'la, geçmişiyle devam eder
