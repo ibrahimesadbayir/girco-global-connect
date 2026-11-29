@@ -3,7 +3,12 @@ import pytest
 
 from agent.understand import is_clear_yes_combined as is_clear_yes
 
-YES = ["Evet, alıyorum! $249 ile USFOUNDER40 kampanyası bütçeme uyuyor; Founder Pass için kaydımı yapabilirsiniz. Ödeme ve onay detaylarını e-postadan paylaşırsanız teşekkür ederim.",
+YES = ["Evet, alıyorum. Birebir görüşmenin garanti olmadığını açıkça söylediğiniz için teşekkürler, ama Matchmaking ve networking fırsatları benim için yeterli değer. Fiyat da uygun, o yüzden Founder Pass'i onaylıyorum.",
+       "Evet, alıyorum. İki Community Pass'i birlikte onaylıyorum, Investor Lounge'a girişimi ise kendi görüşmelerimle değerlendireceğim.",
+       "Dürüst cevaplarınız ve $89 fiyat bütçeme uyduğu için Student Pass'i alıyorum: Evet, alıyorum. Matchmaking başvurusunu da ayrıca değerlendireceğim.",
+       "Evet, alıyorum. Matchmaking'in garanti olmadığını anladım; başvuruyu yapıp onay sürecini bekleyeceğim. Ekip arkadaşlarım için ayrıca dönüş yapacağım.",
+       "Tamam, Student Pass'i $89 fiyatla alıyorum. Öğrenci doğrulamasını yapmak için gerekli bilgileri paylaşırsanız teşekkür ederim.",
+       "Evet, alıyorum! $249 ile USFOUNDER40 kampanyası bütçeme uyuyor; Founder Pass için kaydımı yapabilirsiniz. Ödeme ve onay detaylarını e-postadan paylaşırsanız teşekkür ederim.",
        "Evet, alıyorum. Community Pass $169 ile bütçeme uyuyor. Matchmaking konusunda da ayrıca başvuruyu yapacağım, onay gelirse haber veririm.",
        "Evet, alıyorum. Investor Lounge'un dışarıda kalmasını not ettim, o yüzden yatırımcı tarafını ayrıca değerlendireceğim.",
        "Tamam, Investor Pass için 'Evet, alıyorum'. Eşleşme garantisi olmadığını anladım. Kayıt ve ödeme adımlarını e-posta ile gönderebilir misiniz?",
@@ -41,7 +46,10 @@ YES = ["Evet, alıyorum! $249 ile USFOUNDER40 kampanyası bütçeme uyuyor; Foun
        "Evet, alıyorum. Student Pass uygun, roundtable'ların dahil olmadığını da not ettim. Kayıt adımlarını bana iletin.",
        "Evet, alıyorum. Öğrenci belgemi nasıl ileteceğimi bana yazarsanız memnun olurum.",
        "Evet, alıyorum! Ekibimden iki kişi için de aynı paketi aynı kişi başı fiyatla ayarlayabilir misiniz?"]
-NO = ["Şu an ekipte kimse yok, kurucu ortak arıyorum; bu yüzden tek kişilik bir bilet konusunda ilerleyeceğim. Ücret bilgisini de paylaşmadan karar veremeyeceğimi tekrar belirtmek isterim.",
+NO = ["Evet, alıyorum demek isterdim ama fiyat benim için yeterli değil.", "Evet, alıyorum. Ama önce ekibimin onayını bekleyeceğim.",
+      "Founder Pass güzel ama benim için yeterli değil, almayacağım.", "Fiyatı düşürürseniz teşekkür ederim, o zaman alırım.",
+      "Bilet uygun. Evet, alıyorum dememi beklemeyin, önce düşüneyim.", "Evet, alıyorum. Founder Pass'i ekibimle değerlendireceğim.",
+      "Şu an ekipte kimse yok, kurucu ortak arıyorum; bu yüzden tek kişilik bir bilet konusunda ilerleyeceğim. Ücret bilgisini de paylaşmadan karar veremeyeceğimi tekrar belirtmek isterim.",
       "Founder Pass ile ilerleyeceğim ama fiyatı görmeden karar veremem.", "Bilet konusunda ilerleyebilirim.",
       "Evet, alıyorum demeden önce fiyatı bilmeden onay veremem.", "I'd like the Founder Pass but I can't decide without knowing the price.",
       "Evet, alıyorum demek isterdim ama bütçem yetmiyor.", "Evet, alıyorum. Ama önce iade şartlarını görmek istiyorum.",

@@ -593,7 +593,7 @@ _ACK_NEG = re.compile(
 
 # Nezaket kalıbı: "-arsanız/-irseniz memnun olurum / sevinirim / iyi olur" → satın alma şartı değil, rica
 _POLITE_COND = re.compile(r"\w+(ırsanız|irseniz|ursanız|ürseniz|arsanız|erseniz)\s+(çok\s+)?(memnun olurum|sevinirim|iyi olur|"
-                          r"minnettar olurum|seviniriz|memnun oluruz)\b|"
+                          r"minnettar olurum|seviniriz|memnun oluruz|teşekkür ederim|teşekkür ederiz)\b|"
                           # kabulden sonra işlem lojistiği: "doğrulamayı nasıl yapacağımı paylaşırsanız hemen tamamlarım"
                           r"\b(paylaşırsanız|gönderirseniz|iletirseniz|yazarsanız)\s+(hemen\s+)?(tamamlarım|hallederim)\b", re.I)
 
@@ -653,15 +653,24 @@ _V4_NO = re.compile(
     r"indirim\w* (olursa|yaparsanız|verirseniz)|discount", re.I)
 
 
+# v4'te zararsız sayılan ekler (kabulden SONRA): "ama networking fırsatları benim için yeterli", "matchmaking başvurusunu
+# yapıp onay sürecini bekleyeceğim", "doğrulama bilgilerini paylaşırsanız teşekkür ederim"
+_V4_BENIGN = re.compile(
+    r",?\s*(ama|fakat|but)\s+[^.;!?]{0,90}\b(benim için|for me)\s+(yeterli|yeterli değer|enough|worth it)\b[^.;!?]*|"
+    r"(matchmaking|başvuru|onay süreci|doğrulama)\S*[^.;!?]{0,70}\bbekleyeceğim\b|"
+    r"\b\w+(ırsanız|irseniz|ursanız|ürseniz|arsanız|erseniz)\s+teşekkür ederim\b", re.I)
+
+
 def is_clear_yes_v4_opener(text: str) -> bool:
     if not text or not text.strip():
         return False
     t = _QUOTED_CTA_YES.sub(" evet alıyorum. ", text)
     t = re.sub(r"^\W*(tamam,?\s*)?[^.!?;]{0,60}\bevet alıyorum\.", "Evet, alıyorum.", t.strip(), flags=re.I) \
         if _QUOTED_CTA_YES.search(text) else t.strip()
-    if not _OPENER.search(t):
+    if not (_OPENER.search(t) or re.search(r"(^|[.!:;]\s*)(tamam,?\s*)?evet,?\s*alıyorum\s*[.!]", t, re.I)):
         return False
     t = _QUOTED.sub(" ", t)
+    t = _V4_BENIGN.sub(" ", t)
     low = _CONCESSIVE_CLAUSE.sub(" ", t.lower())
     low = _ACK_NEG.sub(" ", low)
     if _V4_NO.search(low):
@@ -673,7 +682,7 @@ def is_clear_yes_v4_opener(text: str) -> bool:
         if "?" in snt and not _LOGISTICS_Q.search(snt):
             return False
     # "değerlendireceğim" ancak nesnesi biletin KENDİSİ değilse (matchmaking'i, fırsatları, yatırımcı tarafını…) zararsız
-    rest = re.sub(r"(matchmaking\w*|fırsat\w*|oturum\w*|networking|lounge\w*|tarafını|başvuru\w*)\s+(\S+\s+){0,4}?"
+    rest = re.sub(r"(matchmaking\S*|fırsat\S*|oturum\S*|networking|lounge\S*|tarafını|başvuru\S*)\s+(\S+\s+){0,5}?"
                   r"değerlendir\w*", " ", low)
     if re.search(r"değerlendir", rest):
         return False
