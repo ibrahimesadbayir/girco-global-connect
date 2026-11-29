@@ -64,8 +64,9 @@ def run(n_leads: int, fake: bool, only: list[str] | None = None) -> dict:
             continue
         # send_written=False: yazılı mesajı agent (world.send_message) zaten gönderiyor; True olunca HER mesaj iki kez
         # gidiyordu (29 Kas canlı koşu, lead_006).
+        # e-posta/WhatsApp cevapları 45 sn'den geç gelebiliyor (lead_012: cevap beklenmeden 5 mesaj gitti) → 150 sn
         cust = LiveCustomer(client, lead, ch, send_written=False, cursor=cursor, sleep=sleep, poll_interval=2.0,
-                            max_polls=60)
+                            max_polls=80, timeout=150.0)
         try:
             res = agent.run_lead(world, lid, cust)
         except Exception as e:  # noqa: BLE001

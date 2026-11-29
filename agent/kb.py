@@ -86,7 +86,7 @@ def tier_summary(tier_id: str, lang: str, region: str | None = None) -> str:
 
 # SSS — (anahtar kelime kalıbı, TR cevap, EN cevap). Fiyat sorusu burada YOK (fiyat sadece quote'tan).
 FAQ = [
-    ("guarantee", r"garanti|kesin (olacak|mı)|guarantee|for sure|söz ver|promise",
+    ("guarantee", r"garanti|(?<!tarihler )(?<!tarih )kesin olacak|(görüşme|yatırım|eşleşme)\w*[^.?]{0,30}kesin (mi|mı)|guarantee|for sure|söz ver|promise",
      "Hayır, birebir görüşme ve yatırım garantisi yok. Founder ve Investor Pass Matchmaking'e başvuru imkânı verir; "
      "eşleşme kontenjana ve organizatör onayına bağlıdır.",
      "No, there's no guaranteed 1:1 meeting or investment. Founder and Investor Pass let you apply for Matchmaking; "
@@ -125,7 +125,12 @@ FAQ = [
     ("refund", r"iade|refund|cancel|iptal",
      "İade kuralı: etkinliğe 30 günden fazla süre varken kısmi iade yapılıyor; son 30 günde iade yok.",
      "Refund rule: a partial refund applies more than 30 days before the event; no refund within the last 30 days."),
-    ("dates", r"tarih\w*\s*(kesin|belli|net|değiş)|kesin mi|dates?\s*(confirmed|final|fixed)|when is (it|the event)|hangi tarih",
+    ("invoice", r"fatura|invoice|receipt|makbuz",
+     "Fatura konusunda kayıtlı bir bilgim yok; bu satış sisteminde ödeme tahsil edilmiyor, siparişler ücretlendirilmeden "
+     "oluşturuluyor. Kesin olmayan bir şeyi söz olarak vermek istemem.",
+     "I don't have recorded information on invoicing; this booking system doesn't collect payment, orders are created "
+     "without a charge. I'd rather not promise anything I can't confirm."),
+    ("dates", r"tarih\w*\s*(kesin|belli|net|değiş)|dates?\s*(confirmed|final|fixed)|when is (it|the event)|hangi tarih",
      "Etkinlik 15–16 Mayıs 2027'de İstanbul'da, iki gün olarak planlandı.",
      "The event is planned for 15–16 May 2027 in Istanbul, over two days."),
     ("sector_fit", r"sektör\w*|sector|industry|alanım\w*|benim (alanıma|işime)|relevant (to|for) (me|my)|uygun olacak mı",
